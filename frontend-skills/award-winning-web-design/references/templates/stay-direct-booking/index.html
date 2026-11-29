@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cold Gable Farmhouse — Book Direct</title>
+<meta name="description" content="Cold Gable Farmhouse: a stone farmhouse and two converted outbuildings at the head of the dale. Check dates, see the whole price before you commit, and book direct." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=Spectral:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  /* ═══════════════════════════════════════════════════════════════════
+     PALETTE LAW — five values, sampled from the building's own materials.
+     Nothing is added. Every tint on this page is a color-mix() of these
+     five, which is what keeps the rule enforceable: there is no sixth hex
+     anywhere in the file.
+
+       slate  — the roof and the doorstep
+       pine   — the painted window reveals and the gate
+       brass  — unlacquered door furniture. THE ONLY ACCENT.
+       linen  — cold, washed, line-dried. A genuinely cool near-white.
+       char   — soot in the range recess. All body text.
+
+     Contrast discipline for brass (recomputed from the five hexes above
+     with the WCAG 2.x relative-luminance formula, to two decimals):
+       brass on linen  = 2.64:1 → FAILS 1.4.3. Brass is never text on linen —
+                                  and --linen-2 / --linen-3 are darker mixes
+                                  of the same pair, so they fail harder.
+       brass on slate  = 3.67:1 → FAILS 1.4.3. Never brass text on slate.
+       char  on brass  = 5.32:1 → PASSES. The button label is char on brass.
+       brass on pine   = 5.04:1 → PASSES. Pine is the ONLY brass text ground.
+
+     Where the CSS obeys it: section eyebrows (.idx) are --muted on the light
+     page and --linen on the slate band; .band-d .hi is --linen; brass text
+     survives only on pine (.foot h3, .reg code, .demo b, .quote .say b,
+     .lines .tot b, .pill .t). Brass stays a NON-TEXT role everywhere else —
+     fills, rules, the button face, the hover tint. But a brass shape that is
+     the SOLE carrier of information has to clear 3:1 as a non-text contrast
+     (1.4.11), and on any linen tint it does not, which is why the calendar's
+     changeover marker is a char dot rather than a brass one.
+     ═══════════════════════════════════════════════════════════════════ */
+  :root{
+    --slate:#2E3A40;   /* cold slate  — dark plates, secondary text on linen */
+    --pine:#16241F;    /* deep pine   — deepest plate, footer */
+    --brass:#B08A4A;   /* unlacquered brass — the single accent */
+    --linen:#E8EAE6;   /* cold linen  — the page */
+    --char:#1A1D1C;    /* dark char   — text */
+
+    /* every surface below is a MIX of the five above — no new hexes */
+    --linen-2:color-mix(in oklab, var(--linen) 92%, var(--slate));
+    --linen-3:color-mix(in oklab, var(--linen) 85%, var(--slate));
+    --rule:color-mix(in oklab, var(--slate) 26%, var(--linen));
+    --rule-2:color-mix(in oklab, var(--slate) 46%, var(--linen));
+    --muted:color-mix(in oklab, var(--slate) 88%, var(--char));
+    --slate-2:color-mix(in oklab, var(--slate) 82%, var(--char));
+    --pine-2:color-mix(in oklab, var(--pine) 78%, var(--linen));
+    --brass-soft:color-mix(in oklab, var(--brass) 22%, var(--linen));
+    --brass-line:color-mix(in oklab, var(--brass) 55%, var(--linen));
+    --on-dark:color-mix(in oklab, var(--linen) 94%, var(--slate));
+    --on-dark-2:color-mix(in oklab, var(--linen) 72%, var(--slate));
+
+    --serif:"Spectral",Georgia,"Times New Roman",serif;
+    --sans:"IBM Plex Sans",system-ui,"Segoe UI",Roboto,Helvetica,sans-serif;
+
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --shell:min(1180px,90vw);
+    --narrow:min(680px,90vw);
+    --railh:96px;
+
+    /* fluid scale — a rem term is preserved in every clamp so text still
+       responds to browser zoom (WCAG 1.4.4) */
+    --s--2:clamp(.7rem,.68rem + .1vw,.775rem);
+    --s--1:clamp(.8rem,.77rem + .14vw,.885rem);
+    --s-0:clamp(.97rem,.94rem + .18vw,1.06rem);
+    --s-1:clamp(1.1rem,1.03rem + .32vw,1.32rem);
+    --s-2:clamp(1.45rem,1.24rem + .95vw,2.1rem);
+    --s-3:clamp(1.9rem,1.5rem + 1.8vw,3.1rem);
+    --s-4:clamp(2.5rem,1.55rem + 4.2vw,5.4rem);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:78px;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--linen);color:var(--char);
+    font-family:var(--sans);font-size:var(--s-0);font-weight:400;
+    line-height:1.62;letter-spacing:.002em;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  /* the docked rail is fixed to the bottom; reserve its height ALWAYS when JS
+     is on, so the page height never jumps at the moment it docks and the rail
+     can never sit on top of content — including at 375px. */
+  .js body{padding-bottom:var(--railh)}
+
+  h1,h2,h3{margin:0;font-family:var(--serif);font-weight:300;
+    line-height:1.04;letter-spacing:-.014em;text-wrap:balance}
+  h4,h5{margin:0;font-family:var(--sans);font-weight:600;line-height:1.3}
+  p{margin:0;text-wrap:pretty}
+  a{color:inherit}
+  ul,ol,dl,dd{margin:0;padding:0}
+  li{list-style:none}
+  svg{display:block;max-width:100%}
+  ::selection{background:var(--brass);color:var(--char)}
+
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,
+  textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
+    outline:2px solid var(--slate);outline-offset:3px;border-radius:2px;
+  }
+
+  .shell{width:var(--shell);margin-inline:auto}
+  .narrow{width:var(--narrow);margin-inline:auto}
+  .vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+  /* the small precise sans that carries every time, distance and bed size */
+  .cap{font-size:var(--s--1);letter-spacing:.03em;color:var(--muted);
+    font-weight:400;font-variant-numeric:tabular-nums}
+  .lab{font-size:var(--s--2);letter-spacing:.17em;text-transform:uppercase;
+    font-weight:500;color:var(--muted)}
+  .num{font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1}
+  .lede{font-size:var(--s-1);line-height:1.5;color:var(--slate-2);max-width:56ch}
+
+  .skip{position:fixed;top:-100px;left:14px;z-index:300;background:var(--brass);
+    color:var(--char);padding:.7em 1.1em;font-weight:600;letter-spacing:.04em;
+    text-decoration:none;transition:top .25s var(--ease)}
+  .skip:focus{top:14px}
+
+  /* ── header ─────────────────────────────────────────────────────── */
+  .top{position:sticky;top:0;z-index:120;background:var(--linen);
+    border-bottom:1px solid var(--rule)}
+  .top .in{display:flex;align-items:center;gap:1.4rem;height:60px}
+  .mark{font-family:var(--serif);font-size:1.16rem;letter-spacing:-.01em;
+    text-decoration:none;white-space:nowrap}
+  .mark b{font-weight:400}
+  .mark span{color:var(--muted)}
+  .top nav{margin-left:auto;display:flex;gap:1.5rem}
+  .top nav a{font-size:var(--s--1);text-decoration:none;color:var(--slate-2);
+    letter-spacing:.02em;padding-block:.4em;border-bottom:1px solid transparent}
+  .top nav a:hover{border-bottom-color:var(--brass)}
+  /* Below 760px the nav does NOT disappear — on a 13-section page the in-page
+     jumps are the navigation. It becomes a horizontally scrolling chip row on
+     its own line: no disclosure to open, no JS, every link still tabbable, and
+     the scroller is the only thing that scrolls sideways (body is clipped). */
+  @media (max-width:760px){
+    html{scroll-padding-top:106px}
+    .top .in{height:auto;flex-wrap:wrap;gap:.45rem 1rem;padding-block:.6rem}
+    .top nav{margin-left:0;width:100%;gap:1.1rem;overflow-x:auto;
+      padding-bottom:.3rem;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+    .top nav a{white-space:nowrap;padding-block:.2em}
+  }
+
+  /* ── hero ───────────────────────────────────────────────────────── */
+  .hero{min-height:calc(100svh - 60px);display:grid;align-content:center;
+    padding-block:clamp(2.5rem,7vw,5.5rem)}
+  .hero .in{display:grid;grid-template-columns:1fr minmax(0,.72fr);
+    gap:clamp(1.6rem,5vw,4.5rem);align-items:center}
+  @media (max-width:900px){
+    .hero .in{grid-template-columns:1fr}
+    .hero{min-height:auto;padding-block:2.5rem 1rem}
+  }
+  h1{font-size:var(--s-4);max-width:11ch}
+  h1 em{font-style:italic;font-weight:300}
+  .hero .lede{margin-top:1.3rem}
+  .facts{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;margin-top:1.7rem;
+    padding-top:1.2rem;border-top:1px solid var(--rule)}
+  .facts li{font-size:var(--s--1);letter-spacing:.02em;color:var(--slate-2);
+    font-variant-numeric:tabular-nums}
+  .facts b{font-weight:500;color:var(--char)}
+
+  /* ── plates: the "photography" is painted from the same five tokens ── */
+  .plate{position:relative;overflow:hidden;background:var(--linen-2);
+    border:1px solid var(--rule)}
+  .plate svg{width:100%;height:100%;display:block}
+  .plate-v{aspect-ratio:3/4}
+  .plate-w{aspect-ratio:16/9}
+  .js [data-par]{will-change:transform}
+  .platecap{margin-top:.7rem;display:flex;gap:.9rem;justify-content:space-between;
+    align-items:baseline;font-size:var(--s--1);color:var(--muted);
+    font-variant-numeric:tabular-nums}
+  .platecap span:last-child{white-space:nowrap}
+
+  /* ── section furniture ──────────────────────────────────────────── */
+  section{padding-block:clamp(3.2rem,8vw,6.5rem)}
+  .band{background:var(--linen-2);border-block:1px solid var(--rule)}
+  .band-d{background:var(--slate);color:var(--on-dark);border-block:0}
+  .band-d h2,.band-d h3{color:var(--linen)}
+  .band-d .cap,.band-d .lab{color:var(--on-dark-2)}
+  .band-d .lede{color:var(--on-dark)}
+  .head{display:grid;gap:.9rem;margin-bottom:clamp(1.8rem,4vw,3rem)}
+  .head h2{font-size:var(--s-3);max-width:20ch}
+  .head .lede{font-size:var(--s-0)}
+  /* the eyebrow is TEXT, so it obeys the brass law above. On the light page it
+     is --muted (slate mixed 12% toward char): resolving that mix, even its
+     lighter end — plain slate — computes ≈8.3:1 against the darkest light
+     surface, the --linen-2 band. On slate it is --linen, 9.66:1 exactly.
+     Brass survives here as a short decorative rule, which carries no
+     information and is therefore not a 1.4.11 graphical object. */
+  .idx{font-size:var(--s--2);letter-spacing:.2em;color:var(--muted);
+    text-transform:uppercase;font-weight:600;font-variant-numeric:tabular-nums;
+    display:flex;align-items:center;gap:.7rem}
+  .idx::before{content:"";flex:0 0 auto;width:1.6em;height:1px;
+    background:var(--brass)}
+  .band-d .idx{color:var(--linen)}
+  hr.rule{border:0;border-top:1px solid var(--rule);margin:0}
+
+  /* ── THE BOOKING RAIL (signature) ───────────────────────────────── */
+  .railwrap{position:relative;z-index:100}
+  .rail{background:var(--pine);color:var(--on-dark);
+    border-block:1px solid var(--pine)}
+  .rail .in{display:grid;gap:.9rem;padding-block:1.15rem}
+  .railform{display:grid;gap:.7rem;
+    grid-template-columns:1.15fr 1fr 1fr .8fr auto;align-items:end}
+  @media (max-width:960px){.railform{grid-template-columns:1fr 1fr}}
+  @media (max-width:480px){.railform{grid-template-columns:1fr}}
+  .f{display:grid;gap:.34rem;min-width:0}
+  .f label{font-size:var(--s--2);letter-spacing:.15em;text-transform:uppercase;
+    color:var(--on-dark-2);font-weight:500}
+  .f input,.f select{
+    font:inherit;font-size:var(--s-0);width:100%;
+    background:color-mix(in oklab, var(--pine) 78%, var(--linen) 22%);
+    color:var(--linen);
+    border:1px solid color-mix(in oklab, var(--pine) 55%, var(--linen) 45%);
+    border-radius:2px;padding:.62em .7em;font-variant-numeric:tabular-nums;
+    -webkit-appearance:none;appearance:none;
+  }
+  .f select{background-image:none}
+  .f input::-webkit-calendar-picker-indicator{filter:invert(1) opacity(.6)}
+  .f input:focus-visible,.f select:focus-visible{outline-color:var(--brass)}
+
+  .btn{font:inherit;font-size:var(--s-0);font-weight:600;letter-spacing:.02em;
+    background:var(--brass);color:var(--char);border:1px solid var(--brass);
+    border-radius:2px;padding:.68em 1.35em;cursor:pointer;white-space:nowrap;
+    transition:background .2s var(--ease)}
+  .btn:hover{background:color-mix(in oklab, var(--brass) 84%, var(--linen))}
+  .btn-ghost{background:transparent;color:var(--on-dark);
+    border-color:color-mix(in oklab, var(--pine) 45%, var(--linen) 55%)}
+  .btn-ghost:hover{background:color-mix(in oklab, var(--pine) 80%, var(--linen))}
+  .btn-line{background:transparent;color:var(--char);border-color:var(--rule-2)}
+  .btn-line:hover{background:var(--linen-3)}
+
+  /* the live quote — the numbers recomputed in place */
+  .quote{display:grid;gap:.5rem;border-top:1px solid
+    color-mix(in oklab, var(--pine) 62%, var(--linen));padding-top:.9rem}
+  .quote .say{font-size:var(--s--1);color:var(--on-dark);letter-spacing:.01em;
+    font-variant-numeric:tabular-nums;min-height:1.4em}
+  .quote .say b{color:var(--brass);font-weight:600}
+  .quote .say.bad b{color:var(--linen)}
+  .lines{display:grid;gap:.28rem;font-size:var(--s--1);
+    font-variant-numeric:tabular-nums}
+  .lines div{display:grid;grid-template-columns:1fr auto;gap:1rem;
+    color:var(--on-dark-2)}
+  .lines div.tot{color:var(--linen);font-weight:600;font-size:var(--s-0);
+    border-top:1px solid color-mix(in oklab, var(--pine) 62%, var(--linen));
+    padding-top:.4rem;margin-top:.2rem}
+  .lines div.tot b{color:var(--brass)}
+  .lines .why{font-size:var(--s--2);color:var(--on-dark-2);grid-column:1/-1;
+    display:block;letter-spacing:.01em}
+
+  /* docked state — compact price-and-dates pill, bottom-anchored so it can
+     NEVER cover content; the body padding above reserves its height. */
+  .rail.docked{position:fixed;left:0;right:0;bottom:0;top:auto;
+    border-top:1px solid color-mix(in oklab, var(--pine) 55%, var(--linen));
+    transition:transform .34s var(--ease);transform:translateY(0)}
+  .rail.docked .in{padding-block:.7rem}
+  /* the pill carries the dates + total, so every other row of the expanded
+     rail — including the live sentence — is dropped while docked. If .say is
+     left visible here the bar grows past the height the body reserved. */
+  .rail.docked .railform,.rail.docked .lines,
+  .rail.docked .railnote,.rail.docked .say{display:none}
+  .rail.docked .quote{border-top:0;padding-top:0;gap:0}
+  .pill{display:none}
+  .rail.docked .pill{display:flex;align-items:center;gap:.6rem 1.1rem;
+    flex-wrap:wrap;justify-content:space-between}
+  .pill .pv{display:flex;gap:.35rem 1.1rem;flex-wrap:wrap;align-items:baseline;
+    font-variant-numeric:tabular-nums;min-width:0}
+  .pill .pv .d{font-size:var(--s--1);color:var(--on-dark-2);letter-spacing:.02em}
+  .pill .pv .t{font-size:var(--s-1);color:var(--brass);font-weight:600}
+  .pill .pa{display:flex;gap:.5rem;flex-shrink:0}
+  .pill .btn{padding:.5em 1.05em;font-size:var(--s--1)}
+  .railnote{font-size:var(--s--2);color:var(--on-dark-2);letter-spacing:.02em}
+  /* at 375px the pill wraps to two rows — reserve the taller height so the
+     fixed bar still cannot sit on top of the footer */
+  @media (max-width:560px){:root{--railh:124px}}
+
+  /* ── unit cards ─────────────────────────────────────────────────── */
+  .units{display:grid;gap:clamp(1.2rem,3vw,2.2rem);
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+  .unit{display:grid;grid-template-rows:auto 1fr;gap:1rem;
+    padding-top:1rem;border-top:2px solid var(--char)}
+  .unit .plate{aspect-ratio:4/5}
+  .unit h3{font-size:var(--s-2);margin-bottom:.15rem}
+  .unit .body{display:grid;gap:.85rem;align-content:start}
+  .unit .from{display:flex;align-items:baseline;gap:.5rem;
+    font-variant-numeric:tabular-nums}
+  .unit .from strong{font-size:var(--s-1);font-weight:600}
+  .spec{display:grid;grid-template-columns:auto 1fr;gap:.2rem .9rem;
+    font-size:var(--s--1);font-variant-numeric:tabular-nums}
+  .spec dt{color:var(--muted)}
+  .spec dd{color:var(--char)}
+  .tags{display:flex;flex-wrap:wrap;gap:.35rem}
+  .tags li{font-size:var(--s--2);letter-spacing:.04em;padding:.2em .6em;
+    border:1px solid var(--rule-2);border-radius:999px;color:var(--slate-2)}
+
+  /* ── calendar ───────────────────────────────────────────────────── */
+  .cals{display:grid;gap:clamp(1.4rem,4vw,2.6rem);
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+  .cal h3{font-family:var(--sans);font-size:var(--s--1);font-weight:600;
+    letter-spacing:.16em;text-transform:uppercase;margin-bottom:.9rem}
+  .dow,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+  .dow{margin-bottom:3px}
+  .dow span{font-size:var(--s--2);text-align:center;color:var(--muted);
+    letter-spacing:.06em;padding-block:.3em}
+  .cell{aspect-ratio:1;display:grid;place-items:center;font-size:var(--s--1);
+    font-variant-numeric:tabular-nums;border:1px solid transparent;border-radius:2px}
+  .cell.empty{visibility:hidden}
+  .day{position:relative;font:inherit;font-size:var(--s--1);
+    font-variant-numeric:tabular-nums;width:100%;height:100%;
+    display:grid;place-items:center;border-radius:2px;padding:0;margin:0}
+  span.day{background:var(--linen-3);border:1px solid var(--rule);color:var(--char)}
+  span.day.booked,span.day.closed{background:transparent;border-color:transparent;
+    color:var(--muted);text-decoration:line-through;
+    text-decoration-color:var(--rule-2)}
+  span.day.closed{text-decoration:none;opacity:.55}
+  button.day{background:var(--linen-3);border:1px solid var(--rule);
+    color:var(--char);cursor:pointer;transition:background .16s var(--ease)}
+  button.day:hover{background:var(--brass-soft);border-color:var(--brass-line)}
+  /* the changeover marker is the ONLY visual carrier of "you may arrive on
+     this night", so it is a 1.4.11 graphical object and needs 3:1. Brass on
+     the --linen-3 cell face is below even the 2.64:1 it manages on plain
+     linen, so the dot is char (≈10.6:1 on the resolved --linen-3, and 5.32:1
+     exactly on the brass face of a picked day), at 5px rather than 4px. */
+  button.day[data-arrival="1"]::after{content:"";position:absolute;bottom:4px;
+    left:50%;translate:-50% 0;width:5px;height:5px;border-radius:50%;
+    background:var(--char)}
+  button.day.pick{background:var(--brass);border-color:var(--brass);
+    color:var(--char);font-weight:600}
+  button.day.inrange{background:var(--brass-soft);border-color:var(--brass-line)}
+  button.day.out{background:transparent;border-color:transparent;
+    color:var(--muted);cursor:not-allowed}
+  button.day.out::after{display:none}
+
+  .legend{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin-top:1.4rem;
+    padding-top:1.1rem;border-top:1px solid var(--rule)}
+  .legend li{display:flex;align-items:center;gap:.5rem;font-size:var(--s--1);
+    color:var(--slate-2)}
+  .key{width:15px;height:15px;border-radius:2px;flex:0 0 auto;
+    border:1px solid var(--rule);background:var(--linen-3)}
+  .key.k-book{background:transparent;border-color:transparent;
+    border-top:1px solid var(--rule-2);height:1px;border-radius:0;margin-block:7px}
+  .key.k-arr{background:var(--linen-3);position:relative}
+  .key.k-arr::after{content:"";position:absolute;inset:auto 0 2px 0;margin-inline:auto;
+    width:5px;height:5px;border-radius:50%;background:var(--char)}
+  .key.k-pick{background:var(--brass);border-color:var(--brass)}
+
+  .rules{display:grid;gap:.55rem;margin-top:1.6rem}
+  .rules li{display:grid;grid-template-columns:auto 1fr;gap:.85rem;
+    font-size:var(--s--1);color:var(--slate-2)}
+  .rules b{color:var(--char);font-weight:500;white-space:nowrap}
+
+  /* ── tables ─────────────────────────────────────────────────────── */
+  .scroller{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;min-width:520px;
+    font-variant-numeric:tabular-nums}
+  caption{text-align:left;font-size:var(--s--1);color:var(--muted);
+    padding-bottom:.8rem}
+  th,td{text-align:right;padding:.72em .8em;border-bottom:1px solid var(--rule);
+    font-size:var(--s--1);font-weight:400}
+  th:first-child,td:first-child{text-align:left}
+  thead th{font-weight:600;letter-spacing:.06em;font-size:var(--s--2);
+    text-transform:uppercase;color:var(--muted);border-bottom-color:var(--rule-2)}
+  tbody th{font-weight:500}
+  tfoot td,tfoot th{border-bottom:0;padding-top:1em;color:var(--muted)}
+  .band-d th,.band-d td{border-bottom-color:color-mix(in oklab,var(--slate) 72%,var(--linen))}
+  .band-d thead th{color:var(--on-dark-2)}
+  .hi{color:var(--char);font-weight:600}
+  /* the two headline totals sit on slate, where brass is 3.67:1 — they are
+     lifted with --linen (9.66:1) and the weight, not with the accent */
+  .band-d .hi{color:var(--linen);font-weight:600}
+
+  /* ── essay / rooms ──────────────────────────────────────────────── */
+  .room{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);
+    gap:clamp(1.4rem,5vw,4rem);align-items:center;
+    padding-block:clamp(2rem,5vw,3.4rem);border-top:1px solid var(--rule)}
+  .room:nth-child(even) .art{order:2}
+  @media (max-width:820px){
+    .room{grid-template-columns:1fr}
+    .room:nth-child(even) .art{order:0}
+  }
+  .room .txt{display:grid;gap:.9rem;align-content:center}
+  .room h3{font-size:var(--s-2)}
+  .room p{color:var(--slate-2);max-width:46ch}
+
+  .sleep{display:grid;gap:1.6rem;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);
+    align-items:start}
+  @media (max-width:820px){.sleep{grid-template-columns:1fr}}
+  .beds{display:grid;gap:.1rem}
+  .beds div{display:grid;grid-template-columns:1fr auto;gap:1rem;
+    padding:.6em 0;border-bottom:1px solid var(--rule);font-size:var(--s--1);
+    font-variant-numeric:tabular-nums}
+  .beds div span:last-child{color:var(--muted);white-space:nowrap}
+
+  /* ── grouped lists (amenities, access) ──────────────────────────── */
+  .cols{display:grid;gap:clamp(1.4rem,3.5vw,2.6rem);
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+  /* these are h3 (the section heading above them is h2 — no level is skipped);
+     the sans/weight/size are restated because h3 is otherwise the serif */
+  .grp h3{font-family:var(--sans);font-size:var(--s--1);line-height:1.3;
+    letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);font-weight:600;padding-bottom:.7rem;
+    border-bottom:1px solid var(--rule);margin-bottom:.8rem}
+  /* --muted is DARKER than slate, so on the slate band it would be invisible;
+     --on-dark-2 is the light end of the ramp and resolves to ≈5.6:1 there */
+  .band-d .grp h3{color:var(--on-dark-2)}
+  .grp li{padding:.3em 0;font-size:var(--s--1);color:var(--slate-2)}
+  .grp.no li{color:var(--muted)}
+  .grp.no li::before{content:"—  ";color:var(--rule-2)}
+
+  /* ── definition lists ───────────────────────────────────────────── */
+  .dl{display:grid;grid-template-columns:minmax(0,14rem) minmax(0,1fr);
+    gap:0 clamp(1rem,3vw,2.5rem)}
+  @media (max-width:640px){.dl{grid-template-columns:1fr;gap:0}}
+  .dl dt{font-weight:500;padding:.85em 0 .1em;font-size:var(--s--1);
+    letter-spacing:.02em;border-top:1px solid var(--rule)}
+  .dl dd{padding:.1em 0 .85em;color:var(--slate-2);font-size:var(--s--1);
+    border-top:1px solid var(--rule)}
+  @media (max-width:640px){
+    .dl dt{border-bottom:0;padding-bottom:0}
+    .dl dd{border-top:0;padding-top:.15em}
+  }
+  .band-d .dl dt,.band-d .dl dd{border-top-color:
+    color-mix(in oklab,var(--slate) 72%,var(--linen))}
+  .band-d .dl dd{color:var(--on-dark-2)}
+
+  /* ── reviews ────────────────────────────────────────────────────── */
+  .revs{display:grid;gap:clamp(1.2rem,3vw,2rem);
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+  .rev{display:grid;gap:.85rem;align-content:start;padding-top:1rem;
+    border-top:1px solid var(--rule-2)}
+  .rev blockquote{margin:0;font-family:var(--serif);font-size:var(--s-1);
+    line-height:1.42;font-weight:300}
+  .rev footer{font-size:var(--s--2);color:var(--muted);letter-spacing:.02em;
+    line-height:1.5}
+  .rev footer b{color:var(--slate-2);font-weight:500}
+  .sample{display:inline-block;font-size:var(--s--2);letter-spacing:.12em;
+    text-transform:uppercase;font-weight:600;color:var(--char);
+    background:var(--brass);padding:.2em .6em;border-radius:2px}
+
+  /* ── enquiry form ───────────────────────────────────────────────── */
+  .form{display:grid;gap:1rem;grid-template-columns:1fr 1fr}
+  @media (max-width:640px){.form{grid-template-columns:1fr}}
+  .form .wide{grid-column:1/-1}
+  .form .f label{color:var(--muted)}
+  .form .f input,.form .f select,.form .f textarea{
+    font:inherit;font-size:var(--s-0);width:100%;background:var(--linen);
+    color:var(--char);border:1px solid var(--rule-2);border-radius:2px;
+    padding:.62em .7em;font-variant-numeric:tabular-nums;
+    -webkit-appearance:none;appearance:none}
+  .form textarea{min-height:6.5em;resize:vertical;line-height:1.55}
+  .said{font-size:var(--s--1);color:var(--slate-2);min-height:1.4em}
+  .said b{color:var(--char)}
+
+  /* ── map ────────────────────────────────────────────────────────── */
+  .maprow{display:grid;gap:clamp(1.4rem,4vw,3rem);
+    grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}
+  @media (max-width:820px){.maprow{grid-template-columns:1fr}}
+  .walks div{display:grid;grid-template-columns:1fr auto auto;gap:.6rem 1.1rem;
+    padding:.6em 0;border-bottom:1px solid var(--rule);font-size:var(--s--1);
+    font-variant-numeric:tabular-nums;align-items:baseline}
+  .walks div span:nth-child(2){color:var(--muted);font-size:var(--s--2)}
+  .walks div span:last-child{white-space:nowrap;font-weight:500}
+
+  /* ── footer ─────────────────────────────────────────────────────── */
+  footer.site{background:var(--pine);color:var(--on-dark);
+    padding-block:clamp(2.6rem,6vw,4.5rem)}
+  footer.site h2{color:var(--linen);font-size:var(--s-2)}
+  footer.site a{color:var(--on-dark)}
+  .foot{display:grid;gap:2rem;grid-template-columns:1.3fr 1fr 1fr}
+  @media (max-width:760px){.foot{grid-template-columns:1fr}}
+  .foot h3{font-family:var(--sans);font-size:var(--s--2);line-height:1.3;
+    letter-spacing:.16em;text-transform:uppercase;
+    color:var(--brass);margin-bottom:.9rem;font-weight:600}
+  .foot li,.foot p{font-size:var(--s--1);color:var(--on-dark-2);padding:.16em 0}
+  .reg{margin-top:2.4rem;padding-top:1.4rem;
+    border-top:1px solid color-mix(in oklab,var(--pine) 62%,var(--linen));
+    display:grid;gap:.7rem;font-size:var(--s--2);color:var(--on-dark-2);
+    letter-spacing:.02em}
+  .reg code{font-family:var(--sans);font-weight:600;color:var(--brass);
+    letter-spacing:.06em}
+  .demo{border:1px solid var(--brass);border-radius:2px;padding:.75rem .9rem;
+    color:var(--on-dark);line-height:1.55}
+  .demo b{color:var(--brass)}
+
+  /* ── motion: slow parallax on plates + the rail. Nothing else. ──── */
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{
+      animation-duration:.001ms!important;animation-iteration-count:1!important;
+      transition-duration:.001ms!important;scroll-behavior:auto!important}
+    /* per-effect fallbacks, not just a blanket kill: */
+    /* 1. parallax — JS never applies a transform (see PARALLAX below), so the
+          plate art sits at its authored position, correctly framed. */
+    [data-par]{transform:none!important}
+    /* 2. the rail — it still docks (it is a functional control, not decoration)
+          but arrives instantly instead of sliding. */
+    .rail.docked{transition:none!important}
+  }
+  @media (prefers-contrast:more){
+    :root{--rule:var(--slate);--rule-2:var(--slate);--muted:var(--char)}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="in shell">
+    <a class="mark" href="#top"><b>Cold Gable</b> <span>Farmhouse</span></a>
+    <nav aria-label="Sections">
+      <a href="#units">The three lets</a>
+      <a href="#dates">Dates</a>
+      <a href="#rates">Rates</a>
+      <a href="#house">The house</a>
+      <a href="#getting-here">Getting here</a>
+      <a href="#direct">Why direct</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero" id="top" aria-labelledby="h1">
+  <div class="in shell">
+    <div>
+      <p class="lab" style="margin-bottom:1.1rem">Head of the dale · sleeps 2–14 across three lets</p>
+      <h1 id="h1">A stone house that has <em>weathered</em> better than we have.</h1>
+      <p class="lede">Built 1786, re-roofed in local slate 2019, and let out by the two of us rather than by an algorithm. Three separate lets around one yard. Book any one of them, or take the whole place.</p>
+      <ul class="facts">
+        <li><b>16:00</b> check-in &middot; <b>10:00</b> out</li>
+        <li><b>2 hrs 10</b> drive from the city</li>
+        <li><b>1.4 km</b> to the village pub</li>
+        <li><b>Dogs</b> in two of the three lets</li>
+      </ul>
+    </div>
+
+    <figure style="margin:0">
+      <div class="plate plate-v">
+        <!-- Hero plate: the gable end, painted from the five palette tokens
+             only. Slate roof, pine reveals, brass door furniture, linen render,
+             char shadow. This is the "photography". -->
+        <svg viewBox="0 0 300 400" role="img" aria-labelledby="heroT heroD" preserveAspectRatio="xMidYMid slice">
+          <title id="heroT">Cold Gable Farmhouse, seen from the top of the lane</title>
+          <desc id="heroD">A two-storey stone gable under a steep slate roof, with a chimney at the ridge, four sash windows in painted reveals, a plank door with a brass ring handle, and a low field wall running across the foreground below an open fell horizon.</desc>
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="var(--linen)"/>
+              <stop offset="1" stop-color="var(--linen-3)"/>
+            </linearGradient>
+            <linearGradient id="roofg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="var(--slate)"/>
+              <stop offset="1" stop-color="var(--slate-2)"/>
+            </linearGradient>
+            <pattern id="course" width="30" height="11" patternUnits="userSpaceOnUse">
+              <rect width="30" height="11" fill="var(--linen-2)"/>
+              <path d="M0 10.5H30M15 0V10.5" stroke="var(--rule)" stroke-width="1" fill="none"/>
+            </pattern>
+          </defs>
+
+          <rect width="300" height="400" fill="url(#sky)"/>
+          <!-- fell horizon -->
+          <g data-par data-par-rate="-0.035">
+            <path d="M-20 176 L46 150 L104 168 L168 138 L238 162 L320 142 L320 210 L-20 210Z"
+                  fill="var(--rule)" opacity=".5"/>
+            <path d="M-20 192 L60 172 L132 188 L206 166 L280 184 L320 176 L320 220 L-20 220Z"
+                  fill="var(--rule-2)" opacity=".45"/>
+          </g>
+
+          <!-- the house -->
+          <g data-par data-par-rate="0.02">
+            <!-- chimney -->
+            <rect x="176" y="112" width="26" height="42" fill="var(--slate-2)"/>
+            <rect x="172" y="106" width="34" height="9" fill="var(--slate)"/>
+            <!-- roof -->
+            <path d="M150 128 L252 206 L48 206Z" fill="url(#roofg)"/>
+            <path d="M150 128 L252 206 L48 206Z" fill="none" stroke="var(--char)" stroke-width="1.5" opacity=".35"/>
+            <!-- slate courses -->
+            <g stroke="var(--linen)" stroke-width=".7" opacity=".16">
+              <path d="M74 187H226M85 174H215M97 161H203M109 148H191M121 135H179"/>
+            </g>
+            <!-- walls -->
+            <rect x="56" y="204" width="188" height="150" fill="url(#course)"/>
+            <rect x="56" y="204" width="188" height="150" fill="none" stroke="var(--rule-2)" stroke-width="1.2"/>
+            <!-- upper windows -->
+            <g>
+              <rect x="84" y="224" width="40" height="46" fill="var(--pine)"/>
+              <rect x="88" y="228" width="32" height="38" fill="var(--slate)"/>
+              <path d="M104 228V266M88 247H120" stroke="var(--pine)" stroke-width="2.6"/>
+              <rect x="176" y="224" width="40" height="46" fill="var(--pine)"/>
+              <rect x="180" y="228" width="32" height="38" fill="var(--slate)"/>
+              <path d="M196 228V266M180 247H212" stroke="var(--pine)" stroke-width="2.6"/>
+            </g>
+            <!-- lower windows -->
+            <g>
+              <rect x="84" y="288" width="40" height="52" fill="var(--pine)"/>
+              <rect x="88" y="292" width="32" height="44" fill="var(--slate)"/>
+              <path d="M104 292V336M88 314H120" stroke="var(--pine)" stroke-width="2.6"/>
+              <rect x="176" y="288" width="40" height="52" fill="var(--pine)"/>
+              <rect x="180" y="292" width="32" height="44" fill="var(--slate)"/>
+              <path d="M196 292V336M180 314H212" stroke="var(--pine)" stroke-width="2.6"/>
+            </g>
+            <!-- door + the one brass note -->
+            <rect x="136" y="286" width="30" height="68" fill="var(--pine)"/>
+            <path d="M143 288V352M151 288V352M159 288V352" stroke="var(--char)" stroke-width=".8" opacity=".5"/>
+            <circle cx="160" cy="320" r="3.6" fill="none" stroke="var(--brass)" stroke-width="2"/>
+            <rect x="132" y="280" width="38" height="6" fill="var(--slate-2)"/>
+          </g>
+
+          <!-- field wall, foreground -->
+          <g data-par data-par-rate="0.07">
+            <rect x="-20" y="352" width="340" height="14" fill="var(--linen-3)"/>
+            <path d="M-20 352H320M-20 366H320" stroke="var(--rule-2)" stroke-width="1"/>
+            <g stroke="var(--rule-2)" stroke-width=".9">
+              <path d="M6 352V366M40 352V366M74 352V366M108 352V366M142 352V366M176 352V366M210 352V366M244 352V366M278 352V366"/>
+            </g>
+            <rect x="-20" y="366" width="340" height="40" fill="var(--linen-2)"/>
+          </g>
+        </svg>
+      </div>
+      <figcaption class="platecap">
+        <span>South gable, from the top of the lane</span>
+        <span class="num">1786 · re-roofed 2019</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ══════════════ THE BOOKING RAIL — signature ══════════════ -->
+<div class="railwrap" id="railwrap">
+  <div class="rail" id="rail">
+    <form class="in shell" id="railform" action="#enquire" method="get">
+      <div class="railform">
+        <div class="f">
+          <label for="r-unit">Which let</label>
+          <select id="r-unit" name="unit">
+            <option value="farmhouse" selected>The Farmhouse — sleeps 8</option>
+            <option value="byre">The Byre — sleeps 4</option>
+            <option value="dairy">The Dairy — sleeps 2</option>
+          </select>
+        </div>
+        <div class="f">
+          <label for="r-in">Arrive</label>
+          <input type="date" id="r-in" name="arrive" value="2026-10-30" min="2026-07-28" max="2027-07-02" />
+        </div>
+        <div class="f">
+          <label for="r-out">Leave</label>
+          <input type="date" id="r-out" name="depart" value="2026-11-03" min="2026-07-29" max="2027-07-03" />
+        </div>
+        <div class="f">
+          <label for="r-guests">Guests</label>
+          <input type="number" id="r-guests" name="guests" value="6" min="1" max="14" step="1" inputmode="numeric" />
+        </div>
+        <div class="f">
+          <button class="btn" type="submit" id="r-submit">Hold these dates</button>
+        </div>
+      </div>
+
+      <div class="quote">
+        <p class="say" id="say" aria-live="polite">4 nights in The Farmhouse, Fri 30 Oct to Tue 3 Nov. <b>&pound;974.10</b> all in, &pound;243.53 a night.</p>
+        <div class="lines" id="lines">
+          <div><span>3 nights &times; &pound;225 &middot; shoulder rate</span><span>&pound;675</span></div>
+          <div><span>1 night &times; &pound;185 &middot; low-season rate</span><span>&pound;185</span></div>
+          <div><span>Changeover clean &amp; laundry</span><span>&pound;95</span></div>
+          <div><span>Visitor levy &middot; placeholder 2%</span><span>&pound;19.10</span></div>
+          <div class="tot"><span>Total for 4 nights</span><span><b>&pound;974.10</b></span></div>
+          <span class="why">Nothing is added later. No booking fee, no service fee, no card surcharge.</span>
+        </div>
+        <div class="pill" aria-hidden="false">
+          <div class="pv">
+            <span class="d" id="pill-d">The Farmhouse &middot; 30 Oct – 3 Nov &middot; 4 nights</span>
+            <span class="t num" id="pill-t">&pound;974.10</span>
+          </div>
+          <div class="pa">
+            <a class="btn btn-ghost" href="#dates">Change dates</a>
+            <a class="btn" href="#enquire">Hold these dates</a>
+          </div>
+        </div>
+        <p class="railnote">Prices recalculate as you change the dates. Availability below is a demonstration dataset, not a live calendar.</p>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ══════════════ UNITS ══════════════ -->
+<section id="units" aria-labelledby="h-units">
+  <div class="shell">
+    <div class="head">
+      <p class="idx">01 — The three lets</p>
+      <h2 id="h-units">One yard, three front doors.</h2>
+      <p class="lede">Take one. Take all three and the yard is yours — there is no fourth party on site. Rates below are the shoulder-season nightly rate; the full seasonal table is further down.</p>
+    </div>
+
+    <div class="units">
+
+      <article class="unit">
+        <div class="plate">
+          <svg viewBox="0 0 320 400" role="img" aria-label="The Farmhouse: a three-bay stone front with a slate roof and a brass-handled door.">
+            <rect width="320" height="400" fill="var(--linen-2)"/>
+            <path d="M160 96 L286 190 L34 190Z" fill="var(--slate)"/>
+            <g stroke="var(--linen)" stroke-width=".7" opacity=".15"><path d="M60 176H260M72 162H248M85 148H235M98 134H222"/></g>
+            <rect x="42" y="188" width="236" height="180" fill="var(--linen-3)"/>
+            <rect x="42" y="188" width="236" height="180" fill="none" stroke="var(--rule-2)"/>
+            <g fill="var(--pine)">
+              <rect x="66" y="206" width="42" height="48"/><rect x="139" y="206" width="42" height="48"/><rect x="212" y="206" width="42" height="48"/>
+              <rect x="66" y="278" width="42" height="52"/><rect x="212" y="278" width="42" height="52"/>
+            </g>
+            <g fill="var(--slate)">
+              <rect x="70" y="210" width="34" height="40"/><rect x="143" y="210" width="34" height="40"/><rect x="216" y="210" width="34" height="40"/>
+              <rect x="70" y="282" width="34" height="44"/><rect x="216" y="282" width="34" height="44"/>
+            </g>
+            <rect x="141" y="276" width="38" height="92" fill="var(--pine)"/>
+            <circle cx="171" cy="322" r="4" fill="none" stroke="var(--brass)" stroke-width="2"/>
+            <rect x="26" y="368" width="268" height="8" fill="var(--rule)"/>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>The Farmhouse</h3>
+          <p class="from"><strong class="num">&pound;225</strong> <span class="cap">per night, shoulder season</span></p>
+          <dl class="spec">
+            <dt>Sleeps</dt><dd>8 in 4 bedrooms</dd>
+            <dt>Bathrooms</dt><dd>2 — one bath, one shower</dd>
+            <dt>Minimum</dt><dd>3 nights</dd>
+            <dt>Arrival</dt><dd>Fridays and Mondays only</dd>
+            <dt>Dogs</dt><dd>Two, &pound;25 each per stay</dd>
+          </dl>
+          <ul class="tags">
+            <li>Wood-burner</li><li>Aga</li><li>Dishwasher</li><li>Enclosed garden</li><li>Bath</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="unit">
+        <div class="plate">
+          <svg viewBox="0 0 320 400" role="img" aria-label="The Byre: a long low stone building with a cart arch and two roof lights.">
+            <rect width="320" height="400" fill="var(--linen-2)"/>
+            <path d="M30 214 L160 148 L290 214Z" fill="var(--slate)"/>
+            <g fill="var(--slate-2)"><rect x="106" y="170" width="26" height="18" rx="2"/><rect x="188" y="170" width="26" height="18" rx="2"/></g>
+            <rect x="34" y="212" width="252" height="152" fill="var(--linen-3)"/>
+            <rect x="34" y="212" width="252" height="152" fill="none" stroke="var(--rule-2)"/>
+            <path d="M118 364 V276 a42 42 0 0 1 84 0 V364Z" fill="var(--pine)"/>
+            <path d="M128 364 V278 a32 32 0 0 1 64 0 V364Z" fill="var(--slate)"/>
+            <circle cx="192" cy="322" r="4" fill="none" stroke="var(--brass)" stroke-width="2"/>
+            <g fill="var(--pine)"><rect x="58" y="256" width="40" height="46"/><rect x="222" y="256" width="40" height="46"/></g>
+            <g fill="var(--slate)"><rect x="62" y="260" width="32" height="38"/><rect x="226" y="260" width="32" height="38"/></g>
+            <rect x="20" y="364" width="280" height="8" fill="var(--rule)"/>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>The Byre</h3>
+          <p class="from"><strong class="num">&pound;150</strong> <span class="cap">per night, shoulder season</span></p>
+          <dl class="spec">
+            <dt>Sleeps</dt><dd>4 in 2 bedrooms</dd>
+            <dt>Bathrooms</dt><dd>1 — shower, no bath</dd>
+            <dt>Minimum</dt><dd>2 nights</dd>
+            <dt>Arrival</dt><dd>Any day</dd>
+            <dt>Dogs</dt><dd>One, &pound;25 per stay</dd>
+          </dl>
+          <ul class="tags">
+            <li>Wood-burner</li><li>Underfloor heating</li><li>Dishwasher</li><li>Shared yard</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="unit">
+        <div class="plate">
+          <svg viewBox="0 0 320 400" role="img" aria-label="The Dairy: a small single-storey stone building with one window and a slate porch.">
+            <rect width="320" height="400" fill="var(--linen-2)"/>
+            <path d="M62 236 L160 176 L258 236Z" fill="var(--slate)"/>
+            <rect x="66" y="234" width="188" height="130" fill="var(--linen-3)"/>
+            <rect x="66" y="234" width="188" height="130" fill="none" stroke="var(--rule-2)"/>
+            <rect x="92" y="264" width="60" height="56" fill="var(--pine)"/>
+            <rect x="97" y="269" width="50" height="46" fill="var(--slate)"/>
+            <path d="M122 269V315M97 292H147" stroke="var(--pine)" stroke-width="3"/>
+            <rect x="186" y="278" width="40" height="86" fill="var(--pine)"/>
+            <circle cx="219" cy="326" r="4" fill="none" stroke="var(--brass)" stroke-width="2"/>
+            <path d="M176 272 L206 254 L236 272Z" fill="var(--slate-2)"/>
+            <rect x="52" y="364" width="216" height="8" fill="var(--rule)"/>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>The Dairy</h3>
+          <p class="from"><strong class="num">&pound;110</strong> <span class="cap">per night, shoulder season</span></p>
+          <dl class="spec">
+            <dt>Sleeps</dt><dd>2 in 1 bedroom</dd>
+            <dt>Bathrooms</dt><dd>1 — shower, no bath</dd>
+            <dt>Minimum</dt><dd>2 nights</dd>
+            <dt>Arrival</dt><dd>Any day</dd>
+            <dt>Dogs</dt><dd>Not in The Dairy</dd>
+          </dl>
+          <ul class="tags">
+            <li>Wood-burner</li><li>Kitchenette</li><li>Own terrace</li><li>Step-free</li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ CALENDAR ══════════════ -->
+<section id="dates" class="band" aria-labelledby="h-dates">
+  <div class="shell">
+    <div class="head">
+      <p class="idx">02 — Availability</p>
+      <h2 id="h-dates">October and November, with the rules on the table.</h2>
+      <p class="lede">Struck-through nights are taken. The dot under a date marks a night you are allowed to <em>arrive</em> on — The Farmhouse changes over on Fridays and Mondays, the other two take any day. Pick an arrival, then a departure.</p>
+    </div>
+
+    <div class="cals">
+      <div class="cal">
+        <h3 id="m-oct">October 2026</h3>
+        <div class="dow" aria-hidden="true">
+          <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+        </div>
+        <div class="grid" id="grid-2026-10" role="group" aria-labelledby="m-oct">
+          <span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span>
+          <span class="cell day num" data-date="2026-10-01">1</span>
+          <span class="cell day num" data-date="2026-10-02">2</span>
+          <span class="cell day num" data-date="2026-10-03">3</span>
+          <span class="cell day num" data-date="2026-10-04">4</span>
+          <span class="cell day num" data-date="2026-10-05">5</span>
+          <span class="cell day num" data-date="2026-10-06">6</span>
+          <span class="cell day num" data-date="2026-10-07">7</span>
+          <span class="cell day num" data-date="2026-10-08">8</span>
+          <span class="cell day num booked" data-date="2026-10-09">9</span>
+          <span class="cell day num booked" data-date="2026-10-10">10</span>
+          <span class="cell day num booked" data-date="2026-10-11">11</span>
+          <span class="cell day num booked" data-date="2026-10-12">12</span>
+          <span class="cell day num booked" data-date="2026-10-13">13</span>
+          <span class="cell day num booked" data-date="2026-10-14">14</span>
+          <span class="cell day num booked" data-date="2026-10-15">15</span>
+          <span class="cell day num" data-date="2026-10-16">16</span>
+          <span class="cell day num" data-date="2026-10-17">17</span>
+          <span class="cell day num" data-date="2026-10-18">18</span>
+          <span class="cell day num" data-date="2026-10-19">19</span>
+          <span class="cell day num" data-date="2026-10-20">20</span>
+          <span class="cell day num" data-date="2026-10-21">21</span>
+          <span class="cell day num" data-date="2026-10-22">22</span>
+          <span class="cell day num booked" data-date="2026-10-23">23</span>
+          <span class="cell day num booked" data-date="2026-10-24">24</span>
+          <span class="cell day num booked" data-date="2026-10-25">25</span>
+          <span class="cell day num" data-date="2026-10-26">26</span>
+          <span class="cell day num" data-date="2026-10-27">27</span>
+          <span class="cell day num" data-date="2026-10-28">28</span>
+          <span class="cell day num" data-date="2026-10-29">29</span>
+          <span class="cell day num" data-date="2026-10-30">30</span>
+          <span class="cell day num" data-date="2026-10-31">31</span>
+        </div>
+      </div>
+
+      <div class="cal">
+        <h3 id="m-nov">November 2026</h3>
+        <div class="dow" aria-hidden="true">
+          <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+        </div>
+        <div class="grid" id="grid-2026-11" role="group" aria-labelledby="m-nov">
+          <span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span>
+          <span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span><span class="cell empty" aria-hidden="true"></span>
+          <span class="cell day num" data-date="2026-11-01">1</span>
+          <span class="cell day num" data-date="2026-11-02">2</span>
+          <span class="cell day num closed" data-date="2026-11-03">3</span>
+          <span class="cell day num closed" data-date="2026-11-04">4</span>
+          <span class="cell day num closed" data-date="2026-11-05">5</span>
+          <span class="cell day num booked" data-date="2026-11-06">6</span>
+          <span class="cell day num booked" data-date="2026-11-07">7</span>
+          <span class="cell day num booked" data-date="2026-11-08">8</span>
+          <span class="cell day num" data-date="2026-11-09">9</span>
+          <span class="cell day num" data-date="2026-11-10">10</span>
+          <span class="cell day num" data-date="2026-11-11">11</span>
+          <span class="cell day num" data-date="2026-11-12">12</span>
+          <span class="cell day num" data-date="2026-11-13">13</span>
+          <span class="cell day num" data-date="2026-11-14">14</span>
+          <span class="cell day num" data-date="2026-11-15">15</span>
+          <span class="cell day num" data-date="2026-11-16">16</span>
+          <span class="cell day num" data-date="2026-11-17">17</span>
+          <span class="cell day num" data-date="2026-11-18">18</span>
+          <span class="cell day num" data-date="2026-11-19">19</span>
+          <span class="cell day num booked" data-date="2026-11-20">20</span>
+          <span class="cell day num booked" data-date="2026-11-21">21</span>
+          <span class="cell day num booked" data-date="2026-11-22">22</span>
+          <span class="cell day num" data-date="2026-11-23">23</span>
+          <span class="cell day num" data-date="2026-11-24">24</span>
+          <span class="cell day num" data-date="2026-11-25">25</span>
+          <span class="cell day num" data-date="2026-11-26">26</span>
+          <span class="cell day num" data-date="2026-11-27">27</span>
+          <span class="cell day num" data-date="2026-11-28">28</span>
+          <span class="cell day num" data-date="2026-11-29">29</span>
+          <span class="cell day num" data-date="2026-11-30">30</span>
+        </div>
+      </div>
+    </div>
+
+    <ul class="legend">
+      <li><span class="key" aria-hidden="true"></span> Free</li>
+      <li><span class="key k-arr" aria-hidden="true"></span> You may arrive on this night</li>
+      <li><span class="key k-book" aria-hidden="true"></span> Taken</li>
+      <li><span class="key k-pick" aria-hidden="true"></span> Your stay</li>
+    </ul>
+
+    <ul class="rules">
+      <li><b>Changeover</b><span>The Farmhouse starts on a Friday or a Monday. The Byre and The Dairy start any day. This is a laundry constraint, not a sales tactic — one of us does the beds.</span></li>
+      <li><b>Minimum stay</b><span>Three nights in The Farmhouse, two in The Byre and The Dairy. Seven nights in the Farmhouse across the high-season weeks.</span></li>
+      <li><b>Closed 3–5 November</b><span>Annual boiler service and the chimneys swept. All three lets are shut; we cannot make an exception because the scaffold is up.</span></li>
+      <li><b>Gaps we would love filled</b><span>A one-night gap left between two bookings is offered at the two-night rate to anyone who asks. Email rather than book.</span></li>
+      <li><b>Which let this shows</b><span>The grid follows whichever let is chosen in the bar above. Without JavaScript it renders as a plain, readable month grid showing The Farmhouse, and the full rate table below still tells you what every night costs.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════════ RATE TABLE ══════════════ -->
+<section id="rates" aria-labelledby="h-rates">
+  <div class="shell">
+    <div class="head">
+      <p class="idx">03 — What it costs</p>
+      <h2 id="h-rates">The whole rate card, not a &ldquo;from&rdquo; price.</h2>
+      <p class="lede">Per night, for the let — not per person. The only things ever added are the changeover clean, the dog fee if you bring one, and the visitor levy line.</p>
+    </div>
+
+    <div class="scroller">
+      <table>
+        <caption>Nightly rates by season, 2026–27. Seasons are ours and are shown on the calendar above.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Let</th>
+            <th scope="col">Low<br /><span class="cap">2 Nov – 18 Dec, 3 Jan – 26 Mar</span></th>
+            <th scope="col">Shoulder<br /><span class="cap">27 Mar – 3 Jul, 1 Sep – 1 Nov</span></th>
+            <th scope="col">High<br /><span class="cap">4 Jul – 31 Aug, 19 Dec – 2 Jan</span></th>
+            <th scope="col">Changeover clean</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">The Farmhouse <span class="cap">· sleeps 8</span></th>
+            <td class="num">&pound;185</td><td class="num">&pound;225</td><td class="num">&pound;295</td><td class="num">&pound;95</td></tr>
+          <tr><th scope="row">The Byre <span class="cap">· sleeps 4</span></th>
+            <td class="num">&pound;120</td><td class="num">&pound;150</td><td class="num">&pound;195</td><td class="num">&pound;65</td></tr>
+          <tr><th scope="row">The Dairy <span class="cap">· sleeps 2</span></th>
+            <td class="num">&pound;90</td><td class="num">&pound;110</td><td class="num">&pound;145</td><td class="num">&pound;45</td></tr>
+          <tr><th scope="row">All three, whole place <span class="cap">· sleeps 14</span></th>
+            <td class="num">&pound;360</td><td class="num">&pound;450</td><td class="num">&pound;590</td><td class="num">&pound;180</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td colspan="5">A night is priced by the season it falls in, so a stay across a season boundary is charged partly at each rate — the calculator above does exactly that.</td></tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="scroller" style="margin-top:2.4rem">
+      <table>
+        <caption>Length-of-stay discount. Applied to the accommodation lines only, never to the clean or the levy.</caption>
+        <thead>
+          <tr><th scope="col">Nights</th><th scope="col">Discount</th><th scope="col">Example — The Byre, low season</th><th scope="col">You pay</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="num">2–6</td><td class="num">&mdash;</td><td class="num">4 &times; &pound;120 = &pound;480</td><td class="num hi">&pound;480</td></tr>
+          <tr><td class="num">7–13</td><td class="num">10%</td><td class="num">7 &times; &pound;120 = &pound;840</td><td class="num hi">&pound;756</td></tr>
+          <tr><td class="num">14+</td><td class="num">15%</td><td class="num">14 &times; &pound;120 = &pound;1,680</td><td class="num hi">&pound;1,428</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ul class="rules" style="margin-top:2rem">
+      <li><b>Visitor levy</b><span>The calculator shows a <em>placeholder</em> 2% line so the arithmetic is visible. Many places have no levy at all; others charge a flat sum per person per night. Replace this line with your actual local rule before you go live — do not ship the 2%.</span></li>
+      <li><b>Deposit</b><span>25% to hold the dates, the balance six weeks before you arrive. Under six weeks, it is the full amount at once.</span></li>
+      <li><b>Damage</b><span>No pre-authorised card hold. If something breaks, tell us and we settle it afterwards like adults.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════════ THE HOUSE, ROOM BY ROOM ══════════════ -->
+<section id="house" aria-labelledby="h-house">
+  <div class="shell">
+    <div class="head">
+      <p class="idx">04 — Room by room</p>
+      <h2 id="h-house">What the rooms are actually like.</h2>
+      <p class="lede">Written by the people who clean them. Where a room is small, it says small.</p>
+    </div>
+
+    <div class="room">
+      <div class="art">
+        <div class="plate plate-w">
+          <svg viewBox="0 0 480 270" role="img" aria-label="The kitchen: a range set in a stone recess, a long scrubbed table and eight chairs.">
+            <rect width="480" height="270" fill="var(--linen-2)"/>
+            <rect x="0" y="196" width="480" height="74" fill="var(--linen-3)"/>
+            <path d="M0 196H480" stroke="var(--rule-2)"/>
+            <rect x="150" y="52" width="180" height="144" fill="var(--char)" opacity=".9"/>
+            <rect x="164" y="66" width="152" height="116" fill="var(--slate)"/>
+            <rect x="186" y="96" width="52" height="58" rx="3" fill="var(--pine)"/>
+            <rect x="248" y="96" width="52" height="58" rx="3" fill="var(--pine)"/>
+            <circle cx="212" cy="125" r="7" fill="none" stroke="var(--brass)" stroke-width="2.4"/>
+            <circle cx="274" cy="125" r="7" fill="none" stroke="var(--brass)" stroke-width="2.4"/>
+            <rect x="140" y="40" width="200" height="12" fill="var(--slate-2)"/>
+            <g stroke="var(--rule-2)" stroke-width="1.4" fill="none">
+              <rect x="60" y="150" width="360" height="10" rx="2" fill="var(--linen)"/>
+              <path d="M78 160V196M402 160V196M104 160V196M376 160V196"/>
+            </g>
+            <g fill="var(--pine)">
+              <rect x="96" y="166" width="16" height="30" rx="2"/><rect x="140" y="166" width="16" height="30" rx="2"/>
+              <rect x="184" y="166" width="16" height="30" rx="2"/><rect x="228" y="166" width="16" height="30" rx="2"/>
+              <rect x="272" y="166" width="16" height="30" rx="2"/><rect x="316" y="166" width="16" height="30" rx="2"/>
+              <rect x="360" y="166" width="16" height="30" rx="2"/>
+            </g>
+            <rect x="18" y="60" width="86" height="72" fill="var(--pine)"/>
+            <rect x="24" y="66" width="74" height="60" fill="var(--linen-3)"/>
+          </svg>
+        </div>
+      </div>
+      <div class="txt">
+        <p class="lab">Farmhouse &middot; ground floor</p>
+        <h3>The kitchen</h3>
+        <p>The room everyone ends up in. A four-oven range in the old fire recess that stays warm whether you want it to or not, a scrubbed table that seats eight without anyone sitting on a corner, and a stone floor that is cold in socks. The dishwasher is under the window and is quiet.</p>
+        <p class="cap">4.8 m &times; 5.2 m &middot; stone floor, no rug &middot; table seats 8</p>
+      </div>
+    </div>
+
+    <div class="room">
+      <div class="art">
+        <div class="plate plate-w">
+          <svg viewBox="0 0 480 270" role="img" aria-label="The sitting room: a wood-burner in a stone surround, two sofas and a deep window seat.">
+            <rect width="480" height="270" fill="var(--linen-2)"/>
+            <rect x="0" y="200" width="480" height="70" fill="var(--linen-3)"/>
+            <path d="M0 200H480" stroke="var(--rule-2)"/>
+            <rect x="196" y="70" width="118" height="130" fill="var(--linen)"/>
+            <rect x="196" y="70" width="118" height="130" fill="none" stroke="var(--rule-2)" stroke-width="1.4"/>
+            <rect x="216" y="104" width="78" height="76" fill="var(--char)"/>
+            <rect x="226" y="116" width="58" height="54" fill="var(--pine)"/>
+            <path d="M240 158 q8 -20 15 -6 q7 -16 15 6Z" fill="var(--brass)"/>
+            <rect x="188" y="58" width="134" height="12" fill="var(--slate-2)"/>
+            <g fill="var(--slate)">
+              <rect x="34" y="140" width="124" height="60" rx="6"/>
+              <rect x="40" y="126" width="112" height="22" rx="6" fill="var(--slate-2)"/>
+              <rect x="348" y="140" width="112" height="60" rx="6"/>
+              <rect x="354" y="126" width="100" height="22" rx="6" fill="var(--slate-2)"/>
+            </g>
+            <rect x="382" y="44" width="76" height="70" fill="var(--pine)"/>
+            <rect x="388" y="50" width="64" height="58" fill="var(--linen-3)"/>
+            <rect x="376" y="114" width="88" height="12" fill="var(--linen)"/>
+          </svg>
+        </div>
+      </div>
+      <div class="txt">
+        <p class="lab">Farmhouse &middot; ground floor</p>
+        <h3>The sitting room</h3>
+        <p>Two sofas, one of them the good one. The wood-burner is the actual heat source in this room — the radiators take the edge off and no more, so if you are here in February, light it. A basket of dry logs is by the door and we refill it. The window seat is eighteen inches deep and is the best place in the house to read.</p>
+        <p class="cap">4.2 m &times; 4.6 m &middot; wood-burner, logs included &middot; no television</p>
+      </div>
+    </div>
+
+    <div class="room">
+      <div class="art">
+        <div class="plate plate-w">
+          <svg viewBox="0 0 480 270" role="img" aria-label="A bedroom under the slope of the roof, with a brass-framed bed beneath a small window.">
+            <rect width="480" height="270" fill="var(--linen-2)"/>
+            <path d="M0 96 L240 22 L480 96 V270 H0Z" fill="var(--linen-3)"/>
+            <path d="M0 96 L240 22 L480 96" fill="none" stroke="var(--rule-2)" stroke-width="1.4"/>
+            <rect x="0" y="214" width="480" height="56" fill="var(--linen-2)"/>
+            <path d="M0 214H480" stroke="var(--rule-2)"/>
+            <rect x="128" y="132" width="224" height="82" rx="3" fill="var(--linen)"/>
+            <rect x="128" y="132" width="224" height="82" rx="3" fill="none" stroke="var(--rule-2)"/>
+            <rect x="128" y="132" width="224" height="26" fill="var(--slate)" opacity=".22"/>
+            <g stroke="var(--brass)" stroke-width="3" fill="none">
+              <path d="M124 128 V196 M356 128 V196"/>
+              <path d="M124 128 H356"/>
+            </g>
+            <rect x="206" y="42" width="68" height="52" fill="var(--pine)"/>
+            <rect x="212" y="48" width="56" height="40" fill="var(--slate)"/>
+            <path d="M240 48V88M212 68H268" stroke="var(--pine)" stroke-width="3"/>
+            <rect x="382" y="164" width="52" height="50" fill="var(--pine)"/>
+          </svg>
+        </div>
+      </div>
+      <div class="txt">
+        <p class="lab">Farmhouse &middot; first floor</p>
+        <h3>The four bedrooms</h3>
+        <p>Two doubles at the front with the view down the dale, a twin at the back over the yard, and a small double in the eaves where anyone over 1.85 m will catch their head on the purlin — we have padded it, but we would rather tell you now. All beds are made up with linen sheets before you arrive.</p>
+        <p class="cap">Ceiling in the eaves room: 1.94 m at the door, 2.35 m at the ridge</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ SLEEPING ARRANGEMENT ══════════════ -->
+<section class="band" aria-labelledby="h-sleep">
+  <div class="shell">
+    <div class="head">
+      <p class="idx">05 — Who sleeps where</p>
+      <h2 id="h-sleep">Beds, sizes, and which door they are behind.</h2>
+      <p class="lede">The single most common question we get, answered before you ask it. Sizes are the mattress, in centimetres.</p>
+    </div>
+
+    <div class="sleep">
+      <div class="plate" style="aspect-ratio:auto">
+        <svg viewBox="0 0 560 400" role="img" aria-labelledby="planT planD">
+          <title id="planT">Sleeping plan of all three lets</title>
+          <desc id="planD">A schematic floor plan. The Farmhouse first floor holds four bedrooms: two front doubles with super-king beds, a rear twin with two single beds, and an eaves double with a standard double bed. The Byre holds a double and a bunk room. The Dairy holds one double. Every bed is labelled with its mattress size.</desc>
+          <rect width="560" height="400" fill="var(--linen)"/>
+
+          <!-- FARMHOUSE block -->
+          <g>
+            <rect x="24" y="46" width="330" height="230" fill="var(--linen-2)" stroke="var(--slate)" stroke-width="2"/>
+            <text x="24" y="36" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" letter-spacing="1.6" fill="var(--char)">THE FARMHOUSE · FIRST FLOOR</text>
+            <!-- internal walls -->
+            <g stroke="var(--slate)" stroke-width="2" fill="none">
+              <path d="M189 46 V161 M24 161 H354 M189 161 V276 M24 218 H189"/>
+            </g>
+            <!-- beds: super king x2 -->
+            <g fill="var(--slate)" opacity=".2"><rect x="44" y="66" width="118" height="76" rx="3"/></g>
+            <rect x="44" y="66" width="118" height="76" rx="3" fill="none" stroke="var(--slate)" stroke-width="1.4"/>
+            <rect x="44" y="66" width="118" height="18" fill="var(--slate)" opacity=".38"/>
+            <text x="52" y="108" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--char)">Front double</text>
+            <text x="52" y="124" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--slate-2)">Super king 180&#215;200</text>
+
+            <g fill="var(--slate)" opacity=".2"><rect x="209" y="66" width="118" height="76" rx="3"/></g>
+            <rect x="209" y="66" width="118" height="76" rx="3" fill="none" stroke="var(--slate)" stroke-width="1.4"/>
+            <rect x="209" y="66" width="118" height="18" fill="var(--slate)" opacity=".38"/>
+            <text x="217" y="108" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--char)">Front double</text>
+            <text x="217" y="124" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--slate-2)">Super king 180&#215;200</text>
+
+            <!-- twin -->
+            <g fill="var(--slate)" opacity=".2"><rect x="42" y="176" width="46" height="30" rx="3"/><rect x="102" y="176" width="46" height="30" rx="3"/></g>
+            <g fill="none" stroke="var(--slate)" stroke-width="1.4"><rect x="42" y="176" width="46" height="30" rx="3"/><rect x="102" y="176" width="46" height="30" rx="3"/></g>
+            <text x="42" y="240" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--char)">Rear twin</text>
+            <text x="42" y="256" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--slate-2)">2 singles 90&#215;190</text>
+
+            <!-- eaves double -->
+            <g fill="var(--slate)" opacity=".2"><rect x="209" y="182" width="98" height="62" rx="3"/></g>
+            <rect x="209" y="182" width="98" height="62" rx="3" fill="none" stroke="var(--slate)" stroke-width="1.4"/>
+            <rect x="209" y="182" width="98" height="15" fill="var(--slate)" opacity=".38"/>
+            <text x="217" y="216" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--char)">Eaves double</text>
+            <text x="217" y="232" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--slate-2)">Double 135&#215;190</text>
+            <!-- low-ceiling warning marked in the one accent -->
+            <path d="M209 182 L307 182" stroke="var(--brass)" stroke-width="3"/>
+            <text x="217" y="262" font-family="IBM Plex Sans, sans-serif" font-size="10" letter-spacing=".6" fill="var(--char)">low purlin — 1.94 m</text>
+          </g>
+
+          <!-- BYRE -->
+          <g>
+            <rect x="390" y="46" width="146" height="140" fill="var(--linen-2)" stroke="var(--slate)" stroke-width="2"/>
+            <text x="390" y="36" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" letter-spacing="1.6" fill="var(--char)">THE BYRE</text>
+            <path d="M390 118 H536" stroke="var(--slate)" stroke-width="2"/>
+            <g fill="var(--slate)" opacity=".2"><rect x="408" y="62" width="98" height="44" rx="3"/></g>
+            <rect x="408" y="62" width="98" height="44" rx="3" fill="none" stroke="var(--slate)" stroke-width="1.4"/>
+            <text x="408" y="82" font-family="IBM Plex Sans, sans-serif" font-size="10" fill="var(--char)">Double</text>
+            <text x="408" y="96" font-family="IBM Plex Sans, sans-serif" font-size="10" fill="var(--slate-2)">150&#215;200</text>
+            <g fill="var(--slate)" opacity=".2"><rect x="408" y="132" width="70" height="26" rx="3"/><rect x="408" y="160" width="70" height="18" rx="3"/></g>
+            <g fill="none" stroke="var(--slate)" stroke-width="1.4"><rect x="408" y="132" width="70" height="26" rx="3"/><rect x="408" y="160" width="70" height="18" rx="3"/></g>
+            <text x="486" y="150" font-family="IBM Plex Sans, sans-serif" font-size="10" fill="var(--char)">Bunks</text>
+            <text x="486" y="164" font-family="IBM Plex Sans, sans-serif" font-size="10" fill="var(--slate-2)">90&#215;190</text>
+          </g>
+
+          <!-- DAIRY -->
+          <g>
+            <rect x="390" y="220" width="146" height="106" fill="var(--linen-2)" stroke="var(--slate)" stroke-width="2"/>
+            <text x="390" y="210" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" letter-spacing="1.6" fill="var(--char)">THE DAIRY</text>
+            <g fill="var(--slate)" opacity=".2"><rect x="410" y="242" width="106" height="52" rx="3"/></g>
+            <rect x="410" y="242" width="106" height="52" rx="3" fill="none" stroke="var(--slate)" stroke-width="1.4"/>
+            <rect x="410" y="242" width="106" height="14" fill="var(--slate)" opacity=".38"/>
+            <text x="418" y="276" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--char)">Double</text>
+            <text x="418" y="290" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--slate-2)">King 150&#215;200</text>
+          </g>
+
+          <text x="24" y="360" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--slate-2)">Schematic. Not to scale. Doors and stairs omitted for clarity.</text>
+          <path d="M24 372 H140" stroke="var(--brass)" stroke-width="2"/>
+          <text x="24" y="390" font-family="IBM Plex Sans, sans-serif" font-size="10" letter-spacing="1" fill="var(--char)">BRASS RULE = HEAD-HEIGHT RESTRICTION</text>
+        </svg>
+      </div>
+
+      <div>
+        <h3 style="font-size:var(--s-1);margin-bottom:1rem">The same thing, in words</h3>
+        <div class="beds">
+          <div><span>Farmhouse &middot; front double, east</span><span>Super king 180&#215;200</span></div>
+          <div><span>Farmhouse &middot; front double, west</span><span>Super king 180&#215;200</span></div>
+          <div><span>Farmhouse &middot; rear twin</span><span>2 &times; single 90&#215;190</span></div>
+          <div><span>Farmhouse &middot; eaves double</span><span>Double 135&#215;190</span></div>
+          <div><span>Byre &middot; double</span><span>Double 150&#215;200</span></div>
+          <div><span>Byre &middot; bunk room</span><span>2 &times; bunk 90&#215;190</span></div>
+          <div><span>Dairy &middot; double</span><span>King 150&#215;200</span></div>
+        </div>
+        <ul class="rules" style="margin-top:1.4rem">
+          <li><b>Zip-and-link</b><span>Both front super kings split into twins. Tell us a week ahead and they will be made up that way.</span></li>
+          <li><b>Cot &amp; high chair</b><span>One of each, free. There is no second cot — if you need two, say so and we will borrow one.</span></li>
+          <li><b>Sofa beds</b><span>None. Eight in The Farmhouse means eight real beds.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ AMENITIES, INCLUDING THE ABSENCES ══════════════ -->
+<section aria-labelledby="h-amen">
+  <div class="shell">
+    <div class="head">
+      <p class="idx">06 — What is here</p>
+      <h2 id="h-amen">And, as importantly, what is not.</h2>
+      <p class="lede">A stone house at the head of a dale is not a hotel. Here is the honest inventory, including the things people have arrived and been disappointed by.</p>
+    </div>
+
+    <div class="cols">
+      <div class="grp">
+        <h3>Kitchen</h3>
+        <ul>
+          <li>Four-oven range</li><li>Electric hob &amp; separate oven</li><li>Dishwasher</li>
+          <li>Full-size fridge, small freezer</li><li>Cafeti&egrave;re, filter, kettle</li>
+          <li>Everything for 8 at table</li>
+        </ul>
+      </div>
+      <div class="grp">
+        <h3>Warmth</h3>
+        <ul>
+          <li>Oil central heating, thermostat you control</li><li>Wood-burner in all three lets</li>
+          <li>Logs, kindling, firelighters included</li><li>Underfloor heating in The Byre</li>
+          <li>Electric blankets on request</li>
+        </ul>
+      </div>
+      <div class="grp">
+        <h3>Practical</h3>
+        <ul>
+          <li>Washing machine &amp; separate dryer</li><li>Drying rack in the boot room</li>
+          <li>Iron &amp; board</li><li>Travel cot, high chair, stair gate</li>
+          <li>Parking for 4 cars, unmetered</li><li>Boot room with a sink for dogs</li>
+        </ul>
+      </div>
+      <div class="grp no">
+        <h3>Not here</h3>
+        <ul>
+          <li>No mobile signal. None, on any network.</li>
+          <li>Wi-Fi is satellite: roughly 25 Mbps down, and it drops in heavy snow</li>
+          <li>No television in The Farmhouse or The Dairy</li>
+          <li>No air conditioning; the walls are 60 cm thick and do the work</li>
+          <li>No lift, and no bedroom on the ground floor of The Farmhouse</li>
+          <li>No shop within 4 km &mdash; bring the first night&rsquo;s food</li>
+          <li>No daily housekeeping; we come once mid-stay on stays over 7 nights</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ HOUSE RULES + CHECK-IN ══════════════ -->
+<section class="band-d" aria-labelledby="h-rules">
+  <div class="shell">
+    <div class="head">
+      <p class="idx">07 — The arrangement</p>
+      <h2 id="h-rules">Check-in, check-out, and the four rules.</h2>
+      <p class="lede">There is no lockbox app and no code that expires. One of us hands you the key, unless you would rather we did not, in which case say so and it will be under the boot scraper.</p>
+    </div>
+
+    <dl class="dl">
+      <dt>Check-in</dt>
+      <dd>From 16:00. Earlier if the previous guests left early &mdash; message on the morning and we will tell you honestly. Latest arrival 22:00; after that the lane is genuinely difficult in the dark.</dd>
+
+      <dt>Check-out</dt>
+      <dd>10:00. It is early, and it is early because one person cleans three lets between 10:00 and 16:00. Late check-out is &pound;40 and only when nobody is arriving.</dd>
+
+      <dt>Dogs</dt>
+      <dd>Two in The Farmhouse, one in The Byre, none in The Dairy. &pound;25 each per stay. Not on beds or sofas &mdash; there are two dog beds and a throw. The yard is enclosed but the field gate is not; there are sheep.</dd>
+
+      <dt>Smoking &amp; vaping</dt>
+      <dd>Outside only, all three lets, including vaping. There is an ashtray by the bench.</dd>
+
+      <dt>Parties &amp; extra guests</dt>
+      <dd>No. The booking is for the number of people on it. This is not a noise rule dressed up &mdash; the septic tank is sized for the beds, and it will back up.</dd>
+
+      <dt>Quiet</dt>
+      <dd>After 23:00 outside. Inside, the walls are 60 cm of stone and you can do what you like.</dd>
+
+      <dt>Woodburner</dt>
+      <dd>Use it. Instructions are on the mantel in a frame. Do not burn the kindling as fuel; there is a log store round the back and it is unlocked.</dd>
+
+      <dt>Leaving</dt>
+      <dd>Strip nothing, wash nothing beyond your dishes. Bins to the yard, key back through the letterbox. That is the whole list.</dd>
+    </dl>
+  </div>
+</section>
+
+<!-- ══════════════ ACCESSIBILITY, AS FACTS ══════════════ -->
+<section aria-labelledby="h-access">
+  <div class="shell">
+    <div class="head">
+      <p class="idx">08 — Access</p>
+      <h2 id="h-access">Measurements, not reassurance.</h2>
+      <p class="lede">We are not going to tell you the place is &ldquo;accessible&rdquo;. Here are the numbers so you can decide. If a measurement you need is missing, ask and we will go and measure it.</p>
+    </div>
+
+    <div class="cols">
+      <div class="grp">
+        <h3>Getting to the door</h3>
+        <ul>
+          <li>Track from the road: 180 m, compacted stone, one cattle grid</li>
+          <li>Gradient of the track: about 1 in 12 at the steepest</li>
+          <li>Yard surface: cobbles. Uneven. Not a wheelchair surface.</li>
+          <li>Parking to Farmhouse door: 12 m</li>
+          <li>Parking to Dairy door: 4 m, level</li>
+        </ul>
+      </div>
+      <div class="grp">
+        <h3>Thresholds &amp; doors</h3>
+        <ul>
+          <li>Farmhouse front door: 2 steps up, 165 mm each, no handrail</li>
+          <li>Farmhouse door clear width: 760 mm</li>
+          <li>Byre door: 1 step, 110 mm. Clear width 800 mm.</li>
+          <li>Dairy door: step-free, 20 mm lip. Clear width 830 mm.</li>
+          <li>Internal doors, all lets: 690&ndash;760 mm</li>
+        </ul>
+      </div>
+      <div class="grp">
+        <h3>Stairs &amp; bathrooms</h3>
+        <ul>
+          <li>Farmhouse stairs: 14 risers, 195 mm, handrail on the left going up, one quarter-turn</li>
+          <li>No ground-floor bedroom in The Farmhouse</li>
+          <li>Farmhouse bath: 540 mm rim height, no grab rail</li>
+          <li>Byre shower: 150 mm tray lip, no seat</li>
+          <li>Dairy shower: level entry, 900 mm square, no seat, no grab rail</li>
+          <li>All WCs: 420 mm seat height</li>
+        </ul>
+      </div>
+      <div class="grp">
+        <h3>Other things people ask</h3>
+        <ul>
+          <li>Lighting is warm and, in the sitting room, dim by design &mdash; there is a bright ceiling light</li>
+          <li>No induction loop, no visual fire alarm</li>
+          <li>Smoke and CO alarms in every let, tested at each changeover</li>
+          <li>The nearest pharmacy is 11 km; nearest A&amp;E 38 km</li>
+          <li>The Dairy is the most step-free of the three and has the widest door</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ NEIGHBOURHOOD MAP ══════════════ -->
+<section id="getting-here" class="band" aria-labelledby="h-map">
+  <div class="shell">
+    <div class="head">
+      <p class="idx">09 — Where it is</p>
+      <h2 id="h-map">Everything within a walk.</h2>
+      <p class="lede">Times are ours, walked at an ordinary pace in ordinary boots, not calculated by a routing engine. In February add a third.</p>
+    </div>
+
+    <div class="maprow">
+      <div class="plate" style="aspect-ratio:auto">
+        <svg viewBox="0 0 620 420" role="img" aria-labelledby="mapT mapD">
+          <title id="mapT">Hand-drawn map of the immediate area</title>
+          <desc id="mapD">A sketch map. Cold Gable Farmhouse sits at the head of a dale on a track running down to a lane. The lane leads south-east to the village with a pub, shop and church. A footpath runs north from the yard up to a tarn and on to the summit. A river crosses the lane at a bridge to the south-west. Walking times are printed beside each route.</desc>
+          <rect width="620" height="420" fill="var(--linen)"/>
+
+          <!-- contour-ish wobble lines -->
+          <g fill="none" stroke="var(--rule)" stroke-width="1.2" opacity=".8">
+            <path d="M30 96 q60 -32 128 -10 q70 22 132 -8 q66 -32 140 -6 q60 20 154 -14"/>
+            <path d="M22 62 q70 -30 142 -8 q64 20 128 -10 q70 -32 148 -4 q54 16 152 -12"/>
+            <path d="M40 132 q56 -26 116 -6 q64 20 122 -6 q60 -26 128 -2 q56 20 178 -10"/>
+          </g>
+
+          <!-- river -->
+          <path d="M-10 372 q78 -34 138 -12 q62 22 120 -14 q56 -34 118 -8 q60 24 128 -6 q40 -18 136 -30"
+                fill="none" stroke="var(--slate)" stroke-width="5" opacity=".35" stroke-linecap="round"/>
+          <text x="42" y="398" font-family="IBM Plex Sans, sans-serif" font-size="11" font-style="italic" fill="var(--slate-2)">the beck</text>
+
+          <!-- the lane -->
+          <path d="M112 176 q40 62 98 92 q66 34 122 74 q42 30 122 44"
+                fill="none" stroke="var(--slate-2)" stroke-width="3.4" stroke-linecap="round"/>
+          <!-- the track from the house -->
+          <path d="M112 176 q-12 -30 6 -52" fill="none" stroke="var(--slate-2)" stroke-width="3"
+                stroke-dasharray="1 7" stroke-linecap="round"/>
+          <!-- footpath north -->
+          <path d="M124 116 q34 -34 30 -66 q-4 -32 34 -48"
+                fill="none" stroke="var(--brass)" stroke-width="2.6" stroke-dasharray="7 6" stroke-linecap="round"/>
+
+          <!-- the house -->
+          <g>
+            <path d="M100 100 L124 82 L148 100 V128 H100Z" fill="var(--pine)"/>
+            <rect x="118" y="110" width="10" height="18" fill="var(--brass)"/>
+            <text x="158" y="104" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="var(--char)">Cold Gable</text>
+            <text x="158" y="120" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--slate-2)">you are here</text>
+          </g>
+
+          <!-- tarn -->
+          <g>
+            <ellipse cx="196" cy="26" rx="34" ry="17" fill="var(--slate)" opacity=".32"/>
+            <ellipse cx="196" cy="26" rx="34" ry="17" fill="none" stroke="var(--slate)" stroke-width="1.4"/>
+            <text x="238" y="24" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--char)">the tarn</text>
+            <text x="238" y="38" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--slate-2)">40 min up</text>
+          </g>
+
+          <!-- village -->
+          <g>
+            <rect x="446" y="292" width="18" height="18" fill="var(--slate)"/>
+            <rect x="470" y="286" width="14" height="24" fill="var(--slate-2)"/>
+            <path d="M494 310 V282 l8 -12 l8 12 v28Z" fill="var(--slate)"/>
+            <path d="M502 270 V258 M496 264 H508" stroke="var(--char)" stroke-width="1.6"/>
+            <text x="446" y="334" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600" fill="var(--char)">the village</text>
+            <text x="446" y="350" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--slate-2)">pub · shop · church</text>
+          </g>
+
+          <!-- bridge -->
+          <g>
+            <path d="M262 352 q20 -22 42 0" fill="none" stroke="var(--slate)" stroke-width="3.4"/>
+            <text x="252" y="342" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--char)">pack-horse bridge</text>
+          </g>
+
+          <!-- route labels -->
+          <g font-family="IBM Plex Sans, sans-serif" font-size="11" fill="var(--char)">
+            <rect x="196" y="216" width="86" height="20" fill="var(--linen)" opacity=".92"/>
+            <text x="202" y="230">18 min to the lane</text>
+            <rect x="330" y="290" width="92" height="20" fill="var(--linen)" opacity=".92"/>
+            <text x="336" y="304">22 min to the pub</text>
+            <rect x="140" y="52" width="74" height="20" fill="var(--linen)" opacity=".92"/>
+            <text x="146" y="66">the fell path</text>
+          </g>
+
+          <!-- north arrow -->
+          <g transform="translate(576,52)">
+            <path d="M0 -22 L7 8 L0 1 L-7 8Z" fill="var(--char)"/>
+            <text x="-4" y="26" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="var(--char)">N</text>
+          </g>
+          <!-- scale bar -->
+          <g transform="translate(500,392)">
+            <path d="M0 0 H80" stroke="var(--char)" stroke-width="2"/>
+            <path d="M0 -5 V5 M40 -4 V4 M80 -5 V5" stroke="var(--char)" stroke-width="2"/>
+            <text x="0" y="-10" font-family="IBM Plex Sans, sans-serif" font-size="10" fill="var(--char)">1 km</text>
+          </g>
+        </svg>
+      </div>
+
+      <div>
+        <h3 style="font-size:var(--s-1);margin-bottom:1rem">On foot, from the yard gate</h3>
+        <div class="walks">
+          <div><span>The pack-horse bridge</span><span>flat</span><span>9 min</span></div>
+          <div><span>The village pub</span><span>1.4 km, lane</span><span>22 min</span></div>
+          <div><span>Village shop &amp; post office</span><span>1.6 km, lane</span><span>25 min</span></div>
+          <div><span>The tarn</span><span>210 m ascent</span><span>40 min</span></div>
+          <div><span>The summit cairn</span><span>480 m ascent</span><span>1 hr 50</span></div>
+          <div><span>Nearest bus stop</span><span>hourly, not Sundays</span><span>25 min</span></div>
+        </div>
+
+        <h3 style="font-size:var(--s-1);margin:1.8rem 0 1rem">By car</h3>
+        <div class="walks">
+          <div><span>Nearest railway station</span><span>18 km</span><span>26 min</span></div>
+          <div><span>Supermarket, market town</span><span>11 km</span><span>17 min</span></div>
+          <div><span>Airport</span><span>96 km</span><span>1 hr 20</span></div>
+        </div>
+        <p class="cap" style="margin-top:1.2rem">The last 180 m is an unsurfaced track with a cattle grid. It is fine in any ordinary car. It is not fine in a low-slung one after heavy rain, and we will tell you so on the phone rather than let you find out.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ REVIEWS ══════════════ -->
+<section aria-labelledby="h-revs">
+  <div class="shell">
+    <div class="head">
+      <p class="idx">10 — What people said</p>
+      <h2 id="h-revs">Reviews, with where they came from.</h2>
+      <p><span class="sample">Sample data</span></p>
+      <p class="lede">The three below were written for this template and are <strong>not real guests</strong>. When you adapt this page, replace them with genuine reviews and keep the source line honest &mdash; naming the platform a review came from is the whole point of the pattern.</p>
+    </div>
+
+    <div class="revs">
+      <article class="rev">
+        <blockquote>&ldquo;The bit about no mobile signal is not a boast on this website, it is a warning, and they were right to put it near the top. Two days in, nobody missed it.&rdquo;</blockquote>
+        <footer><b>A. — party of six, The Farmhouse</b><br />Sample review · replace with a real one and state its source here (e.g. the platform or review system you collect in)</footer>
+      </article>
+      <article class="rev">
+        <blockquote>&ldquo;Arrived to a lit fire and a note about which gate the sheep get through. The eaves room really is low; the padding on the beam is not decorative.&rdquo;</blockquote>
+        <footer><b>M. &amp; J. — four nights, The Byre</b><br />Sample review · replace with a real one and state its source here</footer>
+      </article>
+      <article class="rev">
+        <blockquote>&ldquo;We booked direct after finding the same week listed elsewhere for more. The price shown here was the price paid, to the penny.&rdquo;</blockquote>
+        <footer><b>R. — a week in The Dairy</b><br />Sample review · replace with a real one and state its source here</footer>
+      </article>
+    </div>
+
+    <ul class="rules" style="margin-top:2rem">
+      <li><b>Before you publish</b><span>Do not aggregate a star rating out of sample data, and do not display a review score you cannot trace back to individual, attributable reviews. If you have only four real reviews, show four.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════════ DIRECT vs LISTING SITE ══════════════ -->
+<section id="direct" class="band-d" aria-labelledby="h-direct">
+  <div class="shell">
+    <div class="head">
+      <p class="idx">11 — Booking direct</p>
+      <h2 id="h-direct">We are not going to claim a percentage. Here is the arithmetic.</h2>
+      <p class="lede">Listing platforms charge the guest a service fee and charge us a commission. Both numbers vary by platform, by market and by stay, so the honest thing is to show the working and let you put the real figure in.</p>
+    </div>
+
+    <div class="scroller">
+      <table>
+        <caption style="color:var(--on-dark-2)">The same stay, priced two ways. The Byre, 16&ndash;22 November 2026, six nights, low season, two adults &mdash; a range that is genuinely free in the calendar above.</caption>
+        <thead>
+          <tr><th scope="col">Line</th><th scope="col">Direct with us</th><th scope="col">Through a listing platform</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">6 nights &times; &pound;120</th><td class="num">&pound;720.00</td><td class="num">&pound;720.00</td></tr>
+          <tr><th scope="row">Changeover clean</th><td class="num">&pound;65.00</td><td class="num">&pound;65.00</td></tr>
+          <tr><th scope="row">Guest service fee <span class="cap">· assumption, see below</span></th><td class="num">&pound;0.00</td><td class="num">&pound;109.90</td></tr>
+          <tr><th scope="row">Visitor levy <span class="cap">· placeholder 2%</span></th><td class="num">&pound;15.70</td><td class="num">&pound;15.70</td></tr>
+          <tr><th scope="row" class="hi">Total the guest pays</th><td class="num hi">&pound;800.70</td><td class="num hi">&pound;910.60</td></tr>
+          <tr><th scope="row">Difference</th><td class="num" colspan="2">&pound;109.90 &mdash; which is the guest service fee, nothing else</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td colspan="3">
+            The guest service fee above is an <strong>editable assumption of 14%</strong> applied to the accommodation and cleaning lines. It is not a quoted figure from any named platform: fee structures change and differ per booking. Look up the current fee schedule of the platform you are comparing against at the time you write this page, put that number in, and let the arithmetic say whatever it says.
+          </td></tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="cols" style="margin-top:2.6rem">
+      <div class="grp">
+        <h3>What direct also gets you</h3>
+        <ul style="color:var(--on-dark-2)">
+          <li>You are talking to the person who owns the boiler</li>
+          <li>A one-night gap can be sold to you at a sensible price; a platform&rsquo;s minimum-stay setting cannot bend</li>
+          <li>We can hold a date on a phone call for 48 hours</li>
+          <li>Late check-out is a conversation, not a fee schedule</li>
+        </ul>
+      </div>
+      <div class="grp">
+        <h3>What it does not get you</h3>
+        <ul style="color:var(--on-dark-2)">
+          <li>No platform guarantee scheme sitting behind the booking</li>
+          <li>No third party to arbitrate if we disagree</li>
+          <li>Payment goes through our card processor, not theirs</li>
+          <li>If that trade is not one you want to make, book us on a platform &mdash; we will not be offended, and the house is the same house</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ ENQUIRY ══════════════ -->
+<section id="enquire" aria-labelledby="h-enq">
+  <div class="shell">
+    <div class="head">
+      <p class="idx">12 — Long stays &amp; the whole place</p>
+      <h2 id="h-enq">Taking all three, or staying a month?</h2>
+      <p class="lede">The calculator prices one let at a time. For all three together the whole-place row in the rate table applies &mdash; and for anything over 14 nights, a month in the off-season, or a gathering that needs the yard to itself, the number is worked out on the phone and comes out under the table.</p>
+    </div>
+
+    <form class="form" id="enqform" novalidate>
+      <div class="f">
+        <label for="e-name">Your name</label>
+        <input type="text" id="e-name" name="name" autocomplete="name" required />
+      </div>
+      <div class="f">
+        <label for="e-email">Email</label>
+        <input type="email" id="e-email" name="email" autocomplete="email" required />
+      </div>
+      <div class="f">
+        <label for="e-what">What you are asking about</label>
+        <select id="e-what" name="what">
+          <option>The whole place, all three lets</option>
+          <option>A stay longer than 14 nights</option>
+          <option>A one-night gap between bookings</option>
+          <option>An access question not answered above</option>
+          <option>Something else</option>
+        </select>
+      </div>
+      <div class="f">
+        <label for="e-when">Roughly when</label>
+        <input type="text" id="e-when" name="when" placeholder="e.g. any week in February" />
+      </div>
+      <div class="f wide">
+        <label for="e-msg">Anything we should know</label>
+        <textarea id="e-msg" name="message" placeholder="Numbers, dogs, a bad knee and the stairs, a dietary thing for the welcome box &mdash; all useful."></textarea>
+      </div>
+      <div class="wide" style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
+        <button class="btn btn-line" type="submit">Send this enquiry</button>
+        <p class="said" id="enqsaid" aria-live="polite">A demonstration form &mdash; nothing is sent anywhere. We answer real enquiries the same day, or the next morning if it is lambing.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ══════════════ CANCELLATION ══════════════ -->
+<section class="band" aria-labelledby="h-cancel">
+  <div class="shell">
+    <div class="head">
+      <p class="idx">13 — If plans change</p>
+      <h2 id="h-cancel">The cancellation policy, in plain words.</h2>
+      <p class="lede">Written to be read once and understood, rather than to be technically defensible. If your situation is not covered below, tell us what happened.</p>
+    </div>
+
+    <dl class="dl">
+      <dt>More than 42 days before</dt>
+      <dd>You get everything back except the card processing charge, which is about 1.5% and which we genuinely cannot recover. No admin fee on top.</dd>
+
+      <dt>Between 42 and 14 days</dt>
+      <dd>You keep the 25% deposit against a future stay within 12 months. The rest is refunded. If we re-let the dates, you get the deposit back too.</dd>
+
+      <dt>Fewer than 14 days</dt>
+      <dd>We refund whatever we manage to re-let, and nothing we do not. We will actually try &mdash; late gaps get offered to the waiting list and to the village.</dd>
+
+      <dt>If we cancel</dt>
+      <dd>Full refund plus &pound;100 towards whatever the disruption costs you. This has happened twice: a burst main and a roof after a gale.</dd>
+
+      <dt>If the weather shuts the road</dt>
+      <dd>The dale road closes in real snow perhaps one winter in three. If you cannot physically get here, it is a full refund, and we will say so before you set off rather than after.</dd>
+
+      <dt>Travel insurance</dt>
+      <dd>We do not sell it and get nothing if you buy it. For a stay far from a hospital, in a place with no phone signal, it is a sensible thing to have.</dd>
+    </dl>
+  </div>
+</section>
+
+</main>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer class="site">
+  <div class="shell">
+    <div class="foot">
+      <div>
+        <h2 style="margin-bottom:.9rem">Cold Gable Farmhouse</h2>
+        <p>Three lets around one yard at the head of the dale. Booked direct, cleaned by us, and described here as honestly as we know how.</p>
+        <p style="margin-top:1rem"><a href="#dates">Check the dates</a> &middot; <a href="#enquire">Ask us something</a></p>
+      </div>
+      <div>
+        <h3>Practical</h3>
+        <ul>
+          <li>Check-in 16:00 &middot; out 10:00</li>
+          <li>Arrivals by 22:00</li>
+          <li>Parking for 4, on site</li>
+          <li>No mobile signal &mdash; landline only</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Reach us</h3>
+        <ul>
+          <li>Telephone: <span class="cap" style="color:inherit">[PHONE &mdash; add yours]</span></li>
+          <li>Email: <span class="cap" style="color:inherit">[EMAIL &mdash; add yours]</span></li>
+          <li>Post: <span class="cap" style="color:inherit">[ADDRESS &mdash; add yours]</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="reg">
+      <p>Short-term let registration number: <code>[REGISTRATION NUMBER &mdash; REPLACE]</code> &mdash; an obvious placeholder. Many jurisdictions now require a registration, licence or permit number to be displayed on every listing and on your own website. Find out what yours is called locally, obtain it, and print the real number here before this page goes live. Do not ship the placeholder, and do not invent a number that looks plausible.</p>
+      <p>Fire risk assessment, gas safety and electrical certificates are held on site. This template does not display certificate numbers or dates, and you should only add ones you actually hold.</p>
+      <p class="demo"><b>Fictional demonstration page.</b> Cold Gable Farmhouse is an invented property created as a design template. It is not a real business, has no registration, holds no certification, has won no award and has been mentioned in no publication. The rates, availability, reviews, walking times and measurements on this page are all fabricated sample data for layout purposes. Replace every one of them before publishing.</p>
+      <p>&copy; 2026 &mdash; template content, free to clone and adapt.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ═══════════════════════════════════════════════════════════════════
+     1. THE DATASET
+     A small inline availability + rate model. In production this comes
+     from your booking system; the shape is what matters.
+     ═══════════════════════════════════════════════════════════════════ */
+
+  var DAY = 86400000;
+
+  function ms(iso){ var p = iso.split("-"); return Date.UTC(+p[0], +p[1]-1, +p[2]); }
+  function pad(n){ return n < 10 ? "0" + n : "" + n; }
+  function toIso(t){ var d = new Date(t);
+    return d.getUTCFullYear() + "-" + pad(d.getUTCMonth()+1) + "-" + pad(d.getUTCDate()); }
+  /* 1 = Monday … 7 = Sunday */
+  function dow(iso){ var d = new Date(ms(iso)).getUTCDay(); return d === 0 ? 7 : d; }
+
+  /* expand a half-open range into the list of NIGHTS it occupies */
+  function nights(fromIso, toIso_){
+    var out = [], t = ms(fromIso), end = ms(toIso_);
+    while (t < end){ out.push(toIso(t)); t += DAY; }
+    return out;
+  }
+
+  var SEASONS = [
+    { from:"2026-07-04", to:"2026-09-01", tier:"high"     },
+    { from:"2026-09-01", to:"2026-11-02", tier:"shoulder" },
+    { from:"2026-11-02", to:"2026-12-19", tier:"low"      },
+    { from:"2026-12-19", to:"2027-01-03", tier:"high"     },
+    { from:"2027-01-03", to:"2027-03-27", tier:"low"      },
+    { from:"2027-03-27", to:"2027-07-03", tier:"shoulder" }
+  ];
+  var TIER_LABEL = { low:"low-season rate", shoulder:"shoulder rate", high:"high-season rate" };
+
+  /* all three lets are shut for the annual service */
+  var CLOSURES = [
+    { from:"2026-11-03", to:"2026-11-06", why:"the annual boiler service and chimney sweep" }
+  ];
+
+  var UNITS = {
+    farmhouse:{
+      name:"The Farmhouse", sleeps:8, minNights:3,
+      arrivalDays:[1,5], arrivalWords:"a Friday or a Monday",
+      clean:95,
+      rates:{ low:185, shoulder:225, high:295 },
+      booked: nights("2026-10-09","2026-10-16")
+        .concat(nights("2026-10-23","2026-10-26"))
+        .concat(nights("2026-11-06","2026-11-09"))
+        .concat(nights("2026-11-20","2026-11-23"))
+    },
+    byre:{
+      name:"The Byre", sleeps:4, minNights:2,
+      arrivalDays:null, arrivalWords:"any day",
+      clean:65,
+      rates:{ low:120, shoulder:150, high:195 },
+      booked: nights("2026-10-02","2026-10-05")
+        .concat(nights("2026-10-17","2026-10-19"))
+        .concat(nights("2026-11-13","2026-11-15"))
+    },
+    dairy:{
+      name:"The Dairy", sleeps:2, minNights:2,
+      arrivalDays:null, arrivalWords:"any day",
+      clean:45,
+      rates:{ low:90, shoulder:110, high:145 },
+      booked: nights("2026-10-12","2026-10-14")
+        .concat(nights("2026-11-01","2026-11-03"))
+        .concat(nights("2026-11-27","2026-11-29"))
+    }
+  };
+
+  var LEVY_RATE = 0.02;               /* PLACEHOLDER — replace with your local rule */
+  var LOS = [ {min:14, pct:.15}, {min:7, pct:.10} ];
+
+  /* ═══════════════════════════════════════════════════════════════════
+     2. THE RULES ENGINE
+     ═══════════════════════════════════════════════════════════════════ */
+
+  function tierFor(iso){
+    var t = ms(iso);
+    for (var i = 0; i < SEASONS.length; i++){
+      if (t >= ms(SEASONS[i].from) && t < ms(SEASONS[i].to)) return SEASONS[i].tier;
+    }
+    return "shoulder";
+  }
+
+  function closureFor(iso){
+    var t = ms(iso);
+    for (var i = 0; i < CLOSURES.length; i++){
+      if (t >= ms(CLOSURES[i].from) && t < ms(CLOSURES[i].to)) return CLOSURES[i];
+    }
+    return null;
+  }
+
+  function nightState(unitKey, iso){
+    if (closureFor(iso)) return "closed";
+    if (UNITS[unitKey].booked.indexOf(iso) !== -1) return "booked";
+    return "open";
+  }
+
+  function canArrive(unitKey, iso){
+    var u = UNITS[unitKey];
+    if (nightState(unitKey, iso) !== "open") return false;
+    if (u.arrivalDays && u.arrivalDays.indexOf(dow(iso)) === -1) return false;
+    return true;
+  }
+
+  var MONTHS = ["January","February","March","April","May","June","July",
+                "August","September","October","November","December"];
+  var DAYS = ["","Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+  var DAYS_FULL = ["","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+
+  function pretty(iso){
+    var d = new Date(ms(iso));
+    return DAYS[dow(iso)] + " " + d.getUTCDate() + " " + MONTHS[d.getUTCMonth()].slice(0,3);
+  }
+  function shortDate(iso){
+    var d = new Date(ms(iso));
+    return d.getUTCDate() + " " + MONTHS[d.getUTCMonth()].slice(0,3);
+  }
+  function money(n){
+    var s = (Math.round(n * 100) / 100).toFixed(2);
+    if (s.slice(-3) === ".00") s = s.slice(0, -3);
+    var parts = s.split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return "£" + parts.join(".");
+  }
+
+  /* Quote a stay. Returns {ok:false, why:"…"} or a full breakdown. */
+  function quote(unitKey, inIso, outIso, guests){
+    var u = UNITS[unitKey];
+    if (!inIso || !outIso) return { ok:false, why:"Pick an arrival and a departure to see the whole price." };
+    if (ms(outIso) <= ms(inIso)) return { ok:false, why:"The departure needs to be after the arrival." };
+
+    var stay = nights(inIso, outIso);
+
+    if (stay.length < u.minNights){
+      return { ok:false, why:"Minimum " + u.minNights + " nights in " + u.name +
+        ". You have picked " + stay.length + " — add " + (u.minNights - stay.length) +
+        " more, or try " + (u.minNights === 3 ? "The Byre" : "a longer stay") + "." };
+    }
+
+    if (u.arrivalDays && u.arrivalDays.indexOf(dow(inIso)) === -1){
+      return { ok:false, why:u.name + " changes over on " + u.arrivalWords + ", and " +
+        pretty(inIso) + " is a " + DAYS_FULL[dow(inIso)] + ". Try the nearest dotted date." };
+    }
+
+    for (var i = 0; i < stay.length; i++){
+      var c = closureFor(stay[i]);
+      if (c) return { ok:false, why:"We are shut " + shortDate(c.from) + "–" +
+        shortDate(toIso(ms(c.to) - DAY)) + " for " + c.why + ". Your stay covers " + pretty(stay[i]) + "." };
+      if (u.booked.indexOf(stay[i]) !== -1){
+        return { ok:false, why:"Someone is already in " + u.name + " on " + pretty(stay[i]) +
+          ". Shorten the stay or move it along." };
+      }
+    }
+
+    if (guests > u.sleeps){
+      return { ok:false, why:u.name + " sleeps " + u.sleeps + ". For " + guests +
+        " you need a bigger let, or all three — ask us." };
+    }
+
+    /* per-night pricing by season tier */
+    var byTier = {}, order = [], accom = 0;
+    for (var j = 0; j < stay.length; j++){
+      var t = tierFor(stay[j]);
+      if (!byTier[t]){ byTier[t] = 0; order.push(t); }
+      byTier[t]++;
+      accom += u.rates[t];
+    }
+
+    var pct = 0;
+    for (var k = 0; k < LOS.length; k++){
+      if (stay.length >= LOS[k].min){ pct = LOS[k].pct; break; }
+    }
+    var discount = accom * pct;
+    var afterDiscount = accom - discount;
+    var levy = (afterDiscount + u.clean) * LEVY_RATE;
+    var total = afterDiscount + u.clean + levy;
+
+    return {
+      ok:true, unit:u, nights:stay.length, order:order, byTier:byTier,
+      accom:accom, pct:pct, discount:discount, clean:u.clean, levy:levy,
+      total:total, perNight: total / stay.length, from:inIso, to:outIso
+    };
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════
+     3. THE RAIL — render + live recalculation
+     ═══════════════════════════════════════════════════════════════════ */
+
+  var elUnit   = document.getElementById("r-unit");
+  var elIn     = document.getElementById("r-in");
+  var elOut    = document.getElementById("r-out");
+  var elGuests = document.getElementById("r-guests");
+  var elSay    = document.getElementById("say");
+  var elLines  = document.getElementById("lines");
+  var elPillD  = document.getElementById("pill-d");
+  var elPillT  = document.getElementById("pill-t");
+  var rail     = document.getElementById("rail");
+  var railwrap = document.getElementById("railwrap");
+
+  function line(label, value, cls){
+    var d = document.createElement("div");
+    if (cls) d.className = cls;
+    var a = document.createElement("span"); a.innerHTML = label;
+    var b = document.createElement("span"); b.innerHTML = value;
+    d.appendChild(a); d.appendChild(b);
+    return d;
+  }
+
+  function render(){
+    var q = quote(elUnit.value, elIn.value, elOut.value, parseInt(elGuests.value, 10) || 1);
+    elLines.textContent = "";
+
+    if (!q.ok){
+      elSay.className = "say bad";
+      elSay.innerHTML = "<b>" + q.why + "</b>";
+      elPillD.textContent = UNITS[elUnit.value].name + " · dates not set";
+      elPillT.textContent = "—";
+      return;
+    }
+
+    elSay.className = "say";
+    elSay.innerHTML = q.nights + " night" + (q.nights === 1 ? "" : "s") + " in " + q.unit.name +
+      ", " + pretty(q.from) + " to " + pretty(q.to) + ". <b>" + money(q.total) + "</b> all in, " +
+      money(q.perNight) + " a night.";
+
+    for (var i = 0; i < q.order.length; i++){
+      var t = q.order[i], n = q.byTier[t];
+      elLines.appendChild(line(
+        n + " night" + (n === 1 ? "" : "s") + " × " + money(q.unit.rates[t]) +
+        " · " + TIER_LABEL[t], money(q.unit.rates[t] * n)));
+    }
+    if (q.pct > 0){
+      elLines.appendChild(line(
+        "Length-of-stay discount · " + Math.round(q.pct * 100) + "% off " + q.nights + " nights",
+        "−" + money(q.discount)));
+    }
+    elLines.appendChild(line("Changeover clean &amp; laundry", money(q.clean)));
+    elLines.appendChild(line("Visitor levy · placeholder " +
+      (LEVY_RATE * 100) + "%", money(q.levy)));
+    elLines.appendChild(line("Total for " + q.nights + " nights",
+      "<b>" + money(q.total) + "</b>", "tot"));
+
+    var why = document.createElement("span");
+    why.className = "why";
+    why.textContent = "Nothing is added later. No booking fee, no service fee, no card surcharge.";
+    elLines.appendChild(why);
+
+    elPillD.textContent = q.unit.name + " · " + shortDate(q.from) + " – " +
+      shortDate(q.to) + " · " + q.nights + " nights";
+    elPillT.textContent = money(q.total);
+  }
+
+  [elUnit, elIn, elOut, elGuests].forEach(function(el){
+    el.addEventListener("change", function(){ syncCalendar(); render(); });
+    el.addEventListener("input",  render);
+  });
+  document.getElementById("railform").addEventListener("submit", function(e){
+    e.preventDefault();
+    document.getElementById("enquire").scrollIntoView();
+    document.getElementById("e-name").focus({ preventScroll:true });
+  });
+
+  /* ── dock / undock ────────────────────────────────────────────────
+     The collapsed rail is fixed to the BOTTOM and the body reserves its
+     height in CSS, so it can never sit on top of content at any width. */
+  if ("IntersectionObserver" in window){
+    var dockObs = new IntersectionObserver(function(entries){
+      rail.classList.toggle("docked", !entries[0].isIntersecting);
+    }, { rootMargin:"-70px 0px 0px 0px", threshold:0 });
+    dockObs.observe(railwrap);
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════
+     4. THE CALENDAR — static HTML upgraded to buttons
+     The markup already renders as a readable month grid with no JS at
+     all; this only turns the free nights into real controls.
+     ═══════════════════════════════════════════════════════════════════ */
+
+  var pickIn = null, pickOut = null;
+  var grids = [].slice.call(document.querySelectorAll(".grid"));
+  var cellIndex = [];
+
+  grids.forEach(function(g){
+    var cells = [].slice.call(g.querySelectorAll(".day"));
+    cells.forEach(function(span){
+      var iso = span.getAttribute("data-date");
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "cell day num";
+      b.setAttribute("data-date", iso);
+      b.textContent = span.textContent;
+      span.parentNode.replaceChild(b, span);
+      cellIndex.push(b);
+      b.addEventListener("click", function(){ pick(iso); });
+      b.addEventListener("keydown", roving);
+    });
+  });
+
+  /* Booked and closed nights are real disabled buttons, so they cannot take
+     focus. Landing on one would dead-end the keyboard: arrowing right off
+     8 Oct into the 9–15 Oct block would simply do nothing and there would be
+     no way past the run to 16 Oct. So travel CONTINUES in the direction of
+     the key until a focusable day turns up, or the grid runs out. */
+  function focusFrom(n, dir){
+    while (n >= 0 && n < cellIndex.length){
+      if (!cellIndex[n].disabled){ cellIndex[n].focus(); return; }
+      n += dir;
+    }
+  }
+
+  function roving(e){
+    var i = cellIndex.indexOf(e.currentTarget), step = 0;
+    if (e.key === "ArrowRight") step = 1;
+    else if (e.key === "ArrowLeft") step = -1;
+    else if (e.key === "ArrowDown") step = 7;
+    else if (e.key === "ArrowUp") step = -7;
+    else if (e.key === "Home"){ e.preventDefault(); focusFrom(0, 1); return; }
+    else if (e.key === "End"){
+      e.preventDefault(); focusFrom(cellIndex.length - 1, -1); return; }
+    else return;
+    e.preventDefault();
+    focusFrom(i + step, step > 0 ? 1 : -1);
+  }
+
+  function pick(iso){
+    if (!pickIn || pickOut || ms(iso) <= ms(pickIn)){
+      pickIn = iso; pickOut = null;
+    } else {
+      pickOut = iso;
+    }
+    elIn.value = pickIn;
+    elOut.value = pickOut || "";
+    syncCalendar();
+    render();
+  }
+
+  function syncCalendar(){
+    var unit = elUnit.value;
+    pickIn = elIn.value || null;
+    pickOut = elOut.value || null;
+
+    cellIndex.forEach(function(b){
+      var iso = b.getAttribute("data-date");
+      var state = nightState(unit, iso);
+      var d = new Date(ms(iso));
+      var label = d.getUTCDate() + " " + MONTHS[d.getUTCMonth()] + " " + d.getUTCFullYear();
+
+      b.className = "cell day num";
+      b.removeAttribute("data-arrival");
+      b.disabled = false;
+      b.setAttribute("aria-pressed", "false");
+
+      if (state !== "open"){
+        b.classList.add("out");
+        b.disabled = true;
+        b.setAttribute("aria-label", label + " — " +
+          (state === "closed" ? "closed, annual service" : "already booked"));
+        return;
+      }
+
+      if (canArrive(unit, iso)) b.setAttribute("data-arrival", "1");
+
+      var inRange = pickIn && pickOut && ms(iso) > ms(pickIn) && ms(iso) < ms(pickOut);
+      var isEnd = iso === pickIn || iso === pickOut;
+      if (isEnd){ b.classList.add("pick"); b.setAttribute("aria-pressed", "true"); }
+      else if (inRange) b.classList.add("inrange");
+
+      b.setAttribute("aria-label", label + " — free" +
+        (canArrive(unit, iso) ? ", you may arrive on this night" : ", but not a changeover day") +
+        ", " + money(UNITS[unit].rates[tierFor(iso)]) + " a night");
+    });
+  }
+
+  syncCalendar();
+  render();
+
+  /* ═══════════════════════════════════════════════════════════════════
+     5. PARALLAX — slow, on the plates only. Nothing else moves.
+        Under prefers-reduced-motion no transform is ever written, so the
+        art sits exactly where it was authored (a real fallback, not a
+        disabled animation that leaves things half-placed).
+     ═══════════════════════════════════════════════════════════════════ */
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var parts = [].slice.call(document.querySelectorAll("[data-par]"));
+  var ticking = false;
+
+  function parallax(){
+    ticking = false;
+    if (reduce.matches) return;
+    var vh = window.innerHeight;
+    for (var i = 0; i < parts.length; i++){
+      var el = parts[i];
+      var host = el.closest(".plate");
+      if (!host) continue;
+      var r = host.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) continue;
+      var mid = r.top + r.height / 2;
+      var off = (mid - vh / 2) / vh;                        /* -1 … 1 */
+      var rate = parseFloat(el.getAttribute("data-par-rate")) || 0.03;
+      el.style.transform = "translate3d(0," + (off * rate * 100).toFixed(2) + "px,0)";
+    }
+  }
+  function onScroll(){
+    if (!ticking){ ticking = true; requestAnimationFrame(parallax); }
+  }
+  if (parts.length){
+    window.addEventListener("scroll", onScroll, { passive:true });
+    window.addEventListener("resize", onScroll);
+    reduce.addEventListener && reduce.addEventListener("change", function(){
+      if (reduce.matches) parts.forEach(function(el){ el.style.transform = ""; });
+      else onScroll();
+    });
+    parallax();
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════
+     6. ENQUIRY FORM — demonstration only
+     ═══════════════════════════════════════════════════════════════════ */
+
+  var enq = document.getElementById("enqform");
+  var said = document.getElementById("enqsaid");
+  enq.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("e-name");
+    var mail = document.getElementById("e-email");
+    if (!name.value.trim()){
+      said.innerHTML = "<b>We need a name to reply to.</b>";
+      name.focus(); return;
+    }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail.value)){
+      said.innerHTML = "<b>That email address will not reach you — check it.</b>";
+      mail.focus(); return;
+    }
+    /* The visitor's own typing NEVER goes through innerHTML — it is set as
+       textContent on a node the script builds. Here the value never leaves
+       the page, so the risk is only self-XSS; but this is a clone-and-adapt
+       template and the same field gets wired to a real backend downstream,
+       where a name echoed as markup is a stored-XSS hole. */
+    said.textContent = "";
+    var thanks = document.createElement("b");
+    thanks.textContent = "Thank you, " + name.value.trim().split(/\s+/)[0] + ".";
+    said.appendChild(thanks);
+    said.appendChild(document.createTextNode(
+      " Nothing was actually sent — this is a demonstration page."));
+  });
+
+})();
+</script>
+</body>
+</html>

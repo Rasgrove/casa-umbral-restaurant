@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Halden Voss — Art Direction & Type-led Design Studio</title>
+<meta name="description" content="Halden Voss is an independent art director and type designer working on identity, editorial and slow-web projects from a studio in Oslo." />
+
+<!-- Google Fonts with system fallbacks declared in CSS -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300&family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+/* ============================================================
+   PORTFOLIO · ANALOG FILM GRAIN
+   Halden Voss — art direction & type-led design studio
+   Single-file, zero-JS-deps template. Signature move:
+   an inline feTurbulence grain overlay + one refined
+   project hover reveal (plate scales in an overflow mask
+   while title + meta slide up).
+   ============================================================ */
+
+/* ---- design tokens ---- */
+:root{
+  --ink:#111111;         /* near-black base */
+  --coal:#1C1B19;        /* raised surface  */
+  --umber:#3A3733;       /* borders / hairlines */
+  --stone:#8A8578;       /* muted text / meta */
+  --bone:#D8D2C4;        /* primary paper text */
+  --acid:#D7FF3E;        /* single accent — used sparingly */
+
+  --serif:"Fraunces","Hoefler Text",Georgia,"Times New Roman",serif;
+  --grotesk:"Inter","Helvetica Neue",Arial,system-ui,sans-serif;
+  --mono:"DM Mono","SFMono-Regular",ui-monospace,"Cascadia Mono",Menlo,monospace;
+
+  /* strict baseline unit */
+  --bl:8px;
+  --gutter:clamp(20px,5vw,72px);
+  --maxw:1400px;
+
+  --ease:cubic-bezier(.19,1,.22,1);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+html{-webkit-text-size-adjust:100%}
+
+body{
+  background:var(--ink);
+  color:var(--bone);
+  font-family:var(--grotesk);
+  font-size:16px;
+  line-height:1.5;
+  font-feature-settings:"kern" 1,"liga" 1;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+
+/* ---- shared type helpers ---- */
+.mono{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--stone);
+}
+.index-num{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.1em;
+  color:var(--stone);
+}
+
+/* ============================================================
+   GRAIN OVERLAY — the signature texture.
+   Inline feTurbulence as a data-URI, tiled, ~5% opacity,
+   fixed over everything, pointer-events:none.
+   ============================================================ */
+.grain{
+  position:fixed;
+  inset:-120px;
+  z-index:9000;
+  pointer-events:none;
+  opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat:repeat;
+  /* animate background-position, not the layer transform — the tile
+     is static so this is a cheap, jitter-only repaint of the pattern */
+  animation:grainshift 1.4s steps(4) infinite;
+}
+@keyframes grainshift{
+  0%{background-position:0 0}
+  25%{background-position:-30px 20px}
+  50%{background-position:20px -25px}
+  75%{background-position:-15px -10px}
+  100%{background-position:0 0}
+}
+
+/* faint mask so bright accents don't feel flat */
+.vignette{
+  position:fixed;
+  inset:0;
+  z-index:8999;
+  pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 30%,transparent 55%,rgba(0,0,0,.55) 100%);
+}
+
+/* ---- layout scaffold ---- */
+.wrap{
+  max-width:var(--maxw);
+  margin-inline:auto;
+  padding-inline:var(--gutter);
+}
+.hairline{border:0;border-top:1px solid var(--umber)}
+
+/* screen-reader-only utility (keeps headings in the a11y tree) */
+.sr-only{
+  position:absolute!important;width:1px;height:1px;
+  padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+
+/* skip link */
+.skip{
+  position:absolute;left:-999px;top:0;z-index:10000;
+  background:var(--acid);color:var(--ink);
+  padding:calc(var(--bl)*1.5) calc(var(--bl)*2);
+  font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+}
+.skip:focus{left:var(--gutter);top:var(--bl)}
+
+:focus-visible{
+  outline:2px solid var(--acid);
+  outline-offset:3px;
+}
+
+/* ============================================================
+   HEADER / NAV
+   ============================================================ */
+.site-head{
+  position:sticky;top:0;z-index:8000;
+  background:color-mix(in srgb,var(--ink) 88%,transparent);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--umber);
+}
+.head-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-block:calc(var(--bl)*2.5);
+}
+.brandmark{
+  display:flex;align-items:baseline;gap:.6ch;
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:19px;
+  letter-spacing:.01em;
+}
+.brandmark .dot{color:var(--acid)}
+.brandmark small{
+  font-family:var(--mono);font-size:10px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--stone);
+}
+.nav-desktop{display:flex;gap:calc(var(--bl)*4);align-items:center}
+.nav-desktop a{
+  font-family:var(--mono);font-size:12px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--bone);
+  position:relative;padding-block:2px;
+}
+.nav-desktop a::after{
+  content:"";position:absolute;left:0;right:100%;bottom:-2px;height:1px;
+  background:var(--bone);transition:right .4s var(--ease);
+}
+.nav-desktop a:hover::after,.nav-desktop a:focus-visible::after{right:0}
+.nav-desktop a.avail{color:var(--stone);display:inline-flex;align-items:center;gap:.6ch}
+.nav-desktop a.avail::before{
+  content:"";width:7px;height:7px;border-radius:50%;
+  background:var(--acid);box-shadow:0 0 0 0 rgba(215,255,62,.6);
+  animation:pulse 2.4s var(--ease) infinite;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(215,255,62,.5)}
+  70%{box-shadow:0 0 0 6px rgba(215,255,62,0)}
+  100%{box-shadow:0 0 0 0 rgba(215,255,62,0)}
+}
+
+/* mobile menu button + panel */
+.nav-toggle{
+  display:none;
+  background:none;border:1px solid var(--umber);
+  color:var(--bone);
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  padding:calc(var(--bl)*1.25) calc(var(--bl)*2);
+  cursor:pointer;
+}
+.nav-mobile{
+  position:fixed;inset:0;z-index:8500;
+  background:var(--ink);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:var(--gutter);
+  transform:translateY(-101%);
+  transition:transform .6s var(--ease);
+  visibility:hidden;
+}
+.nav-mobile[data-open="true"]{transform:translateY(0);visibility:visible}
+.nav-mobile a{
+  font-family:var(--serif);font-size:clamp(38px,11vw,72px);
+  font-weight:300;line-height:1.05;padding-block:calc(var(--bl));
+  border-bottom:1px solid var(--umber);
+  display:flex;align-items:baseline;justify-content:space-between;gap:1ch;
+}
+.nav-mobile a span{font-family:var(--mono);font-size:12px;color:var(--stone);letter-spacing:.1em}
+.nav-mobile-close{
+  position:absolute;top:calc(var(--bl)*3);right:var(--gutter);
+  background:none;border:1px solid var(--umber);color:var(--bone);
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  padding:calc(var(--bl)*1.25) calc(var(--bl)*2);cursor:pointer;
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  position:relative;
+  min-height:100svh;
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding-block:calc(var(--bl)*6) calc(var(--bl)*5);
+}
+.hero-top{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  gap:var(--gutter);flex-wrap:wrap;
+}
+.hero-tag{max-width:34ch}
+.hero-tag .mono{display:block;margin-bottom:calc(var(--bl)*2)}
+.hero-tag p{
+  font-family:var(--serif);
+  font-weight:300;
+  font-size:clamp(17px,1.9vw,22px);
+  line-height:1.35;
+  color:var(--bone);
+}
+.hero-tag p em{font-style:italic;color:var(--stone)}
+
+.hero-idx{
+  font-family:var(--mono);
+  font-size:clamp(48px,9vw,140px);
+  font-weight:400;
+  line-height:.8;
+  color:transparent;
+  -webkit-text-stroke:1px var(--umber);
+  letter-spacing:-.02em;
+  user-select:none;
+}
+
+.hero-title{
+  margin-top:auto;
+}
+.hero-title h1{
+  font-family:var(--serif);
+  font-weight:300;
+  font-size:clamp(58px,15.5vw,240px);
+  line-height:.86;
+  letter-spacing:-.025em;
+  color:var(--bone);
+}
+.hero-title h1 .ln{display:block;overflow:hidden}
+.hero-title h1 .ln > span{
+  display:block;
+  transform:translateY(110%);
+  animation:riseIn 1s var(--ease) forwards;
+}
+.hero-title h1 .ln:nth-child(1) > span{animation-delay:.15s}
+.hero-title h1 .ln:nth-child(2) > span{animation-delay:.28s}
+.hero-title h1 em{
+  font-style:italic;font-weight:300;
+  /* an acid accent used ONCE — the ligature-ish flourish word */
+  color:var(--acid);
+}
+@keyframes riseIn{to{transform:translateY(0)}}
+
+.hero-meta{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  gap:var(--gutter);flex-wrap:wrap;
+  margin-top:calc(var(--bl)*4);
+  padding-top:calc(var(--bl)*3);
+  border-top:1px solid var(--umber);
+}
+.hero-meta .role{
+  font-family:var(--grotesk);font-weight:500;font-size:15px;color:var(--bone);
+}
+.hero-meta .role span{color:var(--stone);font-weight:400}
+.hero-scroll{
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--stone);display:inline-flex;align-items:center;gap:.8ch;
+}
+.hero-scroll .arw{
+  display:inline-block;width:1px;height:26px;background:var(--stone);position:relative;
+}
+.hero-scroll .arw::after{
+  content:"";position:absolute;bottom:0;left:-3px;
+  width:7px;height:7px;border-right:1px solid var(--stone);border-bottom:1px solid var(--stone);
+  transform:rotate(45deg);
+}
+
+/* ============================================================
+   SECTION HEADINGS (shared)
+   ============================================================ */
+.section{padding-block:clamp(64px,10vw,140px)}
+.sec-head{
+  display:flex;align-items:baseline;justify-content:space-between;
+  gap:var(--gutter);flex-wrap:wrap;
+  margin-bottom:calc(var(--bl)*7);
+}
+.sec-head h2{
+  font-family:var(--serif);font-weight:300;
+  font-size:clamp(30px,5vw,64px);
+  line-height:.95;letter-spacing:-.02em;
+}
+.sec-head .mono{white-space:nowrap;padding-top:.6em}
+
+/* ============================================================
+   SELECTED WORKS GRID — the refined hover reveal lives here.
+   Each project = a "plate" (CSS/SVG art) inside an
+   overflow:hidden mask. On hover the plate scales up while
+   the title + meta slide in from below.
+   ============================================================ */
+.works{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:clamp(24px,3vw,56px) clamp(20px,2.4vw,40px);
+}
+.work{
+  grid-column:span 6;
+  display:block;
+  position:relative;
+}
+/* deliberate asymmetry: alternating spans keep the grid alive */
+.work:nth-child(1){grid-column:span 7}
+.work:nth-child(2){grid-column:span 5}
+.work:nth-child(3){grid-column:span 5}
+.work:nth-child(4){grid-column:span 7}
+.work:nth-child(5){grid-column:span 6}
+.work:nth-child(6){grid-column:span 6}
+
+.plate-mask{
+  position:relative;
+  overflow:hidden;
+  border:1px solid var(--umber);
+  aspect-ratio:4/3;
+  background:var(--coal);
+}
+.work:nth-child(1) .plate-mask,
+.work:nth-child(4) .plate-mask{aspect-ratio:16/10}
+
+.plate{
+  position:absolute;inset:0;
+  transform:scale(1.001);
+  transition:transform 1.1s var(--ease),filter 1.1s var(--ease);
+  filter:saturate(.85);
+}
+.work:hover .plate,.work:focus-visible .plate{
+  transform:scale(1.06);
+  filter:saturate(1);
+}
+.plate svg{width:100%;height:100%;display:block}
+
+/* darkening scrim that lifts on hover to reveal the plate */
+.plate-scrim{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(17,17,17,.72) 0%,rgba(17,17,17,.15) 55%,transparent 100%);
+  transition:opacity .8s var(--ease);
+}
+.work:hover .plate-scrim,.work:focus-visible .plate-scrim{opacity:.35}
+
+/* index number stamped on the plate */
+.plate-idx{
+  position:absolute;top:calc(var(--bl)*2);left:calc(var(--bl)*2);
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+  color:var(--bone);mix-blend-mode:difference;z-index:2;
+}
+
+/* caption slides up from the mask bottom */
+.plate-cap{
+  position:absolute;left:0;right:0;bottom:0;z-index:2;
+  padding:calc(var(--bl)*2.5) calc(var(--bl)*2.5) calc(var(--bl)*2.5);
+  transform:translateY(calc(100% - 3.2em));
+  transition:transform .7s var(--ease);
+}
+.work:hover .plate-cap,.work:focus-visible .plate-cap{transform:translateY(0)}
+.plate-cap h3{
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(22px,2.6vw,34px);line-height:1;letter-spacing:-.01em;
+  color:var(--bone);margin-bottom:calc(var(--bl)*1.5);
+}
+.plate-cap .cap-meta{
+  display:flex;gap:calc(var(--bl)*2.5);flex-wrap:wrap;
+  opacity:0;transform:translateY(6px);
+  transition:opacity .6s var(--ease) .06s,transform .6s var(--ease) .06s;
+}
+.work:hover .plate-cap .cap-meta,.work:focus-visible .plate-cap .cap-meta{
+  opacity:1;transform:translateY(0);
+}
+.plate-cap .cap-meta span{
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--bone);
+}
+.plate-cap .cap-meta span.year{color:var(--acid)}
+
+/* the reveal-on-scroll wrapper */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+.about{
+  display:grid;grid-template-columns:repeat(12,1fr);
+  gap:var(--gutter);align-items:start;
+}
+.about .lead{grid-column:2 / span 8}
+.about .lead p{
+  font-family:var(--serif);font-weight:300;
+  font-size:clamp(24px,3.4vw,44px);
+  line-height:1.22;letter-spacing:-.01em;color:var(--bone);
+}
+.about .lead p em{font-style:italic;color:var(--stone)}
+.about .lead p .mk{color:var(--bone);border-bottom:1px solid var(--umber)}
+.about .aside{grid-column:11 / span 2}
+.about .aside .mono{display:block;margin-bottom:var(--bl)}
+.about .aside p{font-size:13px;color:var(--stone);line-height:1.6}
+
+/* ============================================================
+   CAPABILITIES
+   ============================================================ */
+.caps{
+  border-top:1px solid var(--umber);
+}
+.caps li{
+  border-bottom:1px solid var(--umber);
+  display:grid;grid-template-columns:64px 1fr auto;
+  gap:var(--gutter);align-items:baseline;
+  padding-block:calc(var(--bl)*3.5);
+  transition:padding-left .5s var(--ease),background .5s var(--ease);
+}
+.caps li:hover{padding-left:calc(var(--bl)*2);background:linear-gradient(to right,var(--coal),transparent 60%)}
+.caps li .n{font-family:var(--mono);font-size:12px;color:var(--stone)}
+.caps li .t{
+  font-family:var(--serif);font-weight:300;
+  font-size:clamp(22px,3vw,40px);line-height:1;letter-spacing:-.01em;
+}
+.caps li .d{font-size:13px;color:var(--stone);max-width:36ch;text-align:right}
+
+/* ============================================================
+   AWARDS / CLIENTS ROW
+   ============================================================ */
+.roster{
+  display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gutter);
+}
+.roster .col{grid-column:span 4}
+.roster .col:first-child{grid-column:span 4}
+.roster h4{
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--stone);margin-bottom:calc(var(--bl)*3);
+  padding-bottom:var(--bl);border-bottom:1px solid var(--umber);
+}
+.roster ul li{
+  display:flex;justify-content:space-between;gap:2ch;align-items:baseline;
+  padding-block:calc(var(--bl)*1.5);
+  font-size:15px;
+  border-bottom:1px solid rgba(58,55,51,.5);
+}
+.roster ul li .yr{font-family:var(--mono);font-size:11px;color:var(--stone)}
+.roster ul li b{font-weight:500}
+
+/* ============================================================
+   CONTACT FOOTER — big type
+   ============================================================ */
+.contact{
+  padding-block:clamp(72px,12vw,180px) calc(var(--bl)*6);
+  border-top:1px solid var(--umber);
+}
+.contact .mono.kick{display:block;margin-bottom:calc(var(--bl)*4)}
+.contact-mail{
+  display:block;
+  font-family:var(--serif);font-weight:300;
+  font-size:clamp(40px,11vw,168px);
+  line-height:.9;letter-spacing:-.03em;
+  color:var(--bone);
+  position:relative;width:max-content;max-width:100%;
+}
+.contact-mail em{font-style:italic}
+.contact-mail::after{
+  content:"";position:absolute;left:0;bottom:.06em;height:2px;width:0;
+  background:var(--acid);transition:width .6s var(--ease);
+}
+.contact-mail:hover::after,.contact-mail:focus-visible::after{width:100%}
+
+.contact-grid{
+  margin-top:calc(var(--bl)*10);
+  display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gutter);
+  padding-top:calc(var(--bl)*3);border-top:1px solid var(--umber);
+}
+.contact-grid .blk{grid-column:span 3}
+.contact-grid .blk:last-child{grid-column:span 3;text-align:right}
+.contact-grid .blk .mono{display:block;margin-bottom:var(--bl)}
+.contact-grid .blk a,.contact-grid .blk p{font-size:14px;color:var(--bone);line-height:1.7}
+.contact-grid .blk a:hover{color:var(--acid)}
+
+.colophon{
+  margin-top:calc(var(--bl)*8);
+  display:flex;justify-content:space-between;gap:var(--gutter);flex-wrap:wrap;
+}
+.colophon .mono{font-size:10px}
+
+/* ---- toast (aria-live) ---- */
+.toast{
+  position:fixed;left:50%;bottom:calc(var(--bl)*4);transform:translate(-50%,140%);
+  z-index:9500;
+  background:var(--acid);color:var(--ink);
+  font-family:var(--mono);font-size:12px;letter-spacing:.06em;
+  padding:calc(var(--bl)*1.75) calc(var(--bl)*3);
+  transition:transform .5s var(--ease);
+  max-width:calc(100vw - var(--gutter)*2);
+}
+.toast[data-show="true"]{transform:translate(-50%,0)}
+
+/* ============================================================
+   RESPONSIVE — mobile-first collapse
+   ============================================================ */
+@media (max-width:900px){
+  .nav-desktop{display:none}
+  .nav-toggle{display:inline-block}
+
+  .works{gap:clamp(20px,6vw,40px)}
+  .work,
+  .work:nth-child(1),.work:nth-child(2),.work:nth-child(3),
+  .work:nth-child(4),.work:nth-child(5),.work:nth-child(6){grid-column:span 12}
+  .plate-mask,
+  .work:nth-child(1) .plate-mask,.work:nth-child(4) .plate-mask{aspect-ratio:4/3}
+
+  /* on touch the caption sits open — no hover to rely on */
+  .plate-cap{transform:translateY(0)}
+  .plate-cap .cap-meta{opacity:1;transform:none}
+  .plate-scrim{opacity:.45}
+
+  .about .lead{grid-column:1 / -1}
+  .about .aside{grid-column:1 / -1;margin-top:calc(var(--bl)*2)}
+
+  .caps li{grid-template-columns:44px 1fr;gap:calc(var(--bl)*2)}
+  .caps li .d{grid-column:2;text-align:left;margin-top:var(--bl)}
+
+  .roster .col,.roster .col:first-child{grid-column:span 12}
+  .roster .col + .col{margin-top:calc(var(--bl)*4)}
+
+  .contact-grid .blk,.contact-grid .blk:last-child{grid-column:span 6;text-align:left}
+}
+
+@media (max-width:520px){
+  .hero-meta{gap:calc(var(--bl)*3)}
+  .contact-grid .blk,.contact-grid .blk:last-child{grid-column:span 12}
+  .plate-cap h3{font-size:22px}
+}
+
+/* ============================================================
+   REDUCED MOTION — universal reset + real fallbacks.
+   Nothing may be left stuck at opacity:0 / offset.
+   ============================================================ */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+    scroll-behavior:auto !important;
+  }
+  .grain{animation:none}
+  /* hero lines: land visible */
+  .hero-title h1 .ln > span{transform:none;animation:none}
+  /* scroll reveals: show immediately */
+  .reveal{opacity:1;transform:none}
+  /* project captions: reveal fully (no hover dependence) */
+  .plate-cap{transform:translateY(0)}
+  .plate-cap .cap-meta{opacity:1;transform:none}
+  .plate-scrim{opacity:.5}
+  .plate{transform:none;filter:saturate(1)}
+  .nav-desktop a.avail::before{animation:none}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#work">Skip to selected works</a>
+
+<!-- signature texture -->
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- ============ HEADER ============ -->
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brandmark" href="#top" aria-label="Halden Voss, studio home">
+      Halden Voss<span class="dot">.</span>
+      <small>Studio&nbsp;— OSL</small>
+    </a>
+    <nav class="nav-desktop" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#about">Studio</a>
+      <a href="#capabilities">Services</a>
+      <a href="#contact" class="avail">Open for 2026</a>
+    </nav>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+  </div>
+</header>
+
+<!-- mobile menu -->
+<nav class="nav-mobile" id="mobile-nav" data-open="false" aria-label="Mobile" aria-hidden="true">
+  <button class="nav-mobile-close" type="button">Close</button>
+  <a href="#work">Work <span>01</span></a>
+  <a href="#about">Studio <span>02</span></a>
+  <a href="#capabilities">Services <span>03</span></a>
+  <a href="#contact">Contact <span>04</span></a>
+</nav>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero wrap" aria-labelledby="hero-h">
+    <div class="hero-top">
+      <div class="hero-tag">
+        <span class="mono">Art direction · Type-led design · Est. 2016</span>
+        <p>An independent studio building <em>quiet, durable</em> identities for people who publish, print and make things worth keeping.</p>
+      </div>
+      <div class="hero-idx" aria-hidden="true">03</div>
+    </div>
+
+    <div class="hero-title">
+      <h1 id="hero-h">
+        <span class="ln"><span>Halden</span></span>
+        <span class="ln"><span>Voss<em>&nbsp;studio</em></span></span>
+      </h1>
+    </div>
+
+    <div class="hero-meta">
+      <p class="role">Art director &amp; type designer <span>— Oslo, working worldwide</span></p>
+      <span class="hero-scroll">Selected works <span class="arw" aria-hidden="true"></span></span>
+    </div>
+  </section>
+
+  <!-- ============ SELECTED WORKS ============ -->
+  <section class="section wrap" id="work" aria-labelledby="work-h">
+    <div class="sec-head">
+      <h2 id="work-h">Selected<br>works</h2>
+      <span class="mono">06 projects · 2021—2025</span>
+    </div>
+
+    <div class="works">
+
+      <!-- 01 -->
+      <a class="work reveal" href="#work" aria-label="Kvist Press — publishing identity, 2025">
+        <div class="plate-mask">
+          <span class="plate-idx">01</span>
+          <div class="plate">
+            <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Editorial plate: overlapping serif letterforms on ochre field">
+              <defs>
+                <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#3A3733"/><stop offset="1" stop-color="#1C1B19"/>
+                </linearGradient>
+              </defs>
+              <rect width="800" height="500" fill="url(#g1)"/>
+              <rect x="60" y="60" width="680" height="380" fill="none" stroke="#8A8578" stroke-width="1" opacity=".4"/>
+              <text x="400" y="330" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="300" font-style="italic" fill="#D8D2C4">K</text>
+              <text x="400" y="330" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="300" fill="none" stroke="#8A8578" stroke-width="1" opacity=".5" transform="translate(30,-14)">K</text>
+            </svg>
+          </div>
+          <div class="plate-scrim"></div>
+          <div class="plate-cap">
+            <h3>Kvist Press</h3>
+            <div class="cap-meta">
+              <span>Publishing identity</span>
+              <span>Type · Editorial</span>
+              <span class="year">2025</span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- 02 -->
+      <a class="work reveal" href="#work" aria-label="Nordår Coffee — packaging system, 2024">
+        <div class="plate-mask">
+          <span class="plate-idx">02</span>
+          <div class="plate">
+            <svg viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Packaging plate: concentric arcs in warm stone tones">
+              <rect width="600" height="500" fill="#1C1B19"/>
+              <g fill="none" stroke="#8A8578" stroke-width="1.5" opacity=".55">
+                <circle cx="300" cy="260" r="60"/><circle cx="300" cy="260" r="110"/>
+                <circle cx="300" cy="260" r="160"/><circle cx="300" cy="260" r="210"/>
+              </g>
+              <circle cx="300" cy="260" r="34" fill="#3A3733"/>
+              <rect x="0" y="250" width="600" height="1" fill="#3A3733"/>
+            </svg>
+          </div>
+          <div class="plate-scrim"></div>
+          <div class="plate-cap">
+            <h3>Nordår Coffee</h3>
+            <div class="cap-meta">
+              <span>Packaging system</span>
+              <span>Brand · Print</span>
+              <span class="year">2024</span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- 03 -->
+      <a class="work reveal" href="#work" aria-label="Halla Type Foundry — variable typeface, 2024">
+        <div class="plate-mask">
+          <span class="plate-idx">03</span>
+          <div class="plate">
+            <svg viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Type specimen plate: large ampersand ranged against baseline rules">
+              <rect width="600" height="500" fill="#3A3733"/>
+              <g stroke="#1C1B19" stroke-width="1" opacity=".6">
+                <line x1="0" y1="120" x2="600" y2="120"/><line x1="0" y1="380" x2="600" y2="380"/>
+              </g>
+              <text x="300" y="392" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="360" font-style="italic" fill="#D8D2C4">&amp;</text>
+            </svg>
+          </div>
+          <div class="plate-scrim"></div>
+          <div class="plate-cap">
+            <h3>Halla Foundry</h3>
+            <div class="cap-meta">
+              <span>Variable typeface</span>
+              <span>Type design</span>
+              <span class="year">2024</span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- 04 -->
+      <a class="work reveal" href="#work" aria-label="Såre Architecture — identity and monograph, 2023">
+        <div class="plate-mask">
+          <span class="plate-idx">04</span>
+          <div class="plate">
+            <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Architectural plate: thin grid columns and a single acid marker">
+              <rect width="800" height="500" fill="#1C1B19"/>
+              <g stroke="#3A3733" stroke-width="1">
+                <line x1="130" y1="0" x2="130" y2="500"/><line x1="270" y1="0" x2="270" y2="500"/>
+                <line x1="410" y1="0" x2="410" y2="500"/><line x1="550" y1="0" x2="550" y2="500"/>
+                <line x1="690" y1="0" x2="690" y2="500"/>
+              </g>
+              <rect x="405" y="150" width="10" height="200" fill="#D7FF3E"/>
+              <text x="60" y="440" font-family="DM Mono,monospace" font-size="26" letter-spacing="6" fill="#8A8578">SÅRE / 59.9°N</text>
+            </svg>
+          </div>
+          <div class="plate-scrim"></div>
+          <div class="plate-cap">
+            <h3>Såre Architecture</h3>
+            <div class="cap-meta">
+              <span>Identity &amp; monograph</span>
+              <span>Brand · Book</span>
+              <span class="year">2023</span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- 05 -->
+      <a class="work reveal" href="#work" aria-label="Feltverk Festival — visual identity, 2022">
+        <div class="plate-mask">
+          <span class="plate-idx">05</span>
+          <div class="plate">
+            <svg viewBox="0 0 700 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Festival plate: rotated title bands over a dark field">
+              <rect width="700" height="500" fill="#3A3733"/>
+              <g transform="rotate(-8 350 250)">
+                <rect x="-50" y="180" width="800" height="46" fill="#1C1B19"/>
+                <rect x="-50" y="250" width="800" height="46" fill="#D8D2C4" opacity=".14"/>
+                <text x="350" y="216" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="42" fill="#D8D2C4" letter-spacing="4">FELTVERK</text>
+              </g>
+            </svg>
+          </div>
+          <div class="plate-scrim"></div>
+          <div class="plate-cap">
+            <h3>Feltverk Festival</h3>
+            <div class="cap-meta">
+              <span>Visual identity</span>
+              <span>Brand · Motion</span>
+              <span class="year">2022</span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- 06 -->
+      <a class="work reveal" href="#work" aria-label="Ombre Journal — slow-web publication, 2021">
+        <div class="plate-mask">
+          <span class="plate-idx">06</span>
+          <div class="plate">
+            <svg viewBox="0 0 700 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Publication plate: soft duotone gradient with a hairline column rule">
+              <defs>
+                <linearGradient id="g6" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#8A8578"/><stop offset=".55" stop-color="#3A3733"/><stop offset="1" stop-color="#111111"/>
+                </linearGradient>
+              </defs>
+              <rect width="700" height="500" fill="url(#g6)"/>
+              <line x1="350" y1="40" x2="350" y2="460" stroke="#D8D2C4" stroke-width="1" opacity=".35"/>
+              <text x="350" y="270" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="80" font-style="italic" fill="#111111" opacity=".8">Ombre</text>
+            </svg>
+          </div>
+          <div class="plate-scrim"></div>
+          <div class="plate-cap">
+            <h3>Ombre Journal</h3>
+            <div class="cap-meta">
+              <span>Slow-web publication</span>
+              <span>Editorial · Web</span>
+              <span class="year">2021</span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section wrap" id="about" aria-labelledby="about-h">
+    <div class="sec-head">
+      <h2 id="about-h" class="sr-only">Studio</h2>
+      <span class="mono">02 — Studio</span>
+    </div>
+    <div class="about reveal">
+      <div class="lead">
+        <p>Halden Voss is a two-person studio in Oslo working at the <span class="mk">seam of type and image</span>. We make identities that behave well in print and hold up on screen — <em>slow, considered, built to last a decade rather than a season.</em></p>
+      </div>
+      <div class="aside">
+        <span class="mono">Founded</span>
+        <p>Oslo, 2016. Led by Halden Voss with typographer Ingrid Aas. Selected for D&amp;AD, Type Directors Club and the European Design Awards.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CAPABILITIES ============ -->
+  <section class="section wrap" id="capabilities" aria-labelledby="cap-h">
+    <div class="sec-head">
+      <h2 id="cap-h">Capabilities</h2>
+      <span class="mono">03 — What we do</span>
+    </div>
+    <ul class="caps reveal">
+      <li>
+        <span class="n">01</span>
+        <span class="t">Brand &amp; visual identity</span>
+        <span class="d">Naming, marks, systems and the guidelines that keep them honest.</span>
+      </li>
+      <li>
+        <span class="n">02</span>
+        <span class="t">Type design</span>
+        <span class="d">Bespoke and variable typefaces, custom lettering, licensing.</span>
+      </li>
+      <li>
+        <span class="n">03</span>
+        <span class="t">Editorial &amp; print</span>
+        <span class="d">Books, monographs, catalogues and the production to ship them.</span>
+      </li>
+      <li>
+        <span class="n">04</span>
+        <span class="t">Art direction</span>
+        <span class="d">Campaigns, image direction and slow-web publications end to end.</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============ AWARDS / CLIENTS ============ -->
+  <section class="section wrap" aria-labelledby="roster-h">
+    <div class="sec-head">
+      <h2 id="roster-h" class="sr-only">Recognition and clients</h2>
+      <span class="mono">04 — Recognition &amp; clients</span>
+    </div>
+    <div class="roster reveal">
+      <div class="col">
+        <h4>Awards</h4>
+        <ul>
+          <li><b>D&amp;AD — Yellow Pencil</b><span class="yr">’24</span></li>
+          <li><b>Type Directors Club</b><span class="yr">’24</span></li>
+          <li><b>European Design Awards</b><span class="yr">’23</span></li>
+          <li><b>Awwwards — Site of the Day</b><span class="yr">’22</span></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h4>Selected clients</h4>
+        <ul>
+          <li><b>Kvist Press</b><span class="yr">Publishing</span></li>
+          <li><b>Nordår</b><span class="yr">Coffee</span></li>
+          <li><b>Munch Museet</b><span class="yr">Culture</span></li>
+          <li><b>Ombre Journal</b><span class="yr">Media</span></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h4>Featured in</h4>
+        <ul>
+          <li><b>It's Nice That</b><span class="yr">Feature</span></li>
+          <li><b>Slanted</b><span class="yr">Print</span></li>
+          <li><b>Eye on Design</b><span class="yr">Interview</span></li>
+          <li><b>Klassekampen</b><span class="yr">Press</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT FOOTER ============ -->
+  <footer class="contact wrap" id="contact" aria-labelledby="contact-h">
+    <span class="mono kick">05 — Start a project · Two slots open, Q2 2026</span>
+    <h2 id="contact-h" class="sr-only">Contact</h2>
+    <a class="contact-mail" href="mailto:studio@haldenvoss.no" aria-label="Email the studio at studio@haldenvoss.no">
+      studio@<em>haldenvoss</em>.no
+    </a>
+
+    <div class="contact-grid">
+      <div class="blk">
+        <span class="mono">Studio</span>
+        <p>Torggata 12<br>0181 Oslo, Norway</p>
+      </div>
+      <div class="blk">
+        <span class="mono">Elsewhere</span>
+        <p><a href="#contact">Instagram</a><br><a href="#contact">Are.na</a><br><a href="#contact">LinkedIn</a></p>
+      </div>
+      <div class="blk">
+        <span class="mono">Enquiries</span>
+        <p><a href="mailto:studio@haldenvoss.no">studio@haldenvoss.no</a><br><a href="tel:+4722001600">+47 22 00 16 00</a></p>
+      </div>
+      <div class="blk">
+        <button type="button" class="copy-mail" style="background:var(--acid);color:var(--ink);border:0;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:14px 20px;cursor:pointer;">Copy email</button>
+      </div>
+    </div>
+
+    <div class="colophon">
+      <span class="mono">© 2016—2026 Halden Voss Studio</span>
+      <span class="mono">Set in Fraunces, Inter &amp; DM Mono · Built as a single file</span>
+    </div>
+  </footer>
+
+</main>
+
+<!-- aria-live region for copy toast -->
+<div class="toast" role="status" aria-live="polite" data-show="false">Email copied to clipboard</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- mobile nav ---- */
+  var toggle = document.querySelector(".nav-toggle");
+  var panel  = document.getElementById("mobile-nav");
+  var closeB = document.querySelector(".nav-mobile-close");
+
+  function setNav(open){
+    panel.setAttribute("data-open", open ? "true" : "false");
+    panel.setAttribute("aria-hidden", open ? "false" : "true");
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    document.body.style.overflow = open ? "hidden" : "";
+    if(open){ (panel.querySelector("a")||closeB).focus(); }
+    else { toggle.focus(); }
+  }
+  if(toggle){ toggle.addEventListener("click", function(){ setNav(true); }); }
+  if(closeB){ closeB.addEventListener("click", function(){ setNav(false); }); }
+  if(panel){
+    panel.querySelectorAll("a").forEach(function(a){
+      a.addEventListener("click", function(){ setNav(false); });
+    });
+  }
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && panel && panel.getAttribute("data-open") === "true"){ setNav(false); }
+  });
+
+  /* ---- scroll reveals ----
+     The observer is a pure enhancement: it can only ADD the visible
+     state, never withhold it. A failsafe guarantees content is never
+     stranded at opacity:0 if IO throttles or never fires. */
+  var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  function show(el){ el.classList.add("in"); }
+
+  if(reduce || !("IntersectionObserver" in window)){
+    reveals.forEach(show);
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ show(en.target); io.unobserve(en.target); }
+      });
+    }, { threshold:0.12, rootMargin:"0px 0px -6% 0px" });
+
+    reveals.forEach(function(el){
+      // reveal anything already within the viewport on load immediately
+      var r = el.getBoundingClientRect();
+      if(r.top < window.innerHeight && r.bottom > 0){ show(el); }
+      else { io.observe(el); }
+    });
+
+    // failsafe: nothing may stay hidden longer than 2.4s
+    setTimeout(function(){ reveals.forEach(show); }, 2400);
+  }
+
+  /* ---- copy email + aria-live toast ---- */
+  var copyBtn = document.querySelector(".copy-mail");
+  var toast = document.querySelector(".toast");
+  var toastTimer;
+  function showToast(msg){
+    if(!toast) return;
+    toast.textContent = msg;
+    toast.setAttribute("data-show","true");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.setAttribute("data-show","false"); }, 2600);
+  }
+  if(copyBtn){
+    copyBtn.addEventListener("click", function(){
+      var mail = "studio@haldenvoss.no";
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(mail).then(
+          function(){ showToast("Email copied — studio@haldenvoss.no"); },
+          function(){ showToast("Copy: studio@haldenvoss.no"); }
+        );
+      } else {
+        showToast("Copy: studio@haldenvoss.no");
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>

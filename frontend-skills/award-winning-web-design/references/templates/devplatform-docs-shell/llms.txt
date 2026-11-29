@@ -1,0 +1,41 @@
+# Delivery Queue v2 documentation
+
+> Delivery Queue is a hosted webhook delivery service: it accepts an event from a backend and keeps
+> trying to deliver it to an HTTPS endpoint until it succeeds or the retry schedule runs out, signing
+> every request and recording every attempt. This is the v2 documentation set. v3 is the current
+> version; v2 receives security fixes until 2027-06-02.
+
+Fictional demo. "Delivery Queue" is an invented brand used to make a documentation template
+concrete, and every endpoint, header, key, id, version, date and figure below is invented. All hosts
+are on the reserved example.com domain.
+
+This index is derived by hand from the same inline nav object (`<script type="application/json"
+id="nav-tree">`) that the sidebar and the prev/next pager are written from, and it is kept in the
+same reading order. When you add a page: edit the nav object, then the sidebar, then the pager, then
+this file. The shipped consistency script checks the first three against each other; it does not
+read this file, so this one is on you.
+
+Only three pages exist as files in this folder. Every other entry is a placeholder on example.com.
+
+## Docs
+
+- [Introduction and quickstart](index.md): what the service does, and a three-step quickstart that registers an endpoint, stores the signing secret, and sends one test event.
+- [Delivery and retries](guide-delivery-and-retries.md): the retry schedule attempt by attempt, what counts as a successful delivery, HMAC signature verification in Node and Python, the endpoint parameters that change delivery behaviour, and the dead-letter store.
+- [Signing and verifying payloads](https://docs.example.com/v2/guides/signing): secret rotation and the signature header format in detail.
+- [Idempotency and replays](https://docs.example.com/v2/guides/idempotency): at-least-once delivery, deduplicating on the delivery id, and what is guaranteed about ordering.
+- [Filtering by event type](https://docs.example.com/v2/guides/filtering): subscribing an endpoint to a subset of event types.
+- [Endpoints](https://docs.example.com/v2/reference/endpoints): the endpoint object and its API.
+- [Event types](https://docs.example.com/v2/reference/event-types): every event type the service emits.
+- [Delivery object](https://docs.example.com/v2/reference/delivery-object): one event addressed to one endpoint.
+- [Attempt object](https://docs.example.com/v2/reference/attempt-object): one HTTP request, its response status and its round-trip time.
+- [Error codes](https://docs.example.com/v2/reference/errors): API error codes and what to do about each.
+- [Rate limits](https://docs.example.com/v2/reference/rate-limits): request ceilings and the headers that report them.
+- [Monitoring deliveries](https://docs.example.com/v2/operations/monitoring): reading the attempt log and the delivery states.
+- [Alerting on failure rate](https://docs.example.com/v2/operations/alerting): what to alert on, and why the exhausted count is the number that matters.
+- [Dead-letter handling](https://docs.example.com/v2/operations/dead-letter): exporting, filtering and replaying events that ran out of attempts.
+- [Changelog](changelog.md): releases grouped by who must act — breaking, action required, behind a flag, fixed.
+
+## Optional
+
+- [v3 documentation](https://docs.example.com/v3/): the current version. Prefer it for new integrations.
+- [Status](https://status.example.com/): incident history.

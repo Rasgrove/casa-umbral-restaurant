@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Doughsheet — the spreadsheet that ships apps for makers</title>
+<meta name="description" content="Doughsheet turns a spreadsheet into a real app. Type formulas, drag blocks, hit publish. No code, no build step, all you." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+/* ============================================================
+   DOUGHSHEET — Soft Brutalism (aesthetic-directions #4 variant)
+   hard offset shadows + rounded corners + pastel fills +
+   thick borders + one bold accent. Friendly-confident indie.
+   ============================================================ */
+
+/* ---------- TOKENS ---------- */
+:root{
+  /* pastel surface family */
+  --paper:#fbf6ef;        /* warm off-white base (not #fff) */
+  --paper-2:#f4ecdf;
+  --ink:#241c2b;          /* tinted near-black (violet), never pure #000 */
+  --ink-soft:#5b5364;
+
+  /* pastel fills */
+  --lilac:#e7ddff;
+  --mint:#cdf2df;
+  --peach:#ffe0cf;
+  --sky:#d3ecff;
+  --butter:#fff0c2;
+  --rose:#ffd7e6;
+
+  /* ONE bold accent + supports */
+  --accent:#ff5d73;       /* punchy coral — the one loud voice */
+  --accent-ink:#241c2b;
+  --grape:#7c5cff;        /* secondary pop for depth */
+
+  --edge:2.5px;                 /* thick border */
+  --pop:7px;                    /* hard offset shadow */
+  --radius:18px;                /* soft corners — the "soft" in soft-brutalism */
+  --radius-sm:12px;
+  --radius-pill:999px;
+
+  --ease:cubic-bezier(.2,.9,.25,1);
+  --snap:cubic-bezier(.34,1.56,.64,1);
+  --container:min(1200px, 92vw);
+
+  --step--1: clamp(.82rem,.78rem + .2vw,.95rem);
+  --step-0:  clamp(1rem,.95rem + .3vw,1.15rem);
+  --step-1:  clamp(1.25rem,1.05rem + .9vw,1.55rem);
+  --step-2:  clamp(1.6rem,1.3rem + 1.6vw,2.3rem);
+  --step-3:  clamp(2.1rem,1.5rem + 3vw,3.4rem);
+  --display: clamp(3rem,1.9rem + 8.8vw,7.6rem);
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  font-size:var(--step-0); line-height:1.55; overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{ font-family:"Fraunces", Georgia, "Times New Roman", serif; font-weight:900; line-height:1; letter-spacing:-.015em; margin:0; }
+p{ margin:0; }
+a{ color:inherit; }
+img,svg{ display:block; max-width:100%; }
+button{ font:inherit; cursor:pointer; }
+ul{ margin:0; padding:0; list-style:none; }
+
+:focus-visible{ outline:3px solid var(--grape); outline-offset:3px; border-radius:4px; }
+.skip{ position:absolute; left:-9999px; top:0; background:var(--ink); color:var(--paper); padding:.6em 1em; z-index:400; border-radius:0 0 var(--radius-sm) 0; }
+.skip:focus{ left:0; top:0; }
+
+.wrap{ width:var(--container); margin-inline:auto; }
+.eyebrow{ font-size:var(--step--1); letter-spacing:.16em; text-transform:uppercase; font-weight:700; color:var(--ink-soft); }
+
+/* subtle grain to keep pastels from going flat (kept faint, respects prefers-contrast) */
+.grain::after{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:1;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:.035; mix-blend-mode:multiply;
+}
+
+/* ---------- BUTTONS ---------- */
+.btn{
+  --bg:var(--accent); --fg:var(--paper); --sh:var(--ink);
+  display:inline-flex; align-items:center; gap:.55em;
+  background:var(--bg); color:var(--fg);
+  border:var(--edge) solid var(--ink); border-radius:var(--radius-pill); padding:.8em 1.5em;
+  font-weight:700; letter-spacing:.01em; text-decoration:none;
+  box-shadow:var(--pop) var(--pop) 0 var(--sh);
+  transition:transform .12s var(--ease), box-shadow .12s var(--ease), background .2s;
+  will-change:transform;
+}
+.btn:hover,.btn:focus-visible{ transform:translate(var(--pop),var(--pop)); box-shadow:0 0 0 var(--sh); }
+.btn--ink{ --bg:var(--ink); --fg:var(--paper); }
+.btn--lilac{ --bg:var(--lilac); --fg:var(--ink); }
+.btn--butter{ --bg:var(--butter); --fg:var(--ink); }
+.btn--ghost{ --bg:transparent; --fg:var(--ink); box-shadow:none; }
+.btn--ghost:hover,.btn--ghost:focus-visible{ transform:none; background:var(--ink); color:var(--paper); box-shadow:none; }
+.btn--lg{ padding:1em 1.9em; font-size:var(--step-1); }
+
+/* ---------- CUSTOM CURSOR (desktop only, hidden reduced-motion) ---------- */
+.cursor{ position:fixed; top:0; left:0; z-index:200; pointer-events:none;
+  width:30px; height:30px; border:var(--edge) solid var(--ink); border-radius:50%;
+  background:rgba(255,93,115,.14);
+  transform:translate(-50%,-50%); transition:width .2s var(--snap), height .2s var(--snap), background .2s; }
+.cursor.big{ width:64px; height:64px; background:rgba(124,92,255,.16); }
+.cursor-dot{ position:fixed; top:0; left:0; z-index:201; pointer-events:none; width:7px; height:7px; background:var(--accent); border-radius:50%; transform:translate(-50%,-50%); }
+@media (hover:none), (pointer:coarse){ .cursor,.cursor-dot{ display:none; } }
+
+/* ---------- PRELOADER ---------- */
+.loader{ position:fixed; inset:0; z-index:500; background:var(--lilac); color:var(--ink);
+  display:grid; place-content:center; text-align:center; gap:1.2rem; padding:2rem; }
+.loader__word{ font-family:"Fraunces"; font-weight:900; font-size:clamp(2.6rem,11vw,6rem); line-height:.9; }
+.loader__word b{ color:var(--accent); }
+.loader__bar{ height:16px; width:min(70vw,360px); border:var(--edge) solid var(--ink); border-radius:var(--radius-pill); overflow:hidden; background:var(--paper); margin-inline:auto; }
+.loader__fill{ height:100%; width:0%; background:var(--accent); border-radius:var(--radius-pill); }
+.loader__num{ font-weight:700; letter-spacing:.28em; font-size:var(--step--1); }
+.loader.done{ transform:translateY(-100%); transition:transform .7s var(--ease); }
+
+/* ---------- MARQUEE ---------- */
+.marquee{ background:var(--ink); color:var(--paper); overflow:hidden; border-block:var(--edge) solid var(--ink); }
+.marquee__track{ display:inline-flex; gap:2.2rem; padding:.65rem 0; white-space:nowrap;
+  animation:scrollx 26s linear infinite; font-weight:700; letter-spacing:.03em; }
+.marquee__track span{ display:inline-flex; align-items:center; gap:2.2rem; }
+.marquee__track b{ color:var(--accent); font-family:"Fraunces"; }
+@keyframes scrollx{ to{ transform:translateX(-50%); } }
+
+/* ---------- HEADER ---------- */
+.header{ position:sticky; top:0; z-index:120; background:color-mix(in srgb, var(--paper) 86%, transparent);
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  border-bottom:var(--edge) solid transparent; transition:border-color .2s; }
+.header.scrolled{ border-bottom-color:var(--ink); }
+.header__in{ display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.85rem 0; }
+.logo{ font-family:"Fraunces"; font-weight:900; font-size:clamp(1.3rem,2.3vw,1.6rem); text-decoration:none; letter-spacing:-.02em; display:inline-flex; align-items:center; gap:.5rem; }
+.logo .mark{ width:1.5em; height:1.5em; display:inline-grid; place-items:center; background:var(--accent); border:var(--edge) solid var(--ink); border-radius:8px; rotate:-6deg; }
+.logo .mark svg{ width:64%; height:64%; }
+.nav{ display:flex; gap:1.5rem; align-items:center; }
+.nav a{ text-decoration:none; font-weight:700; font-size:var(--step--1); position:relative; }
+.nav a::after{ content:""; position:absolute; left:0; bottom:-5px; height:3px; width:0; background:var(--accent); border-radius:3px; transition:width .25s var(--ease); }
+.nav a:hover::after,.nav a:focus-visible::after{ width:100%; }
+.header__cta{ display:flex; gap:.6rem; align-items:center; }
+.header__cta .btn{ padding:.6em 1.1em; box-shadow:4px 4px 0 var(--ink); }
+.header__cta .btn:hover{ transform:translate(4px,4px); }
+.burger{ display:none; border:var(--edge) solid var(--ink); background:var(--butter); width:46px; height:46px; border-radius:var(--radius-sm); box-shadow:3px 3px 0 var(--ink); }
+.burger span{ display:block; height:3px; background:var(--ink); margin:4px auto; width:22px; border-radius:2px; }
+
+/* ---------- HERO ---------- */
+.hero{ position:relative; min-height:100svh; display:grid; align-items:center; padding-block:2.5rem 3rem; overflow:hidden; }
+.hero__deco{ position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+.blob{ position:absolute; border-radius:46% 54% 58% 42% / 52% 44% 56% 48%; filter:blur(4px); opacity:.55; }
+.blob--a{ width:34vmax; height:34vmax; background:var(--sky); top:-12%; right:-8%; animation:drift 16s var(--ease) infinite alternate; }
+.blob--b{ width:26vmax; height:26vmax; background:var(--peach); bottom:-14%; left:-6%; animation:drift 20s var(--ease) infinite alternate-reverse; }
+@keyframes drift{ to{ transform:translate(5%,4%) rotate(12deg) scale(1.08); } }
+
+.hero__grid{ position:relative; z-index:2; display:grid; grid-template-columns:1.05fr .95fr; gap:2.5rem; align-items:center; }
+.hero__tag{ display:inline-flex; align-items:center; gap:.5em; background:var(--mint); border:var(--edge) solid var(--ink); border-radius:var(--radius-pill); padding:.4em 1em; font-weight:700; font-size:var(--step--1); box-shadow:4px 4px 0 var(--ink); rotate:-1.5deg; }
+.hero__tag .pip{ width:.65em; height:.65em; border-radius:50%; background:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); }
+.hero__title{ font-size:var(--display); margin-top:1.2rem; }
+.hero__title .ln{ display:block; overflow:hidden; }
+.hero__title .ln > span{ display:block; transform:translateY(110%); }
+.is-loaded .hero__title .ln > span{ transform:translateY(0); transition:transform .85s var(--ease); }
+.is-loaded .hero__title .ln:nth-child(2) > span{ transition-delay:.08s; }
+.is-loaded .hero__title .ln:nth-child(3) > span{ transition-delay:.16s; }
+.hero__title em{ font-style:normal; color:var(--accent); position:relative; white-space:nowrap; }
+.hero__title em::after{ content:""; position:absolute; left:-2%; right:-2%; bottom:.06em; height:.16em; background:var(--grape); border-radius:var(--radius-pill); z-index:-1; opacity:.5; }
+.hero__sub{ margin-top:1.4rem; max-width:42ch; font-size:var(--step-1); color:var(--ink-soft); }
+.hero__cta{ margin-top:2rem; display:flex; gap:1rem; flex-wrap:wrap; align-items:center; }
+.hero__trust{ margin-top:1.8rem; display:flex; gap:1.4rem; flex-wrap:wrap; font-size:var(--step--1); font-weight:700; color:var(--ink-soft); }
+.hero__trust span{ display:inline-flex; align-items:center; gap:.45em; }
+.hero__trust .tick{ width:1.2em; height:1.2em; display:inline-grid; place-items:center; background:var(--mint); border:2px solid var(--ink); border-radius:6px; }
+
+/* HERO PRODUCT CARD (the soft-brutalist showpiece) */
+.hero__stage{ position:relative; display:grid; place-items:center; }
+.pcard{ position:relative; width:min(430px,100%); background:var(--paper); border:var(--edge) solid var(--ink); border-radius:var(--radius); box-shadow:var(--pop) var(--pop) 0 var(--ink); overflow:hidden; }
+.pcard__bar{ display:flex; align-items:center; gap:.5rem; padding:.7rem .9rem; background:var(--lilac); border-bottom:var(--edge) solid var(--ink); }
+.pcard__dots{ display:inline-flex; gap:.4rem; }
+.pcard__dots i{ width:.75rem; height:.75rem; border-radius:50%; border:2px solid var(--ink); }
+.pcard__dots i:nth-child(1){ background:var(--accent); }
+.pcard__dots i:nth-child(2){ background:var(--butter); }
+.pcard__dots i:nth-child(3){ background:var(--mint); }
+.pcard__file{ font-size:var(--step--1); font-weight:700; margin-left:.3rem; }
+.pcard__live{ margin-left:auto; display:inline-flex; align-items:center; gap:.4em; font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; }
+.pcard__live .dotlive{ width:.6em; height:.6em; border-radius:50%; background:var(--accent); animation:pulse 1.6s var(--ease) infinite; }
+@keyframes pulse{ 0%,100%{ opacity:1; transform:scale(1); } 50%{ opacity:.4; transform:scale(.7); } }
+.pcard__body{ padding:1.1rem; display:grid; gap:.9rem; }
+/* mini spreadsheet grid */
+.sheet{ border:var(--edge) solid var(--ink); border-radius:var(--radius-sm); overflow:hidden; font-variant-numeric:tabular-nums; }
+.sheet__row{ display:grid; grid-template-columns:1.4fr 1fr 1fr; }
+.sheet__row + .sheet__row{ border-top:2px solid var(--ink); }
+.sheet__cell{ padding:.5rem .7rem; font-size:.85rem; font-weight:500; }
+.sheet__cell + .sheet__cell{ border-left:2px solid var(--ink); }
+.sheet__row--head .sheet__cell{ background:var(--sky); font-weight:700; font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; }
+.sheet__cell b{ color:var(--accent); }
+.sheet__cell--formula{ background:var(--butter); font-family:"Space Grotesk"; }
+/* live "app" output built from the sheet */
+.applet{ background:var(--mint); border:var(--edge) solid var(--ink); border-radius:var(--radius-sm); padding:.9rem 1rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+.applet__label{ font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-soft); }
+.applet__num{ font-family:"Fraunces"; font-weight:900; font-size:clamp(1.8rem,6vw,2.6rem); line-height:1; }
+.applet__btn{ background:var(--ink); color:var(--paper); border:var(--edge) solid var(--ink); border-radius:var(--radius-pill); padding:.5em 1em; font-weight:700; font-size:.8rem; }
+/* floating stickers around the card */
+.sticker{ position:absolute; z-index:5; font-weight:700; border:var(--edge) solid var(--ink); border-radius:var(--radius-sm); padding:.5em .8em; box-shadow:4px 4px 0 var(--ink); font-size:var(--step--1); line-height:1.1; text-align:center; }
+.sticker--pub{ top:-1.5rem; right:-1rem; background:var(--accent); color:var(--paper); rotate:6deg; }
+.sticker--nocode{ bottom:-1.4rem; left:-1.2rem; background:var(--butter); rotate:-7deg; }
+.sticker--nocode b{ display:block; font-family:"Fraunces"; font-weight:900; font-size:1.35em; }
+
+/* ---------- SECTION SCAFFOLD ---------- */
+.section{ padding-block:clamp(4rem,9vw,7rem); position:relative; }
+.section__head{ display:flex; justify-content:space-between; align-items:flex-end; gap:1.5rem; flex-wrap:wrap; margin-bottom:2.8rem; }
+.section__title{ font-size:var(--step-3); max-width:16ch; }
+.section__title em{ font-style:normal; color:var(--accent); }
+.section__lead{ max-width:40ch; font-size:var(--step-1); color:var(--ink-soft); }
+
+/* reveal */
+.reveal{ opacity:0; transform:translateY(34px); }
+.reveal.is-in{ opacity:1; transform:none; transition:opacity .7s var(--ease), transform .7s var(--ease); }
+.reveal[data-d="1"].is-in{ transition-delay:.08s; }
+.reveal[data-d="2"].is-in{ transition-delay:.16s; }
+.reveal[data-d="3"].is-in{ transition-delay:.24s; }
+
+/* ---------- FEATURES GRID ---------- */
+.features{ display:grid; grid-template-columns:repeat(3,1fr); gap:1.3rem; }
+.feature{ border:var(--edge) solid var(--ink); border-radius:var(--radius); padding:1.6rem; box-shadow:var(--pop) var(--pop) 0 var(--ink);
+  transition:transform .15s var(--ease), box-shadow .15s var(--ease); }
+.feature:hover{ transform:translate(var(--pop),var(--pop)); box-shadow:0 0 0 var(--ink); }
+.feature--lilac{ background:var(--lilac); }
+.feature--mint{ background:var(--mint); }
+.feature--peach{ background:var(--peach); }
+.feature--sky{ background:var(--sky); }
+.feature--butter{ background:var(--butter); }
+.feature--rose{ background:var(--rose); }
+.feature--wide{ grid-column:span 2; }
+.feature__ico{ width:3.2rem; height:3.2rem; display:grid; place-items:center; background:var(--paper); border:var(--edge) solid var(--ink); border-radius:14px; margin-bottom:1.1rem; }
+.feature__ico svg{ width:56%; height:56%; }
+.feature h3{ font-size:var(--step-2); margin-bottom:.5rem; }
+.feature p{ color:var(--ink-soft); }
+.feature--wide .feature__inner{ display:flex; gap:1.6rem; align-items:center; flex-wrap:wrap; }
+.feature--wide .feature__copy{ flex:1 1 220px; }
+.feature__chips{ display:flex; gap:.5rem; flex-wrap:wrap; margin-top:1rem; }
+.chip{ background:var(--paper); border:2px solid var(--ink); border-radius:var(--radius-pill); padding:.3em .8em; font-size:.78rem; font-weight:700; }
+
+/* ---------- HOW IT WORKS ---------- */
+.how{ display:grid; grid-template-columns:repeat(3,1fr); gap:1.3rem; counter-reset:step; }
+.howstep{ position:relative; background:var(--paper); border:var(--edge) solid var(--ink); border-radius:var(--radius); padding:2.2rem 1.6rem 1.6rem; box-shadow:var(--pop) var(--pop) 0 var(--ink); }
+.howstep__num{ position:absolute; top:-1.3rem; left:1.4rem; counter-increment:step; }
+.howstep__num::before{ content:counter(step,decimal-leading-zero); font-family:"Fraunces"; font-weight:900; font-size:1.4rem; background:var(--accent); color:var(--paper); border:var(--edge) solid var(--ink); border-radius:12px; padding:.15em .5em; display:inline-block; box-shadow:3px 3px 0 var(--ink); }
+.howstep h3{ font-size:var(--step-2); margin-bottom:.5rem; }
+.howstep p{ color:var(--ink-soft); }
+.howstep .arrow{ position:absolute; right:-1.5rem; top:50%; transform:translateY(-50%); z-index:3; color:var(--accent); }
+.howstep:last-child .arrow{ display:none; }
+
+/* ---------- PRICING ---------- */
+.pricing{ display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; align-items:stretch; }
+.plan{ position:relative; background:var(--paper); border:var(--edge) solid var(--ink); border-radius:var(--radius); padding:1.8rem; box-shadow:var(--pop) var(--pop) 0 var(--ink);
+  display:flex; flex-direction:column; gap:1rem; transition:transform .15s var(--ease); }
+.plan:hover{ transform:translateY(-6px); }
+.plan--feat{ background:var(--lilac); }
+.plan__badge{ position:absolute; top:-1.1rem; left:50%; transform:translateX(-50%); background:var(--accent); color:var(--paper); border:var(--edge) solid var(--ink); border-radius:var(--radius-pill); padding:.3em 1em; font-size:.75rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; box-shadow:3px 3px 0 var(--ink); white-space:nowrap; }
+.plan__name{ font-family:"Fraunces"; font-weight:900; font-size:var(--step-2); }
+.plan__price{ display:flex; align-items:flex-end; gap:.3rem; }
+.plan__price b{ font-family:"Fraunces"; font-weight:900; font-size:clamp(2.6rem,8vw,3.6rem); line-height:.9; }
+.plan__price span{ color:var(--ink-soft); font-weight:700; padding-bottom:.5rem; }
+.plan__desc{ color:var(--ink-soft); font-size:var(--step--1); }
+.plan__list{ display:grid; gap:.6rem; margin:.4rem 0 auto; }
+.plan__list li{ display:flex; gap:.6em; align-items:flex-start; font-size:var(--step--1); }
+.plan__list .yes{ flex:none; width:1.3em; height:1.3em; margin-top:.05em; display:grid; place-items:center; background:var(--mint); border:2px solid var(--ink); border-radius:6px; font-size:.7em; font-weight:700; }
+.plan__list .no{ flex:none; width:1.3em; height:1.3em; margin-top:.05em; display:grid; place-items:center; background:var(--paper-2); border:2px solid var(--ink); border-radius:6px; opacity:.6; }
+.plan .btn{ width:100%; justify-content:center; }
+
+/* ---------- WALL / TESTIMONIALS ---------- */
+.wall{ columns:3; column-gap:1.3rem; }
+.tcard{ break-inside:avoid; margin-bottom:1.3rem; border:var(--edge) solid var(--ink); border-radius:var(--radius); padding:1.4rem; box-shadow:5px 5px 0 var(--ink); }
+.tcard:nth-child(6n+1){ background:var(--butter); } .tcard:nth-child(6n+2){ background:var(--sky); }
+.tcard:nth-child(6n+3){ background:var(--rose); } .tcard:nth-child(6n+4){ background:var(--mint); }
+.tcard:nth-child(6n+5){ background:var(--peach); } .tcard:nth-child(6n+6){ background:var(--lilac); }
+.tcard p{ font-size:var(--step-0); }
+.tcard__by{ display:flex; align-items:center; gap:.7rem; margin-top:1rem; }
+.tcard__av{ width:2.4rem; height:2.4rem; flex:none; border:var(--edge) solid var(--ink); border-radius:50%; display:grid; place-items:center; font-family:"Fraunces"; font-weight:900; background:var(--paper); }
+.tcard__meta b{ display:block; font-weight:700; font-size:var(--step--1); }
+.tcard__meta span{ font-size:.78rem; color:var(--ink-soft); }
+.tcard .stars{ color:var(--accent); letter-spacing:.14em; font-size:.9rem; margin-bottom:.6rem; }
+
+/* ---------- BIG CTA ---------- */
+.cta{ position:relative; background:var(--grape); color:var(--paper); border:var(--edge) solid var(--ink); border-radius:calc(var(--radius) + 8px); box-shadow:var(--pop) var(--pop) 0 var(--ink);
+  padding:clamp(2.2rem,6vw,4.2rem); text-align:center; overflow:hidden; }
+.cta__blob{ position:absolute; width:20vmax; height:20vmax; border-radius:50%; background:var(--accent); opacity:.35; filter:blur(30px); }
+.cta__blob--1{ top:-8%; left:-6%; } .cta__blob--2{ bottom:-14%; right:-4%; background:var(--butter); }
+.cta h2{ position:relative; font-size:var(--step-3); max-width:18ch; margin-inline:auto; }
+.cta h2 em{ font-style:normal; color:var(--butter); }
+.cta p{ position:relative; margin:1.1rem auto 1.8rem; max-width:44ch; font-size:var(--step-1); opacity:.9; }
+.cta__row{ position:relative; display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+
+/* ---------- FOOTER ---------- */
+.foot{ background:var(--ink); color:var(--paper); padding-block:clamp(3rem,7vw,5rem) 2rem; }
+.foot__top{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:2rem; }
+.foot__brand .logo{ color:var(--paper); }
+.foot__brand p{ max-width:32ch; opacity:.7; margin-top:1rem; }
+.foot__brand .mark{ background:var(--accent); }
+.foot h4{ font-family:"Space Grotesk"; font-weight:700; font-size:var(--step--1); letter-spacing:.14em; text-transform:uppercase; opacity:.55; margin-bottom:1rem; }
+.foot__col a{ display:block; text-decoration:none; padding:.28rem 0; opacity:.9; }
+.foot__col a:hover{ color:var(--accent); }
+.foot__note{ margin-top:3rem; padding-top:1.6rem; border-top:2px solid rgba(251,246,239,.2); display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; font-size:var(--step--1); opacity:.65; }
+
+/* ---------- TOAST ---------- */
+.toast{ position:fixed; left:50%; bottom:2rem; transform:translate(-50%,220%); z-index:300;
+  background:var(--ink); color:var(--paper); border:var(--edge) solid var(--accent); border-radius:var(--radius-pill); padding:.85em 1.4em;
+  font-weight:700; box-shadow:5px 5px 0 var(--accent); transition:transform .4s var(--snap); }
+.toast.show{ transform:translate(-50%,0); }
+
+/* ---------- MOBILE MENU ---------- */
+.mobilemenu{ position:fixed; inset:0; z-index:130; background:var(--lilac); color:var(--ink);
+  display:grid; place-content:center; gap:1.2rem; text-align:center; transform:translateY(-100%); transition:transform .45s var(--ease); }
+.mobilemenu.open{ transform:none; }
+.mobilemenu a{ font-family:"Fraunces"; font-weight:900; font-size:clamp(2rem,10vw,3rem); text-decoration:none; }
+.mobilemenu .close{ position:absolute; top:1rem; right:1rem; border:var(--edge) solid var(--ink); background:var(--paper); width:48px; height:48px; border-radius:var(--radius-sm); font-weight:700; box-shadow:3px 3px 0 var(--ink); }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:920px){
+  .hero__grid{ grid-template-columns:1fr; }
+  .hero__stage{ margin-top:1rem; }
+  .features{ grid-template-columns:repeat(2,1fr); }
+  .feature--wide{ grid-column:span 2; }
+  .how{ grid-template-columns:1fr; }
+  .howstep .arrow{ display:none; }
+  .pricing{ grid-template-columns:1fr; max-width:440px; margin-inline:auto; }
+  .wall{ columns:2; }
+  .foot__top{ grid-template-columns:1fr 1fr; }
+  .nav{ display:none; } .header__cta .btn--ghost{ display:none; } .burger{ display:block; }
+}
+@media (max-width:560px){
+  .features{ grid-template-columns:1fr; }
+  .feature--wide{ grid-column:span 1; }
+  .wall{ columns:1; }
+  .foot__top{ grid-template-columns:1fr 1fr; }
+  .section__head{ flex-direction:column; align-items:flex-start; }
+  .sticker--nocode{ left:-.4rem; } .sticker--pub{ right:-.2rem; }
+}
+
+/* ---------- REDUCED MOTION ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{ scroll-behavior:auto; }
+  *,*::before,*::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important;
+    transition-duration:.001ms !important; scroll-behavior:auto !important; }
+  .reveal{ opacity:1 !important; transform:none !important; }
+  .hero__title .ln > span{ transform:none !important; }
+  .blob{ animation:none !important; }
+  .pcard__live .dotlive{ animation:none !important; }
+  .cursor,.cursor-dot{ display:none !important; }
+}
+
+/* honor reduced transparency + higher contrast */
+@media (prefers-reduced-transparency:reduce){
+  .header{ background:var(--paper); backdrop-filter:none; -webkit-backdrop-filter:none; }
+}
+@media (prefers-contrast:more){
+  .grain::after{ opacity:0; }
+  :root{ --ink-soft:#241c2b; }
+}
+</style>
+</head>
+<body class="grain">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- PRELOADER -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__word">dough<b>sheet</b></div>
+  <div class="loader__bar"><div class="loader__fill" id="loaderFill"></div></div>
+  <div class="loader__num" id="loaderNum">00</div>
+</div>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+<!-- MOBILE MENU -->
+<nav class="mobilemenu" id="mobilemenu" aria-label="Mobile">
+  <button class="close" id="menuClose" aria-label="Close menu">✕</button>
+  <a href="#features" data-mlink>Features</a>
+  <a href="#how" data-mlink>How it works</a>
+  <a href="#pricing" data-mlink>Pricing</a>
+  <a href="#wall" data-mlink>Makers</a>
+</nav>
+
+<!-- HEADER -->
+<header class="header" id="header">
+  <div class="wrap header__in">
+    <a href="#top" class="logo" data-cursor aria-label="Doughsheet home">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" stroke="#241c2b" stroke-width="2.5"/><path d="M3 9h18M3 15h18M9 3v18" stroke="#241c2b" stroke-width="2.5"/></svg>
+      </span>
+      Doughsheet
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#features" data-cursor>Features</a>
+      <a href="#how" data-cursor>How it works</a>
+      <a href="#pricing" data-cursor>Pricing</a>
+      <a href="#wall" data-cursor>Makers</a>
+    </nav>
+    <div class="header__cta">
+      <a href="#pricing" class="btn btn--ghost" data-cursor>Sign in</a>
+      <a href="#hero-try" class="btn" data-cursor>Try it free</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>NO CODE <b>✦</b> NO BUILD STEP <b>✦</b> SHIP FROM A SPREADSHEET <b>✦</b> 40,000 MAKERS <b>✦</b> PUBLISH IN ONE CLICK <b>✦</b> BRING YOUR OWN DATA <b>✦</b></span>
+    <span>NO CODE <b>✦</b> NO BUILD STEP <b>✦</b> SHIP FROM A SPREADSHEET <b>✦</b> 40,000 MAKERS <b>✦</b> PUBLISH IN ONE CLICK <b>✦</b> BRING YOUR OWN DATA <b>✦</b></span>
+  </div>
+</div>
+
+<main id="main">
+<span id="top"></span>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero__deco" aria-hidden="true">
+    <span class="blob blob--a"></span>
+    <span class="blob blob--b"></span>
+  </div>
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <span class="hero__tag"><span class="pip" aria-hidden="true"></span> New · Doughsheet 3 is live</span>
+      <h1 class="hero__title">
+        <span class="ln"><span>Your spreadsheet</span></span>
+        <span class="ln"><span>secretly wants</span></span>
+        <span class="ln"><span>to be an <em>app.</em></span></span>
+      </h1>
+      <p class="hero__sub">Type formulas, drag a few blocks, hit publish. Doughsheet turns the rows you already have into a real, shareable app — no code, no build step, no waiting on a developer.</p>
+      <div class="hero__cta" id="hero-try">
+        <a href="#pricing" class="btn btn--lg" data-cursor>Start baking — free</a>
+        <a href="#how" class="btn btn--ghost btn--lg" data-cursor>See how ↓</a>
+      </div>
+      <div class="hero__trust">
+        <span><i class="tick" aria-hidden="true">✓</i> No credit card</span>
+        <span><i class="tick" aria-hidden="true">✓</i> Free forever tier</span>
+        <span><i class="tick" aria-hidden="true">✓</i> Live in ~4 minutes</span>
+      </div>
+    </div>
+
+    <div class="hero__stage">
+      <div class="sticker sticker--pub" aria-hidden="true">Publish ↗</div>
+      <div class="sticker sticker--nocode" aria-hidden="true"><b>0</b>lines of code</div>
+      <!-- SOFT-BRUTALIST PRODUCT CARD -->
+      <div class="pcard" role="img" aria-label="Doughsheet editor: a spreadsheet on the left generating a live tip-calculator app on the right, ready to publish.">
+        <div class="pcard__bar">
+          <span class="pcard__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="pcard__file">tip-splitter.dough</span>
+          <span class="pcard__live"><span class="dotlive" aria-hidden="true"></span> Live</span>
+        </div>
+        <div class="pcard__body">
+          <div class="sheet" aria-hidden="true">
+            <div class="sheet__row sheet__row--head">
+              <div class="sheet__cell">Item</div>
+              <div class="sheet__cell">People</div>
+              <div class="sheet__cell">Each</div>
+            </div>
+            <div class="sheet__row">
+              <div class="sheet__cell">Dinner · $184</div>
+              <div class="sheet__cell">6</div>
+              <div class="sheet__cell sheet__cell--formula">=B/<b>n</b></div>
+            </div>
+            <div class="sheet__row">
+              <div class="sheet__cell">Tip 18%</div>
+              <div class="sheet__cell">6</div>
+              <div class="sheet__cell sheet__cell--formula">=<b>tip()</b></div>
+            </div>
+          </div>
+          <div class="applet">
+            <div>
+              <div class="applet__label">Each person pays</div>
+              <div class="applet__num" id="appletNum">$36.19</div>
+            </div>
+            <button class="applet__btn" id="appletBtn" type="button" data-cursor>Split it ↻</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <h2 class="section__title">Everything a maker needs, <em>nothing</em> they don't.</h2>
+      <p class="section__lead">No servers to babysit, no framework to learn. Just the parts that turn an idea into a link you can send.</p>
+    </div>
+    <div class="features">
+      <article class="feature feature--lilac feature--wide reveal">
+        <div class="feature__inner">
+          <div class="feature__copy">
+            <div class="feature__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 4h16v16H4z" stroke="#241c2b" stroke-width="2"/><path d="M4 9h16M9 4v16" stroke="#241c2b" stroke-width="2"/><circle cx="16" cy="16" r="2.5" fill="#ff5d73" stroke="#241c2b" stroke-width="2"/></svg>
+            </div>
+            <h3>Formulas become features.</h3>
+            <p>Every column you write is a working input. Doughsheet reads your sheet like a spec and wires up the buttons, sliders and outputs for you.</p>
+            <div class="feature__chips">
+              <span class="chip">=SUM()</span><span class="chip">=IF()</span><span class="chip">=lookup()</span><span class="chip">live inputs</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="feature feature--mint reveal" data-d="1">
+        <div class="feature__ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z" stroke="#241c2b" stroke-width="2" stroke-linejoin="round" fill="#fff0c2"/></svg>
+        </div>
+        <h3>One-click publish.</h3>
+        <p>Hit the button and your app is live on a real URL with SSL. Change a cell, republish in a blink.</p>
+      </article>
+
+      <article class="feature feature--peach reveal" data-d="2">
+        <div class="feature__ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3" stroke="#241c2b" stroke-width="2"/><path d="M3 10h18" stroke="#241c2b" stroke-width="2"/><circle cx="7.5" cy="7.5" r="1" fill="#241c2b"/></svg>
+        </div>
+        <h3>Bring your own data.</h3>
+        <p>Import a CSV, connect a Google Sheet, or paste rows. Sync stays live so your app never goes stale.</p>
+      </article>
+
+      <article class="feature feature--sky reveal" data-d="1">
+        <div class="feature__ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 16l5-6 4 4 7-8" stroke="#241c2b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="6" r="2" fill="#ff5d73" stroke="#241c2b" stroke-width="2"/></svg>
+        </div>
+        <h3>Charts, free.</h3>
+        <p>Point at two columns and get a chart that actually looks designed — soft, bordered, and on-brand by default.</p>
+      </article>
+
+      <article class="feature feature--butter reveal" data-d="2">
+        <div class="feature__ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="4" stroke="#241c2b" stroke-width="2"/><path d="M8 12l3 3 5-6" stroke="#ff5d73" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Yours to keep.</h3>
+        <p>Export the whole app as plain HTML anytime. No lock-in, no rug-pull, no "contact sales."</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <h2 class="section__title">Idea to <em>link</em> in three steps.</h2>
+      <p class="section__lead">If you can fill in a cell, you can ship. Here's the whole recipe.</p>
+    </div>
+    <div class="how">
+      <article class="howstep reveal">
+        <div class="howstep__num" aria-hidden="true"></div>
+        <h3>Fill the sheet</h3>
+        <p>Start from a blank grid or a template. Type your data and the formulas that do the thinking.</p>
+        <span class="arrow" aria-hidden="true">
+          <svg width="34" height="20" viewBox="0 0 34 20" fill="none"><path d="M2 10h28m0 0l-7-7m7 7l-7 7" stroke="#ff5d73" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </article>
+      <article class="howstep reveal" data-d="1">
+        <div class="howstep__num" aria-hidden="true"></div>
+        <h3>Drag the blocks</h3>
+        <p>Snap on buttons, inputs and charts. They bind to your cells automatically — no wiring, no config file.</p>
+        <span class="arrow" aria-hidden="true">
+          <svg width="34" height="20" viewBox="0 0 34 20" fill="none"><path d="M2 10h28m0 0l-7-7m7 7l-7 7" stroke="#ff5d73" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </article>
+      <article class="howstep reveal" data-d="2">
+        <div class="howstep__num" aria-hidden="true"></div>
+        <h3>Publish &amp; share</h3>
+        <p>Press publish, copy the link, send it to the world. Every edit ships the moment you save.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section" id="pricing">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <h2 class="section__title">Fair pricing for <em>real</em> makers.</h2>
+      <p class="section__lead">Start free, upgrade when your side project starts paying rent. Cancel in one click.</p>
+    </div>
+    <div class="pricing">
+      <article class="plan reveal">
+        <div class="plan__name">Crumb</div>
+        <div class="plan__price"><b>$0</b><span>/forever</span></div>
+        <p class="plan__desc">For tinkerers and weekend builds.</p>
+        <ul class="plan__list">
+          <li><span class="yes" aria-hidden="true">✓</span> 3 published apps</li>
+          <li><span class="yes" aria-hidden="true">✓</span> 1,000 rows per sheet</li>
+          <li><span class="yes" aria-hidden="true">✓</span> Doughsheet subdomain</li>
+          <li><span class="no" aria-hidden="true">–</span> Custom domain</li>
+          <li><span class="no" aria-hidden="true">–</span> Remove watermark</li>
+        </ul>
+        <a href="#hero-try" class="btn btn--lilac" data-cursor>Start free</a>
+      </article>
+
+      <article class="plan plan--feat reveal" data-d="1">
+        <span class="plan__badge">Most popular</span>
+        <div class="plan__name">Baker</div>
+        <div class="plan__price"><b>$12</b><span>/mo</span></div>
+        <p class="plan__desc">For makers shipping things people use.</p>
+        <ul class="plan__list">
+          <li><span class="yes" aria-hidden="true">✓</span> Unlimited apps</li>
+          <li><span class="yes" aria-hidden="true">✓</span> 100k rows per sheet</li>
+          <li><span class="yes" aria-hidden="true">✓</span> Custom domain + SSL</li>
+          <li><span class="yes" aria-hidden="true">✓</span> No watermark</li>
+          <li><span class="yes" aria-hidden="true">✓</span> Live data sync</li>
+        </ul>
+        <a href="#hero-try" class="btn" data-cursor>Start free trial</a>
+      </article>
+
+      <article class="plan reveal" data-d="2">
+        <div class="plan__name">Bakery</div>
+        <div class="plan__price"><b>$39</b><span>/mo</span></div>
+        <p class="plan__desc">For small teams and studios.</p>
+        <ul class="plan__list">
+          <li><span class="yes" aria-hidden="true">✓</span> Everything in Baker</li>
+          <li><span class="yes" aria-hidden="true">✓</span> 5 seats included</li>
+          <li><span class="yes" aria-hidden="true">✓</span> Shared workspaces</li>
+          <li><span class="yes" aria-hidden="true">✓</span> Password-locked apps</li>
+          <li><span class="yes" aria-hidden="true">✓</span> Priority support</li>
+        </ul>
+        <a href="#hero-try" class="btn btn--butter" data-cursor>Talk to us</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- WALL / TESTIMONIALS -->
+<section class="section" id="wall">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <h2 class="section__title">40,000 makers, <em>one</em> spreadsheet.</h2>
+      <p class="section__lead">From tip splitters to inventory dashboards to whole tiny businesses — all shipped from a grid.</p>
+    </div>
+    <div class="wall">
+      <blockquote class="tcard reveal">
+        <div class="stars" aria-hidden="true">★★★★★</div>
+        <p>"I turned my pricing spreadsheet into a live quote calculator over lunch. My clients think I hired a dev team."</p>
+        <div class="tcard__by"><span class="tcard__av" aria-hidden="true">M</span><div class="tcard__meta"><b>Mara Ilić</b><span>freelance branding studio</span></div></div>
+      </blockquote>
+      <blockquote class="tcard reveal" data-d="1">
+        <div class="stars" aria-hidden="true">★★★★★</div>
+        <p>"No build step is the whole pitch. I edit a cell, it's live. I've shipped nine little tools this month."</p>
+        <div class="tcard__by"><span class="tcard__av" aria-hidden="true">D</span><div class="tcard__meta"><b>Devon Park</b><span>indie hacker</span></div></div>
+      </blockquote>
+      <blockquote class="tcard reveal" data-d="2">
+        <div class="stars" aria-hidden="true">★★★★★</div>
+        <p>"Our whole farm-stand order form runs on Doughsheet. My mum updates the prices. It just works."</p>
+        <div class="tcard__by"><span class="tcard__av" aria-hidden="true">T</span><div class="tcard__meta"><b>Tomas Reyes</b><span>Wildroot Farm</span></div></div>
+      </blockquote>
+      <blockquote class="tcard reveal">
+        <div class="stars" aria-hidden="true">★★★★★</div>
+        <p>"I'm a designer, not an engineer. This is the first tool that lets me ship the interactive thing I mocked up."</p>
+        <div class="tcard__by"><span class="tcard__av" aria-hidden="true">A</span><div class="tcard__meta"><b>Aria Chen</b><span>product designer</span></div></div>
+      </blockquote>
+      <blockquote class="tcard reveal" data-d="1">
+        <div class="stars" aria-hidden="true">★★★★★</div>
+        <p>"Exported one of my apps to plain HTML to check the lock-in claim. It's genuinely just yours. Rare."</p>
+        <div class="tcard__by"><span class="tcard__av" aria-hidden="true">J</span><div class="tcard__meta"><b>Jules Okafor</b><span>no-code consultant</span></div></div>
+      </blockquote>
+      <blockquote class="tcard reveal" data-d="2">
+        <div class="stars" aria-hidden="true">★★★★★</div>
+        <p>"Ran a whole ticketing tool for our meetup off a shared sheet. 400 sign-ups, zero servers, zero stress."</p>
+        <div class="tcard__by"><span class="tcard__av" aria-hidden="true">S</span><div class="tcard__meta"><b>Sofia Braga</b><span>community organiser</span></div></div>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- BIG CTA -->
+<section class="section">
+  <div class="wrap">
+    <div class="cta reveal">
+      <span class="cta__blob cta__blob--1" aria-hidden="true"></span>
+      <span class="cta__blob cta__blob--2" aria-hidden="true"></span>
+      <h2>Stop describing the app. <em>Ship it.</em></h2>
+      <p>Your next idea is probably already a row somewhere. Give it a button and a link — free, no credit card, live in minutes.</p>
+      <div class="cta__row">
+        <a href="#hero-try" class="btn btn--lg" data-cursor>Start baking — free</a>
+        <a href="#features" class="btn btn--butter btn--lg" data-cursor>Tour the features</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <div class="foot__brand">
+        <a href="#top" class="logo">
+          <span class="mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" stroke="#241c2b" stroke-width="2.5"/><path d="M3 9h18M3 15h18M9 3v18" stroke="#241c2b" stroke-width="2.5"/></svg>
+          </span>
+          Doughsheet
+        </a>
+        <p>The spreadsheet that ships apps. Made for makers who'd rather build than configure.</p>
+      </div>
+      <div class="foot__col">
+        <h4>Product</h4>
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#wall">Templates</a>
+      </div>
+      <div class="foot__col">
+        <h4>Makers</h4>
+        <a href="#wall">Showcase</a>
+        <a href="#how">Guides</a>
+        <a href="#">Changelog</a>
+        <a href="#">Community</a>
+      </div>
+      <div class="foot__col">
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#">Blog</a>
+        <a href="#">Careers</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+    <div class="foot__note">
+      <span>© 2026 Doughsheet Labs. Baked with care.</span>
+      <span>Demo build — Soft Brutalism · frontend-design library</span>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var finePointer = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+
+  /* ---------- PRELOADER ---------- */
+  var loader = document.getElementById("loader");
+  var fill = document.getElementById("loaderFill");
+  var num = document.getElementById("loaderNum");
+  function finishLoad(){
+    document.body.classList.add("is-loaded");
+    if(loader){ loader.classList.add("done"); setTimeout(function(){ loader.style.display="none"; }, 800); }
+  }
+  if(reduce){ if(fill) fill.style.width="100%"; if(num) num.textContent="100"; setTimeout(finishLoad, 200); }
+  else {
+    var p = 0;
+    var iv = setInterval(function(){
+      p += Math.random()*16 + 7; if(p>=100){ p=100; clearInterval(iv); setTimeout(finishLoad, 240); }
+      if(fill) fill.style.width = p + "%";
+      if(num) num.textContent = ("0" + Math.floor(p)).slice(-2);
+    }, 85);
+    setTimeout(function(){ clearInterval(iv); finishLoad(); }, 2800); // safety net
+  }
+
+  /* ---------- CUSTOM CURSOR ---------- */
+  if(finePointer && !reduce){
+    var cur = document.getElementById("cursor"), dot = document.getElementById("cursorDot");
+    var mx=innerWidth/2, my=innerHeight/2, cx=mx, cy=my;
+    addEventListener("mousemove", function(e){
+      mx=e.clientX; my=e.clientY;
+      dot.style.transform="translate("+mx+"px,"+my+"px) translate(-50%,-50%)";
+    });
+    (function raf(){
+      cx += (mx-cx)*0.2; cy += (my-cy)*0.2;
+      cur.style.transform = "translate("+cx+"px,"+cy+"px) translate(-50%,-50%)";
+      requestAnimationFrame(raf);
+    })();
+    document.querySelectorAll("[data-cursor], a, button").forEach(function(el){
+      el.addEventListener("mouseenter", function(){ cur.classList.add("big"); });
+      el.addEventListener("mouseleave", function(){ cur.classList.remove("big"); });
+    });
+  }
+
+  /* ---------- HEADER SCROLL STATE ---------- */
+  var header = document.getElementById("header");
+  addEventListener("scroll", function(){ header.classList.toggle("scrolled", scrollY > 20); }, {passive:true});
+
+  /* ---------- REVEAL ON SCROLL ---------- */
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add("is-in"); io.unobserve(en.target); }
+      });
+    }, {threshold:0.16, rootMargin:"0px 0px -8% 0px"});
+    document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("is-in"); });
+  }
+
+  /* ---------- LIVE APPLET DEMO (hero product card) ---------- */
+  var appletNum = document.getElementById("appletNum");
+  var appletBtn = document.getElementById("appletBtn");
+  var splits = ["$36.19","$30.16","$25.85","$45.24","$21.72"];
+  var si = 0;
+  if(appletBtn && appletNum){
+    appletBtn.addEventListener("click", function(){
+      si = (si + 1) % splits.length;
+      appletNum.textContent = splits[si];
+      appletNum.animate ? appletNum.animate(
+        [{transform:"scale(1)"},{transform:"scale(1.14)"},{transform:"scale(1)"}],
+        {duration: reduce ? 0 : 320, easing:"cubic-bezier(.34,1.56,.64,1)"}
+      ) : null;
+      showToast("Recalculated — " + splits[si] + " each ✓");
+    });
+  }
+
+  /* ---------- TOAST ---------- */
+  var toast = document.getElementById("toast");
+  var toastTimer;
+  function showToast(msg){
+    if(!toast) return;
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2200);
+  }
+
+  /* ---------- CTA BUTTONS (demo feedback) ---------- */
+  document.querySelectorAll('a[href="#hero-try"], a[href="#pricing"].btn').forEach(function(a){
+    a.addEventListener("click", function(){ showToast("Demo build — imagine a shiny signup here ✦"); });
+  });
+
+  /* ---------- MOBILE MENU ---------- */
+  var burger = document.getElementById("burger");
+  var menu = document.getElementById("mobilemenu");
+  var menuClose = document.getElementById("menuClose");
+  function openMenu(){ menu.classList.add("open"); burger.setAttribute("aria-expanded","true"); menu.querySelector("a").focus(); }
+  function closeMenu(){ menu.classList.remove("open"); burger.setAttribute("aria-expanded","false"); burger.focus(); }
+  if(burger){
+    burger.addEventListener("click", openMenu);
+    menuClose.addEventListener("click", closeMenu);
+    menu.querySelectorAll("[data-mlink]").forEach(function(a){ a.addEventListener("click", closeMenu); });
+    addEventListener("keydown", function(e){ if(e.key==="Escape" && menu.classList.contains("open")) closeMenu(); });
+  }
+
+  /* ---------- SMOOTH ANCHORS (respect reduced-motion) ---------- */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener("click", function(e){
+      var id = a.getAttribute("href"); if(id.length<2) return;
+      var t = document.querySelector(id); if(!t) return;
+      e.preventDefault(); t.scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"start"});
+    });
+  });
+})();
+</script>
+</body>
+</html>

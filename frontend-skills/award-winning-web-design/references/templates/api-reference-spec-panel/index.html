@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retrieve a shipment — Transit Events API reference</title>
+<meta name="description" content="Demo template: a single-endpoint API reference page — method/path plate, typed parameter groups, language-tabbed runnable samples, a 200 response with field-level nullability, and an error table with recovery actions. Fictional demo brand; every key, tracking number, limit and date is invented.">
+<meta name="robots" content="noindex">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FAF8F5'/%3E%3Cpath d='M6 7h20M6 12h20M6 17h13' stroke='%23141210' stroke-width='1.6'/%3E%3Crect x='6' y='22' width='20' height='4' fill='%23B3122A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+/* ====================================================================
+   TRANSIT EVENTS API · REFERENCE · Retrieve a shipment
+   Direction: "SPEC PANEL" — a house direction, NOT one of the 24 in
+   ../../aesthetic-directions.md. Prose and the machine contract sit
+   side by side and stay in sync; the layout problem is DENSITY, not
+   navigation. Borrows ONE rule each from #11 Swiss Grid Systematic
+   (tabular metadata, index numerals, colour as data) and #17 Brutalist
+   Terminal (mono spec tables) — and refuses #17's phosphor-on-void:
+   the code plate here is a quiet slate WORKING SURFACE, not a hero.
+
+   Material spine: a carbon-copy shipping manifest and a thermal label.
+   Warm manifest white, barcode black, one manifest red, and a slate
+   code plate the colour of a wet loading dock.
+
+   COLOUR LAW
+   - ONE accent, --red (manifest red): "required" and the focus ring.
+     Nothing else. It is never a link colour, never a heading, never a
+     CTA fill, never a rule.
+   - HTTP method hues are DATA, not decoration. Each method is ALWAYS
+     spelled in text, so colour is never the sole carrier, and each
+     hue is measured >= 4.5:1 on the one ground it ever composites
+     over (--paper-2). DELETE is deliberately NOT the manifest red —
+     if it were, red would stop meaning "required".
+   - The code plate's syntax hues are each measured >= 4.5:1 on BOTH
+     the plate and the sync-highlight ground.
+
+   Every contrast figure in these comments was computed from the
+   COMPOSITED colours (sRGB relative luminance, WCAG 2.x formula),
+   not estimated. No colour on this page is layered over a tint.
+   ==================================================================== */
+
+:root{
+  /* --- manifest paper & barcode ink ------------------------------- */
+  --paper:#FAF8F5;      /* ground — warm manifest white; deliberately NOT the banned
+                           cream family of anti-slop.md §2 Color (checked by hex) */
+  --paper-2:#F2EEE7;    /* sunken: at-a-glance, table heads, method chips, code chrome */
+  --paper-3:#EDE7DC;    /* the sync highlight on the parameter side */
+  --ink:#141210;        /* body ink  — 17.63:1 on paper · 16.16:1 on paper-2 · 15.19:1 on paper-3 */
+  --ink-2:#4A443C;      /* secondary —  9.07:1 on paper ·  8.32:1 on paper-2 ·  7.82:1 on paper-3 */
+  --ink-3:#6B6357;      /* mono labels — 5.58:1 on paper · 5.12:1 on paper-2 · 4.81:1 on paper-3 */
+  --rule:#E2DED6;       /* hairline — 1.27:1, decorative, never a control border */
+  --rule-2:#C9C3B8;     /* structural hairline — 1.65:1, never a control border */
+
+  /* --- the ONE accent: required + focus, nothing else -------------- */
+  --red:#B3122A;        /* 6.52:1 on paper · 5.98:1 on paper-2 · 5.62:1 on paper-3 */
+
+  /* --- HTTP method hues: DATA. Only ever text on --paper-2 --------- */
+  --m-get:#0A5570;      /* blue carbon   — 7.13:1 on paper-2 · 7.78:1 on paper */
+  --m-post:#155F38;     /* ledger green  — 6.66:1 on paper-2 · 7.27:1 on paper */
+  --m-patch:#7E4E0C;    /* ochre stamp   — 6.09:1 on paper-2 · 6.64:1 on paper */
+  --m-delete:#6F2743;   /* plum, not red — 8.87:1 on paper-2 · 9.68:1 on paper */
+
+  /* --- the code plate: a working surface -------------------------- */
+  --plate:#1C2229;      /* deep slate, blue cast — 15.12:1 on paper */
+  --plate-2:#262E36;    /* plate chrome: tab bar, gutter rule */
+  --plate-hi:#2E3A45;   /* the sync highlight on the sample side */
+  --code-txt:#DCE3EA;   /* 12.38:1 on plate · 8.97:1 on plate-hi */
+  --code-dim:#98A4B0;   /* 6.31:1 on plate · 4.58:1 on plate-hi */
+  --code-key:#7FC4E4;   /* 8.33:1 on plate · 6.04:1 on plate-hi */
+  --code-str:#9FD3A8;   /* 9.43:1 on plate · 6.84:1 on plate-hi */
+  --code-num:#E6B980;   /* 8.87:1 on plate · 6.43:1 on plate-hi */
+  --code-kw:#D9A8C8;    /* 7.93:1 on plate · 5.75:1 on plate-hi */
+
+  --sans:'IBM Plex Sans','Helvetica Neue',Arial,system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Consolas,'Liberation Mono',monospace;
+
+  --s--2:clamp(.70rem,.68rem + .07vw,.75rem);
+  --s--1:clamp(.79rem,.77rem + .10vw,.85rem);
+  --s-0:clamp(.93rem,.90rem + .14vw,1rem);
+  --s-1:clamp(1.02rem,.98rem + .20vw,1.14rem);
+  --s-2:clamp(1.18rem,1.08rem + .44vw,1.45rem);
+  --s-3:clamp(1.36rem,1.20rem + .70vw,1.85rem);
+  --s-h1:clamp(1.85rem,1.45rem + 1.7vw,2.7rem);
+
+  --hdr-h:56px;
+  --gap:clamp(1.4rem,1rem + 1.8vw,2.6rem);
+  --wrap:84rem;
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+[hidden]{ display:none !important; }
+
+html{ -webkit-text-size-adjust:100%; }
+@media (prefers-reduced-motion: no-preference){ html{ scroll-behavior:smooth; } }
+
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-size:var(--s-0); line-height:1.6;
+  font-variant-numeric:tabular-nums;
+  -webkit-font-smoothing:antialiased;
+}
+
+h1,h2,h3,h4{ line-height:1.16; margin:0; font-weight:600; letter-spacing:-.012em; }
+h1{ font-size:var(--s-h1); letter-spacing:-.02em; }
+h2{ font-size:var(--s-3); }
+h3{ font-size:var(--s-1); }
+h4{ font-size:var(--s-0); }
+p{ margin:0 0 .9em; max-width:64ch; }
+code,kbd,pre,samp{ font-family:var(--mono); font-size:.92em; }
+a{ color:var(--ink); text-underline-offset:3px; text-decoration-thickness:1px; }
+a:hover{ text-decoration-thickness:2px; }
+
+/* --- focus: the accent, plus a companion halo so the ring is
+       perceivable on EVERY ground it can land on. Measured:
+       --red is 6.52:1 on --paper, 5.98:1 on --paper-2, 5.62:1 on
+       --paper-3 — fine alone. On the slate grounds it is 2.32:1
+       (--plate), 1.99:1 (--plate-2), 1.68:1 (--plate-hi), so inside a
+       code block the ring gets a paper-coloured companion band:
+       --paper on --plate = 15.12:1 (and 10.96:1 where the same line is
+       also carrying the sync highlight), --red on --paper = 6.52:1.
+       The selector is `.codeblock :focus-visible`, i.e. the plate
+       itself, so it also covers the two diff blocks out in the prose
+       column — not just the sticky panel.
+       CASCADE: `box-shadow` is reserved for this ring and nothing else
+       paints it. The sync highlight used to draw its left-hand band
+       with `box-shadow` from selectors that out-specify this rule
+       (0,3,1 and 0,6,2 against 0,2,0), which replaced the companion
+       band outright on all 27 `a.ln` sample lines; that band is now
+       padding + a cancelling negative margin (see the sync block), so
+       there is no competing declaration. Checked by reading back the
+       computed style of a focused line, not by reading the rule. ---- */
+:focus-visible{
+  outline:2px solid var(--red);
+  outline-offset:2px;
+  border-radius:1px;
+}
+.codeblock :focus-visible{
+  outline:2px solid var(--red);
+  box-shadow:0 0 0 4px var(--paper);
+}
+.skip{
+  position:absolute; left:.5rem; top:-4rem; z-index:60;
+  background:var(--paper); color:var(--ink);
+  border:1px solid var(--ink); padding:.55rem .9rem;
+  font-size:var(--s--1); font-weight:600; text-decoration:none;
+  transition:top .12s ease;
+}
+.skip:focus{ top:.5rem; }
+
+.sr-only{
+  position:absolute !important; width:1px; height:1px;
+  padding:0; margin:-1px; overflow:hidden;
+  clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; border:0;
+}
+
+/* =================== header + breadcrumb =========================== */
+.top{
+  position:sticky; top:0; z-index:40;
+  background:var(--paper); border-bottom:1px solid var(--rule-2);
+}
+.top__in{
+  max-width:var(--wrap); margin:0 auto; padding:0 var(--gap);
+  height:var(--hdr-h); display:flex; align-items:center; gap:1rem;
+}
+.mark{ display:flex; align-items:center; gap:.55rem; text-decoration:none; font-weight:600; }
+.mark svg{ display:block; }
+.mark__sub{
+  font-family:var(--mono); font-size:var(--s--2); color:var(--ink-3);
+  text-transform:uppercase; letter-spacing:.09em; font-weight:500;
+}
+.top__meta{
+  margin-left:auto; display:flex; align-items:center; gap:.9rem;
+  font-family:var(--mono); font-size:var(--s--2); color:var(--ink-3);
+}
+.vchip{
+  border:1px solid var(--rule-2); background:var(--paper-2);
+  padding:.15rem .45rem; letter-spacing:.04em; color:var(--ink-2);
+}
+
+.crumbs{ border-bottom:1px solid var(--rule); background:var(--paper); }
+.crumbs__in{ max-width:var(--wrap); margin:0 auto; padding:.7rem var(--gap); }
+.crumbs ol{
+  list-style:none; margin:0; padding:0;
+  display:flex; flex-wrap:wrap; align-items:center; gap:.4rem;
+  font-family:var(--mono); font-size:var(--s--2); color:var(--ink-3);
+  letter-spacing:.02em;
+}
+.crumbs li::after{ content:'/'; margin-left:.4rem; color:var(--rule-2); }
+.crumbs li:last-child::after{ content:''; }
+.crumbs a{ color:var(--ink-2); }
+.crumbs [aria-current="page"]{ color:var(--ink); }
+.back{
+  display:inline-block; margin-top:.5rem;
+  font-family:var(--mono); font-size:var(--s--1); color:var(--ink-2);
+}
+
+/* =================== the two-pane grid ============================= */
+main{ max-width:var(--wrap); margin:0 auto; padding:0 var(--gap) 4rem; }
+.spec{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 27rem;
+  column-gap:var(--gap);
+  align-items:start;
+}
+.lede{ grid-column:1; grid-row:1; padding-top:2.2rem; min-width:0; }
+.panel{ grid-column:2; grid-row:1 / span 2; min-width:0; padding-top:2.2rem; }
+.body{ grid-column:1; grid-row:2; min-width:0; }
+
+section{ padding:2.4rem 0 0; }
+section > h2{
+  padding-bottom:.5rem; border-bottom:2px solid var(--ink);
+  display:flex; align-items:baseline; gap:.7rem;
+}
+.h2num{
+  font-family:var(--mono); font-size:var(--s--2); font-weight:500;
+  color:var(--ink-3); letter-spacing:.08em;
+}
+.lead{ font-size:var(--s-1); color:var(--ink-2); max-width:58ch; }
+
+/* =================== method + path plate =========================== */
+.endpoint{
+  margin:1.6rem 0 0; border:1px solid var(--rule-2); background:var(--paper-2);
+  display:flex; align-items:stretch; flex-wrap:wrap;
+}
+.endpoint__m{
+  display:flex; align-items:center; gap:.5rem;
+  padding:.7rem .85rem; border-right:1px solid var(--rule-2);
+  font-family:var(--mono); font-weight:600; font-size:var(--s--1);
+  letter-spacing:.1em;
+}
+.endpoint__m::before{ content:''; width:4px; align-self:stretch; margin:-.7rem .35rem -.7rem -.85rem; background:currentColor; }
+.m-get{ color:var(--m-get); }
+.m-post{ color:var(--m-post); }
+.m-patch{ color:var(--m-patch); }
+.m-delete{ color:var(--m-delete); }
+.endpoint__p{
+  flex:1 1 20ch; min-width:0; display:flex; align-items:center;
+  padding:.7rem .85rem; font-family:var(--mono); font-size:var(--s-0);
+  overflow-x:auto; white-space:nowrap;
+}
+.endpoint__p .seg-var{ color:var(--ink-2); }
+.endpoint__c{ display:flex; align-items:center; padding:.4rem .5rem; border-left:1px solid var(--rule-2); }
+
+/* =================== at a glance =================================== */
+.glance{
+  margin:1.4rem 0 0; border-top:1px solid var(--rule-2);
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));
+}
+.glance > div{
+  padding:.7rem .9rem .8rem 0; border-bottom:1px solid var(--rule);
+}
+.glance dt{
+  font-family:var(--mono); font-size:var(--s--2); color:var(--ink-3);
+  text-transform:uppercase; letter-spacing:.08em;
+}
+.glance dd{ margin:.15rem 0 0; font-size:var(--s--1); color:var(--ink); }
+.glance dd .mono{ font-family:var(--mono); }
+
+/* =================== on this page ================================== */
+.onpage{ margin:1.8rem 0 0; border-left:2px solid var(--rule-2); padding-left:.9rem; }
+.onpage h2{ font-size:var(--s--1); font-family:var(--mono); text-transform:uppercase;
+  letter-spacing:.09em; color:var(--ink-3); font-weight:500; border:0; padding:0; }
+.onpage ol{
+  list-style:none; margin:.5rem 0 0; padding:0;
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(13rem,1fr)); gap:.15rem 1.2rem;
+  font-size:var(--s--1);
+}
+.onpage li{ display:flex; gap:.55rem; }
+.onpage li > span{ font-family:var(--mono); font-size:var(--s--2); color:var(--ink-3); }
+
+/* =================== parameter groups ============================== */
+.pgroup{ margin:1.5rem 0 0; }
+.pgroup > h3{
+  font-family:var(--mono); font-size:var(--s--1); font-weight:600;
+  text-transform:uppercase; letter-spacing:.1em;
+  padding-bottom:.35rem; border-bottom:1px solid var(--rule-2);
+}
+.pnote{ font-size:var(--s--1); color:var(--ink-2); margin:.55rem 0 0; }
+dl.params{ margin:0; }
+.param{
+  border-bottom:1px solid var(--rule);
+  padding:.85rem 0 .85rem .85rem;
+  border-left:3px solid transparent;
+  scroll-margin-top:calc(var(--hdr-h) + 1rem);
+}
+.param dt{ display:flex; flex-wrap:wrap; align-items:baseline; gap:.5rem; }
+.param dd{ margin:.35rem 0 0; color:var(--ink-2); max-width:58ch; }
+a.pname{
+  font-family:var(--mono); font-weight:600; font-size:var(--s-0);
+  color:var(--ink); text-decoration:none;
+  border-bottom:1px dotted var(--ink-3); padding:.05rem .15rem;
+}
+a.pname:hover,a.pname:focus-visible{ border-bottom-style:solid; }
+.type{ font-family:var(--mono); font-size:var(--s--2); color:var(--ink-3); }
+.req{
+  font-family:var(--mono); font-size:var(--s--2); font-weight:600;
+  color:var(--red); text-transform:uppercase; letter-spacing:.06em;
+}
+.opt{
+  font-family:var(--mono); font-size:var(--s--2); color:var(--ink-3);
+  text-transform:uppercase; letter-spacing:.06em;
+}
+ul.cons{
+  list-style:none; margin:.45rem 0 0; padding:0;
+  display:flex; flex-wrap:wrap; gap:.3rem .9rem;
+  font-family:var(--mono); font-size:var(--s--2); color:var(--ink-2);
+}
+ul.cons b{ color:var(--ink-3); font-weight:500; text-transform:uppercase; letter-spacing:.06em; }
+ul.cons li{ border-left:1px solid var(--rule-2); padding-left:.55rem; }
+
+details.child{ margin:.6rem 0 0; }
+details.child > summary{
+  cursor:pointer; font-family:var(--mono); font-size:var(--s--2);
+  color:var(--ink-2); padding:.3rem 0; letter-spacing:.02em;
+}
+details.child > summary::marker{ color:var(--ink-3); }
+details.child > div{
+  border-left:1px solid var(--rule-2); margin:.3rem 0 0; padding:.2rem 0 .2rem .8rem;
+}
+.subdl{ margin:0; font-size:var(--s--1); }
+.subdl > div{ padding:.35rem 0; border-bottom:1px solid var(--rule); }
+.subdl > div:last-child{ border-bottom:0; }
+/* explicit, not inherited: the child list now lives inside the <dd>
+   (the <dl> content model allows nothing but dt/dd in a group), and the
+   <dd> is --ink-2. Child field NAMES stay --ink. */
+.subdl dt{ font-family:var(--mono); font-weight:500; color:var(--ink); }
+.subdl dd{ margin:.1rem 0 0; color:var(--ink-2); }
+.nullwhen{ color:var(--ink-3); font-family:var(--mono); font-size:var(--s--2); }
+
+/* =================== the code panel ================================ */
+.panel__stick{
+  position:sticky; top:calc(var(--hdr-h) + .8rem);
+  max-height:calc(100dvh - var(--hdr-h) - 2rem);
+  overflow-y:auto; overscroll-behavior:contain;
+  border:1px solid var(--rule-2); background:var(--paper-2);
+  scrollbar-gutter:stable;
+}
+.panel__hd{
+  display:flex; align-items:baseline; justify-content:space-between; gap:.6rem;
+  padding:.6rem .8rem; border-bottom:1px solid var(--rule-2);
+}
+.panel__hd h2{
+  font-size:var(--s--1); font-family:var(--mono); text-transform:uppercase;
+  letter-spacing:.1em; font-weight:600; border:0; padding:0;
+}
+.panel__hd span{ font-family:var(--mono); font-size:var(--s--2); color:var(--ink-3); }
+
+.tabs{ display:none; }
+html.js .tabs{
+  display:flex; gap:0; padding:0 .5rem; background:var(--paper-2);
+  border-bottom:1px solid var(--rule-2);
+}
+.tabs button{
+  appearance:none; background:none; border:0; border-bottom:2px solid transparent;
+  margin-bottom:-1px; padding:.5rem .7rem; cursor:pointer;
+  font-family:var(--mono); font-size:var(--s--1); color:var(--ink-2);
+}
+.tabs button[aria-selected="true"]{ color:var(--ink); border-bottom-color:var(--ink); font-weight:600; }
+.panel-label{
+  font-family:var(--mono); font-size:var(--s--2); color:var(--ink-3);
+  text-transform:uppercase; letter-spacing:.08em;
+  padding:.5rem .8rem 0; margin:0;
+}
+html.js .panel-label{ display:none; }
+
+.codeblock{ position:relative; background:var(--plate); }
+.codeblock__bar{
+  display:flex; align-items:center; gap:.5rem;
+  padding:.35rem .5rem .35rem .7rem; background:var(--plate-2);
+  font-family:var(--mono); font-size:var(--s--2); color:var(--code-dim);
+}
+.codeblock__bar .grow{ margin-left:auto; }
+/* HIDDEN ELEMENT: the copy button starts at opacity:0 and is restored by
+   :hover on the block, by :focus-within (so keyboard users never lose it),
+   and always on coarse/no-hover pointers. It is never display:none, so it
+   stays in the tab order and in the accessibility tree at all times. */
+.copy{
+  appearance:none; cursor:pointer;
+  background:var(--plate); color:var(--code-txt);
+  border:1px solid var(--code-dim); padding:.2rem .55rem;
+  font-family:var(--mono); font-size:var(--s--2);
+  opacity:0; transition:opacity .12s ease;
+}
+.codeblock:hover .copy,
+.codeblock:focus-within .copy,
+.copy:focus-visible{ opacity:1; }
+@media (hover:none){ .copy{ opacity:1; } }
+.copy:hover{ background:var(--plate-hi); }
+/* the endpoint plate's copy control sits on paper, always visible.
+   ORDER MATTERS: `.copy--solid:hover` and `.copy:hover` are both
+   (0,2,0), so the later one wins. Declared AFTER `.copy:hover`, this
+   button keeps a paper ground on hover — --ink #141210 on --paper-2
+   #F2EEE7 is 16.16:1, and the --ink-3 #6B6357 border is 5.12:1. The
+   other order painted --plate-hi #2E3A45 under --ink: 1.61:1 text,
+   1.96:1 border, i.e. an invisible label. --------------------------- */
+.copy--solid{ opacity:1; color:var(--ink); background:var(--paper); border-color:var(--ink-3); }
+.copy--solid:hover{ background:var(--paper-2); }
+/* HIDDEN ELEMENT: restored by `.on`, added by the copy handler and removed
+   2s later. It is aria-hidden decoration for the visual feedback only — the
+   announcement goes to #copy-live — and with JS off there is no copy action
+   to report, so nothing is lost. No content lives here. */
+.copied{
+  font-family:var(--mono); font-size:var(--s--2); color:var(--code-str);
+  opacity:0; transition:opacity .12s ease;
+}
+.copied.on{ opacity:1; }
+.copied--plate{ color:var(--m-post); margin-right:.4rem; }
+.rsp__ct{ font-family:var(--mono); font-size:var(--s--2); color:var(--ink-3); }
+.retry-h{ margin-top:1.6rem; }
+
+pre.code{
+  margin:0; padding:.7rem 0 .9rem; background:var(--plate); color:var(--code-txt);
+  overflow-x:auto; font-size:var(--s--1); line-height:1.62;
+  counter-reset:ln; tab-size:2;
+}
+pre.code:focus-visible{ outline-offset:-2px; }
+.line{ display:block; padding:0 .8rem 0 0; }
+/* The gutter is generated content and carries no meaning: it must never
+   reach the clipboard. Button copies read data-copy-text (clean by
+   construction); user-select:none keeps a manual drag-select clean too. */
+.line::before{
+  counter-increment:ln; content:counter(ln);
+  display:inline-block; width:2.6ch; margin-right:.9rem; padding-left:.7rem;
+  color:var(--code-dim); text-align:right; user-select:none; -webkit-user-select:none;
+}
+.prompt{ color:var(--code-dim); user-select:none; -webkit-user-select:none; }
+.s{ color:var(--code-str); }
+.k{ color:var(--code-key); }
+.n{ color:var(--code-num); }
+.w{ color:var(--code-kw); }
+.c{ color:var(--code-dim); }
+.mk{ color:var(--code-dim); user-select:none; -webkit-user-select:none; }
+
+a.ln{
+  color:inherit; text-decoration:underline dotted;
+  text-decoration-color:rgba(152,164,176,.55); text-underline-offset:3px;
+}
+a.ln:hover{ text-decoration-style:solid; }
+
+.rsp__hd{
+  display:flex; align-items:baseline; gap:.6rem;
+  padding:.6rem .8rem; border-top:1px solid var(--rule-2); border-bottom:1px solid var(--rule-2);
+  background:var(--paper-2);
+}
+.rsp__hd h3{ font-family:var(--mono); font-size:var(--s--1); letter-spacing:.06em; }
+.rsp__hd .ok{ font-family:var(--mono); font-size:var(--s--2); color:var(--m-post); font-weight:600; }
+.panel__foot{
+  padding:.55rem .8rem; font-size:var(--s--2); color:var(--ink-2);
+  border-top:1px solid var(--rule-2);
+}
+
+/* =================== the sync (CSS-only, via :has) =================
+   ONE data-field key ties a parameter to its exact line in the sample.
+   Both directions are pure CSS, so the pairing survives with JS off.
+   Driven by :hover AND :focus-visible — keyboard-first, not hover-only.
+   Where :has() is unsupported the highlight simply never paints; every
+   line and every parameter stays fully visible and selectable. ------- */
+.sync .param:has(> dt > a.pname:is(:hover,:focus-visible)){
+  background:var(--paper-3); border-left-color:var(--ink);
+}
+/* The band that carries the highlight left over the gutter gap is
+   padding + a cancelling negative margin, NOT box-shadow: box-shadow
+   belongs to the focus ring, and every selector here out-specifies
+   `.codeblock :focus-visible`. Layout is unchanged — the advance is
+   (-.5rem margin) + (content + .5rem padding) = content, and the text
+   starts at the same x either way. ---------------------------------- */
+.sync a.ln{
+  --band:0px; display:inline-block;
+  padding-inline-start:var(--band); margin-inline-start:calc(-1 * var(--band));
+}
+.sync a.ln:is(:hover,:focus-visible){ background:var(--plate-hi); --band:.5rem; }
+
+.sync:has(a.pname[data-field="tracking_number"]:is(:hover,:focus-visible)) a.ln[data-field="tracking_number"],
+.sync:has(a.pname[data-field="include"]:is(:hover,:focus-visible)) a.ln[data-field="include"],
+.sync:has(a.pname[data-field="events_after"]:is(:hover,:focus-visible)) a.ln[data-field="events_after"],
+.sync:has(a.pname[data-field="page_size"]:is(:hover,:focus-visible)) a.ln[data-field="page_size"],
+.sync:has(a.pname[data-field="carrier_hint"]:is(:hover,:focus-visible)) a.ln[data-field="carrier_hint"],
+.sync:has(a.pname[data-field="authorization"]:is(:hover,:focus-visible)) a.ln[data-field="authorization"],
+.sync:has(a.pname[data-field="transit_version"]:is(:hover,:focus-visible)) a.ln[data-field="transit_version"],
+.sync:has(a.pname[data-field="status"]:is(:hover,:focus-visible)) a.ln[data-field="status"],
+.sync:has(a.pname[data-field="carrier"]:is(:hover,:focus-visible)) a.ln[data-field="carrier"],
+.sync:has(a.pname[data-field="edw"]:is(:hover,:focus-visible)) a.ln[data-field="edw"],
+.sync:has(a.pname[data-field="events"]:is(:hover,:focus-visible)) a.ln[data-field="events"],
+.sync:has(a.pname[data-field="page"]:is(:hover,:focus-visible)) a.ln[data-field="page"]{
+  background:var(--plate-hi); --band:.5rem;
+}
+
+.sync:has(a.ln[data-field="tracking_number"]:is(:hover,:focus-visible)) .param:has(a.pname[data-field="tracking_number"]),
+.sync:has(a.ln[data-field="include"]:is(:hover,:focus-visible)) .param:has(a.pname[data-field="include"]),
+.sync:has(a.ln[data-field="events_after"]:is(:hover,:focus-visible)) .param:has(a.pname[data-field="events_after"]),
+.sync:has(a.ln[data-field="page_size"]:is(:hover,:focus-visible)) .param:has(a.pname[data-field="page_size"]),
+.sync:has(a.ln[data-field="carrier_hint"]:is(:hover,:focus-visible)) .param:has(a.pname[data-field="carrier_hint"]),
+.sync:has(a.ln[data-field="authorization"]:is(:hover,:focus-visible)) .param:has(a.pname[data-field="authorization"]),
+.sync:has(a.ln[data-field="transit_version"]:is(:hover,:focus-visible)) .param:has(a.pname[data-field="transit_version"]),
+.sync:has(a.ln[data-field="status"]:is(:hover,:focus-visible)) .param:has(a.pname[data-field="status"]),
+.sync:has(a.ln[data-field="carrier"]:is(:hover,:focus-visible)) .param:has(a.pname[data-field="carrier"]),
+.sync:has(a.ln[data-field="edw"]:is(:hover,:focus-visible)) .param:has(a.pname[data-field="edw"]),
+.sync:has(a.ln[data-field="events"]:is(:hover,:focus-visible)) .param:has(a.pname[data-field="events"]),
+.sync:has(a.ln[data-field="page"]:is(:hover,:focus-visible)) .param:has(a.pname[data-field="page"]){
+  background:var(--paper-3); border-left-color:var(--ink);
+}
+.sync .param{ transition:background-color .12s ease, border-left-color .12s ease; }
+.sync a.ln{ transition:background-color .12s ease; }
+
+/* =================== tables ======================================== */
+.tablewrap{ overflow-x:auto; margin:1.1rem 0 0; }
+table{ border-collapse:collapse; width:100%; min-width:44rem; font-size:var(--s--1); }
+caption{
+  text-align:left; font-family:var(--mono); font-size:var(--s--2); color:var(--ink-3);
+  padding-bottom:.5rem; letter-spacing:.02em;
+}
+th,td{ text-align:left; vertical-align:top; padding:.55rem .7rem; border-bottom:1px solid var(--rule); }
+/* Not sticky: the table lives in an overflow-x wrapper, and a sticky
+   <th> inside one sticks to that wrapper's scrollport — which never
+   scrolls vertically — so it would be a declaration that does nothing. */
+thead th{
+  background:var(--paper-2); border-bottom:1px solid var(--rule-2);
+  font-family:var(--mono); font-size:var(--s--2); text-transform:uppercase;
+  letter-spacing:.07em; color:var(--ink-2); font-weight:600;
+}
+tbody th[scope="row"]{ font-family:var(--mono); font-weight:600; white-space:nowrap; }
+td.code-cell{ font-family:var(--mono); color:var(--ink-2); }
+.mchip{
+  display:inline-block; background:var(--paper-2); border:1px solid currentColor;
+  padding:.05rem .4rem; font-family:var(--mono); font-size:var(--s--2);
+  font-weight:600; letter-spacing:.08em;
+}
+
+/* =================== callouts + diff =============================== */
+.callout{
+  margin:1.4rem 0 0; border:1px solid var(--rule-2); border-left:3px solid var(--ink);
+  background:var(--paper-2); padding:.85rem .95rem;
+  scroll-margin-top:calc(var(--hdr-h) + 1rem);
+}
+.callout > b{ font-family:var(--mono); font-size:var(--s--2); text-transform:uppercase; letter-spacing:.08em; }
+.callout p{ margin:.4rem 0 0; font-size:var(--s--1); color:var(--ink-2); }
+.callout .codeblock{ margin-top:.7rem; }
+.diff-add{ color:var(--code-str); }
+.diff-del{ color:var(--code-num); }
+
+/* =================== footer ======================================== */
+.pagefoot{
+  margin-top:3rem; border-top:2px solid var(--ink); padding-top:1rem;
+  display:flex; flex-wrap:wrap; gap:.8rem 1.6rem; align-items:baseline;
+  font-size:var(--s--1);
+}
+.pagefoot .mono{ font-family:var(--mono); font-size:var(--s--2); color:var(--ink-3); }
+.sitefoot{ border-top:1px solid var(--rule-2); background:var(--paper-2); margin-top:3rem; }
+.sitefoot__in{ max-width:var(--wrap); margin:0 auto; padding:1.6rem var(--gap) 2.4rem; }
+.demo{
+  font-size:var(--s--1); color:var(--ink-2); max-width:80ch; margin:0;
+}
+.demo b{ color:var(--ink); }
+
+/* =================== responsive ==================================== */
+@media (max-width:1080px){
+  .spec{ grid-template-columns:minmax(0,1fr); }
+  .lede{ grid-column:1; grid-row:1; }
+  .panel{ grid-column:1; grid-row:2; padding-top:0; }
+  .body{ grid-column:1; grid-row:3; }
+  .panel__stick{ position:static; max-height:none; overflow-y:visible; }
+}
+@media (max-width:760px){
+  :root{ --wrap:100%; }
+  .top__meta .vchip{ display:none; }   /* the chip reads "v3 · 2026-05-18"; both halves
+                                          survive, in three places none of which is ever
+                                          hidden: "v3" in the "at a glance" Version added
+                                          row, and the dated version 2026-05-18 in the
+                                          page-foot strip ("API version 2026-05-18") and
+                                          in the Transit-Version parameter row */
+  table{ min-width:38rem; }
+}
+@media (max-width:560px){
+  .mark__sub{ display:none; }          /* restored: the breadcrumb item "API reference"
+                                          and the <title> say the same thing and are
+                                          never hidden at any width */
+}
+@media (max-width:420px){
+  .endpoint__m{ border-right:0; border-bottom:1px solid var(--rule-2); flex:1 0 100%; }
+  .endpoint__c{ border-left:0; border-top:1px solid var(--rule-2); flex:1 0 100%; }
+  .param{ padding-left:.6rem; }
+}
+
+/* =================== reduced motion ===============================
+   Per-effect fallbacks, named. There are exactly FIVE animated
+   transitions and one scroll behaviour on this page — reproduce with
+     grep -oE 'transition:[a-z]' index.html | grep -vc 'transition:n'
+   → 5 (the -v drops this block's own resets), and
+     grep -ocE '\bscroll-behavior:[a-z]' index.html
+   → 2, which is the same behaviour written once per branch of the
+   reduced-motion query. Each effect is replaced by its instant
+   equivalent rather than deleted, so nothing becomes unreachable. --- */
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }              /* in-page jumps land instantly */
+  .skip{ transition:none; }                  /* skip link appears instantly */
+  .copy,.copied{ transition:none; }          /* copy button + "Copied" appear instantly */
+  .sync .param,.sync a.ln{ transition:none; } /* the sync highlight paints instantly */
+}
+
+/* =================== forced colors ================================= */
+@media (forced-colors: active){
+  .endpoint,.callout,.panel__stick,table,th,td{ border-color:CanvasText; }
+  .copy{ border:1px solid ButtonText; opacity:1; }
+  /* !important because the :has() rules in the sync block out-specify
+     any plain selector writable here (0,6,2 vs 0,3,1); the band is
+     meaningless once the UA forces its own backgrounds. */
+  .sync a.ln{ --band:0px !important; }
+  .mchip{ border:1px solid CanvasText; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the reference</a>
+
+<header class="top">
+  <div class="top__in">
+    <a class="mark" href="../devplatform-docs-shell/index.html">
+      <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect x="3" y="3" width="26" height="26" fill="none" stroke="#141210" stroke-width="1.6"></rect>
+        <path d="M8 10h16M8 15h16M8 20h10" stroke="#141210" stroke-width="1.6"></path>
+        <rect x="8" y="23.5" width="16" height="2.5" fill="#B3122A"></rect>
+      </svg>
+      <span>Transit Events API</span>
+      <span class="mark__sub">Reference</span>
+    </a>
+    <div class="top__meta">
+      <span class="vchip">v3 · 2026-05-18</span>
+      <a href="../devplatform-docs-shell/changelog.html">Changelog</a>
+    </div>
+  </div>
+</header>
+
+<nav class="crumbs" aria-label="Breadcrumb">
+  <div class="crumbs__in">
+    <ol>
+      <li><a href="../devplatform-docs-shell/index.html">Docs</a></li>
+      <li><a href="../devplatform-docs-shell/index.html#grp-reference">API reference</a></li>
+      <li><span>Tracking</span><!-- a nav GROUP, not a page: correctly not a link --></li>
+      <li><span aria-current="page">Retrieve a shipment</span></li>
+    </ol>
+    <a class="back" href="../devplatform-docs-shell/index.html#grp-reference">&larr; Back to the API reference index</a>
+  </div>
+</nav>
+
+<main id="main" class="spec sync">
+
+  <!-- ============================ LEDE ============================ -->
+  <div class="lede">
+    <h1>Retrieve a shipment</h1>
+    <p class="lead">Returns the current status of one shipment, its origin and destination,
+      its estimated delivery window, and a page of transit events ordered oldest first.
+      One shipment per call; the tracking number is the only way in.</p>
+
+    <div class="endpoint">
+      <span class="endpoint__m m-get">GET</span>
+      <span class="endpoint__p" data-scroll-label="Endpoint URL"><span class="seg-var">https://api.transit-events.example.com</span>/v3/shipments/{tracking_number}</span>
+      <span class="endpoint__c">
+        <span class="copied copied--plate" aria-hidden="true">Copied</span>
+        <button type="button" class="copy copy--solid"
+                data-copy-text="https://api.transit-events.example.com/v3/shipments/{tracking_number}"
+                data-copy-label="the endpoint URL"
+                aria-label="Copy the endpoint URL">Copy URL</button>
+      </span>
+    </div>
+
+    <h2 class="sr-only">At a glance</h2>
+    <dl class="glance">
+      <div><dt>Auth scope</dt><dd><span class="mono">shipments.read</span> · bearer key</dd></div>
+      <div><dt>Rate limit</dt><dd>600 requests / minute / key<br><span class="mono">= 10 per second (600 ÷ 60), bucket depth 20</span></dd></div>
+      <div><dt>Idempotency</dt><dd>Safe and idempotent — no idempotency key is accepted on <span class="mono">GET</span></dd></div>
+      <div><dt>Pagination</dt><dd>Cursor, on <span class="mono">events[]</span> only — <span class="mono">page_size</span> + <span class="mono">cursor</span></dd></div>
+      <div><dt>Version added</dt><dd><time datetime="2025-11-04">4 November 2025</time> · API version <span class="mono">v3</span></dd></div>
+      <div><dt>Deprecation state</dt><dd>Endpoint: not deprecated. One field is —
+        <span class="mono">estimated_delivery</span>, see <a href="#changes-edw">Changed in v3</a>.</dd></div>
+    </dl>
+
+    <nav class="onpage" aria-labelledby="onpage-h">
+      <h2 id="onpage-h">On this page</h2>
+      <ol>
+        <li><span>01</span><a href="#parameters">Parameters</a></li>
+        <li><span>02</span><a href="#response">200 response fields</a></li>
+        <li><span>03</span><a href="#errors">Errors &amp; recovery</a></li>
+        <li><span>04</span><a href="#pagination">Pagination</a></li>
+        <li><span>05</span><a href="#webhooks">Webhooks instead of polling</a></li>
+        <li><span>06</span><a href="#related">Related endpoints</a></li>
+      </ol>
+    </nav>
+  </div>
+
+  <!-- ======================= THE CODE PANEL ======================= -->
+  <div class="panel">
+    <div class="panel__stick" id="req-panel" data-scroll-label="Request and response samples">
+      <div class="panel__hd">
+        <h2 id="req-h">Request</h2>
+        <span>base <span class="mono">/v3</span></span>
+      </div>
+
+      <div class="tabs" role="tablist" aria-labelledby="req-h" data-tabgroup="lang">
+        <button type="button" role="tab" id="tab-req-curl" data-lang="curl"
+                aria-controls="p-req-curl" aria-selected="true">curl</button>
+        <button type="button" role="tab" id="tab-req-js" data-lang="js"
+                aria-controls="p-req-js" aria-selected="false" tabindex="-1">JavaScript</button>
+        <button type="button" role="tab" id="tab-req-py" data-lang="py"
+                aria-controls="p-req-py" aria-selected="false" tabindex="-1">Python</button>
+      </div>
+
+      <!-- curl ---------------------------------------------------- -->
+      <div role="tabpanel" id="p-req-curl" data-lang="curl" aria-labelledby="tab-req-curl">
+        <p class="panel-label">curl</p>
+        <div class="codeblock">
+          <div class="codeblock__bar">
+            <span>curl · bash</span>
+            <span class="grow"></span>
+            <span class="copied" aria-hidden="true">Copied</span>
+            <button type="button" class="copy" aria-label="Copy curl request"
+              data-copy-label="the curl request"
+              data-copy-text='curl -sS -G https://api.transit-events.example.com/v3/shipments/TE-8841-QX-0006 \
+  -H "Authorization: Bearer $TRANSIT_KEY" \
+  -H "Transit-Version: 2026-05-18" \
+  -d include=events,stops \
+  -d page_size=50 \
+  -d events_after=2026-07-20T00:00:00Z \
+  -d carrier_hint=EXFC'>Copy</button>
+          </div>
+<pre class="code" data-scroll-label="curl code sample"><code><span class="line"><span class="prompt">$ </span>curl -sS -G <a class="ln" id="l-curl-tracking_number" data-field="tracking_number" href="#p-tracking_number" aria-describedby="d-line">https://api.transit-events.example.com/v3/shipments/<span class="s">TE-8841-QX-0006</span></a> \</span><span class="line">  <a class="ln" id="l-curl-authorization" data-field="authorization" href="#p-authorization" aria-describedby="d-line">-H <span class="s">"Authorization: Bearer $TRANSIT_KEY"</span></a> \</span><span class="line">  <a class="ln" id="l-curl-transit_version" data-field="transit_version" href="#p-transit_version" aria-describedby="d-line">-H <span class="s">"Transit-Version: 2026-05-18"</span></a> \</span><span class="line">  <a class="ln" id="l-curl-include" data-field="include" href="#p-include" aria-describedby="d-line">-d include=<span class="s">events,stops</span></a> \</span><span class="line">  <a class="ln" id="l-curl-page_size" data-field="page_size" href="#p-page_size" aria-describedby="d-line">-d page_size=<span class="n">50</span></a> \</span><span class="line">  <a class="ln" id="l-curl-events_after" data-field="events_after" href="#p-events_after" aria-describedby="d-line">-d events_after=<span class="s">2026-07-20T00:00:00Z</span></a> \</span><span class="line">  <a class="ln" id="l-curl-carrier_hint" data-field="carrier_hint" href="#p-carrier_hint" aria-describedby="d-line">-d carrier_hint=<span class="s">EXFC</span></a></span></code></pre>
+        </div>
+      </div>
+
+      <!-- javascript ---------------------------------------------- -->
+      <div role="tabpanel" id="p-req-js" data-lang="js" aria-labelledby="tab-req-js">
+        <p class="panel-label">JavaScript</p>
+        <div class="codeblock">
+          <div class="codeblock__bar">
+            <span>JavaScript · fetch</span>
+            <span class="grow"></span>
+            <span class="copied" aria-hidden="true">Copied</span>
+            <button type="button" class="copy" aria-label="Copy JavaScript request"
+              data-copy-label="the JavaScript request"
+              data-copy-text='const url = new URL("https://api.transit-events.example.com/v3/shipments/TE-8841-QX-0006");
+url.searchParams.set("include", "events,stops");
+url.searchParams.set("page_size", "50");
+url.searchParams.set("events_after", "2026-07-20T00:00:00Z");
+url.searchParams.set("carrier_hint", "EXFC");
+
+const res = await fetch(url, {
+  headers: {
+    Authorization: `Bearer ${process.env.TRANSIT_KEY}`,
+    "Transit-Version": "2026-05-18"
+  }
+});
+if (!res.ok) throw new Error(`${res.status} ${(await res.json()).error.code}`);
+const shipment = await res.json();'>Copy</button>
+          </div>
+<pre class="code" data-scroll-label="JavaScript code sample"><code><span class="line"><span class="w">const</span> url = <span class="w">new</span> URL(</span><span class="line">  <a class="ln" id="l-js-tracking_number" data-field="tracking_number" href="#p-tracking_number" aria-describedby="d-line"><span class="s">"https://api.transit-events.example.com/v3/shipments/TE-8841-QX-0006"</span></a></span><span class="line">);</span><span class="line"><a class="ln" id="l-js-include" data-field="include" href="#p-include" aria-describedby="d-line">url.searchParams.set(<span class="s">"include"</span>, <span class="s">"events,stops"</span>);</a></span><span class="line"><a class="ln" id="l-js-page_size" data-field="page_size" href="#p-page_size" aria-describedby="d-line">url.searchParams.set(<span class="s">"page_size"</span>, <span class="s">"50"</span>);</a></span><span class="line"><a class="ln" id="l-js-events_after" data-field="events_after" href="#p-events_after" aria-describedby="d-line">url.searchParams.set(<span class="s">"events_after"</span>, <span class="s">"2026-07-20T00:00:00Z"</span>);</a></span><span class="line"><a class="ln" id="l-js-carrier_hint" data-field="carrier_hint" href="#p-carrier_hint" aria-describedby="d-line">url.searchParams.set(<span class="s">"carrier_hint"</span>, <span class="s">"EXFC"</span>);</a></span><span class="line"> </span><span class="line"><span class="w">const</span> res = <span class="w">await</span> fetch(url, {</span><span class="line">  headers: {</span><span class="line">    <a class="ln" id="l-js-authorization" data-field="authorization" href="#p-authorization" aria-describedby="d-line">Authorization: <span class="s">`Bearer ${process.env.TRANSIT_KEY}`</span>,</a></span><span class="line">    <a class="ln" id="l-js-transit_version" data-field="transit_version" href="#p-transit_version" aria-describedby="d-line"><span class="s">"Transit-Version"</span>: <span class="s">"2026-05-18"</span></a></span><span class="line">  }</span><span class="line">});</span><span class="line"><span class="w">if</span> (!res.ok) <span class="w">throw new</span> Error(<span class="s">`${res.status} ${(<span class="w">await</span> res.json()).error.code}`</span>);</span><span class="line"><span class="w">const</span> shipment = <span class="w">await</span> res.json();</span></code></pre>
+        </div>
+      </div>
+
+      <!-- python -------------------------------------------------- -->
+      <div role="tabpanel" id="p-req-py" data-lang="py" aria-labelledby="tab-req-py">
+        <p class="panel-label">Python</p>
+        <div class="codeblock">
+          <div class="codeblock__bar">
+            <span>Python · requests</span>
+            <span class="grow"></span>
+            <span class="copied" aria-hidden="true">Copied</span>
+            <button type="button" class="copy" aria-label="Copy Python request"
+              data-copy-label="the Python request"
+              data-copy-text='import os, requests
+
+r = requests.get(
+    "https://api.transit-events.example.com/v3/shipments/TE-8841-QX-0006",
+    headers={
+        "Authorization": f"Bearer {os.environ[&#39;TRANSIT_KEY&#39;]}",
+        "Transit-Version": "2026-05-18",
+    },
+    params={
+        "include": "events,stops",
+        "page_size": 50,
+        "events_after": "2026-07-20T00:00:00Z",
+        "carrier_hint": "EXFC",
+    },
+    timeout=10,
+)
+r.raise_for_status()
+shipment = r.json()'>Copy</button>
+          </div>
+<pre class="code" data-scroll-label="Python code sample"><code><span class="line"><span class="w">import</span> os, requests</span><span class="line"> </span><span class="line">r = requests.get(</span><span class="line">    <a class="ln" id="l-py-tracking_number" data-field="tracking_number" href="#p-tracking_number" aria-describedby="d-line"><span class="s">"https://api.transit-events.example.com/v3/shipments/TE-8841-QX-0006"</span>,</a></span><span class="line">    headers={</span><span class="line">        <a class="ln" id="l-py-authorization" data-field="authorization" href="#p-authorization" aria-describedby="d-line"><span class="s">"Authorization"</span>: <span class="s">f"Bearer {os.environ['TRANSIT_KEY']}"</span>,</a></span><span class="line">        <a class="ln" id="l-py-transit_version" data-field="transit_version" href="#p-transit_version" aria-describedby="d-line"><span class="s">"Transit-Version"</span>: <span class="s">"2026-05-18"</span>,</a></span><span class="line">    },</span><span class="line">    params={</span><span class="line">        <a class="ln" id="l-py-include" data-field="include" href="#p-include" aria-describedby="d-line"><span class="s">"include"</span>: <span class="s">"events,stops"</span>,</a></span><span class="line">        <a class="ln" id="l-py-page_size" data-field="page_size" href="#p-page_size" aria-describedby="d-line"><span class="s">"page_size"</span>: <span class="n">50</span>,</a></span><span class="line">        <a class="ln" id="l-py-events_after" data-field="events_after" href="#p-events_after" aria-describedby="d-line"><span class="s">"events_after"</span>: <span class="s">"2026-07-20T00:00:00Z"</span>,</a></span><span class="line">        <a class="ln" id="l-py-carrier_hint" data-field="carrier_hint" href="#p-carrier_hint" aria-describedby="d-line"><span class="s">"carrier_hint"</span>: <span class="s">"EXFC"</span>,</a></span><span class="line">    },</span><span class="line">    timeout=<span class="n">10</span>,</span><span class="line">)</span><span class="line">r.raise_for_status()</span><span class="line">shipment = r.json()</span></code></pre>
+        </div>
+      </div>
+
+      <!-- 200 response -------------------------------------------- -->
+      <div class="rsp__hd">
+        <h3 id="rsp-h"><span class="ok">200</span> Response</h3>
+        <span class="rsp__ct">application/json</span>
+      </div>
+      <div class="codeblock">
+        <div class="codeblock__bar">
+          <span>sample truncated: 1 of the 42 events returned</span>
+          <span class="grow"></span>
+          <span class="copied" aria-hidden="true">Copied</span>
+          <button type="button" class="copy" aria-label="Copy JSON response sample"
+            data-copy-label="the response sample"
+            data-copy-text='{
+  "tracking_number": "TE-8841-QX-0006",
+  "status": "in_transit",
+  "carrier": { "scac": "EXFC", "name": "Example Freight Co." },
+  "origin": { "city": "Rotterdam", "region": null, "country": "NL", "postal_code": "3011" },
+  "destination": { "city": "Leipzig", "region": "SN", "country": "DE", "postal_code": "04103" },
+  "estimated_delivery_window": { "starts_at": "2026-07-29T08:00:00Z", "ends_at": "2026-07-29T14:00:00Z" },
+  "events": [
+    {
+      "id": "evt_3KQ7ZP4M",
+      "occurred_at": "2026-07-27T19:42:00Z",
+      "recorded_at": "2026-07-27T19:48:12Z",
+      "code": "departed_facility",
+      "description": "Departed sorting facility",
+      "location": { "city": "Duisburg", "country": "DE" }
+    }
+  ],
+  "page": { "next_cursor": null, "has_more": false }
+}'>Copy</button>
+        </div>
+<pre class="code" data-scroll-label="JSON response code sample"><code><span class="line">{</span><span class="line">  <a class="ln" id="r-tracking_number" data-field="tracking_number" href="#p-tracking_number" aria-describedby="d-line"><span class="k">"tracking_number"</span>: <span class="s">"TE-8841-QX-0006"</span>,</a></span><span class="line">  <a class="ln" id="r-status" data-field="status" href="#p-status" aria-describedby="d-line"><span class="k">"status"</span>: <span class="s">"in_transit"</span>,</a></span><span class="line">  <a class="ln" id="r-carrier" data-field="carrier" href="#p-carrier" aria-describedby="d-line"><span class="k">"carrier"</span>: { <span class="k">"scac"</span>: <span class="s">"EXFC"</span>, <span class="k">"name"</span>: <span class="s">"Example Freight Co."</span> },</a></span><span class="line">  <span class="k">"origin"</span>: { <span class="k">"city"</span>: <span class="s">"Rotterdam"</span>, <span class="k">"region"</span>: <span class="w">null</span>, <span class="k">"country"</span>: <span class="s">"NL"</span>, <span class="k">"postal_code"</span>: <span class="s">"3011"</span> },</span><span class="line">  <span class="k">"destination"</span>: { <span class="k">"city"</span>: <span class="s">"Leipzig"</span>, <span class="k">"region"</span>: <span class="s">"SN"</span>, <span class="k">"country"</span>: <span class="s">"DE"</span>, <span class="k">"postal_code"</span>: <span class="s">"04103"</span> },</span><span class="line">  <a class="ln" id="r-edw" data-field="edw" href="#p-edw" aria-describedby="d-line"><span class="k">"estimated_delivery_window"</span>: { <span class="k">"starts_at"</span>: <span class="s">"2026-07-29T08:00:00Z"</span>, <span class="k">"ends_at"</span>: <span class="s">"2026-07-29T14:00:00Z"</span> },</a></span><span class="line">  <a class="ln" id="r-events" data-field="events" href="#p-events" aria-describedby="d-line"><span class="k">"events"</span>: [</a></span><span class="line">    {</span><span class="line">      <span class="k">"id"</span>: <span class="s">"evt_3KQ7ZP4M"</span>,</span><span class="line">      <span class="k">"occurred_at"</span>: <span class="s">"2026-07-27T19:42:00Z"</span>,</span><span class="line">      <span class="k">"recorded_at"</span>: <span class="s">"2026-07-27T19:48:12Z"</span>,</span><span class="line">      <span class="k">"code"</span>: <span class="s">"departed_facility"</span>,</span><span class="line">      <span class="k">"description"</span>: <span class="s">"Departed sorting facility"</span>,</span><span class="line">      <span class="k">"location"</span>: { <span class="k">"city"</span>: <span class="s">"Duisburg"</span>, <span class="k">"country"</span>: <span class="s">"DE"</span> }</span><span class="line">    }</span><span class="line">  ],</span><span class="line">  <a class="ln" id="r-page" data-field="page" href="#p-page" aria-describedby="d-line"><span class="k">"page"</span>: { <span class="k">"next_cursor"</span>: <span class="w">null</span>, <span class="k">"has_more"</span>: <span class="w">false</span> }</a></span><span class="line">}</span></code></pre>
+      </div>
+      <p class="panel__foot">Underlined lines are linked to their field definition on the left, and
+        light up when you hover or keyboard-focus either side.</p>
+    </div>
+  </div>
+
+  <!-- ============================ BODY ============================ -->
+  <div class="body">
+
+    <!-- 01 parameters -->
+    <section id="parameters" aria-labelledby="parameters-h">
+      <h2 id="parameters-h"><span class="h2num">01</span> Parameters</h2>
+
+      <div class="pgroup">
+        <h3 id="path-h">Path parameters</h3>
+        <dl class="params" aria-labelledby="path-h">
+          <div class="param" id="p-tracking_number">
+            <dt>
+              <a class="pname" data-field="tracking_number" href="#l-curl-tracking_number" aria-describedby="d-tracking_number">tracking_number</a>
+              <span class="type">string</span>
+              <span class="req">required</span>
+              <span class="sr-only" id="d-tracking_number">Shown in the request sample as the last path segment, and returned in the 200 response as tracking_number.</span>
+            </dt>
+            <dd>The carrier tracking number, exactly as printed on the label. Case-sensitive.
+              A number that two carriers both use returns <span class="mono">409 carrier_ambiguous</span> —
+              resend it with <a href="#p-carrier_hint"><code>carrier_hint</code></a>.
+            <ul class="cons">
+              <li><b>Default</b> none</li>
+              <li><b>Pattern</b> <code>^[A-Za-z0-9._-]{8,40}$</code></li>
+              <li><b>Example</b> <code>TE-8841-QX-0006</code></li>
+            </ul>
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="pgroup">
+        <h3 id="query-h">Query parameters</h3>
+        <dl class="params" aria-labelledby="query-h">
+
+          <div class="param" id="p-include">
+            <dt>
+              <a class="pname" data-field="include" href="#l-curl-include" aria-describedby="d-include">include</a>
+              <span class="type">string · comma-separated</span>
+              <span class="opt">optional</span>
+              <span class="sr-only" id="d-include">Shown in the request sample as the include query parameter.</span>
+            </dt>
+            <dd>Which sub-resources to expand. Anything omitted is left out of the response body
+              entirely rather than returned as <span class="mono">null</span>, so a client that asks
+              for less transfers less.
+            <ul class="cons">
+              <li><b>Default</b> <code>events</code></li>
+              <li><b>Allowed</b> <code>events</code> <code>stops</code> <code>documents</code> <code>emissions</code></li>
+              <li><b>Max values</b> 4</li>
+            </ul>
+            </dd>
+          </div>
+
+          <div class="param" id="p-page_size">
+            <dt>
+              <a class="pname" data-field="page_size" href="#l-curl-page_size" aria-describedby="d-page_size">page_size</a>
+              <span class="type">integer</span>
+              <span class="opt">optional</span>
+              <span class="sr-only" id="d-page_size">Shown in the request sample as the page_size query parameter.</span>
+            </dt>
+            <dd>How many <code>events[]</code> entries to return. Applies to <code>events</code> only —
+              <code>stops</code> and <code>documents</code> are never paginated.
+            <ul class="cons">
+              <li><b>Default</b> 50</li>
+              <li><b>Min</b> 1</li>
+              <li><b>Max</b> 200</li>
+            </ul>
+            </dd>
+          </div>
+
+          <div class="param" id="p-cursor">
+            <dt>
+              <a class="pname" href="#p-page" aria-describedby="d-cursor">cursor</a>
+              <span class="type">string · opaque</span>
+              <span class="opt">optional</span>
+              <span class="sr-only" id="d-cursor">Returned in the 200 response as page.next_cursor; send it back on the following request.</span>
+            </dt>
+            <dd>The <code>page.next_cursor</code> value from the previous response. Opaque: do not
+              parse it, and do not construct one. Omitted on the first request.
+            <ul class="cons">
+              <li><b>Default</b> none</li>
+              <li><b>Max length</b> 512</li>
+              <li><b>Expires</b> 24 hours after issue → <code>410 cursor_expired</code></li>
+            </ul>
+            </dd>
+          </div>
+
+          <div class="param" id="p-events_after">
+            <dt>
+              <a class="pname" data-field="events_after" href="#l-curl-events_after" aria-describedby="d-events_after">events_after</a>
+              <span class="type">string · RFC 3339</span>
+              <span class="opt">optional</span>
+              <span class="sr-only" id="d-events_after">Shown in the request sample as the events_after query parameter.</span>
+            </dt>
+            <dd>Return only events whose <code>occurred_at</code> is strictly later than this instant.
+              The usual way to poll: keep the last event's <code>occurred_at</code> and send it back.
+            <ul class="cons">
+              <li><b>Default</b> none — the whole retained history</li>
+              <li><b>Retention</b> 400 days after the delivery scan</li>
+              <li><b>Older than that</b> <code>422 retention_window_exceeded</code></li>
+            </ul>
+            </dd>
+          </div>
+
+          <div class="param" id="p-carrier_hint">
+            <dt>
+              <a class="pname" data-field="carrier_hint" href="#l-curl-carrier_hint" aria-describedby="d-carrier_hint">carrier_hint</a>
+              <span class="type">string · SCAC-style code</span>
+              <span class="opt">optional</span>
+              <span class="sr-only" id="d-carrier_hint">Shown in the request sample as the carrier_hint query parameter.</span>
+            </dt>
+            <dd>Disambiguates a tracking number that more than one carrier issues. Ignored when the
+              number resolves to exactly one carrier, so it is always safe to send.
+            <ul class="cons">
+              <li><b>Default</b> none</li>
+              <li><b>Pattern</b> <code>^[A-Z]{2,4}$</code></li>
+              <li><b>Unknown code</b> <code>400 invalid_query_parameter</code></li>
+            </ul>
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="pgroup">
+        <h3 id="hdr-h2">Request headers</h3>
+        <p class="pnote"><b>This endpoint has no request body.</b> A <code>GET</code> cannot carry one,
+          so the third group documents headers instead. On a <code>POST</code> or <code>PATCH</code>
+          endpoint, relabel this group <em>Body parameters</em> — the markup is identical.</p>
+        <dl class="params" aria-labelledby="hdr-h2">
+
+          <div class="param" id="p-authorization">
+            <dt>
+              <a class="pname" data-field="authorization" href="#l-curl-authorization" aria-describedby="d-authorization">Authorization</a>
+              <span class="type">string</span>
+              <span class="req">required</span>
+              <span class="sr-only" id="d-authorization">Shown in the request sample as the Authorization header.</span>
+            </dt>
+            <dd><code>Bearer &lt;secret key&gt;</code>. The key needs the <code>shipments.read</code> scope;
+              a key without it gets <code>403 scope_not_granted</code>, not a 404. Never put a key in a
+              query string — it ends up in access logs.
+            <ul class="cons">
+              <li><b>Default</b> none</li>
+              <li><b>Missing</b> <code>401 missing_credentials</code></li>
+            </ul>
+            </dd>
+          </div>
+
+          <div class="param" id="p-transit_version">
+            <dt>
+              <a class="pname" data-field="transit_version" href="#l-curl-transit_version" aria-describedby="d-transit_version">Transit-Version</a>
+              <span class="type">string · date</span>
+              <span class="opt">optional</span>
+              <span class="sr-only" id="d-transit_version">Shown in the request sample as the Transit-Version header.</span>
+            </dt>
+            <dd>Pins one request to a dated version. Omit it and the key's own pinned version is used,
+              which is what you want in production; set it per request while you are migrating.
+            <ul class="cons">
+              <li><b>Default</b> the key's pinned version</li>
+              <li><b>This page documents</b> <code>2026-05-18</code></li>
+            </ul>
+            </dd>
+          </div>
+
+          <div class="param" id="p-if_none_match">
+            <dt>
+              <a class="pname" href="#p-page" aria-describedby="d-inm">If-None-Match</a>
+              <span class="type">string · ETag</span>
+              <span class="opt">optional</span>
+              <span class="sr-only" id="d-inm">A conditional request header; it has no matching line in the samples above.</span>
+            </dt>
+            <dd>Send back the <code>ETag</code> from a previous 200 to get <code>304 Not Modified</code>
+              with an empty body when nothing has changed. A 304 does not count against the rate limit.
+            <ul class="cons">
+              <li><b>Default</b> none</li>
+              <li><b>Responses cache for</b> <code>Cache-Control: max-age=30</code></li>
+            </ul>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 02 response -->
+    <section id="response" aria-labelledby="response-h">
+      <h2 id="response-h"><span class="h2num">02</span> 200 response fields</h2>
+      <p>Every field below is always present on a <code>200</code> unless it was excluded by
+        <a href="#p-include"><code>include</code></a>. <b>Nullable fields say when they are null</b> —
+        that is the difference between a field you can render and a field you must branch on.</p>
+
+      <dl class="params">
+        <div class="param" id="p-status">
+          <dt>
+            <a class="pname" data-field="status" href="#r-status" aria-describedby="d-status">status</a>
+            <span class="type">string · enum</span>
+            <span class="sr-only" id="d-status">Returned in the 200 response sample as the status field.</span>
+          </dt>
+          <dd>Coarse state of the shipment. Never null. Treat an unrecognised value as
+            <code>in_transit</code> rather than failing — new states are added in minor versions.
+          <ul class="cons">
+            <li><b>Values</b> <code>pre_transit</code> <code>in_transit</code> <code>out_for_delivery</code>
+              <code>delivered</code> <code>exception</code> <code>cancelled</code></li>
+            <li><b>Nullable</b> no</li>
+          </ul>
+          </dd>
+        </div>
+
+        <div class="param" id="p-carrier">
+          <dt>
+            <a class="pname" data-field="carrier" href="#r-carrier" aria-describedby="d-carrier">carrier</a>
+            <span class="type">object</span>
+            <span class="sr-only" id="d-carrier">Returned in the 200 response sample as the carrier object.</span>
+          </dt>
+          <dd>The carrier the number resolved to. Null only between label creation and the first scan,
+            when no carrier has claimed the number yet.
+          <ul class="cons"><li><b>Nullable</b> yes <span class="nullwhen">— until the first scan</span></li></ul>
+          <details class="child">
+            <summary>2 child fields</summary>
+            <div>
+              <dl class="subdl">
+                <div><dt>scac <span class="type">string</span></dt><dd>2–4 character carrier code. <span class="nullwhen">Never null when <code>carrier</code> is present.</span></dd></div>
+                <div><dt>name <span class="type">string</span></dt><dd>Display name. Not stable enough to key on — key on <code>scac</code>.</dd></div>
+              </dl>
+            </div>
+          </details>
+          </dd>
+        </div>
+
+        <div class="param" id="p-edw">
+          <dt>
+            <a class="pname" data-field="edw" href="#r-edw" aria-describedby="d-edw">estimated_delivery_window</a>
+            <span class="type">object</span>
+            <span class="sr-only" id="d-edw">Returned in the 200 response sample as the estimated_delivery_window object.</span>
+          </dt>
+          <dd>The window the carrier is currently committing to. Both ends move as scans arrive;
+            store the last value you rendered if you need to show "changed since yesterday".
+          <ul class="cons">
+            <li><b>Nullable</b> yes <span class="nullwhen">— before the first scan, and after an <code>exception</code></span></li>
+          </ul>
+          <details class="child">
+            <summary>2 child fields</summary>
+            <div>
+              <dl class="subdl">
+                <div><dt>starts_at <span class="type">string · RFC 3339</span></dt><dd>Always UTC, always with an explicit <code>Z</code>.</dd></div>
+                <div><dt>ends_at <span class="type">string · RFC 3339</span></dt><dd>Always later than <code>starts_at</code>; a zero-width window is never returned.</dd></div>
+              </dl>
+            </div>
+          </details>
+          </dd>
+        </div>
+
+        <div class="param" id="p-events">
+          <dt>
+            <a class="pname" data-field="events" href="#r-events" aria-describedby="d-events">events</a>
+            <span class="type">array of objects</span>
+            <span class="sr-only" id="d-events">Returned in the 200 response sample as the events array.</span>
+          </dt>
+          <dd>One page of transit events, oldest first. Empty array — never null — when the shipment
+            has no events yet or <a href="#p-events_after"><code>events_after</code></a> excluded them all.
+          <ul class="cons">
+            <li><b>Order</b> <code>occurred_at</code> ascending</li>
+            <li><b>Nullable</b> no <span class="nullwhen">— <code>[]</code> instead</span></li>
+          </ul>
+          <details class="child">
+            <summary>6 child fields</summary>
+            <div>
+              <dl class="subdl">
+                <div><dt>id <span class="type">string</span></dt><dd>Stable per event. Deduplicate on this, not on the timestamp — carriers re-send scans.</dd></div>
+                <div><dt>occurred_at <span class="type">string · RFC 3339</span></dt><dd>When the scan happened, converted to UTC. <b>Use this for ordering.</b></dd></div>
+                <div><dt>recorded_at <span class="type">string · RFC 3339</span></dt><dd>When we received it. Always ≥ <code>occurred_at</code>; the gap is the carrier's reporting lag.</dd></div>
+                <div><dt>code <span class="type">string · enum</span></dt><dd>Machine-readable scan code, e.g. <code>departed_facility</code>. Stable across versions.</dd></div>
+                <div><dt>description <span class="type">string</span></dt><dd>Human sentence for display. <b>Not stable</b> — never parse or match on it.</dd></div>
+                <div><dt>location <span class="type">object</span></dt><dd><code>city</code> and <code>country</code>. <span class="nullwhen">Null on carrier events with no geography, such as customs holds.</span></dd></div>
+              </dl>
+            </div>
+          </details>
+          </dd>
+        </div>
+
+        <div class="param" id="p-page">
+          <dt>
+            <a class="pname" data-field="page" href="#r-page" aria-describedby="d-page">page</a>
+            <span class="type">object</span>
+            <span class="sr-only" id="d-page">Returned in the 200 response sample as the page object.</span>
+          </dt>
+          <dd>Pagination state for <code>events[]</code>. Present whenever <code>events</code> is included.
+          <details class="child">
+            <summary>2 child fields</summary>
+            <div>
+              <dl class="subdl">
+                <div><dt>next_cursor <span class="type">string</span></dt><dd>Feed back as <a href="#p-cursor"><code>cursor</code></a>. <span class="nullwhen">Null on the last page.</span></dd></div>
+                <div><dt>has_more <span class="type">boolean</span></dt><dd>Loop on this, not on <code>events.length</code> — a full page can still be the last one.</dd></div>
+              </dl>
+            </div>
+          </details>
+          </dd>
+        </div>
+      </dl>
+
+      <aside class="callout" id="changes-edw" aria-labelledby="changes-edw-h">
+        <b id="changes-edw-h">Changed in v3 · estimated_delivery</b>
+        <p>v2 returned a single instant. v3 returns a window, because carriers commit to a window and
+          the single instant was its midpoint — a number we invented. The old field is still returned,
+          <b>deprecated <time datetime="2026-02-02">2 February 2026</time>, removed no earlier than
+          <time datetime="2027-02-02">2 February 2027</time></b> — <time datetime="P365D">365 days</time>
+          of notice (2026-02-02 → 2027-02-02), the minimum in the versioning policy.
+          Lines marked <span class="mono">−</span> were removed; lines marked <span class="mono">+</span> replace them.</p>
+        <div class="codeblock">
+          <div class="codeblock__bar">
+            <span>response · diff</span>
+            <span class="grow"></span>
+            <span class="copied" aria-hidden="true">Copied</span>
+            <button type="button" class="copy" aria-label="Copy the v3 estimated delivery window shape"
+              data-copy-label="the v3 field shape"
+              data-copy-text='"estimated_delivery_window": {
+  "starts_at": "2026-07-29T08:00:00Z",
+  "ends_at": "2026-07-29T14:00:00Z"
+}'>Copy</button>
+          </div>
+<pre class="code" data-scroll-label="version 3 field change code sample"><code><span class="line"><span class="mk diff-del">− </span><span class="k">"estimated_delivery"</span>: <span class="s">"2026-07-29T11:00:00Z"</span></span><span class="line"><span class="mk diff-add">+ </span><span class="k">"estimated_delivery_window"</span>: {</span><span class="line"><span class="mk diff-add">+ </span>  <span class="k">"starts_at"</span>: <span class="s">"2026-07-29T08:00:00Z"</span>,</span><span class="line"><span class="mk diff-add">+ </span>  <span class="k">"ends_at"</span>: <span class="s">"2026-07-29T14:00:00Z"</span></span><span class="line"><span class="mk diff-add">+ </span>}</span></code></pre>
+        </div>
+      </aside>
+
+      <aside class="callout" id="changes-events" aria-labelledby="changes-events-h">
+        <b id="changes-events-h">Changed in v3 · one timestamp became two</b>
+        <p>v2's <code>events[].timestamp</code> was whichever of the two the carrier happened to send,
+          so events could not be ordered reliably across carriers. v3 always returns both.
+          If you ported straight across and your timeline jitters, you are sorting on
+          <code>recorded_at</code>.</p>
+        <div class="codeblock">
+          <div class="codeblock__bar">
+            <span>events[] · diff</span>
+            <span class="grow"></span>
+            <span class="copied" aria-hidden="true">Copied</span>
+            <button type="button" class="copy" aria-label="Copy the v3 event timestamp shape"
+              data-copy-label="the v3 event shape"
+              data-copy-text='"occurred_at": "2026-07-27T19:42:00Z",
+"recorded_at": "2026-07-27T19:48:12Z"'>Copy</button>
+          </div>
+<pre class="code" data-scroll-label="version 3 event timestamp code sample"><code><span class="line"><span class="mk diff-del">− </span><span class="k">"timestamp"</span>:   <span class="s">"2026-07-27T19:48:12Z"</span></span><span class="line"><span class="mk diff-add">+ </span><span class="k">"occurred_at"</span>: <span class="s">"2026-07-27T19:42:00Z"</span>,  <span class="c">// carrier scan, in UTC — sort on this</span></span><span class="line"><span class="mk diff-add">+ </span><span class="k">"recorded_at"</span>: <span class="s">"2026-07-27T19:48:12Z"</span>   <span class="c">// when we received it</span></span></code></pre>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 03 errors -->
+    <section id="errors" aria-labelledby="errors-h">
+      <h2 id="errors-h"><span class="h2num">03</span> Errors &amp; recovery</h2>
+      <p>Every error body is <code>{"error": {"code": …, "message": …, "request_id": …}}</code>.
+        Branch on <code>error.code</code>, never on <code>message</code>. Quote
+        <code>request_id</code> in any support ticket.</p>
+
+      <div class="tablewrap" data-scroll-label="Error table">
+        <table>
+          <caption>Errors this endpoint returns, and what to do about each one.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Status</th>
+              <th scope="col">error.code</th>
+              <th scope="col">When it happens</th>
+              <th scope="col">Recovery action</th>
+              <th scope="col">Retry?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">400</th>
+              <td class="code-cell">invalid_query_parameter</td>
+              <td>A value failed its stated pattern, range or enum. <code>error.message</code> names the parameter.</td>
+              <td>Fix the value and resend. Nothing on the server changed.</td>
+              <td>Not unchanged</td>
+            </tr>
+            <tr>
+              <th scope="row">401</th>
+              <td class="code-cell">missing_credentials</td>
+              <td>No <code>Authorization</code> header, or the key has been revoked.</td>
+              <td>Attach a live key. If it was revoked, mint a new one — rotating does not restore the old key.</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <th scope="row">403</th>
+              <td class="code-cell">scope_not_granted</td>
+              <td>The key is valid but lacks <code>shipments.read</code>.</td>
+              <td>Add the scope to the key in the dashboard, then resend. Deliberately not a 404 — hiding it would cost you an hour.</td>
+              <td>After the scope change</td>
+            </tr>
+            <tr>
+              <th scope="row">404</th>
+              <td class="code-cell">shipment_not_found</td>
+              <td>No shipment with that number on this account. Also returned for a number belonging to another account.</td>
+              <td>Confirm the number. A label registered seconds ago can take up to 30 minutes to appear — retry twice, 30 minutes apart, then stop.</td>
+              <td>Twice, 30 min apart</td>
+            </tr>
+            <tr>
+              <th scope="row">409</th>
+              <td class="code-cell">carrier_ambiguous</td>
+              <td>Two or more carriers issue this tracking number. <code>error.message</code> lists the candidate codes.</td>
+              <td>Resend with <a href="#p-carrier_hint"><code>carrier_hint</code></a> set to one of them.</td>
+              <td>With the hint</td>
+            </tr>
+            <tr>
+              <th scope="row">410</th>
+              <td class="code-cell">cursor_expired</td>
+              <td>The <code>cursor</code> is older than 24 hours.</td>
+              <td>Restart pagination with no <code>cursor</code>, or with <code>events_after</code> set to the last event you stored.</td>
+              <td>From page one</td>
+            </tr>
+            <tr>
+              <th scope="row">422</th>
+              <td class="code-cell">retention_window_exceeded</td>
+              <td><code>events_after</code> is earlier than the 400-day retention window.</td>
+              <td>Move the timestamp inside the window. Events older than that are deleted, not archived — they will not come back.</td>
+              <td>With a newer timestamp</td>
+            </tr>
+            <tr>
+              <th scope="row">429</th>
+              <td class="code-cell">rate_limit_exceeded</td>
+              <td>More than 600 requests in the trailing minute on this key.</td>
+              <td>Wait the whole <code>Retry-After</code> (seconds), then back off exponentially with jitter. Sample below.</td>
+              <td>Yes, after Retry-After</td>
+            </tr>
+            <tr>
+              <th scope="row">500</th>
+              <td class="code-cell">internal_error</td>
+              <td>Our fault. The request may or may not have been served from cache.</td>
+              <td>Retry with exponential backoff, five attempts maximum. Still failing after that, open a ticket with the <code>request_id</code>.</td>
+              <td>Yes, max 5</td>
+            </tr>
+            <tr>
+              <th scope="row">503</th>
+              <td class="code-cell">carrier_upstream_unavailable</td>
+              <td>The carrier's own feed is down. Cached events are still returned by the events endpoint.</td>
+              <td>Serve your last cached state and say when it was fetched. Missed scans are backfilled within 15 minutes of the feed returning.</td>
+              <td>Yes, after Retry-After</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="retry-h" id="retry-h">Handling 429 and 503</h3>
+      <p>The same three languages. Your choice of tab is shared with the request panel above.</p>
+
+      <div class="tabs" role="tablist" aria-labelledby="retry-h" data-tabgroup="lang">
+        <button type="button" role="tab" id="tab-retry-curl" data-lang="curl"
+                aria-controls="p-retry-curl" aria-selected="true">curl</button>
+        <button type="button" role="tab" id="tab-retry-js" data-lang="js"
+                aria-controls="p-retry-js" aria-selected="false" tabindex="-1">JavaScript</button>
+        <button type="button" role="tab" id="tab-retry-py" data-lang="py"
+                aria-controls="p-retry-py" aria-selected="false" tabindex="-1">Python</button>
+      </div>
+
+      <div role="tabpanel" id="p-retry-curl" data-lang="curl" aria-labelledby="tab-retry-curl">
+        <p class="panel-label">curl</p>
+        <div class="codeblock">
+          <div class="codeblock__bar">
+            <span>curl · bash</span><span class="grow"></span>
+            <span class="copied" aria-hidden="true">Copied</span>
+            <button type="button" class="copy" aria-label="Copy curl retry sample"
+              data-copy-label="the curl retry sample"
+              data-copy-text='curl -sS --retry 5 --retry-delay 2 --retry-max-time 120 \
+     --retry-all-errors -w "%{http_code}\n" \
+     -H "Authorization: Bearer $TRANSIT_KEY" \
+     https://api.transit-events.example.com/v3/shipments/TE-8841-QX-0006'>Copy</button>
+          </div>
+<pre class="code" data-scroll-label="curl retry code sample"><code><span class="line"><span class="prompt">$ </span>curl -sS --retry <span class="n">5</span> --retry-delay <span class="n">2</span> --retry-max-time <span class="n">120</span> \</span><span class="line">     --retry-all-errors -w <span class="s">"%{http_code}\n"</span> \</span><span class="line">     -H <span class="s">"Authorization: Bearer $TRANSIT_KEY"</span> \</span><span class="line">     https://api.transit-events.example.com/v3/shipments/<span class="s">TE-8841-QX-0006</span></span><span class="line"><span class="c"># curl honours Retry-After on 429 and 503 when --retry is set.</span></span></code></pre>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="p-retry-js" data-lang="js" aria-labelledby="tab-retry-js">
+        <p class="panel-label">JavaScript</p>
+        <div class="codeblock">
+          <div class="codeblock__bar">
+            <span>JavaScript · fetch</span><span class="grow"></span>
+            <span class="copied" aria-hidden="true">Copied</span>
+            <button type="button" class="copy" aria-label="Copy JavaScript retry sample"
+              data-copy-label="the JavaScript retry sample"
+              data-copy-text='async function getShipment(url, headers, attempt = 0) {
+  const res = await fetch(url, { headers });
+  if (res.status !== 429 && res.status !== 503) return res;
+  if (attempt >= 5) throw new Error("giving up after 5 attempts");
+  const after = Number(res.headers.get("Retry-After")) || 2 ** attempt;
+  const jitter = Math.random() * 0.3 * after;
+  await new Promise(r => setTimeout(r, (after + jitter) * 1000));
+  return getShipment(url, headers, attempt + 1);
+}'>Copy</button>
+          </div>
+<pre class="code" data-scroll-label="JavaScript retry code sample"><code><span class="line"><span class="w">async function</span> getShipment(url, headers, attempt = <span class="n">0</span>) {</span><span class="line">  <span class="w">const</span> res = <span class="w">await</span> fetch(url, { headers });</span><span class="line">  <span class="w">if</span> (res.status !== <span class="n">429</span> &amp;&amp; res.status !== <span class="n">503</span>) <span class="w">return</span> res;</span><span class="line">  <span class="w">if</span> (attempt &gt;= <span class="n">5</span>) <span class="w">throw new</span> Error(<span class="s">"giving up after 5 attempts"</span>);</span><span class="line">  <span class="w">const</span> after = Number(res.headers.get(<span class="s">"Retry-After"</span>)) || <span class="n">2</span> ** attempt;</span><span class="line">  <span class="w">const</span> jitter = Math.random() * <span class="n">0.3</span> * after;</span><span class="line">  <span class="w">await new</span> Promise(r =&gt; setTimeout(r, (after + jitter) * <span class="n">1000</span>));</span><span class="line">  <span class="w">return</span> getShipment(url, headers, attempt + <span class="n">1</span>);</span><span class="line">}</span></code></pre>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="p-retry-py" data-lang="py" aria-labelledby="tab-retry-py">
+        <p class="panel-label">Python</p>
+        <div class="codeblock">
+          <div class="codeblock__bar">
+            <span>Python · requests</span><span class="grow"></span>
+            <span class="copied" aria-hidden="true">Copied</span>
+            <button type="button" class="copy" aria-label="Copy Python retry sample"
+              data-copy-label="the Python retry sample"
+              data-copy-text='from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
+
+retry = Retry(
+    total=5,
+    backoff_factor=2,
+    status_forcelist=[429, 503],
+    respect_retry_after_header=True,
+    allowed_methods=["GET"],
+)
+session = requests.Session()
+session.mount("https://", HTTPAdapter(max_retries=retry))'>Copy</button>
+          </div>
+<pre class="code" data-scroll-label="Python retry code sample"><code><span class="line"><span class="w">from</span> requests.adapters <span class="w">import</span> HTTPAdapter</span><span class="line"><span class="w">from</span> urllib3.util.retry <span class="w">import</span> Retry</span><span class="line"> </span><span class="line">retry = Retry(</span><span class="line">    total=<span class="n">5</span>,</span><span class="line">    backoff_factor=<span class="n">2</span>,</span><span class="line">    status_forcelist=[<span class="n">429</span>, <span class="n">503</span>],</span><span class="line">    respect_retry_after_header=<span class="w">True</span>,</span><span class="line">    allowed_methods=[<span class="s">"GET"</span>],</span><span class="line">)</span><span class="line">session = requests.Session()</span><span class="line">session.mount(<span class="s">"https://"</span>, HTTPAdapter(max_retries=retry))</span></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 pagination -->
+    <section id="pagination" aria-labelledby="pagination-h">
+      <h2 id="pagination-h"><span class="h2num">04</span> Pagination</h2>
+      <p>Only <code>events[]</code> paginates, and only forwards. Read
+        <a href="#p-page"><code>page.has_more</code></a>; while it is <code>true</code>, send
+        <a href="#p-page"><code>page.next_cursor</code></a> back as
+        <a href="#p-cursor"><code>cursor</code></a> and leave every other parameter exactly as it was —
+        changing <code>include</code> or <code>events_after</code> mid-walk invalidates the cursor.</p>
+      <p>The sample response in the panel is a <b>last page</b>, and its own numbers say so:
+        the request sends <code>page_size=50</code> and the shipment has 42 events, so
+        42 &lt; 50 — everything fits in one page, <code>has_more</code> is <code>false</code> and
+        <code>next_cursor</code> is <code>null</code>. Branch on <code>has_more</code> anyway: a
+        <em>full</em> page (42 events at <code>page_size=42</code>) can also be the last one.</p>
+      <p>Cost, in requests: a shipment with 1,200 events is <b>6 requests</b> at
+        <code>page_size=200</code> (1,200 ÷ 200), or 24 at the default 50. Pick the page size from the
+        shipment, not from the page you are rendering.</p>
+      <p>Cursors expire <b>24 hours</b> after they are issued. A walk that takes longer than that is
+        not a walk — switch to <a href="#p-events_after"><code>events_after</code></a>, which has no
+        expiry inside the 400-day retention window.</p>
+    </section>
+
+    <!-- 05 webhooks -->
+    <section id="webhooks" aria-labelledby="webhooks-h">
+      <h2 id="webhooks-h"><span class="h2num">05</span> Webhooks instead of polling</h2>
+      <p>Polling this endpoint is the wrong default. The arithmetic: at one poll per shipment per
+        minute, the 600-per-minute limit is <b>600 shipments</b> per key (600 ÷ 1). A subscription to
+        the <code>shipment.event.created</code> webhook has no such ceiling, and its payload is one
+        <a href="#p-events"><code>events[]</code></a> entry plus the
+        <a href="#p-tracking_number"><code>tracking_number</code></a> — the same shapes documented above,
+        so the parser you write here is the parser you use there.</p>
+      <p>Poll this endpoint when you need the <em>current</em> state on demand — a customer opening a
+        tracking page — and take the stream of changes from webhooks. Register endpoints with
+        <code>POST /v3/webhooks</code>; delivery is retried for 24 hours, then the endpoint is disabled
+        and an <code>email</code> goes to the account owner.</p>
+    </section>
+
+    <!-- 06 related -->
+    <section id="related" aria-labelledby="related-h">
+      <h2 id="related-h"><span class="h2num">06</span> Related endpoints</h2>
+      <div class="tablewrap" data-scroll-label="Related endpoints table">
+        <table>
+          <caption>Neighbouring endpoints in the Tracking group. The method is spelled out in every
+            row — the colour repeats it, it never carries it alone.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Method</th>
+              <th scope="col">Path</th>
+              <th scope="col">What it does</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><span class="mchip m-get">GET</span></th>
+              <td class="code-cell">/v3/shipments/{tracking_number}/events</td>
+              <td>The events alone, with the same cursor pagination and a longer default page. Cheaper when you already hold the shipment.</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="mchip m-post">POST</span></th>
+              <td class="code-cell">/v3/shipments</td>
+              <td>Register a tracking number so it starts collecting events. Idempotent on <code>tracking_number</code>.</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="mchip m-patch">PATCH</span></th>
+              <td class="code-cell">/v3/shipments/{tracking_number}</td>
+              <td>Attach your own order reference and metadata. Does not touch carrier data.</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="mchip m-delete">DELETE</span></th>
+              <td class="code-cell">/v3/webhooks/{webhook_id}</td>
+              <td>Stop delivery to one endpoint. Events keep accruing; only the delivery stops.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="pagefoot">
+      <span class="mono">Edit this page — <b>stub:</b> wire to your docs repo path</span>
+      <a href="../devplatform-docs-shell/index.html#support">Report an error on this page</a>
+      <span class="mono">Last updated <time datetime="2026-07-28">28 July 2026</time></span>
+      <span class="mono">API version 2026-05-18</span>
+      <a href="#main">Back to top</a>
+    </div>
+  </div>
+</main>
+
+<footer class="sitefoot">
+  <div class="sitefoot__in">
+    <p class="demo"><b>Fictional demo page.</b> “Transit Events API” is an invented, deliberately
+      descriptive name used to make this template concrete. <b>Every endpoint, key, tracking number,
+      carrier, SCAC code, rate limit, retention period, error code, date and version string on this
+      page is invented</b>, and nothing here asserts a real product, registration, certification,
+      award or press mention. No request on this page reaches a server; the host
+      <span class="mono">api.transit-events.example.com</span> is inside the reserved
+      <span class="mono">example.com</span> domain and does not resolve. The breadcrumb, the back-link,
+      the header mark, “Changelog” and “Report an error” point into
+      <span class="mono">../devplatform-docs-shell/</span>, the sibling docs-shell template this inner
+      page assumes as its parent. That shell documents a <b>different</b> fictional product
+      (“Delivery Queue v2”) and is a separate self-contained folder, not a shared build: it stands in
+      for <em>your</em> docs index, which is what those links should point at. “Edit this page” is left
+      as a visible stub rather than a link, because there is no repository to edit. Before publishing a
+      page like this, replace every value with one your API actually returns, and delete any row you
+      cannot demonstrate.</p>
+  </div>
+</footer>
+
+<span class="sr-only" id="d-line">Jumps to the parameter definition for this field.</span>
+<span class="sr-only" id="copy-live" role="status" aria-live="polite" aria-atomic="true"></span>
+
+<script>
+(function(){
+  'use strict';
+
+  /* --- storage. localStorage is not guaranteed to be reachable — an
+         opaque origin makes the very first access throw SecurityError,
+         and a file:// copy of this page is the ordinary way to meet
+         that. No claim is made here about which browsers do what: every
+         call is wrapped, and the page falls back to an in-memory
+         selection. The fallback is EXERCISED, not assumed — the suite
+         loads this file at a file:// origin where the access really
+         does throw, then asserts the tabs still wire up, still switch
+         both groups together, and copy still works. ----------------- */
+  var mem = null;
+  var store = {
+    get: function(k){ try { return window.localStorage.getItem(k); } catch(e){ return mem; } },
+    set: function(k,v){ mem = v; try { window.localStorage.setItem(k,v); } catch(e){} }
+  };
+
+  var KEY   = 'te-ref-lang';
+  var LANGS = ['curl','js','py'];
+  var lists = Array.prototype.slice.call(document.querySelectorAll('[role="tablist"][data-tabgroup="lang"]'));
+  /* guarded: one unguarded API call here would abort the whole IIFE and
+     silently leave the tabs, the copy buttons and the jump unwired. */
+  var reduce = window.matchMedia
+    ? window.matchMedia('(prefers-reduced-motion: reduce)')
+    : { matches:false };
+
+  /* ---------- measured focusability -----------------------------------
+     A scroll container is only given a tab stop when it ACTUALLY
+     overflows: an unconditional tabindex on every [data-scroll-label]
+     would add a stop to elements with nothing to scroll. There are 13
+     of them (grep -ocE 'data-scroll-label="[A-Za-z]' index.html -> 13,
+     a form that does not count this line):
+     9 pre.code samples, 2 .tablewrap, the endpoint plate, and the
+     sticky panel (the one measured on Y). Both directions are exercised
+     in the test suite: the stop, the role and the name are added when
+     the element overflows and removed again when it stops.
+     No claim is made here about whether any given browser gives an
+     overflow container an implicit tab stop of its own — that varies
+     and it is not what this code depends on; check it yourself in the
+     browsers you support. Re-measured on load, on resize, on tab
+     change and after the webfont lands. ---------------------------- */
+  function fit(el){
+    if(!el) return;
+    var axis = el.getAttribute('data-scroll-axis') === 'y' ? 'y' : 'x';
+    var over = axis === 'y'
+      ? el.scrollHeight > el.clientHeight + 1
+      : el.scrollWidth  > el.clientWidth  + 1;
+    if(over){
+      el.setAttribute('tabindex','0');
+      el.setAttribute('role','region');
+      el.setAttribute('aria-label', el.getAttribute('data-scroll-label') || 'Scrollable region');
+    } else if(document.activeElement !== el){
+      el.removeAttribute('tabindex');
+      el.removeAttribute('role');
+      el.removeAttribute('aria-label');
+    }
+  }
+  var scrollers = Array.prototype.slice.call(document.querySelectorAll('[data-scroll-label]'));
+  var stick = document.getElementById('req-panel');
+  if(stick) stick.setAttribute('data-scroll-axis','y');
+  function fitAll(){ scrollers.forEach(fit); }
+
+  /* ---------- language tabs (APG tabs, automatic activation) --------- */
+  function apply(lang, persist){
+    if(LANGS.indexOf(lang) < 0) lang = LANGS[0];
+    lists.forEach(function(list){
+      var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+      tabs.forEach(function(tab){
+        var on = tab.getAttribute('data-lang') === lang;
+        tab.setAttribute('aria-selected', on ? 'true' : 'false');
+        tab.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(tab.getAttribute('aria-controls'));
+        if(panel) panel.hidden = !on;
+      });
+    });
+    if(persist) store.set(KEY, lang);
+    fitAll();
+  }
+
+  lists.forEach(function(list){
+    list.addEventListener('click', function(e){
+      var tab = e.target.closest ? e.target.closest('[role="tab"]') : null;
+      if(!tab || !list.contains(tab)) return;
+      apply(tab.getAttribute('data-lang'), true);
+    });
+    list.addEventListener('keydown', function(e){
+      var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+      var i = tabs.indexOf(document.activeElement);
+      if(i < 0) return;
+      var n = -1;
+      if(e.key === 'ArrowRight') n = (i + 1) % tabs.length;
+      else if(e.key === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+      else if(e.key === 'Home') n = 0;
+      else if(e.key === 'End') n = tabs.length - 1;
+      if(n < 0) return;
+      e.preventDefault();
+      apply(tabs[n].getAttribute('data-lang'), true);
+      tabs[n].focus();
+    });
+  });
+
+  /* ---------- copy ---------------------------------------------------
+     The clipboard always gets data-copy-text: the prompt "$", the line
+     numbers and the diff markers live in the DOM and in generated
+     content, never in that string. Feedback goes to a SEPARATE polite
+     live region; the button's own label never changes. --------------- */
+  var live = document.getElementById('copy-live');
+  var liveTimer = null;
+  function announce(msg){
+    if(!live) return;
+    live.textContent = msg;
+    if(liveTimer) clearTimeout(liveTimer);
+    liveTimer = setTimeout(function(){ live.textContent = ''; }, 2000);
+  }
+  function flash(btn){
+    var pill = btn.parentNode.querySelector('.copied');
+    if(!pill) return;
+    pill.classList.add('on');
+    setTimeout(function(){ pill.classList.remove('on'); }, 2000);
+  }
+  function legacyCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest ? e.target.closest('.copy') : null;
+    if(!btn) return;
+    var text = btn.getAttribute('data-copy-text') || '';
+    var what = btn.getAttribute('data-copy-label') || 'the sample';
+    var done = function(ok){
+      if(ok){ flash(btn); announce('Copied ' + what); }
+      else { announce('Copy failed. Select the sample and press Control C.'); }
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ done(true); },
+                                              function(){ done(legacyCopy(text)); });
+    } else {
+      done(legacyCopy(text));
+    }
+  });
+
+  /* ---------- parameter -> sample jump -------------------------------
+     The highlight itself is pure CSS (:has()). JS only retargets the
+     jump: a parameter's href points at the curl line, which is the one
+     that is visible when JS is off; with JS on, the jump goes to the
+     line inside whichever language panel is currently selected. ------ */
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a.pname') : null;
+    if(!a) return;
+    var field = a.getAttribute('data-field');
+    if(!field) return;
+    var panel = document.querySelector('#req-panel [role="tabpanel"]:not([hidden])');
+    if(!panel) return;
+    var line = panel.querySelector('a.ln[data-field="' + field + '"]');
+    if(!line) return;                       /* response-side fields keep the plain anchor jump */
+    e.preventDefault();
+    line.scrollIntoView({ block:'center', behavior: reduce.matches ? 'auto' : 'smooth' });
+    line.focus({ preventScroll:true });
+  });
+
+  /* ---------- init ---------------------------------------------------- */
+  apply(store.get(KEY) || 'curl', false);
+
+  var raf = 0;
+  window.addEventListener('resize', function(){
+    if(raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(fitAll);
+  });
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(fitAll); }
+  window.addEventListener('load', fitAll);
+})();
+</script>
+</body>
+</html>

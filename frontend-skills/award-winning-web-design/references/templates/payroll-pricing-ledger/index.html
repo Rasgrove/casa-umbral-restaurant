@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payroll &amp; Pensions Bureau — payroll, pensions and RTI filing</title>
+<meta name="description" content="Demo template: the thin homepage sibling of a payroll pricing page. Its pricing teaser links into pricing.html, where the rate card, comparison table and fee schedule actually live. Fictional demo brand, invented figures throughout.">
+<meta name="robots" content="noindex">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FAF7F2'/%3E%3Cpath d='M6 9h20M6 15h20M6 21h13' stroke='%231E1A15' stroke-width='1.6'/%3E%3Cpath d='M6 26h20' stroke='%232E7D52' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+/* ==================================================================
+   PAYROLL & PENSIONS BUREAU  —  overview (the THIN sibling page)
+   Same tokens, same rules, same restraint as pricing.html — the only
+   deliberate difference is --step-hero, one step larger here because a
+   homepage headline outranks an inner page's. This page exists so the
+   pricing page is a real inner page with a real parent:
+   its pricing teaser is deliberately incomplete and hands off.
+   Zero animation on this page. Contrast figures are recomputed from
+   the COMPOSITED colours, identical tokens to pricing.html.
+   ================================================================== */
+
+:root{
+  --paper:#FAF7F2;        /* ground */
+  --paper-2:#F1ECE3;      /* sunken band */
+  --ink:#1E1A15;          /* body ink   — 16.19:1 on paper · 14.70:1 on paper-2 */
+  --ink-2:#554E45;        /* secondary  —  7.67:1 on paper ·  6.97:1 on paper-2 */
+  --ink-3:#6A6257;        /* mono labels·UI boundaries — 5.62:1 · 5.10:1 */
+  --rule:#DCD4C8;         /* decorative hairline */
+  --rule-2:#B4AB9C;       /* structural hairline */
+
+  --pos:#2E7D52;          /* ledger green: fill; white on it 5.03:1 · 4.71:1 vs paper */
+  --pos-ink:#1A6440;      /* green as TEXT — 6.68:1 on paper · 6.07:1 on paper-2 */
+  --pos-tint:#DDE6DC;     /* SOLID composite of the green at 14% over --paper */
+  --pos-soft:rgba(46,125,82,.16);   /* focus halo — decorative only */
+
+  --fee-ink:#8A2E2E;      /* oxblood, deductions only — 7.83:1 on paper */
+
+  --font-sans:'Instrument Sans','Helvetica Neue',Arial,system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,'SF Mono',Consolas,'Liberation Mono',monospace;
+
+  --step--2:clamp(.70rem,.68rem + .08vw,.76rem);
+  --step--1:clamp(.80rem,.78rem + .10vw,.88rem);
+  --step-0:clamp(.94rem,.90rem + .16vw,1.02rem);
+  --step-1:clamp(1.06rem,1.00rem + .26vw,1.24rem);
+  --step-2:clamp(1.28rem,1.15rem + .60vw,1.75rem);
+  --step-3:clamp(1.6rem,1.35rem + 1.15vw,2.5rem);
+  --step-hero:clamp(2.1rem,1.5rem + 2.7vw,3.9rem);
+
+  --pad:clamp(1rem,3.5vw,3rem);
+  --maxw:1180px;
+}
+
+*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+
+/* This page ships NO animation at all, so the reduce block has nothing to
+   soften except smooth scrolling. The per-effect fallback for the one
+   animation in this template (the recompute tick) lives in pricing.html. */
+@media (prefers-reduced-motion: no-preference){ html{ scroll-behavior:smooth; } }
+@media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
+@media (prefers-contrast: more){ :root{ --rule:#B4AB9C; --rule-2:#6A6257; --ink-3:#554E45; } }
+
+html{ -webkit-text-size-adjust:100%; }
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:var(--font-sans); font-size:var(--step-0); line-height:1.55;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+svg{ display:block; max-width:100%; }
+a{ color:inherit; text-underline-offset:.18em; text-decoration-thickness:1px; }
+a:hover{ text-decoration-color:var(--pos); }
+table,th,td,.mono,.fig{ font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1; }
+.mono{ font-family:var(--font-mono); }
+
+h1,h2,h3{ font-weight:600; line-height:1.14; letter-spacing:-.018em; text-wrap:balance; }
+h1{ font-size:var(--step-hero); letter-spacing:-.03em; }
+h2{ font-size:var(--step-3); }
+h3{ font-size:var(--step-1); }
+p{ text-wrap:pretty; }
+::selection{ background:var(--pos-soft); }
+
+/* ONE focus ring, --ink at 2px offset. Grounds it can land on:
+   --paper 16.19:1 · --paper-2 14.70:1 · --pos-tint 13.53:1. The offset
+   keeps it OFF the green button fill (where --ink would be 3.44:1). */
+:focus-visible{ outline:2px solid var(--ink); outline-offset:2px; box-shadow:0 0 0 4px var(--pos-soft); }
+
+.skip{ position:absolute; left:-9999px; top:0; z-index:200; background:var(--ink); color:var(--paper); padding:.7rem 1rem; font-weight:600; }
+.skip:focus{ left:.5rem; top:.5rem; }
+
+.wrap{ width:100%; max-width:var(--maxw); margin-inline:auto; padding-inline:var(--pad); }
+.sec{ padding-block:clamp(2.25rem,5vw,4rem); border-top:1px solid var(--rule-2); }
+.sec--tint{ background:var(--paper-2); }
+.folio{
+  display:flex; flex-wrap:wrap; gap:.35rem 1.1rem; align-items:baseline;
+  font-family:var(--font-mono); font-size:var(--step--2); letter-spacing:.14em;
+  text-transform:uppercase; color:var(--ink-3); margin-bottom:1.1rem;
+}
+.folio .n{ color:var(--ink); font-weight:600; }
+.lede{ max-width:62ch; color:var(--ink-2); font-size:var(--step-1); margin-top:.7rem; }
+.note{ font-size:var(--step--1); color:var(--ink-2); max-width:70ch; }
+.sample{
+  font-family:var(--font-mono); font-size:var(--step--2); letter-spacing:.1em;
+  text-transform:uppercase; color:var(--ink-3); border:1px solid var(--rule-2);
+  padding:.05em .4em; white-space:nowrap;
+}
+
+/* ------------------------------------------------ header ------------ */
+.hdr{ position:sticky; top:0; z-index:60; background:var(--paper); border-bottom:1px solid var(--rule-2); }
+.hdr__in{ display:flex; flex-wrap:wrap; gap:.5rem 1.4rem; align-items:center; justify-content:space-between; padding-block:.7rem; }
+.mark{ display:flex; align-items:center; gap:.6rem; font-weight:600; letter-spacing:-.02em; text-decoration:none; }
+.mark svg{ width:26px; height:26px; flex:none; }
+.nav{ display:flex; flex-wrap:wrap; gap:.35rem 1.25rem; font-size:var(--step--1); }
+.nav a{ text-decoration:none; color:var(--ink-2); padding-block:.35rem; }
+.nav a:hover{ color:var(--ink); text-decoration:underline; }
+.nav a[aria-current="page"]{ color:var(--ink); font-weight:600; box-shadow:inset 0 -2px 0 var(--pos); }
+
+/* ------------------------------------------------ hero -------------- */
+.hero{ min-height:62svh; display:flex; align-items:center; padding-block:clamp(2rem,6vw,4.5rem); }
+.hero__grid{ display:grid; gap:clamp(1.5rem,4vw,3rem); grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); align-items:center; }
+@media (max-width:860px){ .hero__grid{ grid-template-columns:1fr; } }
+.cta{ display:flex; flex-wrap:wrap; gap:.7rem; margin-top:1.6rem; }
+.btn{
+  display:inline-block; background:var(--pos); color:#FFFFFF; text-decoration:none;
+  padding:.7rem 1.15rem; min-height:44px; font-weight:600; font-size:var(--step--1);
+  border:1px solid var(--pos);
+}
+.btn:hover{ background:var(--pos-ink); border-color:var(--pos-ink); }
+/* a button outline is a UI boundary, so --ink-3 (5.62:1), never --rule-2 (2.13:1) */
+.btn--quiet{ background:transparent; color:var(--ink); border-color:var(--ink-3); }
+.btn--quiet:hover{ background:var(--paper-2); border-color:var(--ink); }
+
+/* the plate: a ruled payslip. Geometry in the markup, paint in these rules. */
+.plate{ width:100%; max-width:360px; margin-inline:auto; }
+.plate .sheet{ fill:var(--paper); stroke:var(--rule-2); stroke-width:1.5; }
+.plate .ln{ stroke:var(--rule); stroke-width:1.5; fill:none; }
+/* fill:none is repeated on every stroked class — an open <path> with the
+   default black fill is only invisible by accident (zero-area geometry). */
+.plate .ln--hard{ stroke:var(--ink); stroke-width:1.5; fill:none; }
+.plate .bar{ fill:var(--ink); fill-opacity:.72; }
+.plate .bar--fee{ fill:var(--fee-ink); }
+.plate .bar--pos{ fill:var(--pos); }
+.plate .rule--pos{ stroke:var(--pos); stroke-width:3.5; fill:none; }
+
+/* ------------------------------------------------ lists ------------- */
+.rows{ margin-top:1.2rem; }
+.rows li{ list-style:none; display:grid; grid-template-columns:3.5rem minmax(0,1fr); gap:1rem; padding-block:1rem; border-bottom:1px solid var(--rule); }
+.rows li::before{ content:attr(data-n); font-family:var(--font-mono); color:var(--pos-ink); font-weight:600; }
+.rows p{ font-size:var(--step--1); color:var(--ink-2); margin-top:.25rem; max-width:64ch; }
+.two{ display:grid; gap:clamp(1.5rem,4vw,3rem); grid-template-columns:repeat(2,minmax(0,1fr)); }
+@media (max-width:800px){ .two{ grid-template-columns:1fr; } }
+.plain{ font-size:var(--step--1); color:var(--ink-2); padding-left:1.1rem; margin-top:.7rem; }
+.plain li{ padding-block:.2rem; }
+
+/* ------------------------------------------------ price teaser ------ */
+.teaser{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:1.4rem; border-top:1px solid var(--rule-2); }
+.teaser > div{ padding:1.2rem 1.15rem 1.4rem; border-right:1px solid var(--rule); border-top:3px solid transparent; }
+.teaser > div:last-child{ border-right:0; }
+.teaser .rec{ background:var(--pos-tint); border-top-color:var(--pos); }
+.teaser .flag{ font-family:var(--font-mono); font-size:var(--step--2); letter-spacing:.11em; text-transform:uppercase; color:var(--ink-3); }
+.teaser .rec .flag{ color:var(--pos-ink); font-weight:600; }
+.fig{ font-size:var(--step-2); font-weight:600; letter-spacing:-.03em; display:block; margin-top:.5rem; }
+.teaser .calc{ font-family:var(--font-mono); font-size:var(--step--2); color:var(--ink-2); margin-top:.3rem; }
+@media (max-width:860px){
+  .teaser{ grid-template-columns:1fr; }
+  .teaser > div{ border-right:0; border-bottom:1px solid var(--rule-2); }
+  .teaser > div:last-child{ border-bottom:0; }
+}
+.handoff{ margin-top:1.4rem; font-size:var(--step-1); max-width:64ch; }
+
+.ftr{ border-top:1px solid var(--rule-2); padding-block:2rem 3rem; font-size:var(--step--1); color:var(--ink-2); }
+.ftr .demo{ border:1px solid var(--rule-2); padding:.9rem 1rem; max-width:78ch; margin-top:1rem; }
+
+@media (forced-colors: active){
+  .teaser .rec{ outline:3px solid CanvasText; outline-offset:-3px; }
+  .btn{ border:2px solid ButtonText; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a class="mark" href="index.html">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path d="M4 8h24M4 14h24M4 20h16" fill="none" stroke="#1E1A15" stroke-width="1.6"/>
+        <path d="M4 26h24" fill="none" stroke="#2E7D52" stroke-width="3"/>
+      </svg>
+      <span>Payroll &amp; Pensions Bureau</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html" aria-current="page">Overview</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="pricing.html#fees">Fee schedule</a>
+      <a href="pricing.html#move">Switching</a>
+      <a href="#contact">Talk to us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============================ 01 · hero ========================= -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div>
+        <p class="folio"><span class="n">01</span> <span>Payroll bureau &middot; 1&ndash;250 people</span> <span class="sample">demo brand</span></p>
+        <h1>Someone has to press submit. We make sure the numbers behind it add up.</h1>
+        <p class="lede">Monthly, four-weekly and weekly payroll for small UK employers, with auto-enrolment, RTI filing and year-end included rather than itemised. Three plans, one rate card, and the arithmetic printed where you can check it.</p>
+        <p class="cta">
+          <a class="btn" href="pricing.html">See what it costs</a>
+          <a class="btn btn--quiet" href="#contact">Talk to a payroller</a>
+        </p>
+      </div>
+
+      <svg class="plate" viewBox="0 0 400 500" role="img"
+           aria-label="Illustration of a ruled payslip: a column of pay lines with their amounts, two deductions marked in oxblood, and a net total ruled off in green at the foot of the sheet.">
+        <rect class="sheet" x="8" y="8" width="384" height="484"/>
+        <path class="ln--hard" d="M40 78h320"/>
+        <rect class="bar" x="40" y="46" width="118" height="12"/>
+        <rect class="bar" x="286" y="46" width="74" height="12"/>
+        <path class="ln" d="M40 122h320M40 160h320M40 198h320M40 236h320M40 274h320M40 312h320M40 350h320"/>
+        <rect class="bar" x="40" y="104" width="150" height="9"/>
+        <rect class="bar" x="272" y="104" width="88" height="9"/>
+        <rect class="bar" x="40" y="142" width="106" height="9"/>
+        <rect class="bar" x="292" y="142" width="68" height="9"/>
+        <rect class="bar" x="40" y="180" width="134" height="9"/>
+        <rect class="bar" x="284" y="180" width="76" height="9"/>
+        <rect class="bar" x="40" y="218" width="96" height="9"/>
+        <rect class="bar bar--fee" x="300" y="218" width="60" height="9"/>
+        <rect class="bar" x="40" y="256" width="122" height="9"/>
+        <rect class="bar bar--fee" x="308" y="256" width="52" height="9"/>
+        <rect class="bar" x="40" y="294" width="88" height="9"/>
+        <rect class="bar" x="298" y="294" width="62" height="9"/>
+        <path class="ln--hard" d="M40 396h320"/>
+        <path class="rule--pos" d="M40 404h320"/>
+        <rect class="bar" x="40" y="428" width="104" height="12"/>
+        <rect class="bar bar--pos" x="252" y="428" width="108" height="12"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ============================ 02 · what we run ================== -->
+  <section class="sec" id="what" aria-labelledby="what-h">
+    <div class="wrap">
+      <p class="folio"><span class="n">02</span> <span>What the bureau actually runs</span></p>
+      <h2 id="what-h">Four jobs, every month, on a schedule you can see</h2>
+
+      <ol class="rows">
+        <li data-n="01">
+          <div>
+            <h3>The pay run itself</h3>
+            <p>Gross to net for salaried, hourly and mixed-frequency staff, including starters, leavers, statutory pay and attachment orders. Payslips land in a portal your employees log into themselves.</p>
+          </div>
+        </li>
+        <li data-n="02">
+          <div>
+            <h3>RTI filing to HMRC</h3>
+            <p>Full Payment Submission on or before payday, Employer Payment Summary where one is due, and the year-end run that produces P60s. Filing is never a line on the invoice.</p>
+          </div>
+        </li>
+        <li data-n="03">
+          <div>
+            <h3>Auto-enrolment and the pension file</h3>
+            <p>Every worker assessed on every run, postponement and opt-outs handled in date order, contributions calculated on your scheme&rsquo;s own definition of pensionable pay, and the file delivered to your provider.</p>
+          </div>
+        </li>
+        <li data-n="04">
+          <div>
+            <h3>The reconciliation nobody enjoys</h3>
+            <p>Year-to-date figures matched against what HMRC holds, month by month, so a mismatch surfaces in the month it happens instead of in the following April.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================ 03 · price teaser + HANDOFF ======= -->
+  <section class="sec sec--tint" id="price" aria-labelledby="price-h">
+    <div class="wrap">
+      <p class="folio"><span class="n">03</span> <span>Price, in one screen</span> <span class="sample">demo figures</span></p>
+      <h2 id="price-h">Three plans, priced as a base fee plus a per-person rate</h2>
+      <p class="lede">Figures below are for a payroll of <strong>25 people billed monthly</strong>, in pounds sterling, excluding VAT. This is the summary; the working is on the pricing page.</p>
+
+      <div class="teaser">
+        <div>
+          <p class="flag">Under 10 people</p>
+          <h3>Self-run</h3>
+          <span class="fig">&pound;79.00</span>
+          <p class="calc">&pound;19.00 base + 25 &times; &pound;2.40 each</p>
+        </div>
+        <div class="rec">
+          <p class="flag">Recommended &middot; 10&ndash;250 people</p>
+          <h3>Assisted</h3>
+          <span class="fig">&pound;144.00</span>
+          <p class="calc">&pound;39.00 base + 25 &times; &pound;4.20 each</p>
+        </div>
+        <div>
+          <p class="flag">No in-house payroller</p>
+          <h3>Fully managed</h3>
+          <span class="fig">&pound;276.50</span>
+          <p class="calc">&pound;89.00 base + 25 &times; &pound;7.50 each</p>
+        </div>
+      </div>
+
+      <p class="handoff">
+        A homepage band can hold three numbers at one headcount. It cannot hold the twenty-line feature comparison,
+        the tapered rate above 50 people, the yearly-billing arithmetic or the list of what is <em>not</em> in the
+        monthly figure. <a href="pricing.html"><strong>Move the headcount and read the fee schedule &rarr;</strong></a>
+      </p>
+      <p class="note" style="margin-top:.8rem">Over 250 people, more than one PAYE scheme, or heavy CIS: those are quoted rather than priced. <a href="#contact">Send us the shape of it</a>.</p>
+    </div>
+  </section>
+
+  <!-- ============================ 04 · fit ========================== -->
+  <section class="sec" id="fit" aria-labelledby="fit-h">
+    <div class="wrap">
+      <p class="folio"><span class="n">04</span> <span>Fit</span></p>
+      <h2 id="fit-h">Worth saying who this does not suit</h2>
+      <div class="two" style="margin-top:1.2rem">
+        <div>
+          <h3>A good fit</h3>
+          <ul class="plain">
+            <li>1&ndash;250 people on a single PAYE scheme.</li>
+            <li>Mixed weekly and monthly frequencies in one company.</li>
+            <li>An owner or office manager who runs payroll now and wants the checking done by someone else.</li>
+            <li>A mid-year move from another provider, including one that has gone quiet.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>A poor fit</h3>
+          <ul class="plain">
+            <li>Group structures with several PAYE schemes and inter-company recharges.</li>
+            <li>Employees paid outside the UK, or umbrella and offshore arrangements.</li>
+            <li>Anyone who needs a same-day start &mdash; a clean migration takes about three weeks, and we would rather say so than promise otherwise.</li>
+            <li>Anyone shopping on headline price alone: the cheapest line on our rate card is the plan where you still do the work.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 05 · contact ====================== -->
+  <section class="sec sec--tint" id="contact" aria-labelledby="contact-h">
+    <div class="wrap two">
+      <div>
+        <p class="folio"><span class="n">05</span> <span>Talk to us</span></p>
+        <h2 id="contact-h">A payroller answers, not a sales desk</h2>
+        <p class="lede">Tell us how many people are paid, on how many schemes, at what frequency, and when you would want the first live run. That is enough to price it without a discovery call.</p>
+        <p class="cta"><a class="btn" href="mailto:hello@example.com">hello@example.com</a> <a class="btn btn--quiet" href="pricing.html">Read the rate card first</a></p>
+      </div>
+      <div>
+        <h3>What happens next</h3>
+        <ul class="plain">
+          <li>We reply with a figure from the same rate card that is on the pricing page.</li>
+          <li>If the rate card already covers you, we say so and point you back at it.</li>
+          <li>If it does not, you get a quote with the assumptions written down.</li>
+          <li>Nothing is submitted to HMRC on your behalf until a parallel run has been signed off.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <p><strong>Payroll &amp; Pensions Bureau</strong> &middot; Overview &middot; <a href="pricing.html">Pricing</a></p>
+    <p class="demo">
+      <strong>Fictional demo page.</strong> &ldquo;Payroll &amp; Pensions Bureau&rdquo; is an invented brand used to make this
+      template concrete. Every price, rate, plan feature, timescale and policy across both pages of this demo is invented.
+      No company registration, professional body membership, accreditation, award, certification, client count or press
+      mention is claimed anywhere, and none should be added until it can be evidenced. The e-mail address is on the
+      reserved <span class="mono">example.com</span> domain and does not receive mail.
+    </p>
+  </div>
+</footer>
+</body>
+</html>

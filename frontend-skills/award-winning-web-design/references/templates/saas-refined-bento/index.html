@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Cadence — release orchestration for teams that ship daily</title>
+<meta name="description" content="Cadence coordinates every deploy across your services — merge queue, progressive rollout, and instant rollback in one control plane. Ship on a rhythm, not a prayer." />
+<meta name="color-scheme" content="dark" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+/* ============================================================
+   CADENCE — SaaS · Refined Dark Bento
+   Direction: restrained dark editorial + bento (Linear/Vercel §3)
+   Palette: near-black + off-white + ONE accent (lime #C6F24E)
+   ============================================================ */
+
+/* ---------- TOKENS ---------- */
+:root{
+  --bg:#0b0d10;            /* near-black canvas */
+  --bg-2:#0f1216;          /* raised surface */
+  --panel:#12161b;         /* card fill */
+  --panel-2:#151a20;       /* card fill, hover */
+  --line:#20262e;          /* hairline border */
+  --line-2:#2a323c;        /* hairline, brighter */
+  --ink:#f4f6f8;           /* off-white text */
+  --ink-2:#aeb6c0;         /* muted text */
+  --ink-3:#6d7784;         /* faint text / mono labels */
+  --accent:#c6f24e;        /* THE one accent — signal lime */
+  --accent-ink:#0b0d10;    /* text on accent */
+  --accent-dim:rgba(198,242,78,.14);
+  --good:#5fd08a;          /* status ok (used once, in product surface) */
+
+  --radius:14px;
+  --radius-sm:10px;
+  --container:min(1200px, 92vw);
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+
+  --mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --sans:"Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* type scale */
+  --step--1: clamp(.78rem, .74rem + .18vw, .875rem);
+  --step-0:  clamp(.98rem, .94rem + .2vw, 1.05rem);
+  --step-1:  clamp(1.15rem, 1.05rem + .5vw, 1.4rem);
+  --step-2:  clamp(1.5rem, 1.25rem + 1.2vw, 2.1rem);
+  --step-3:  clamp(2rem, 1.5rem + 2.6vw, 3.2rem);
+  --display: clamp(2.7rem, 1.6rem + 5.4vw, 5.6rem);
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+@media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
+
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--sans); font-size:var(--step-0); line-height:1.55;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+  /* faint grain-free vignette; NOT a purple hero gradient */
+  background-image:
+    radial-gradient(1200px 600px at 50% -10%, rgba(198,242,78,.05), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(255,255,255,.02), transparent 55%);
+  background-attachment:fixed;
+}
+
+h1,h2,h3,h4{ margin:0; font-weight:600; letter-spacing:-.02em; line-height:1.05; }
+h1{ letter-spacing:-.035em; }
+p{ margin:0; }
+a{ color:inherit; text-decoration:none; }
+ul{ margin:0; padding:0; list-style:none; }
+img,svg{ display:block; max-width:100%; }
+button{ font:inherit; color:inherit; cursor:pointer; background:none; border:0; }
+
+:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:4px; }
+
+.wrap{ width:var(--container); margin-inline:auto; }
+.eyebrow{
+  font-family:var(--mono); font-size:var(--step--1); font-weight:500;
+  letter-spacing:.18em; text-transform:uppercase; color:var(--ink-3);
+}
+.eyebrow--accent{ color:var(--accent); }
+
+.skip{
+  position:absolute; left:-9999px; top:0; z-index:200;
+  background:var(--accent); color:var(--accent-ink);
+  padding:.7em 1.1em; font-family:var(--mono); font-size:.85rem; border-radius:0 0 8px 0;
+}
+.skip:focus{ left:0; top:0; }
+
+/* ---------- BUTTONS ---------- */
+.btn{
+  display:inline-flex; align-items:center; gap:.55em;
+  font-weight:600; font-size:var(--step-0); letter-spacing:-.01em;
+  padding:.7em 1.15em; border-radius:10px; border:1px solid transparent;
+  transition:background .18s var(--ease), border-color .18s var(--ease), transform .18s var(--ease), color .18s var(--ease);
+}
+.btn--primary{ background:var(--accent); color:var(--accent-ink); }
+.btn--primary:hover,.btn--primary:focus-visible{ transform:translateY(-1px); background:#d3f76b; }
+.btn--ghost{ background:transparent; color:var(--ink); border-color:var(--line-2); }
+.btn--ghost:hover,.btn--ghost:focus-visible{ border-color:var(--ink-3); background:var(--panel); }
+.btn--sm{ padding:.55em .9em; font-size:var(--step--1); }
+.btn .arw{ transition:transform .18s var(--ease); }
+.btn:hover .arw,.btn:focus-visible .arw{ transform:translateX(3px); }
+
+/* ---------- HEADER ---------- */
+.site-header{
+  position:sticky; top:0; z-index:100;
+  background:rgba(11,13,16,.72); backdrop-filter:blur(14px) saturate(140%);
+  border-bottom:1px solid transparent;
+  transition:border-color .3s var(--ease), background .3s var(--ease);
+}
+.site-header[data-stuck="true"]{ border-bottom-color:var(--line); background:rgba(11,13,16,.86); }
+.header-inner{ display:flex; align-items:center; gap:1.5rem; height:64px; }
+.wordmark{ display:inline-flex; align-items:center; gap:.55rem; font-weight:600; letter-spacing:-.03em; font-size:1.12rem; }
+.wordmark .glyph{ width:22px; height:22px; }
+.nav{ display:flex; align-items:center; gap:.35rem; margin-left:.5rem; }
+.nav a{
+  font-size:var(--step-0); color:var(--ink-2); padding:.45em .7em; border-radius:8px;
+  transition:color .16s var(--ease), background .16s var(--ease);
+}
+.nav a:hover,.nav a:focus-visible{ color:var(--ink); background:var(--panel); }
+.header-cta{ margin-left:auto; display:flex; align-items:center; gap:.6rem; }
+.header-cta .signin{ font-size:var(--step-0); color:var(--ink-2); padding:.45em .6em; border-radius:8px; }
+.header-cta .signin:hover,.header-cta .signin:focus-visible{ color:var(--ink); }
+
+.nav-toggle{ display:none; margin-left:auto; width:42px; height:42px; border:1px solid var(--line-2); border-radius:10px; align-items:center; justify-content:center; }
+.nav-toggle svg{ width:18px; height:18px; }
+
+/* ---------- HERO ---------- */
+.hero{
+  padding-block:clamp(3.5rem, 2rem + 8vw, 7rem) clamp(2.5rem,1.5rem+4vw,4rem);
+  min-height:min(100svh, 900px);
+  display:grid; align-content:center; gap:clamp(2rem,1rem+4vw,3.5rem);
+}
+.hero-grid{ display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(1.5rem,1rem+3vw,3.5rem); align-items:center; }
+.hero-copy{ max-width:34ch; }
+.hero-badge{
+  display:inline-flex; align-items:center; gap:.55em; margin-bottom:1.4rem;
+  font-family:var(--mono); font-size:var(--step--1); letter-spacing:.02em; color:var(--ink-2);
+  border:1px solid var(--line-2); border-radius:999px; padding:.4em .8em; background:var(--panel);
+}
+.hero-badge .dot{ width:7px; height:7px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 3px var(--accent-dim); }
+h1.hero-title{ font-size:var(--display); letter-spacing:-.04em; }
+h1.hero-title .accent{ color:var(--accent); }
+.hero-sub{ margin-top:1.4rem; font-size:var(--step-1); color:var(--ink-2); max-width:40ch; line-height:1.5; }
+.hero-actions{ margin-top:2rem; display:flex; flex-wrap:wrap; gap:.8rem; align-items:center; }
+.hero-note{ font-family:var(--mono); font-size:var(--step--1); color:var(--ink-3); }
+
+/* ---------- PRODUCT SURFACE (pure CSS/HTML live-looking panel) ---------- */
+.surface{
+  position:relative; border:1px solid var(--line); border-radius:16px; overflow:hidden;
+  background:linear-gradient(180deg, var(--bg-2), var(--panel));
+  box-shadow:0 30px 80px -30px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.03);
+}
+.surface-bar{ display:flex; align-items:center; gap:.7rem; padding:.7rem .9rem; border-bottom:1px solid var(--line); background:rgba(255,255,255,.015); }
+.surface-title{ font-family:var(--mono); font-size:.78rem; color:var(--ink-2); letter-spacing:.02em; }
+.surface-title b{ color:var(--ink); font-weight:600; }
+.surface-live{ margin-left:auto; display:inline-flex; align-items:center; gap:.4em; font-family:var(--mono); font-size:.72rem; color:var(--good); }
+.surface-live .pulse{ width:6px; height:6px; border-radius:50%; background:var(--good); }
+.surface-body{ padding:1rem 1rem 1.2rem; display:grid; gap:.7rem; }
+
+.pipe{ display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:.8rem; padding:.65rem .75rem; border:1px solid var(--line); border-radius:10px; background:var(--bg); }
+.pipe .stage{ font-family:var(--mono); font-size:.78rem; color:var(--ink-2); min-width:8.5ch; }
+.pipe .track{ position:relative; height:6px; border-radius:99px; background:#1b2128; overflow:hidden; }
+.pipe .fill{ position:absolute; inset:0 auto 0 0; border-radius:99px; background:var(--accent); width:0; }
+.pipe .pct{ font-family:var(--mono); font-size:.74rem; color:var(--ink-3); min-width:4ch; text-align:right; }
+.pipe[data-state="done"] .fill{ background:var(--good); }
+.pipe[data-state="done"] .stage::after{ content:" ✓"; color:var(--good); }
+
+.surface-foot{ display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.8rem 1rem; border-top:1px solid var(--line); background:rgba(255,255,255,.015); }
+.surface-metric{ font-family:var(--mono); font-size:.76rem; color:var(--ink-3); }
+.surface-metric b{ color:var(--ink); font-weight:600; }
+.surface-rollback{ font-family:var(--mono); font-size:.74rem; color:var(--accent); border:1px solid var(--line-2); border-radius:8px; padding:.35em .7em; }
+
+/* animated fill only on section-enter, gated in @media below */
+.surface.is-in .fill{ transition:width 1.1s var(--ease-out); }
+
+/* ---------- LOGO STRIP ---------- */
+.trusted{ padding-block:2.4rem; border-block:1px solid var(--line); }
+.trusted p{ text-align:center; font-family:var(--mono); font-size:var(--step--1); letter-spacing:.16em; text-transform:uppercase; color:var(--ink-3); margin-bottom:1.4rem; }
+.logos{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:clamp(1.6rem,1rem+3vw,3.6rem); }
+.logos li{ font-weight:600; font-size:clamp(1rem,.9rem+.6vw,1.35rem); letter-spacing:-.02em; color:var(--ink-3); opacity:.85; transition:color .2s var(--ease), opacity .2s var(--ease); }
+.logos li:hover{ color:var(--ink-2); opacity:1; }
+.logos li .tm{ font-family:var(--mono); font-weight:500; }
+
+/* ---------- SECTION SHELL ---------- */
+.section{ padding-block:clamp(4rem,2.5rem+5vw,7rem); }
+.section-head{ max-width:52ch; margin-bottom:clamp(2rem,1.2rem+3vw,3.2rem); }
+.section-head .eyebrow{ display:block; margin-bottom:1rem; }
+.section-head h2{ font-size:var(--step-3); letter-spacing:-.03em; }
+.section-head p{ margin-top:1rem; font-size:var(--step-1); color:var(--ink-2); }
+
+/* ---------- BENTO ---------- */
+.bento{
+  display:grid; grid-template-columns:repeat(4,1fr);
+  grid-auto-rows:minmax(180px,auto);
+  gap:clamp(.75rem,.4rem+1.4vw,1.15rem);
+  grid-auto-flow:dense;
+}
+.cell{
+  position:relative; display:grid; grid-template-rows:auto 1fr auto;
+  gap:.9rem; padding:clamp(1.15rem,.9rem+1vw,1.6rem);
+  background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+  transition:border-color .22s var(--ease), background .22s var(--ease), transform .22s var(--ease);
+  container-type:inline-size;
+}
+.cell:hover{ border-color:var(--line-2); background:var(--panel-2); transform:translateY(-2px); }
+.cell .k{ font-family:var(--mono); font-size:.74rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3); }
+.cell h3{ font-size:var(--step-1); letter-spacing:-.02em; }
+.cell p{ color:var(--ink-2); font-size:var(--step-0); }
+.cell .foot{ display:flex; align-items:center; gap:.4em; font-size:var(--step--1); color:var(--ink-3); font-family:var(--mono); }
+
+/* THE hero cell — one dominant, content scaled up */
+.cell--hero{ grid-column:span 2; grid-row:span 2; background:linear-gradient(165deg,var(--panel-2),var(--panel)); }
+.cell--hero h3{ font-size:clamp(1.5rem,4cqi,2.4rem); max-width:20ch; }
+.cell--hero p{ font-size:var(--step-1); max-width:34ch; }
+.cell--wide{ grid-column:span 2; }
+
+/* hero cell mini-visual: a stacked service graph, pure CSS */
+.svc{ display:grid; gap:.5rem; margin-top:.4rem; }
+.svc-row{ display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:.7rem; font-family:var(--mono); font-size:.76rem; color:var(--ink-2); }
+.svc-row .name{ min-width:11ch; }
+.svc-row .bar{ height:8px; border-radius:99px; background:#191f26; overflow:hidden; position:relative; }
+.svc-row .bar i{ position:absolute; inset:0 auto 0 0; background:var(--accent); border-radius:99px; }
+.svc-row:nth-child(2) .bar i{ background:var(--good); }
+.svc-row .tag{ color:var(--ink-3); }
+
+/* the one oversized number in the grid */
+.cell--stat{ justify-items:start; }
+.cell--stat .num{ font-size:clamp(2.6rem,9cqi,4.4rem); font-weight:600; letter-spacing:-.04em; line-height:.9; color:var(--accent); font-variant-numeric:tabular-nums; }
+
+/* ---------- METRICS BAND ---------- */
+.metrics{ border-block:1px solid var(--line); background:linear-gradient(180deg,var(--bg-2),var(--bg)); }
+.metrics-grid{ display:grid; grid-template-columns:repeat(4,1fr); }
+.metric{ padding:clamp(2.2rem,1.5rem+3vw,3.4rem) clamp(1rem,.5rem+1.5vw,2rem); border-left:1px solid var(--line); }
+.metric:first-child{ border-left:0; }
+.metric .val{ font-size:var(--step-3); font-weight:600; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
+.metric .val .u{ color:var(--accent); }
+.metric .lbl{ margin-top:.5rem; font-family:var(--mono); font-size:var(--step--1); color:var(--ink-3); letter-spacing:.04em; }
+
+/* ---------- PRICING ---------- */
+.tiers{ display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(.9rem,.5rem+1.4vw,1.3rem); align-items:start; }
+.tier{
+  display:flex; flex-direction:column; gap:1.2rem; padding:clamp(1.5rem,1rem+1.4vw,2.1rem);
+  background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+  transition:border-color .2s var(--ease), transform .2s var(--ease);
+}
+.tier:hover{ border-color:var(--line-2); }
+.tier--featured{ border-color:var(--accent); background:linear-gradient(180deg,rgba(198,242,78,.05),var(--panel)); position:relative; }
+.tier--featured::before{
+  content:"Most adopted"; position:absolute; top:-1px; right:1.3rem; transform:translateY(-50%);
+  font-family:var(--mono); font-size:.68rem; letter-spacing:.1em; text-transform:uppercase;
+  background:var(--accent); color:var(--accent-ink); padding:.3em .7em; border-radius:99px;
+}
+.tier .name{ font-family:var(--mono); font-size:var(--step--1); letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3); }
+.tier--featured .name{ color:var(--accent); }
+.tier .price{ font-size:var(--step-3); font-weight:600; letter-spacing:-.03em; }
+.tier .price .per{ font-size:var(--step-0); color:var(--ink-3); font-weight:400; letter-spacing:0; }
+.tier .desc{ color:var(--ink-2); font-size:var(--step-0); }
+.tier ul.feat{ display:grid; gap:.7rem; }
+.tier ul.feat li{ display:grid; grid-template-columns:auto 1fr; gap:.6em; align-items:start; font-size:var(--step-0); color:var(--ink-2); }
+.tier ul.feat li svg{ width:16px; height:16px; margin-top:.28em; color:var(--accent); flex:none; }
+.tier .btn{ justify-content:center; margin-top:auto; }
+
+/* ---------- QUOTE ---------- */
+.quote{ text-align:center; }
+.quote blockquote{ margin:0 auto; max-width:22ch; font-size:var(--step-3); font-weight:500; letter-spacing:-.025em; line-height:1.15; }
+.quote blockquote .hl{ color:var(--accent); }
+.quote .by{ margin-top:1.8rem; display:inline-flex; align-items:center; gap:.7rem; font-family:var(--mono); font-size:var(--step--1); color:var(--ink-3); }
+.quote .by .av{ width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--good)); display:grid; place-items:center; color:var(--accent-ink); font-weight:600; font-family:var(--sans); font-size:.85rem; }
+.quote .by b{ color:var(--ink); font-weight:500; }
+
+/* ---------- CTA BAND ---------- */
+.ctaband{ text-align:center; }
+.ctaband .inner{
+  border:1px solid var(--line-2); border-radius:20px;
+  padding:clamp(2.5rem,1.5rem+4vw,4.5rem) clamp(1.5rem,1rem+2vw,3rem);
+  background:
+    radial-gradient(600px 300px at 50% 0%, rgba(198,242,78,.08), transparent 70%),
+    linear-gradient(180deg,var(--bg-2),var(--panel));
+}
+.ctaband h2{ font-size:var(--step-3); letter-spacing:-.03em; max-width:18ch; margin-inline:auto; }
+.ctaband p{ margin-top:1rem; color:var(--ink-2); font-size:var(--step-1); max-width:44ch; margin-inline:auto; }
+.ctaband .actions{ margin-top:2rem; display:flex; gap:.8rem; justify-content:center; flex-wrap:wrap; }
+
+/* ---------- FOOTER ---------- */
+.site-footer{ border-top:1px solid var(--line); padding-block:clamp(3rem,2rem+3vw,4.5rem) 2rem; }
+.footer-grid{ display:grid; grid-template-columns:1.6fr repeat(4,1fr); gap:clamp(1.5rem,1rem+2vw,3rem); }
+.footer-brand .wordmark{ margin-bottom:1rem; }
+.footer-brand p{ color:var(--ink-3); font-size:var(--step--1); max-width:30ch; line-height:1.6; }
+.fcol h4{ font-family:var(--mono); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3); margin-bottom:1rem; font-weight:500; }
+.fcol a{ display:block; color:var(--ink-2); font-size:var(--step-0); padding:.28em 0; transition:color .16s var(--ease); }
+.fcol a:hover,.fcol a:focus-visible{ color:var(--ink); }
+.footer-bottom{ margin-top:clamp(2.5rem,1.5rem+3vw,4rem); padding-top:1.6rem; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; gap:1rem; align-items:center; justify-content:space-between; }
+.footer-bottom small{ font-family:var(--mono); font-size:.74rem; color:var(--ink-3); }
+.footer-bottom .status{ display:inline-flex; align-items:center; gap:.5em; font-family:var(--mono); font-size:.74rem; color:var(--ink-2); }
+.footer-bottom .status .dot{ width:7px; height:7px; border-radius:50%; background:var(--good); }
+
+/* ---------- REVEAL (section-enter, IntersectionObserver) ---------- */
+.reveal{ opacity:0; transform:translateY(22px); transition:opacity .7s var(--ease-out), transform .7s var(--ease-out); }
+.reveal.is-in{ opacity:1; transform:none; }
+.reveal[data-delay="1"]{ transition-delay:.06s; }
+.reveal[data-delay="2"]{ transition-delay:.12s; }
+.reveal[data-delay="3"]{ transition-delay:.18s; }
+
+/* ---------- TOAST ---------- */
+.toast{
+  position:fixed; left:50%; bottom:1.4rem; transform:translate(-50%,140%);
+  background:var(--panel-2); color:var(--ink); border:1px solid var(--line-2);
+  border-radius:12px; padding:.75em 1.1em; display:flex; align-items:center; gap:.7em;
+  font-size:var(--step-0); z-index:200; box-shadow:0 20px 50px -20px rgba(0,0,0,.8);
+  transition:transform .4s var(--ease-out); max-width:min(92vw,420px);
+}
+.toast[data-show="true"]{ transform:translate(-50%,0); }
+.toast .dot{ width:8px; height:8px; border-radius:50%; background:var(--accent); flex:none; }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:900px){
+  .nav, .header-cta .signin{ display:none; }
+  .nav-toggle{ display:flex; }
+  .header-cta{ margin-left:0; }
+  .header-inner{ gap:1rem; }
+  .hero-grid{ grid-template-columns:1fr; }
+  .hero-copy{ max-width:none; }
+  .surface{ order:2; }
+  .bento{ grid-template-columns:repeat(2,1fr); }
+  .cell--hero{ grid-column:span 2; grid-row:span 1; }
+  .cell--wide{ grid-column:span 2; }
+  .metrics-grid{ grid-template-columns:repeat(2,1fr); }
+  .metric:nth-child(3){ border-left:0; }
+  .metric:nth-child(-n+2){ border-bottom:1px solid var(--line); }
+  .tiers{ grid-template-columns:1fr; }
+  .footer-grid{ grid-template-columns:1fr 1fr; }
+  .footer-brand{ grid-column:1 / -1; }
+}
+@media (max-width:560px){
+  .bento{ grid-template-columns:1fr; }
+  .cell--hero,.cell--wide{ grid-column:auto; }
+  .metrics-grid{ grid-template-columns:1fr; }
+  .metric{ border-left:0; border-bottom:1px solid var(--line); }
+  .metric:last-child{ border-bottom:0; }
+  .footer-grid{ grid-template-columns:1fr; }
+}
+
+/* ---------- MOBILE NAV PANEL ---------- */
+.mobile-nav{
+  position:fixed; inset:64px 0 auto 0; z-index:99;
+  background:rgba(11,13,16,.97); backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line); padding:1rem var(--container-pad,5vw) 1.5rem;
+  display:grid; gap:.3rem; transform:translateY(-8px); opacity:0; pointer-events:none;
+  transition:opacity .2s var(--ease), transform .2s var(--ease);
+}
+.mobile-nav[data-open="true"]{ opacity:1; transform:none; pointer-events:auto; }
+.mobile-nav a{ padding:.7em .4em; font-size:1.05rem; color:var(--ink-2); border-radius:8px; }
+.mobile-nav a:hover,.mobile-nav a:focus-visible{ color:var(--ink); background:var(--panel); }
+.mobile-nav .btn{ margin-top:.6rem; justify-content:center; }
+
+/* ---------- REDUCED MOTION — universal reset + real fallbacks ---------- */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important; animation-iteration-count:1 !important;
+    transition-duration:.001ms !important; scroll-behavior:auto !important;
+  }
+  /* every effect resolves to its FINAL state, never stuck hidden */
+  .reveal{ opacity:1 !important; transform:none !important; }
+  .surface .fill{ transition:none !important; } /* JS sets final width directly */
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ======================= HEADER ======================= -->
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="#top" aria-label="Cadence — home">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="22" height="22" rx="6" stroke="var(--accent)" stroke-width="1.5"/>
+        <path d="M6 15.5 L10 8.5 L14 15.5 L18 8.5" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Cadence
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#features">Product</a>
+      <a href="#metrics">Why teams switch</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#quote">Customers</a>
+    </nav>
+    <div class="header-cta">
+      <a class="signin" href="#">Sign in</a>
+      <a class="btn btn--primary btn--sm" href="#cta">Start free <span class="arw" aria-hidden="true">→</span></a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" data-open="false" aria-label="Mobile">
+    <a href="#features">Product</a>
+    <a href="#metrics">Why teams switch</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#quote">Customers</a>
+    <a href="#">Sign in</a>
+    <a class="btn btn--primary" href="#cta">Start free <span class="arw" aria-hidden="true">→</span></a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ======================= HERO ======================= -->
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-grid">
+      <div class="hero-copy reveal">
+        <span class="hero-badge"><span class="dot" aria-hidden="true"></span> Now: automatic canary analysis</span>
+        <h1 class="hero-title" id="hero-title">Ship on a <span class="accent">rhythm</span>, not a prayer.</h1>
+        <p class="hero-sub">Cadence is the release control plane for teams that deploy dozens of times a day — merge queue, progressive rollout, and one-click rollback across every service.</p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="#cta">Start free <span class="arw" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="#features">See how it works</a>
+          <span class="hero-note">No credit card · 14-day trial</span>
+        </div>
+      </div>
+
+      <!-- ONE real product surface, pure CSS/HTML — NOT a fake browser screenshot -->
+      <div class="surface reveal" data-delay="1" id="surface" role="img"
+           aria-label="Cadence deploy console: web-api rolled out to 100 percent and marked done, worker service at 60 percent, payments service at 25 percent canary, with error budget at 99.94 percent and rollback ready.">
+        <div class="surface-bar">
+          <span class="surface-title"><b>deploy</b> · release-2f9c1a4</span>
+          <span class="surface-live"><span class="pulse" aria-hidden="true"></span> live</span>
+        </div>
+        <div class="surface-body">
+          <div class="pipe" data-state="done" data-target="100">
+            <span class="stage">web-api</span>
+            <span class="track"><span class="fill"></span></span>
+            <span class="pct">100%</span>
+          </div>
+          <div class="pipe" data-target="60">
+            <span class="stage">worker</span>
+            <span class="track"><span class="fill"></span></span>
+            <span class="pct">60%</span>
+          </div>
+          <div class="pipe" data-target="25">
+            <span class="stage">payments</span>
+            <span class="track"><span class="fill"></span></span>
+            <span class="pct">25%</span>
+          </div>
+        </div>
+        <div class="surface-foot">
+          <span class="surface-metric">error budget <b>99.94%</b> · p95 <b>142ms</b></span>
+          <span class="surface-rollback">rollback ready</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= TRUSTED BY ======================= -->
+  <section class="trusted" aria-label="Customers">
+    <div class="wrap">
+      <p>Trusted by platform teams at</p>
+      <ul class="logos">
+        <li>Northwind</li>
+        <li>Grafik<span class="tm">.io</span></li>
+        <li>Vantage</li>
+        <li>Loophole</li>
+        <li>Meridian</li>
+        <li>Cardinal<span class="tm">HQ</span></li>
+        <li>Fathom</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ======================= BENTO FEATURES ======================= -->
+  <section class="section wrap" id="features" aria-labelledby="features-title">
+    <div class="section-head reveal">
+      <span class="eyebrow eyebrow--accent">// the control plane</span>
+      <h2 id="features-title">Everything between merge and production, in one lane.</h2>
+      <p>No more Slack threads asking "is it safe to deploy?" Cadence sequences every change, watches the metrics that matter, and hands you the kill switch.</p>
+    </div>
+
+    <ul class="bento" role="list">
+      <!-- ONE dominant hero cell -->
+      <li class="cell cell--hero reveal" role="listitem">
+        <span class="k">Merge queue</span>
+        <div>
+          <h3>Land changes in the order they're actually safe to ship.</h3>
+          <p>Cadence batches, re-tests, and serializes merges so main is always green. Flaky? It bisects and requeues — no human babysitting the pipeline.</p>
+        </div>
+        <div class="svc" aria-hidden="true">
+          <div class="svc-row"><span class="name">#4821 auth</span><span class="bar"><i style="width:100%"></i></span><span class="tag">merged</span></div>
+          <div class="svc-row"><span class="name">#4822 billing</span><span class="bar"><i style="width:72%"></i></span><span class="tag">testing</span></div>
+          <div class="svc-row"><span class="name">#4823 search</span><span class="bar"><i style="width:30%"></i></span><span class="tag">queued</span></div>
+        </div>
+      </li>
+
+      <li class="cell reveal" data-delay="1" role="listitem">
+        <span class="k">Progressive rollout</span>
+        <div>
+          <h3>Canary by default</h3>
+          <p>1% → 25% → 100%, gated on your SLOs. Auto-halt on a regression.</p>
+        </div>
+        <span class="foot">healthy · 3 gates</span>
+      </li>
+
+      <li class="cell reveal" data-delay="2" role="listitem">
+        <span class="k">Instant rollback</span>
+        <div>
+          <h3>One key, one revert</h3>
+          <p>Snapshot every release. Roll back the whole fleet in under 9 seconds.</p>
+        </div>
+        <span class="foot">avg 8.4s</span>
+      </li>
+
+      <!-- the ONE oversized number in the grid -->
+      <li class="cell cell--stat reveal" data-delay="1" role="listitem">
+        <span class="k">Change failure rate</span>
+        <span class="num" aria-hidden="true">0.9%</span>
+        <p>Median across Cadence teams — down from an 11% industry baseline.</p>
+      </li>
+
+      <li class="cell cell--wide reveal" data-delay="2" role="listitem">
+        <span class="k">Observability, wired in</span>
+        <div>
+          <h3>Every deploy annotated on the graphs you already watch.</h3>
+          <p>Native hooks for Datadog, Grafana, Honeycomb and Sentry — Cadence marks each rollout so a regression points straight at the change that caused it.</p>
+        </div>
+        <span class="foot">6 integrations · webhooks · API</span>
+      </li>
+
+      <li class="cell reveal" data-delay="3" role="listitem">
+        <span class="k">Governance</span>
+        <div>
+          <h3>Policy as code</h3>
+          <p>Freeze windows, required reviewers, and audit trails — enforced, not hoped for.</p>
+        </div>
+        <span class="foot">SOC 2 · SSO/SCIM</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ======================= METRICS BAND ======================= -->
+  <section class="metrics" id="metrics" aria-label="Results">
+    <div class="wrap metrics-grid">
+      <div class="metric reveal"><div class="val">14<span class="u">×</span></div><div class="lbl">more deploys per day</div></div>
+      <div class="metric reveal" data-delay="1"><div class="val">8.4<span class="u">s</span></div><div class="lbl">median rollback time</div></div>
+      <div class="metric reveal" data-delay="2"><div class="val">99.94<span class="u">%</span></div><div class="lbl">release success rate</div></div>
+      <div class="metric reveal" data-delay="3"><div class="val">37<span class="u">%</span></div><div class="lbl">less on-call toil</div></div>
+    </div>
+  </section>
+
+  <!-- ======================= PRICING ======================= -->
+  <section class="section wrap" id="pricing" aria-labelledby="pricing-title">
+    <div class="section-head reveal">
+      <span class="eyebrow eyebrow--accent">// pricing</span>
+      <h2 id="pricing-title">Priced per service, not per seat.</h2>
+      <p>Your whole team ships. Charging by headcount punishes that — so we don't.</p>
+    </div>
+
+    <div class="tiers">
+      <article class="tier reveal">
+        <span class="name">Starter</span>
+        <div class="price">$0<span class="per"> / forever</span></div>
+        <p class="desc">For a single team getting off hand-rolled scripts.</p>
+        <ul class="feat">
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Up to 3 services</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Merge queue + canary</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> 7-day audit history</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Community support</li>
+        </ul>
+        <a class="btn btn--ghost" href="#cta">Start free</a>
+      </article>
+
+      <article class="tier tier--featured reveal" data-delay="1">
+        <span class="name">Team</span>
+        <div class="price">$40<span class="per"> / service / mo</span></div>
+        <p class="desc">For platform teams running production on a real cadence.</p>
+        <ul class="feat">
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Unlimited services &amp; seats</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> SLO-gated auto-rollback</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> All 6 observability integrations</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> SSO/SCIM · 1-year audit</li>
+        </ul>
+        <a class="btn btn--primary" href="#cta">Start 14-day trial <span class="arw" aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="tier reveal" data-delay="2">
+        <span class="name">Enterprise</span>
+        <div class="price">Custom</div>
+        <p class="desc">For regulated orgs with freeze windows and auditors.</p>
+        <ul class="feat">
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Self-hosted control plane</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Policy-as-code &amp; freeze windows</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Unlimited audit retention</li>
+          <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Dedicated SRE onboarding</li>
+        </ul>
+        <a class="btn btn--ghost" href="#cta">Talk to sales</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ======================= QUOTE ======================= -->
+  <section class="section wrap quote reveal" id="quote" aria-labelledby="quote-title">
+    <h2 id="quote-title" class="eyebrow eyebrow--accent" style="margin-bottom:2rem;">// what changed</h2>
+    <blockquote>
+      We went from deploying <span class="hl">weekly and scared</span> to shipping <span class="hl">forty times a day</span> and bored. That's the goal.
+    </blockquote>
+    <p class="by">
+      <span class="av" aria-hidden="true">RK</span>
+      <span><b>Renu Kapoor</b> — Head of Platform, Meridian</span>
+    </p>
+  </section>
+
+  <!-- ======================= CTA BAND ======================= -->
+  <section class="section wrap ctaband reveal" id="cta" aria-labelledby="cta-title">
+    <div class="inner">
+      <span class="eyebrow eyebrow--accent" style="display:block;margin-bottom:1.2rem;">// get started</span>
+      <h2 id="cta-title">Put your releases on a cadence.</h2>
+      <p>Connect a repo, pick a service, and watch your first canary roll out in about ten minutes.</p>
+      <div class="actions">
+        <button class="btn btn--primary" id="ctaBtn" type="button">Start free <span class="arw" aria-hidden="true">→</span></button>
+        <a class="btn btn--ghost" href="#features">Book a walkthrough</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ======================= FOOTER ======================= -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="wordmark" href="#top" aria-label="Cadence — home">
+          <svg class="glyph" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="22" height="22" rx="6" stroke="var(--accent)" stroke-width="1.5"/>
+            <path d="M6 15.5 L10 8.5 L14 15.5 L18 8.5" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Cadence
+        </a>
+        <p>The release control plane for teams that ship on a rhythm. Built in Berlin &amp; remote.</p>
+      </div>
+      <nav class="fcol" aria-label="Product">
+        <h4>Product</h4>
+        <a href="#features">Merge queue</a>
+        <a href="#features">Progressive rollout</a>
+        <a href="#features">Rollback</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+      <nav class="fcol" aria-label="Developers">
+        <h4>Developers</h4>
+        <a href="#">Documentation</a>
+        <a href="#">API reference</a>
+        <a href="#">CLI</a>
+        <a href="#">Changelog</a>
+      </nav>
+      <nav class="fcol" aria-label="Company">
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#">Careers</a>
+        <a href="#">Blog</a>
+        <a href="#">Contact</a>
+      </nav>
+      <nav class="fcol" aria-label="Legal">
+        <h4>Legal</h4>
+        <a href="#">Security</a>
+        <a href="#">SOC 2</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <small>© 2026 Cadence Labs GmbH. All rights reserved.</small>
+      <span class="status"><span class="dot" aria-hidden="true"></span> All systems operational</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ======================= TOAST ======================= -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span class="dot" aria-hidden="true"></span>
+  <span id="toastMsg">Demo only — clone this template and wire up your own signup.</span>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var REDUCE = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- sticky header shadow on scroll ---- */
+  var header = document.getElementById("top");
+  function onScroll(){ header.setAttribute("data-stuck", String(window.scrollY > 8)); }
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive:true });
+
+  /* ---- mobile nav toggle ---- */
+  var toggle = document.getElementById("navToggle");
+  var mnav = document.getElementById("mobileNav");
+  if(toggle && mnav){
+    toggle.addEventListener("click", function(){
+      var open = mnav.getAttribute("data-open") === "true";
+      mnav.setAttribute("data-open", String(!open));
+      toggle.setAttribute("aria-expanded", String(!open));
+      toggle.setAttribute("aria-label", open ? "Open menu" : "Close menu");
+    });
+    mnav.addEventListener("click", function(e){
+      if(e.target.closest("a")){
+        mnav.setAttribute("data-open","false");
+        toggle.setAttribute("aria-expanded","false");
+        toggle.setAttribute("aria-label","Open menu");
+      }
+    });
+  }
+
+  /* ---- IntersectionObserver: section-enter reveals (motion on enter only) ---- */
+  var reveals = document.querySelectorAll(".reveal");
+  if(REDUCE || !("IntersectionObserver" in window)){
+    reveals.forEach(function(el){ el.classList.add("is-in"); });   // fallback: final state
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add("is-in"); io.unobserve(en.target); }
+      });
+    }, { threshold:0.15, rootMargin:"0px 0px -8% 0px" });
+    reveals.forEach(function(el){ io.observe(el); });
+  }
+
+  /* ---- product surface: animate the rollout fills when it enters (state-change only) ---- */
+  var surface = document.getElementById("surface");
+  function setFills(animate){
+    var pipes = surface.querySelectorAll(".pipe");
+    pipes.forEach(function(p){
+      var t = p.getAttribute("data-target") || "0";
+      p.querySelector(".fill").style.width = t + "%";
+    });
+    if(animate) surface.classList.add("is-in");
+  }
+  if(surface){
+    if(REDUCE || !("IntersectionObserver" in window)){
+      setFills(false);                       // final widths, no transition
+    } else {
+      var sio = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting){
+            surface.classList.add("is-in");   // enable CSS transition first
+            requestAnimationFrame(function(){ setFills(true); });
+            sio.unobserve(en.target);
+          }
+        });
+      }, { threshold:0.4 });
+      sio.observe(surface);
+    }
+  }
+
+  /* ---- demo CTA -> aria-live toast ---- */
+  var ctaBtn = document.getElementById("ctaBtn");
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+  if(ctaBtn && toast){
+    ctaBtn.addEventListener("click", function(){
+      toast.setAttribute("data-show","true");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function(){ toast.setAttribute("data-show","false"); }, 3600);
+    });
+  }
+})();
+</script>
+</body>
+</html>

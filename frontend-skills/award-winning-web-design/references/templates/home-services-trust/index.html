@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>document.documentElement.classList.add('js');</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Copper &amp; Coil — 24/7 heating, cooling, plumbing &amp; electrical</title>
+<meta name="description" content="Copper &amp; Coil is your neighbourhood home-services crew — 24/7 heating, cooling, plumbing and electrical repair with upfront pricing, licensed technicians, and same-day dispatch. Check your area and get a free quote.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     COPPER & COIL — Residential Home Services · Bright Friendly-Trust
+     Direction: conversion-first for homeowners. Warm chalk canvas,
+     deep slate-teal ink, exactly ONE warm persimmon accent as the
+     CTA + signal, soft sky-tint secondary panels. Rounded friendly
+     grotesque, no serif. The deliberate OPPOSITE of a B2B blueprint.
+     Signature: a keyboard-accessible before/after drag-reveal slider.
+     ============================================================ */
+
+  :root {
+    /* --- warm chalk base (deliberately NOT cream #F4F1EA) --- */
+    --chalk:      #f7f5f1;   /* warm chalk page */
+    --chalk-2:    #ede8df;   /* deeper warm neutral band */
+    --card:       #ffffff;   /* clean card surface */
+    --ink:        #16302c;   /* deep slate-teal near-black — 13.9:1 on chalk */
+    --ink-2:      #21403b;   /* slate-teal for dark bands */
+    --ink-soft:   #4c5b57;   /* secondary text — 6.6:1 on chalk (AA) */
+    --line:       #ddd7cb;   /* hairline on chalk */
+
+    /* --- the ONE accent: warm persimmon/coral --- */
+    --persimmon:      #c9481f; /* CTA fill w/ white text — 4.6:1 */
+    --persimmon-brt:  #e4592e; /* decorative signal only (dots, handle, stars) */
+    --persimmon-deep: #9e3616; /* persimmon text on chalk — 6.4:1 */
+
+    /* --- soft sky-tint secondary --- */
+    --sky:       #e2edef;   /* pale sky panel */
+    --sky-2:     #cde0e3;   /* sky, one step deeper */
+    --sky-ink:   #163a3a;   /* darkest sky-teal for text-on-sky */
+
+    /* --- radii + shadow (friendly rounding, honest offset) --- */
+    --r-lg: 26px;
+    --r-md: 18px;
+    --r-sm: 12px;
+    --shadow-soft: 0 20px 44px -26px rgba(22,48,44,0.5);
+    --shadow-lift: 8px 10px 0 rgba(201,72,31,0.14);
+
+    /* --- fluid type (clamp; rem term kept for zoom, WCAG 1.4.4) --- */
+    --step--1: clamp(0.86rem, 0.82rem + 0.18vw, 0.95rem);
+    --step-0:  clamp(1rem, 0.94rem + 0.28vw, 1.15rem);
+    --step-1:  clamp(1.2rem, 1.08rem + 0.55vw, 1.5rem);
+    --step-2:  clamp(1.5rem, 1.28rem + 1vw, 2.15rem);
+    --step-3:  clamp(1.9rem, 1.5rem + 1.9vw, 3rem);
+    --step-4:  clamp(2.4rem, 1.7rem + 3.3vw, 4.5rem);
+
+    --wrap: 1180px;
+    --gap: clamp(1rem, 0.6rem + 1.6vw, 2rem);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--chalk);
+    color: var(--ink);
+    font-family: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: var(--step-0);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, .display {
+    font-family: "Hanken Grotesk", system-ui, sans-serif;
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    margin: 0;
+  }
+  p { text-wrap: pretty; }
+  a { color: var(--persimmon-deep); }
+  img, svg { display: block; max-width: 100%; }
+
+  /* --- accessibility floor --- */
+  :focus-visible {
+    outline: 3px solid var(--persimmon);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  a, button, summary, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+
+  .skip {
+    position: absolute;
+    left: 12px; top: -60px;
+    background: var(--ink);
+    color: var(--chalk);
+    padding: 12px 18px;
+    border-radius: 10px;
+    z-index: 300;
+    transition: top .18s ease;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .skip:focus { top: 12px; }
+
+  .wrap { width: min(var(--wrap), 100% - 2.4rem); margin-inline: auto; }
+  section { padding: clamp(3.2rem, 2rem + 6vw, 6.5rem) 0; }
+
+  .eyebrow {
+    font-size: var(--step--1);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--persimmon-deep);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    margin: 0 0 1rem;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 24px; height: 3px;
+    background: var(--persimmon);
+    border-radius: 3px;
+  }
+  .lede { font-size: var(--step-1); color: var(--ink-soft); max-width: 46ch; }
+
+  /* --- buttons --- */
+  .btn {
+    font-family: inherit;
+    font-weight: 700;
+    font-size: var(--step-0);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55em;
+    padding: 0.9em 1.5em;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    text-decoration: none;
+    cursor: pointer;
+    line-height: 1.1;
+    transition: transform .16s cubic-bezier(.2,.7,.3,1), box-shadow .16s, background .16s, color .16s;
+  }
+  .btn svg { width: 1.15em; height: 1.15em; flex: none; }
+  .btn-primary {
+    background: var(--persimmon);
+    color: #fff;
+    box-shadow: 5px 5px 0 var(--persimmon-deep);
+  }
+  .btn-primary:hover, .btn-primary:focus-visible {
+    transform: translate(2px, 2px);
+    box-shadow: 3px 3px 0 var(--persimmon-deep);
+  }
+  .btn-ink {
+    background: var(--ink);
+    color: #fff;
+  }
+  .btn-ink:hover, .btn-ink:focus-visible { background: var(--ink-2); transform: translateY(-2px); box-shadow: var(--shadow-soft); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+  .btn-ghost:hover, .btn-ghost:focus-visible { background: var(--ink); color: #fff; }
+
+  .call-link {
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+  }
+  .call-link svg { width: 1.05em; height: 1.05em; color: var(--persimmon); }
+  .call-link .num { border-bottom: 2px solid var(--persimmon); }
+
+  /* ============ HEADER ============ */
+  header.site {
+    position: sticky;
+    top: 0; z-index: 200;
+    background: color-mix(in srgb, var(--chalk) 88%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  header.site.stuck {
+    border-bottom-color: var(--line);
+    box-shadow: 0 8px 24px -20px rgba(22,48,44,0.6);
+  }
+  .nav { display: flex; align-items: center; gap: 1.1rem; padding: 0.8rem 0; }
+  .brand {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    text-decoration: none; color: var(--ink);
+    font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em;
+    margin-right: auto;
+  }
+  .brand .mark {
+    width: 40px; height: 40px; flex: none;
+    background: var(--persimmon);
+    border-radius: 12px;
+    display: grid; place-items: center;
+    box-shadow: 3px 3px 0 var(--persimmon-deep);
+  }
+  .brand .mark svg { width: 23px; height: 23px; color: #fff; }
+  .nav-links { display: flex; gap: 0.2rem; align-items: center; }
+  .nav-links a {
+    color: var(--ink-soft); text-decoration: none; font-weight: 600;
+    font-size: var(--step--1); padding: 0.55em 0.8em; border-radius: 10px;
+    transition: background .15s, color .15s;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible { background: var(--chalk-2); color: var(--ink); }
+  .nav .call-link { font-size: var(--step--1); }
+  .nav .btn { padding: 0.65em 1.15em; }
+  .nav-toggle {
+    display: none;
+    background: var(--card); border: 2px solid var(--ink);
+    border-radius: 12px; width: 46px; height: 46px; cursor: pointer; color: var(--ink);
+  }
+  .nav-toggle svg { width: 22px; height: 22px; margin: auto; }
+
+  /* ============ HERO ============ */
+  .hero {
+    min-height: 100svh;
+    display: flex; align-items: center; position: relative; overflow: hidden;
+    padding-top: clamp(2rem, 5vh, 4rem);
+    padding-bottom: clamp(2rem, 5vh, 4rem);
+  }
+  .hero::before {
+    /* soft sky glow, top-right — quiet atmosphere, not a purple mesh */
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(60% 55% at 88% 6%, var(--sky) 0%, transparent 60%),
+      radial-gradient(40% 40% at 6% 92%, color-mix(in srgb, var(--persimmon) 10%, transparent) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: 1.08fr 0.92fr;
+    gap: clamp(1.5rem, 4vw, 3.6rem); align-items: center; width: 100%;
+  }
+  .hero h1 { font-size: var(--step-4); margin-bottom: 1.2rem; max-width: 15ch; }
+  .hero h1 em { font-style: normal; color: var(--persimmon-deep); }
+  .hero .lede { margin-bottom: 1.8rem; max-width: 44ch; }
+
+  /* live dispatch badge */
+  .dispatch {
+    display: inline-flex; align-items: center; gap: 0.6em;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 999px; padding: 0.45em 0.95em 0.45em 0.7em;
+    font-size: var(--step--1); font-weight: 600; color: var(--ink);
+    margin-bottom: 1.4rem; box-shadow: var(--shadow-soft);
+  }
+  .dispatch .live-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--persimmon-brt); flex: none;
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--persimmon-brt) 22%, transparent);
+  }
+  .dispatch b { font-weight: 800; }
+  .dispatch .sep { color: var(--line); }
+  @media (prefers-reduced-motion: no-preference) {
+    .dispatch .live-dot { animation: ping 2.4s ease-in-out infinite; }
+    @keyframes ping { 0%,100% { box-shadow: 0 0 0 0 color-mix(in srgb,var(--persimmon-brt) 45%,transparent); } 50% { box-shadow: 0 0 0 7px color-mix(in srgb,var(--persimmon-brt) 0%,transparent); } }
+  }
+
+  /* ZIP / service-area checker */
+  .zip {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--r-md); padding: 1.1rem 1.2rem 1.2rem;
+    box-shadow: var(--shadow-soft); max-width: 30rem;
+  }
+  .zip .zip-label { font-weight: 700; font-size: var(--step--1); display: block; margin-bottom: 0.6rem; }
+  .zip-row { display: flex; gap: 0.6rem; }
+  .zip-row input {
+    flex: 1; min-width: 0;
+    padding: 0.75em 0.9em; border-radius: 12px; border: 2px solid var(--line);
+    background: var(--chalk); font: inherit; font-weight: 600; color: var(--ink);
+    letter-spacing: 0.06em; transition: border-color .15s;
+  }
+  .zip-row input:focus { border-color: var(--persimmon); outline: none; }
+  .zip-row input:focus-visible { outline: 3px solid var(--persimmon); outline-offset: 2px; }
+  .zip-row .btn { padding: 0.75em 1.15em; }
+  .zip-state {
+    margin: 0.85rem 0 0; font-size: var(--step--1); font-weight: 600;
+    display: flex; align-items: flex-start; gap: 0.5em; min-height: 1.4em;
+    color: var(--ink-soft);
+  }
+  .zip-state svg { width: 1.25em; height: 1.25em; flex: none; margin-top: 1px; }
+  .zip-state.ok { color: var(--sky-ink); }
+  .zip-state.ok svg { color: var(--persimmon); }
+  .zip-state.miss { color: var(--ink-soft); }
+  .zip-state b { color: var(--ink); }
+
+  /* trust badge row */
+  .trust {
+    margin-top: 1.9rem; display: flex; flex-wrap: wrap; gap: 0.7rem 1.5rem;
+    align-items: center; padding-top: 1.5rem; border-top: 1px solid var(--line);
+  }
+  .trust .badge {
+    display: inline-flex; align-items: center; gap: 0.5em;
+    font-size: var(--step--1); font-weight: 600; color: var(--ink-soft);
+  }
+  .trust .badge svg { width: 1.4em; height: 1.4em; color: var(--persimmon); flex: none; }
+  .trust strong { color: var(--ink); font-weight: 800; }
+
+  /* hero art */
+  .hero-art {
+    position: relative; aspect-ratio: 4 / 4.3;
+    border-radius: var(--r-lg); overflow: hidden;
+    border: 1px solid var(--line); box-shadow: var(--shadow-soft);
+    background: linear-gradient(165deg, var(--sky), var(--sky-2));
+  }
+  .hero-art > svg { width: 100%; height: 100%; }
+  .hero-float {
+    position: absolute; background: var(--card); border: 1px solid var(--line);
+    border-radius: 15px; padding: 0.7rem 0.95rem; box-shadow: var(--shadow-lift);
+    display: flex; align-items: center; gap: 0.65rem; font-size: var(--step--1);
+    line-height: 1.25; max-width: 66%;
+  }
+  .hero-float .ico { width: 38px; height: 38px; flex: none; border-radius: 10px; display: grid; place-items: center; background: var(--sky); color: var(--sky-ink); }
+  .hero-float .ico svg { width: 21px; height: 21px; }
+  .hero-float strong { display: block; color: var(--ink); font-weight: 800; }
+  .hero-float span { color: var(--ink-soft); }
+  .hero-float.one { top: 6%; left: -5%; }
+  .hero-float.two { bottom: 6%; right: -4%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-float { animation: bob 6s ease-in-out infinite; }
+    .hero-float.two { animation-delay: -3s; }
+    @keyframes bob { 50% { transform: translateY(-8px); } }
+  }
+
+  /* ============ reveal (visible without JS: only .js scopes them hidden) ============ */
+  .reveal { transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.3,1); }
+  .js .reveal { opacity: 0; transform: translateY(20px); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ============ section head ============ */
+  .sec-head { max-width: 60ch; margin-bottom: clamp(2rem, 4vw, 3.2rem); }
+  .sec-head h2 { font-size: var(--step-3); margin-bottom: 0.8rem; }
+  .sec-head p { color: var(--ink-soft); font-size: var(--step-1); margin: 0; }
+
+  /* ============ SERVICES ============ */
+  .services { background: var(--chalk-2); }
+  .svc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); }
+  .svc {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md);
+    padding: 1.6rem; display: flex; flex-direction: column; gap: 0.7rem;
+    transition: transform .18s cubic-bezier(.2,.7,.3,1), box-shadow .18s, border-color .18s;
+  }
+  .svc:hover, .svc:focus-within { transform: translate(-3px, -3px); box-shadow: var(--shadow-lift); border-color: var(--persimmon); }
+  .svc .ico { width: 54px; height: 54px; border-radius: 14px; background: var(--sky); color: var(--sky-ink); display: grid; place-items: center; }
+  .svc .ico svg { width: 28px; height: 28px; }
+  .svc h3 { font-size: var(--step-1); }
+  .svc p { color: var(--ink-soft); margin: 0; font-size: var(--step-0); }
+  .svc .meta {
+    margin-top: auto; padding-top: 0.5rem; font-size: var(--step--1);
+    color: var(--persimmon-deep); font-weight: 700; display: inline-flex; align-items: center; gap: 0.4em;
+  }
+
+  /* ============ SIGNATURE — before/after slider ============ */
+  .ba-section { background: var(--card); }
+  .ba-wrap { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(1.5rem, 4vw, 3.2rem); align-items: center; }
+  .ba-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.4rem 0 0.4rem; }
+  .ba-tab {
+    font: inherit; font-weight: 700; font-size: var(--step--1);
+    padding: 0.55em 1.05em; border-radius: 999px; border: 2px solid var(--line);
+    background: var(--card); color: var(--ink); cursor: pointer; transition: all .15s;
+  }
+  .ba-tab[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .ba-hint { font-size: var(--step--1); color: var(--ink-soft); margin: 1rem 0 0; display: flex; align-items: center; gap: 0.5em; }
+  .ba-hint svg { width: 1.15em; height: 1.15em; color: var(--persimmon); flex: none; }
+
+  .ba {
+    --pos: 50;
+    position: relative; width: 100%; aspect-ratio: 16 / 11;
+    border-radius: var(--r-lg); overflow: hidden;
+    border: 1px solid var(--line); box-shadow: var(--shadow-soft);
+    touch-action: pan-y; user-select: none;
+  }
+  .ba-img { position: absolute; inset: 0; }
+  .ba-img svg { width: 100%; height: 100%; display: block; }
+  .ba-before { clip-path: inset(0 calc(100% - var(--pos) * 1%) 0 0); }
+  .ba-label {
+    position: absolute; top: 12px; z-index: 3;
+    font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.35em 0.7em; border-radius: 999px; color: #fff;
+    background: color-mix(in srgb, var(--ink) 82%, transparent);
+    backdrop-filter: blur(2px);
+  }
+  .ba-label.before { left: 12px; }
+  .ba-label.after { right: 12px; background: color-mix(in srgb, var(--persimmon) 90%, transparent); }
+  .ba-divider {
+    position: absolute; top: 0; bottom: 0; z-index: 4;
+    left: calc(var(--pos) * 1%); width: 3px; margin-left: -1.5px;
+    background: #fff; box-shadow: 0 0 0 1px rgba(22,48,44,0.25);
+    pointer-events: none;
+  }
+  .ba-handle {
+    position: absolute; top: 50%; z-index: 5;
+    left: calc(var(--pos) * 1%); width: 46px; height: 46px;
+    margin: -23px 0 0 -23px;
+    border-radius: 50%; background: #fff; border: 3px solid var(--persimmon);
+    display: grid; place-items: center; cursor: grab;
+    box-shadow: 0 6px 16px -6px rgba(22,48,44,0.6);
+    color: var(--persimmon-deep);
+  }
+  .ba-handle:active { cursor: grabbing; }
+  .ba-handle svg { width: 26px; height: 26px; pointer-events: none; }
+  .ba.dragging .ba-handle { transform: scale(1.06); }
+
+  /* ============ HOW IT WORKS ============ */
+  .how { background: var(--ink); color: #dfeae6; }
+  .how .eyebrow { color: #f0a488; }
+  .how .eyebrow::before { background: var(--persimmon-brt); }
+  .how .sec-head h2 { color: #fff; }
+  .how .sec-head p { color: #c6d4cf; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); counter-reset: step; }
+  .step {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.16);
+    border-radius: var(--r-md); padding: 1.7rem; position: relative;
+  }
+  .step .num {
+    font-weight: 800; font-size: 2.6rem; color: var(--persimmon-brt);
+    line-height: 1; display: block; margin-bottom: 0.7rem; letter-spacing: -0.03em;
+  }
+  .step h3 { color: #fff; font-size: var(--step-1); margin-bottom: 0.5rem; }
+  .step p { color: #c6d4cf; margin: 0; font-size: var(--step-0); }
+  .how-cta { margin-top: 2.4rem; display: flex; flex-wrap: wrap; gap: 0.9rem 1.4rem; align-items: center; }
+  .how-cta .call-link { color: #fff; }
+  .how-cta .call-link .num { border-color: var(--persimmon-brt); }
+
+  /* ============ TESTIMONIALS ============ */
+  .testimonials { background: var(--chalk-2); }
+  .quote-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+  .quote {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md);
+    padding: 1.7rem; display: flex; flex-direction: column; gap: 0.95rem;
+  }
+  .quote .stars { display: flex; gap: 2px; color: var(--persimmon-brt); }
+  .quote .stars svg { width: 1.1em; height: 1.1em; }
+  .quote blockquote { margin: 0; font-size: var(--step-1); font-weight: 500; line-height: 1.4; color: var(--ink); }
+  .quote figcaption { display: flex; align-items: center; gap: 0.7rem; margin-top: auto; font-size: var(--step--1); }
+  .quote .avatar { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--sky-2); color: var(--sky-ink); font-weight: 800; flex: none; }
+  .quote figcaption strong { display: block; color: var(--ink); }
+  .quote figcaption span { color: var(--ink-soft); }
+  .quote .verified { display: inline-flex; align-items: center; gap: 0.3em; color: var(--persimmon-deep); font-weight: 700; }
+  .quote .verified svg { width: 1em; height: 1em; }
+
+  /* ============ SERVICE AREA ============ */
+  .area-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: var(--gap); align-items: stretch; }
+  .area-map {
+    border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line);
+    background: var(--sky); box-shadow: var(--shadow-soft); min-height: 320px;
+  }
+  .area-map svg { width: 100%; height: 100%; display: block; }
+  .area-side { display: flex; flex-direction: column; gap: 1.2rem; }
+  .neigh-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1.5rem 1.6rem; }
+  .neigh-card h3 { font-size: var(--step-1); margin-bottom: 0.9rem; }
+  .neigh { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .neigh li {
+    list-style: none; font-size: var(--step--1); font-weight: 600; color: var(--ink);
+    background: var(--chalk); border: 1px solid var(--line); border-radius: 999px; padding: 0.4em 0.85em;
+  }
+  .area-note { display: flex; align-items: flex-start; gap: 0.7rem; font-size: var(--step--1); color: var(--ink-soft); }
+  .area-note svg { width: 1.3em; height: 1.3em; color: var(--persimmon); flex: none; margin-top: 2px; }
+
+  /* ============ PRICING / FINANCING BAND ============ */
+  .pricing { background: var(--ink-2); color: #e2ede9; }
+  .price-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(1.6rem, 4vw, 3.4rem); align-items: center; }
+  .pricing .eyebrow { color: #f0a488; }
+  .pricing .eyebrow::before { background: var(--persimmon-brt); }
+  .pricing h2 { font-size: var(--step-3); color: #fff; margin-bottom: 0.8rem; }
+  .pricing .lede { color: #c6d4cf; }
+  .guarantees { display: grid; gap: 0.9rem; }
+  .guarantee {
+    display: flex; gap: 0.9rem; align-items: flex-start;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16);
+    border-radius: var(--r-md); padding: 1.1rem 1.25rem;
+  }
+  .guarantee .ico { width: 44px; height: 44px; flex: none; border-radius: 12px; background: var(--persimmon); color: #fff; display: grid; place-items: center; box-shadow: 3px 3px 0 var(--persimmon-deep); }
+  .guarantee .ico svg { width: 24px; height: 24px; }
+  .guarantee strong { display: block; color: #fff; font-weight: 800; font-size: var(--step-1); }
+  .guarantee span { color: #c6d4cf; font-size: var(--step--1); }
+
+  /* ============ QUOTE + FOOTER ============ */
+  .quote-cta { background: var(--sky); }
+  .quote-cta-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: clamp(1.6rem, 4vw, 3.4rem); align-items: start; }
+  .quote-cta h2 { font-size: var(--step-3); margin-bottom: 0.8rem; }
+  .quote-cta .lede { color: var(--sky-ink); }
+  .quote-cta .big-call {
+    margin-top: 1.8rem; padding: 1.2rem 1.4rem; background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--r-md); display: flex; align-items: center; gap: 1rem;
+  }
+  .quote-cta .big-call .ico { width: 52px; height: 52px; flex: none; border-radius: 14px; background: var(--persimmon); color: #fff; display: grid; place-items: center; box-shadow: 3px 3px 0 var(--persimmon-deep); }
+  .quote-cta .big-call .ico svg { width: 26px; height: 26px; }
+  .quote-cta .big-call small { display: block; color: var(--ink-soft); font-size: var(--step--1); font-weight: 600; }
+  .quote-cta .big-call .call-link { font-size: var(--step-2); }
+
+  .quote-form {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg);
+    padding: clamp(1.6rem, 1rem + 2vw, 2.4rem); box-shadow: var(--shadow-soft);
+  }
+  .quote-form h3 { font-size: var(--step-2); margin-bottom: 0.4rem; }
+  .quote-form > p.sub { color: var(--ink-soft); font-size: var(--step--1); margin: 0 0 1.4rem; }
+  fieldset { border: none; margin: 0 0 1.3rem; padding: 0; }
+  legend { font-weight: 700; font-size: var(--step--1); color: var(--ink); margin-bottom: 0.6rem; padding: 0; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .chip { position: relative; }
+  .chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .chip label {
+    display: inline-block; padding: 0.55em 1em; border-radius: 999px; border: 2px solid var(--line);
+    background: var(--card); font-weight: 700; font-size: var(--step--1); cursor: pointer; margin: 0;
+    transition: all .15s; color: var(--ink);
+  }
+  .chip input:checked + label { background: var(--persimmon); border-color: var(--persimmon); color: #fff; }
+  .chip input:focus-visible + label { outline: 3px solid var(--persimmon); outline-offset: 2px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .field { margin-bottom: 1.1rem; }
+  .field label { display: block; font-weight: 700; font-size: var(--step--1); margin-bottom: 0.4rem; color: var(--ink); }
+  .field .hint { font-weight: 400; color: var(--ink-soft); }
+  .field input, .field select, .field textarea {
+    width: 100%; padding: 0.8em 0.95em; border-radius: 12px; border: 2px solid var(--line);
+    background: var(--chalk); font: inherit; color: var(--ink); transition: border-color .15s;
+  }
+  .field textarea { resize: vertical; min-height: 4.5em; }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--persimmon); outline: none; }
+  .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--persimmon); outline-offset: 2px; }
+  .quote-form .btn-primary { width: 100%; margin-top: 0.3rem; }
+  .form-note { font-size: var(--step--1); color: var(--ink-soft); margin: 1rem 0 0; display: flex; align-items: center; gap: 0.5em; }
+  .form-note svg { width: 1.1em; height: 1.1em; color: var(--persimmon); flex: none; }
+  .form-confirm {
+    display: none; background: var(--sky); border: 2px solid var(--persimmon); border-radius: var(--r-md);
+    padding: 1.4rem; align-items: center; gap: 1rem; margin-top: 1.2rem;
+  }
+  .form-confirm.show { display: flex; }
+  .form-confirm .ok { width: 46px; height: 46px; flex: none; border-radius: 50%; background: var(--persimmon); color: #fff; display: grid; place-items: center; }
+  .form-confirm .ok svg { width: 26px; height: 26px; }
+  .form-confirm strong { display: block; color: var(--ink); }
+  .form-confirm span { color: var(--ink-soft); font-size: var(--step--1); }
+
+  /* ============ FOOTER ============ */
+  footer.site { background: var(--ink); color: #cdd9d4; padding: clamp(3rem, 2rem + 4vw, 5rem) 0 2rem; }
+  .foot-grid {
+    display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.3fr; gap: var(--gap);
+    padding-bottom: 2.5rem; border-bottom: 1px solid rgba(255,255,255,0.14);
+  }
+  .foot-grid h4 { font-size: var(--step--1); letter-spacing: 0.12em; text-transform: uppercase; color: #f0a488; margin: 0 0 1rem; }
+  footer .brand { color: #fff; margin-bottom: 1rem; }
+  footer p { color: #a9b8b3; font-size: var(--step--1); max-width: 34ch; }
+  .foot-call { margin-top: 1rem; }
+  .foot-call .call-link { color: #fff; font-size: var(--step-1); }
+  .foot-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+  .foot-links a { color: #c3d0cb; text-decoration: none; font-size: var(--step--1); }
+  .foot-links a:hover, .foot-links a:focus-visible { color: #fff; text-decoration: underline; }
+  .foot-cta .btn { width: 100%; margin-bottom: 0.9rem; }
+  .foot-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-top: 1.6rem; font-size: var(--step--1); color: #8fa19b; }
+  .foot-bottom a { color: #8fa19b; }
+
+  /* ============ MOBILE STICKY CALL BAR ============ */
+  .mobile-bar { display: none; }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 960px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-art { max-width: 460px; margin: 0 auto; order: -1; }
+    .svc-grid { grid-template-columns: repeat(2, 1fr); }
+    .ba-wrap { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+    .quote-grid { grid-template-columns: 1fr; }
+    .area-grid { grid-template-columns: 1fr; }
+    .price-grid { grid-template-columns: 1fr; }
+    .quote-cta-grid { grid-template-columns: 1fr; }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links, .nav .call-link { display: none; }
+    .nav-toggle { display: grid; place-items: center; }
+    .nav-links.open {
+      display: flex; position: absolute; top: 100%; left: 0; right: 0;
+      flex-direction: column; align-items: stretch; background: var(--card);
+      border-bottom: 1px solid var(--line); padding: 1rem 1.2rem 1.4rem; gap: 0.2rem;
+      box-shadow: var(--shadow-soft);
+    }
+    .nav-links.open a { padding: 0.9em 0.8em; font-size: var(--step-0); }
+    .nav-links.open .call-link { display: inline-flex; padding: 0.9em 0.8em; }
+    /* mobile sticky call/quote bar */
+    .mobile-bar {
+      display: flex; gap: 0.6rem; position: fixed; left: 0; right: 0; bottom: 0; z-index: 190;
+      padding: 0.6rem 0.8rem calc(0.6rem + env(safe-area-inset-bottom));
+      background: color-mix(in srgb, var(--chalk) 94%, transparent);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line);
+    }
+    .mobile-bar .btn { flex: 1; padding: 0.85em 1em; }
+    body { padding-bottom: 4.6rem; }
+  }
+  @media (max-width: 560px) {
+    .svc-grid { grid-template-columns: 1fr; }
+    .foot-grid { grid-template-columns: 1fr; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .hero-cta { flex-direction: column; align-items: stretch; }
+    .zip-row { flex-direction: column; }
+    .hero-float { max-width: 76%; }
+  }
+
+  /* ============ REDUCED MOTION ============ */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .001ms !important;
+      scroll-behavior: auto !important;
+    }
+    .reveal { opacity: 1 !important; transform: none !important; }
+    .hero-float { animation: none; }
+    /* before/after slider pins at 50%, both labels stay visible */
+    .ba { --pos: 50 !important; }
+  }
+
+  /* high-contrast users */
+  @media (prefers-contrast: more) {
+    :root { --ink-soft: #384743; --line: #a9a291; }
+    .svc, .quote, .neigh-card, .step, .guarantee { border-width: 2px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<!-- ============ HEADER ============ -->
+<header class="site" id="top">
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="Copper &amp; Coil home services, home">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="M12 20v-5a2 2 0 0 1 4 0v5"/><path d="M9 13a1.5 1.5 0 0 1 3 0"/>
+        </svg>
+      </span>
+      Copper &amp; Coil
+    </a>
+    <nav class="nav-links" id="navlinks" aria-label="Primary">
+      <a href="#services">Services</a>
+      <a href="#proof">Before &amp; after</a>
+      <a href="#how">How it works</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#area">Service area</a>
+      <a href="tel:+18005551234" class="call-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="num">(800)&nbsp;555-1234</span></a>
+    </nav>
+    <a href="#quote" class="btn btn-primary nav-quote">Get a free quote</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navlinks" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="dispatch" id="dispatch">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="dispatchText">Technicians on call now</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <b id="dispatchTime">24/7 emergency dispatch</b>
+        </span>
+        <h1 id="hero-h">Heat out at 2am? We're already <em>on the way</em>.</h1>
+        <p class="lede">Copper &amp; Coil is your neighbourhood crew for heating, cooling, plumbing and electrical — licensed, insured, and dispatching real technicians around the clock, with the price agreed before we start.</p>
+
+        <form class="zip" id="zipForm" novalidate aria-labelledby="zip-h">
+          <label class="zip-label" id="zip-h" for="zipInput">Check we cover your street</label>
+          <div class="zip-row">
+            <input type="text" id="zipInput" name="zip" inputmode="numeric" autocomplete="postal-code"
+                   placeholder="Enter ZIP code" aria-describedby="zipState" maxlength="5">
+            <button type="submit" class="btn btn-primary">Check area</button>
+          </div>
+          <p class="zip-state" id="zipState" role="status" aria-live="polite">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21C12 21 4 13.5 4 8.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 8 2.5C20 13.5 12 21 12 21z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            <span>Try <b>07030</b>, <b>07087</b> or <b>10001</b> — we serve 40+ neighbourhoods.</span>
+          </p>
+        </form>
+
+        <div class="trust">
+          <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 5-3.6 7.4-8.3 8.8a2 2 0 0 1-1.4 0C6.6 19.4 3 17 3 12V6l9-3 9 3z"/></svg><strong>Licensed &amp; insured</strong></span>
+          <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><strong>24/7</strong>&nbsp;real dispatch</span>
+          <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 5 5.6.6-4.2 3.7 1.3 5.5L12 19.8 6.9 22.8l1.3-5.5L4 13.6l5.6-.6z"/></svg><strong>4.9/5</strong>&nbsp;· 3,100+ jobs</span>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <svg viewBox="0 0 320 344" role="img" aria-label="Illustration of a cosy house at night with a warm-lit window and a service van parked outside">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#cde0e3"/><stop offset="1" stop-color="#e2edef"/>
+            </linearGradient>
+          </defs>
+          <rect width="320" height="344" fill="url(#skyGrad)"/>
+          <circle cx="255" cy="66" r="30" fill="#fff" opacity="0.7"/>
+          <!-- house -->
+          <path d="M60 176 L160 104 L260 176 Z" fill="#21403b"/>
+          <rect x="82" y="176" width="156" height="112" fill="#16302c"/>
+          <!-- warm window -->
+          <rect x="104" y="196" width="46" height="46" rx="4" fill="#e4592e"/>
+          <path d="M127 196v46M104 219h46" stroke="#16302c" stroke-width="4"/>
+          <rect x="170" y="196" width="46" height="46" rx="4" fill="#2b524b"/>
+          <path d="M193 196v46M170 219h46" stroke="#16302c" stroke-width="4"/>
+          <!-- door -->
+          <rect x="146" y="250" width="30" height="38" rx="3" fill="#c9481f"/>
+          <circle cx="170" cy="270" r="2.4" fill="#fff"/>
+          <!-- chimney with warm plume -->
+          <rect x="196" y="122" width="20" height="30" fill="#21403b"/>
+          <path d="M206 118c8-6 2-14 8-20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+          <!-- ground -->
+          <rect x="0" y="288" width="320" height="56" fill="#ede8df"/>
+          <!-- service van -->
+          <g>
+            <rect x="20" y="250" width="70" height="34" rx="5" fill="#c9481f"/>
+            <rect x="70" y="256" width="24" height="18" rx="3" fill="#cde0e3"/>
+            <rect x="30" y="258" width="30" height="12" rx="2" fill="#fff" opacity="0.85"/>
+            <circle cx="38" cy="286" r="8" fill="#16302c"/><circle cx="38" cy="286" r="3" fill="#cde0e3"/>
+            <circle cx="76" cy="286" r="8" fill="#16302c"/><circle cx="76" cy="286" r="3" fill="#cde0e3"/>
+          </g>
+        </svg>
+
+        <div class="hero-float one">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 16v6M4.9 4.9l2.1 2.1M17 17l2.1 2.1"/></svg></span>
+          <span><strong>Avg. arrival 41 min</strong><span>across the metro today</span></span>
+        </div>
+        <div class="hero-float two">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6H4M20 12H4M20 18H10"/><path d="M14 18l2 2 4-4"/></svg></span>
+          <span><strong>Upfront flat-rate</strong><span>quoted before we start</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section class="services" id="services" aria-labelledby="svc-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">What we fix</p>
+        <h2 id="svc-h">Four trades, one number to call.</h2>
+        <p>Whether it's a cold radiator, a leaking main, a dead outlet or an AC that quit in a heatwave — the same trusted crew handles it, and the same flat-rate promise applies.</p>
+      </div>
+      <div class="svc-grid">
+        <article class="svc reveal">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3c0 3-2 3-2 6a3 3 0 0 0 6 0c0-3-2-3-2-6"/><path d="M16 3c0 3-2 3-2 6a3 3 0 0 0 6 0c0-3-2-3-2-6"/><path d="M4 18h16M6 22h12"/></svg></span>
+          <h3>Heating</h3>
+          <p>Furnace and boiler repair, no-heat call-outs, radiator and heat-pump service — restored fast, tuned to run cheaper.</p>
+          <span class="meta">No-heat emergencies &nbsp;→</span>
+        </article>
+        <article class="svc reveal">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></span>
+          <h3>Cooling</h3>
+          <p>AC repair, refrigerant and coil work, thermostat and heat-pump fixes — cool air back the same day in summer.</p>
+          <span class="meta">Same-day AC repair &nbsp;→</span>
+        </article>
+        <article class="svc reveal">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l3 3-4 4-3-3zM11 8 4 15v5h5l7-7"/><path d="M18 3l3 3"/></svg></span>
+          <h3>Plumbing</h3>
+          <p>Burst pipes, blocked drains, water heaters, leaks and fixtures — shut off, sorted, and cleaned up behind us.</p>
+          <span class="meta">Leaks &amp; burst pipes &nbsp;→</span>
+        </article>
+        <article class="svc reveal">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></span>
+          <h3>Electrical</h3>
+          <p>Dead outlets, tripping breakers, panel upgrades, EV chargers and lighting — done safely by licensed electricians.</p>
+          <span class="meta">Panels &amp; safety checks &nbsp;→</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SIGNATURE: BEFORE / AFTER ============ -->
+  <section class="ba-section" id="proof" aria-labelledby="ba-h">
+    <div class="wrap ba-wrap">
+      <div class="ba-copy reveal">
+        <p class="eyebrow">See the difference</p>
+        <h2 id="ba-h">Drag the handle. That's the same home.</h2>
+        <p class="lede">Real jobs from the Copper &amp; Coil crew — the mess we walked into on the left, what we handed back on the right. Grab the slider, or tab to it and use your arrow keys.</p>
+        <div class="ba-tabs" role="group" aria-label="Choose a project to compare">
+          <button type="button" class="ba-tab" data-scene="roof" aria-pressed="true">Roof clean</button>
+          <button type="button" class="ba-tab" data-scene="panel" aria-pressed="false">Panel rewire</button>
+          <button type="button" class="ba-tab" data-scene="paint" aria-pressed="false">Ceiling repair</button>
+        </div>
+        <p class="ba-hint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3"/></svg>
+          Keyboard: focus the handle, then ← / → to sweep, Home / End to jump.
+        </p>
+      </div>
+
+      <div class="ba" id="ba" style="--pos:50">
+        <span class="ba-label before" aria-hidden="true">Before</span>
+        <span class="ba-label after" aria-hidden="true">After</span>
+
+        <!-- AFTER (base layer, full). Default "roof" scene is inlined so the
+             signature is fully visible even if JS never runs; JS captures it
+             from the DOM and only swaps in the other scenes on tab change. -->
+        <div class="ba-img ba-after" id="baAfter" aria-hidden="true"><svg viewBox="0 0 640 440" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="440" fill="#cfe0e3"/><circle cx="540" cy="70" r="40" fill="#ffffff" opacity="0.75"/><rect x="0" y="300" width="640" height="140" fill="#e2edef"/><path d="M60 300 L320 130 L580 300 Z" fill="#8ea6a2"/><g stroke="#6f8985" stroke-width="3" fill="none" opacity="0.9"><path d="M120 300q30-16 60 0 30-16 60 0 30-16 60 0 30-16 60 0 30-16 60 0"/><path d="M150 262q30-16 60 0 30-16 60 0 30-16 60 0 30-16 60 0"/><path d="M185 220q30-16 60 0 30-16 60 0 30-16 60 0"/><path d="M220 180q30-16 60 0 30-16 60 0"/></g><rect x="150" y="300" width="340" height="120" fill="#21403b"/><rect x="300" y="340" width="42" height="80" fill="#c9481f"/></svg></div>
+        <!-- BEFORE (top layer, clipped by --pos) -->
+        <div class="ba-img ba-before" id="baBefore" aria-hidden="true"><svg viewBox="0 0 640 440" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="640" height="440" fill="#b9c4c2"/><rect x="0" y="300" width="640" height="140" fill="#d8ddd6"/><path d="M60 300 L320 130 L580 300 Z" fill="#6c7a6a"/><g stroke="#49543f" stroke-width="3" fill="none" opacity="0.8"><path d="M120 300q30-16 60 0 30-16 60 0 30-16 60 0 30-16 60 0 30-16 60 0"/><path d="M150 262q30-16 60 0 30-16 60 0 30-16 60 0 30-16 60 0"/><path d="M185 220q30-16 60 0 30-16 60 0 30-16 60 0"/></g><g fill="#4b5a37" opacity="0.75"><path d="M180 250c30 4 26 40 0 46-24-4-24-40 0-46z"/><path d="M360 210c26 6 20 34 0 40-22-4-20-34 0-40z"/><path d="M430 268c22 4 18 30 0 34-18-2-16-30 0-34z"/><path d="M250 200c18 4 14 22 0 26-14-2-12-22 0-26z"/></g><g stroke="#38402c" stroke-width="5" opacity="0.35" fill="none"><path d="M300 160v130M340 170v120M260 175v110"/></g><rect x="150" y="300" width="340" height="120" fill="#2c3a35"/><rect x="300" y="340" width="42" height="80" fill="#8a5a44"/></svg></div>
+
+        <span class="ba-divider" aria-hidden="true"></span>
+        <div class="ba-handle" id="baHandle" role="slider" tabindex="0"
+             aria-label="Reveal slider: before and after"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% revealed">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="how" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-h">Three steps, no surprises.</h2>
+        <p>From the moment you call to the moment we clean up — you always know what's happening and what it costs.</p>
+      </div>
+      <div class="steps">
+        <article class="step reveal">
+          <span class="num" aria-hidden="true">1</span>
+          <h3>Tell us what's wrong</h3>
+          <p>Call or send the quote form. We confirm your area, book a window, and text you the technician's name and photo.</p>
+        </article>
+        <article class="step reveal">
+          <span class="num" aria-hidden="true">2</span>
+          <h3>See the price first</h3>
+          <p>Your technician diagnoses on-site and gives you a flat-rate price in writing. Nothing starts until you say go.</p>
+        </article>
+        <article class="step reveal">
+          <span class="num" aria-hidden="true">3</span>
+          <h3>Fixed &amp; guaranteed</h3>
+          <p>We do the work, tidy up, and back it with our workmanship guarantee. Financing available on bigger jobs.</p>
+        </article>
+      </div>
+      <div class="how-cta reveal">
+        <a href="#quote" class="btn btn-primary">Get a free quote</a>
+        <a href="tel:+18005551234" class="call-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Or call <span class="num">(800)&nbsp;555-1234</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="testimonials" id="reviews" aria-labelledby="rev-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Neighbours who called us</p>
+        <h2 id="rev-h">Real homes, real emergencies, real relief.</h2>
+        <p>Every review is left after the job is done and the invoice matches the quote — verified against the work order.</p>
+      </div>
+      <div class="quote-grid">
+        <figure class="quote reveal">
+          <div class="stars" role="img" aria-label="Rated 5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 5 5.6.6-4.2 3.7 1.3 5.5L12 19.8 6.9 22.8l1.3-5.5L4 13.6l5.6-.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 5 5.6.6-4.2 3.7 1.3 5.5L12 19.8 6.9 22.8l1.3-5.5L4 13.6l5.6-.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 5 5.6.6-4.2 3.7 1.3 5.5L12 19.8 6.9 22.8l1.3-5.5L4 13.6l5.6-.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 5 5.6.6-4.2 3.7 1.3 5.5L12 19.8 6.9 22.8l1.3-5.5L4 13.6l5.6-.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 5 5.6.6-4.2 3.7 1.3 5.5L12 19.8 6.9 22.8l1.3-5.5L4 13.6l5.6-.6z"/></svg></div>
+          <blockquote>"Our furnace died on the coldest night of the year. A tech was at the door in under an hour, showed me the price on his tablet, and we had heat by midnight."</blockquote>
+          <figcaption><span class="avatar" aria-hidden="true">DM</span><span><strong>Dana M.</strong><span class="verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Verified · Hoboken</span></span></figcaption>
+        </figure>
+        <figure class="quote reveal">
+          <div class="stars" role="img" aria-label="Rated 5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 5 5.6.6-4.2 3.7 1.3 5.5L12 19.8 6.9 22.8l1.3-5.5L4 13.6l5.6-.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 5 5.6.6-4.2 3.7 1.3 5.5L12 19.8 6.9 22.8l1.3-5.5L4 13.6l5.6-.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 5 5.6.6-4.2 3.7 1.3 5.5L12 19.8 6.9 22.8l1.3-5.5L4 13.6l5.6-.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 5 5.6.6-4.2 3.7 1.3 5.5L12 19.8 6.9 22.8l1.3-5.5L4 13.6l5.6-.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 5 5.6.6-4.2 3.7 1.3 5.5L12 19.8 6.9 22.8l1.3-5.5L4 13.6l5.6-.6z"/></svg></div>
+          <blockquote>"Kitchen ceiling was dripping at 6am. They found the pinhole leak, fixed it, and the final bill was the exact number I was quoted. No 'while we're here' upsell."</blockquote>
+          <figcaption><span class="avatar" aria-hidden="true">RO</span><span><strong>Reza O.</strong><span class="verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Verified · Jersey City</span></span></figcaption>
+        </figure>
+        <figure class="quote reveal">
+          <div class="stars" role="img" aria-label="Rated 5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 5 5.6.6-4.2 3.7 1.3 5.5L12 19.8 6.9 22.8l1.3-5.5L4 13.6l5.6-.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 5 5.6.6-4.2 3.7 1.3 5.5L12 19.8 6.9 22.8l1.3-5.5L4 13.6l5.6-.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 5 5.6.6-4.2 3.7 1.3 5.5L12 19.8 6.9 22.8l1.3-5.5L4 13.6l5.6-.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 5 5.6.6-4.2 3.7 1.3 5.5L12 19.8 6.9 22.8l1.3-5.5L4 13.6l5.6-.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 5 5.6.6-4.2 3.7 1.3 5.5L12 19.8 6.9 22.8l1.3-5.5L4 13.6l5.6-.6z"/></svg></div>
+          <blockquote>"Half the outlets in the house were dead. The electrician found a scorched breaker, replaced the panel safely, and walked me through the photos. Felt like family."</blockquote>
+          <figcaption><span class="avatar" aria-hidden="true">GT</span><span><strong>Grace T.</strong><span class="verified"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Verified · Weehawken</span></span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICE AREA ============ -->
+  <section id="area" aria-labelledby="area-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Where we work</p>
+        <h2 id="area-h">Based in the neighbourhood, not a call centre.</h2>
+        <p>Our vans are already out across the metro. If you're on this map, a Copper &amp; Coil technician is usually minutes away.</p>
+      </div>
+      <div class="area-grid">
+        <div class="area-map reveal">
+          <svg viewBox="0 0 520 360" role="img" aria-label="Stylised service-area map: a central hub with coverage across 40-plus surrounding neighbourhoods">
+            <rect width="520" height="360" fill="#e2edef"/>
+            <!-- river -->
+            <path d="M0 60 C120 90 130 200 60 300 L0 360 L0 60Z" fill="#cde0e3"/>
+            <!-- roads -->
+            <g stroke="#c2d6d9" stroke-width="10" fill="none">
+              <path d="M120 0v360M260 0v360M400 0v360M0 120h520M0 240h520"/>
+            </g>
+            <g stroke="#d7e6e8" stroke-width="4" fill="none">
+              <path d="M190 0v360M330 0v360M0 60h520M0 180h520M0 300h520"/>
+            </g>
+            <!-- coverage blob -->
+            <ellipse cx="300" cy="180" rx="180" ry="130" fill="#c9481f" opacity="0.08"/>
+            <ellipse cx="300" cy="180" rx="120" ry="88" fill="#c9481f" opacity="0.08"/>
+            <!-- neighbourhood pins -->
+            <g fill="#21403b"><circle cx="180" cy="120" r="5"/><circle cx="400" cy="130" r="5"/><circle cx="360" cy="260" r="5"/><circle cx="210" cy="270" r="5"/><circle cx="440" cy="210" r="5"/><circle cx="150" cy="200" r="5"/></g>
+            <!-- central HQ pin -->
+            <g>
+              <path d="M300 128c-20 0-34 15-34 34 0 24 34 54 34 54s34-30 34-54c0-19-14-34-34-34z" fill="#c9481f"/>
+              <circle cx="300" cy="162" r="13" fill="#fff"/>
+              <path d="M292 163l6-6 6 6M294 161v8h12v-8" fill="none" stroke="#c9481f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <text x="300" y="238" text-anchor="middle" font-family="Hanken Grotesk, sans-serif" font-size="14" font-weight="700" fill="#16302c">Copper &amp; Coil HQ</text>
+          </svg>
+        </div>
+        <div class="area-side">
+          <div class="neigh-card reveal">
+            <h3>Neighbourhoods we cover</h3>
+            <ul class="neigh">
+              <li>Hoboken</li><li>Jersey City</li><li>Weehawken</li><li>Union City</li>
+              <li>West New York</li><li>Guttenberg</li><li>North Bergen</li><li>Secaucus</li>
+              <li>Edgewater</li><li>Cliffside Park</li><li>Fort Lee</li><li>+ 30 more</li>
+            </ul>
+          </div>
+          <p class="area-note reveal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21C12 21 4 13.5 4 8.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 8 2.5C20 13.5 12 21 12 21z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            <span>Not sure if we reach you? Use the <a href="#hero-h">area checker</a> at the top, or just call — we'll tell you straight away.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRICING / FINANCING BAND ============ -->
+  <section class="pricing" id="pricing" aria-labelledby="price-h">
+    <div class="wrap price-grid">
+      <div class="reveal">
+        <p class="eyebrow">Upfront pricing</p>
+        <h2 id="price-h">Know the price before we lift a wrench.</h2>
+        <p class="lede">No hourly meter running while you watch. Your technician diagnoses the problem and hands you a flat-rate price in writing — you decide before any work begins.</p>
+      </div>
+      <div class="guarantees reveal">
+        <div class="guarantee">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6H4M20 12H4M20 18H10"/><path d="M14 18l2 2 4-4"/></svg></span>
+          <div><strong>Flat-rate, in writing</strong><span>One price for the job — it doesn't change if it takes us longer.</span></div>
+        </div>
+        <div class="guarantee">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span>
+          <div><strong>0% financing available</strong><span>Spread larger repairs and replacements over up to 24 months.</span></div>
+        </div>
+        <div class="guarantee">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 5-3.6 7.4-8.3 8.8a2 2 0 0 1-1.4 0C6.6 19.4 3 17 3 12V6l9-3 9 3z"/></svg></span>
+          <div><strong>Workmanship guarantee</strong><span>If our repair fails, we come back and make it right — no charge.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ QUOTE CTA ============ -->
+  <section class="quote-cta" id="quote" aria-labelledby="quote-h">
+    <div class="wrap quote-cta-grid">
+      <div class="reveal">
+        <p class="eyebrow">Get a free quote</p>
+        <h2 id="quote-h">Tell us what's going on. We'll take it from here.</h2>
+        <p class="lede">Send a few details and we'll confirm your area, give you a time window, and text you a written quote — usually within the hour. For emergencies, calling is fastest.</p>
+        <div class="big-call">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+          <span>
+            <small>24/7 emergency line — a person answers</small>
+            <a href="tel:+18005551234" class="call-link"><span class="num">(800)&nbsp;555-1234</span></a>
+          </span>
+        </div>
+      </div>
+
+      <div class="quote-form reveal">
+        <h3>Request a free quote</h3>
+        <p class="sub">No card needed. Same-day slots kept open for emergencies.</p>
+        <form id="quoteForm" novalidate>
+          <fieldset>
+            <legend>What do you need help with?</legend>
+            <div class="chip-row" role="radiogroup" aria-label="Service needed">
+              <span class="chip"><input type="radio" name="svc" id="s1" value="Heating" checked><label for="s1">Heating</label></span>
+              <span class="chip"><input type="radio" name="svc" id="s2" value="Cooling"><label for="s2">Cooling</label></span>
+              <span class="chip"><input type="radio" name="svc" id="s3" value="Plumbing"><label for="s3">Plumbing</label></span>
+              <span class="chip"><input type="radio" name="svc" id="s4" value="Electrical"><label for="s4">Electrical</label></span>
+              <span class="chip"><input type="radio" name="svc" id="s5" value="Emergency"><label for="s5">Emergency</label></span>
+            </div>
+          </fieldset>
+          <div class="grid-2">
+            <div class="field">
+              <label for="qname">Full name</label>
+              <input type="text" id="qname" name="qname" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="qphone">Phone</label>
+              <input type="tel" id="qphone" name="qphone" autocomplete="tel" required>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="qzip">ZIP code</label>
+              <input type="text" id="qzip" name="qzip" inputmode="numeric" autocomplete="postal-code" maxlength="5" required>
+            </div>
+            <div class="field">
+              <label for="qtime">Best time <span class="hint">— to reach you</span></label>
+              <select id="qtime" name="qtime">
+                <option>As soon as possible</option>
+                <option>This morning</option>
+                <option>This afternoon</option>
+                <option>This evening</option>
+                <option>Tomorrow</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="qmsg">What's happening? <span class="hint">— optional</span></label>
+            <textarea id="qmsg" name="qmsg" placeholder="e.g. No heat since last night, thermostat is blank."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+            Send my free quote request
+          </button>
+          <p class="form-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> We only use your details to quote and schedule this job.</p>
+        </form>
+        <div class="form-confirm" id="quoteConfirm" role="status" aria-live="polite">
+          <span class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>
+          <span><strong id="quoteMsg">Request received.</strong><span>We'll text your written quote shortly. For emergencies, call (800) 555-1234.</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="brand" aria-label="Copper &amp; Coil home services, home">
+          <span class="mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#fff">
+              <path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="M12 20v-5a2 2 0 0 1 4 0v5"/><path d="M9 13a1.5 1.5 0 0 1 3 0"/>
+            </svg>
+          </span>
+          Copper &amp; Coil
+        </a>
+        <p>Your neighbourhood crew for heating, cooling, plumbing and electrical — around the clock, at an honest price.</p>
+        <div class="foot-call">
+          <a href="tel:+18005551234" class="call-link" style="color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="num">(800)&nbsp;555-1234</span></a>
+        </div>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul class="foot-links">
+          <li><a href="#services">Heating</a></li>
+          <li><a href="#services">Cooling</a></li>
+          <li><a href="#services">Plumbing</a></li>
+          <li><a href="#services">Electrical</a></li>
+          <li><a href="#services">Emergencies</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul class="foot-links">
+          <li><a href="#proof">Before &amp; after</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#area">Service area</a></li>
+          <li><a href="#pricing">Pricing &amp; financing</a></li>
+        </ul>
+      </div>
+      <div class="foot-cta">
+        <h4>Need us now?</h4>
+        <a href="#quote" class="btn btn-primary">Get a free quote</a>
+        <a href="tel:+18005551234" class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.4);">Call 24/7 dispatch</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Copper &amp; Coil Home Services. A fictional demo brand. Lic. #CC-000000 · Fully insured.</span>
+      <span><a href="#top">Privacy</a> · <a href="#top">Terms</a> · <a href="#top">Licensing</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- mobile sticky call/quote bar -->
+<div class="mobile-bar" aria-label="Quick contact">
+  <a href="tel:+18005551234" class="btn btn-ink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call now</a>
+  <a href="#quote" class="btn btn-primary">Free quote</a>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- sticky header shadow ---- */
+  var header = document.querySelector("header.site");
+  function onScroll() { header.classList.toggle("stuck", window.scrollY > 12); }
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  /* ---- mobile menu ---- */
+  var toggle = document.getElementById("navToggle");
+  var links = document.getElementById("navlinks");
+  toggle.addEventListener("click", function () {
+    var open = links.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  });
+  links.addEventListener("click", function (e) {
+    if (e.target.closest("a") && links.classList.contains("open")) {
+      links.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Open menu");
+    }
+  });
+
+  /* ---- reveal on scroll (layered fallbacks: never leaves content hidden) ---- */
+  var revealEls = document.querySelectorAll(".reveal");
+  function show(el) { el.classList.add("in"); }
+  if (reduce || !("IntersectionObserver" in window)) {
+    revealEls.forEach(show);
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { show(en.target); io.unobserve(en.target); } });
+    }, { threshold: 0.14, rootMargin: "0px 0px -8% 0px" });
+    revealEls.forEach(function (el) {
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.92) show(el);
+      else io.observe(el);
+    });
+    window.setTimeout(function () { revealEls.forEach(show); }, 3000);
+  }
+
+  /* ---- live dispatch badge (24/7 brand: always on, shows local time + a rotating live figure) ---- */
+  (function dispatchBadge() {
+    var timeEl = document.getElementById("dispatchTime");
+    var textEl = document.getElementById("dispatchText");
+    if (!timeEl) return;
+    function tick() {
+      var now = new Date();
+      var hh = now.getHours(), mm = now.getMinutes();
+      var mer = hh < 12 ? "AM" : "PM";
+      var h12 = ((hh + 11) % 12) + 1;
+      var t = h12 + ":" + (mm < 10 ? "0" + mm : mm) + " " + mer;
+      // small deterministic-ish live figure so the badge feels alive without lying wildly
+      var onCall = 6 + (now.getHours() % 3) + (now.getMinutes() < 30 ? 1 : 0);
+      textEl.textContent = onCall + " technicians on call now";
+      timeEl.textContent = "local time " + t + " · 24/7";
+    }
+    tick();
+    if (!reduce) window.setInterval(tick, 30000);
+  })();
+
+  /* ---- ZIP / service-area checker ---- */
+  (function zipChecker() {
+    var form = document.getElementById("zipForm");
+    var input = document.getElementById("zipInput");
+    var state = document.getElementById("zipState");
+    if (!form) return;
+    // served ZIP prefixes -> friendly area name + dispatch note
+    var AREAS = {
+      "070": "Hoboken & Jersey City", "071": "Newark metro", "072": "Elizabeth & Union",
+      "086": "Trenton North", "087": "Union City & West New York", "100": "Lower Manhattan",
+      "110": "Queens West"
+    };
+    function render(html, cls) {
+      state.className = "zip-state " + cls;
+      state.innerHTML = html;
+    }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var z = (input.value || "").replace(/\D/g, "").slice(0, 5);
+      input.value = z;
+      if (z.length < 5) {
+        render('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><span>Enter all five digits of your ZIP code.</span>', "miss");
+        input.focus();
+        return;
+      }
+      var area = AREAS[z.slice(0, 3)];
+      // mirror the served ZIP into the quote form for a one-click handoff
+      var qzip = document.getElementById("qzip");
+      if (qzip) qzip.value = z;
+      if (area) {
+        render('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Yes — we serve <b>' + area + '</b>. Same-day &amp; 24/7 emergency dispatch available.</span>', "ok");
+      } else {
+        render('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21C12 21 4 13.5 4 8.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 8 2.5C20 13.5 12 21 12 21z"/><circle cx="12" cy="9" r="2.5"/></svg><span>We’re expanding fast near <b>' + z + '</b> — <a href="#quote">leave your details</a> and we’ll confirm coverage today.</span>', "miss");
+      }
+    });
+    input.addEventListener("input", function () {
+      input.value = input.value.replace(/\D/g, "").slice(0, 5);
+    });
+  })();
+
+  /* ---- SIGNATURE: before/after drag-reveal slider ---- */
+  (function beforeAfter() {
+    var ba = document.getElementById("ba");
+    var handle = document.getElementById("baHandle");
+    var before = document.getElementById("baBefore");
+    var after = document.getElementById("baAfter");
+    if (!ba) return;
+
+    /* three scenes, each a pair of inline SVGs (before = grimy/broken, after = fixed).
+       kept inline so the whole page renders offline. */
+    function frame(inner) {
+      return '<svg viewBox="0 0 640 440" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">' + inner + '</svg>';
+    }
+    var SCENES = {
+      panel: {
+        after: frame(
+          '<rect width="640" height="440" fill="#e6efe9"/>' +
+          '<rect x="210" y="70" width="220" height="300" rx="10" fill="#20302c"/>' +
+          '<rect x="228" y="90" width="184" height="260" rx="6" fill="#2b3f39"/>' +
+          '<g fill="#e2edef">' +
+          '<rect x="244" y="110" width="70" height="20" rx="4"/><rect x="326" y="110" width="70" height="20" rx="4"/>' +
+          '<rect x="244" y="140" width="70" height="20" rx="4"/><rect x="326" y="140" width="70" height="20" rx="4"/>' +
+          '<rect x="244" y="170" width="70" height="20" rx="4"/><rect x="326" y="170" width="70" height="20" rx="4"/>' +
+          '<rect x="244" y="200" width="70" height="20" rx="4"/><rect x="326" y="200" width="70" height="20" rx="4"/>' +
+          '<rect x="244" y="230" width="70" height="20" rx="4"/><rect x="326" y="230" width="70" height="20" rx="4"/></g>' +
+          '<g fill="#c9481f"><rect x="300" y="112" width="10" height="16" rx="2"/><rect x="300" y="142" width="10" height="16" rx="2"/><rect x="382" y="172" width="10" height="16" rx="2"/></g>' +
+          '<path d="M300 300l14 16 26-30" fill="none" stroke="#c9481f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>'),
+        before: frame(
+          '<rect width="640" height="440" fill="#cdd2cb"/>' +
+          '<rect x="210" y="70" width="220" height="300" rx="10" fill="#31302a"/>' +
+          '<rect x="228" y="90" width="184" height="260" rx="6" fill="#3d3a30"/>' +
+          '<g fill="#5c584a">' +
+          '<rect x="244" y="110" width="70" height="20" rx="4"/><rect x="326" y="110" width="70" height="20" rx="4"/>' +
+          '<rect x="244" y="140" width="70" height="20" rx="4"/><rect x="326" y="140" width="70" height="20" rx="4"/>' +
+          '<rect x="244" y="170" width="70" height="20" rx="4" transform="rotate(4 279 180)"/><rect x="326" y="170" width="70" height="20" rx="4"/>' +
+          '<rect x="244" y="200" width="70" height="20" rx="4"/><rect x="326" y="200" width="70" height="20" rx="4" transform="rotate(-3 361 210)"/></g>' +
+          '<g stroke="#6b3a22" stroke-width="5" fill="none" opacity="0.9"><path d="M250 260c40-10 90 30 140 6"/><path d="M260 290c50 8 100-16 150 4"/></g>' +
+          '<g fill="#7a4326" opacity="0.6"><path d="M300 150c30 10 24 40-4 44-22-6-18-40 4-44z"/></g>' +
+          '<path d="M330 96l-16 40 22 0-16 40" fill="none" stroke="#e4592e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>')
+      },
+      paint: {
+        after: frame(
+          '<rect width="640" height="440" fill="#eef3ee"/>' +
+          '<rect x="0" y="0" width="640" height="140" fill="#f4f7f3"/>' +
+          '<rect x="0" y="0" width="640" height="16" fill="#dfe7e0"/>' +
+          '<rect x="70" y="180" width="180" height="220" rx="8" fill="#cfe0e3"/>' +
+          '<rect x="86" y="196" width="148" height="150" rx="4" fill="#e8f1f2"/>' +
+          '<path d="M86 300 160 210 234 300Z" fill="#bcd4d8" opacity="0.6"/>' +
+          '<rect x="360" y="230" width="210" height="170" rx="10" fill="#c9481f"/>' +
+          '<rect x="378" y="250" width="174" height="90" rx="6" fill="#e4592e"/>' +
+          '<circle cx="465" cy="380" r="6" fill="#20302c"/>'),
+        before: frame(
+          '<rect width="640" height="440" fill="#d9ddd4"/>' +
+          '<rect x="0" y="0" width="640" height="140" fill="#c9cabf"/>' +
+          '<g fill="#a99f86" opacity="0.75"><path d="M150 20c40 8 30 60-6 66-30-6-26-60 6-66z"/>' +
+          '<path d="M420 40c34 6 26 48-4 54-26-4-22-48 4-54z"/></g>' +
+          '<g stroke="#8a806a" stroke-width="4" fill="none" opacity="0.8"><path d="M120 16c8 40-6 70 4 110M300 16c-6 46 8 70-2 108M500 16c6 40-8 66 2 104"/></g>' +
+          '<path d="M60 60q40 20 80 0M480 90q40 18 80 2" fill="none" stroke="#7c7256" stroke-width="5" opacity="0.6"/>' +
+          '<rect x="70" y="180" width="180" height="220" rx="8" fill="#bcc0b7"/>' +
+          '<rect x="86" y="196" width="148" height="150" rx="4" fill="#cfd2c8"/>' +
+          '<rect x="360" y="230" width="210" height="170" rx="10" fill="#9a6a52"/>' +
+          '<rect x="378" y="250" width="174" height="90" rx="6" fill="#a9765c"/>')
+      }
+    };
+
+    /* capture the inlined default "roof" scene so it survives with no JS */
+    SCENES.roof = { before: before.innerHTML, after: after.innerHTML };
+    var current = "roof";
+    function paint(scene) {
+      current = scene;
+      before.innerHTML = SCENES[scene].before;
+      after.innerHTML = SCENES[scene].after;
+    }
+
+    function setPos(v) {
+      v = Math.max(0, Math.min(100, v));
+      ba.style.setProperty("--pos", v);
+      handle.setAttribute("aria-valuenow", Math.round(v));
+      handle.setAttribute("aria-valuetext", Math.round(v) + "% revealed");
+    }
+
+    /* pointer drag (reduced-motion pins at 50% via CSS !important, so skip wiring) */
+    if (!reduce) {
+      var dragging = false;
+      function posFromEvent(e) {
+        var r = ba.getBoundingClientRect();
+        var x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+        return (x / r.width) * 100;
+      }
+      function start(e) { dragging = true; ba.classList.add("dragging"); setPos(posFromEvent(e)); }
+      function move(e) { if (dragging) { setPos(posFromEvent(e)); if (e.cancelable) e.preventDefault(); } }
+      function end() { dragging = false; ba.classList.remove("dragging"); }
+      ba.addEventListener("pointerdown", function (e) { handle.focus({ preventScroll: true }); start(e); });
+      window.addEventListener("pointermove", move, { passive: false });
+      window.addEventListener("pointerup", end);
+
+      /* one-time intro nudge to hint interactivity (gated: no-motion users never see it) */
+      var io2 = ("IntersectionObserver" in window) ? new IntersectionObserver(function (ents) {
+        ents.forEach(function (en) {
+          if (en.isIntersecting) {
+            io2.disconnect();
+            var seq = [58, 42, 50], i = 0;
+            var iv = window.setInterval(function () { setPos(seq[i++]); if (i >= seq.length) window.clearInterval(iv); }, 260);
+          }
+        });
+      }, { threshold: 0.5 }) : null;
+      if (io2) io2.observe(ba);
+    }
+
+    /* keyboard: arrows / home / end (works regardless of reduced-motion — it isn't motion) */
+    handle.addEventListener("keydown", function (e) {
+      if (reduce) return; /* pinned at 50% for reduced-motion users */
+      var cur = parseFloat(ba.style.getPropertyValue("--pos")) || 50;
+      var step = e.shiftKey ? 10 : 2;
+      switch (e.key) {
+        case "ArrowLeft": case "ArrowDown": setPos(cur - step); e.preventDefault(); break;
+        case "ArrowRight": case "ArrowUp": setPos(cur + step); e.preventDefault(); break;
+        case "Home": setPos(0); e.preventDefault(); break;
+        case "End": setPos(100); e.preventDefault(); break;
+      }
+    });
+
+    /* scene tabs */
+    document.querySelectorAll(".ba-tab").forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        document.querySelectorAll(".ba-tab").forEach(function (t) { t.setAttribute("aria-pressed", "false"); });
+        tab.setAttribute("aria-pressed", "true");
+        paint(tab.getAttribute("data-scene"));
+      });
+    });
+  })();
+
+  /* ---- quote form (client-side confirm only) ---- */
+  (function quoteForm() {
+    var form = document.getElementById("quoteForm");
+    var confirm = document.getElementById("quoteConfirm");
+    var msg = document.getElementById("quoteMsg");
+    if (!form) return;
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      var svc = (form.querySelector('input[name="svc"]:checked') || {}).value || "service";
+      var name = document.getElementById("qname").value.trim().split(" ")[0] || "there";
+      msg.textContent = "Thanks, " + name + " — your " + svc.toLowerCase() + " request is in.";
+      confirm.classList.add("show");
+      form.style.display = "none";
+      confirm.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
+    });
+  })();
+})();
+</script>
+</body>
+</html>

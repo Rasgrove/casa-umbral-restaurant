@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Emberline Roasting Co. — small-batch specialty coffee roasted in eight-kilo batches on Dellwick harbor. Roast date stamped on every bag.">
+<meta name="theme-color" content="#C8A97E">
+<title>Emberline Roasting Co. — Small-Batch Coffee, Roast Date Stamped</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* ================================================================
+   EMBERLINE ROASTING CO. — Craft Paper / Stamp & Label direction
+   Kraft tones · rubber-stamp motifs · mono provenance · grain
+   ================================================================ */
+
+/* ---------- tokens ---------- */
+:root{
+  --kraft:    #C8A97E;   /* kraft board — page stock            */
+  --kraft-2:  #B8945F;   /* deeper kraft — folds, bands         */
+  --kraft-3:  #A5824E;   /* deepest kraft — shadow creases      */
+  --paper:    #F4EDDF;   /* cream label paper                   */
+  --paper-2:  #EAE0C8;   /* aged label paper                    */
+  --ink:      #2B2118;   /* roast-brown ink (never pure black)  */
+  --stamp:    #A8402A;   /* rubber-stamp red                    */
+  --leaf:     #5F6F44;   /* coffee-leaf green (spot ink)        */
+  --slate:    #56707F;   /* postal blue-grey (spot ink)         */
+  --roast:    #33261A;   /* dark-roast panels / footer          */
+  --hair:     rgba(43,33,24,.28);      /* hairline rules        */
+  --hair-soft:rgba(43,33,24,.16);
+  --serif:"Fraunces", Georgia, "Times New Roman", serif;
+  --mono:"Space Mono", "Courier New", Courier, monospace;
+  /* fluid type — rem term kept so browser zoom works (WCAG 1.4.4) */
+  --step--1: clamp(.72rem, .68rem + .2vw, .82rem);
+  --step-0:  clamp(1rem, .93rem + .35vw, 1.15rem);
+  --step-1:  clamp(1.2rem, 1.05rem + .7vw, 1.6rem);
+  --step-2:  clamp(1.6rem, 1.3rem + 1.4vw, 2.4rem);
+  --step-3:  clamp(2.2rem, 1.6rem + 2.8vw, 3.8rem);
+  --step-4:  clamp(2.8rem, 1.7rem + 5.4vw, 6rem);
+  --pad: clamp(20px, 4vw, 48px);
+}
+
+/* ---------- reset ---------- */
+*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+img,svg{ display:block; max-width:100%; }
+button,input{ font:inherit; color:inherit; }
+a{ color:inherit; }
+
+html{ scroll-padding-top:96px; }
+@media (prefers-reduced-motion: no-preference){
+  html{ scroll-behavior:smooth; }
+}
+
+body{
+  font-family:var(--serif);
+  font-size:var(--step-0);
+  line-height:1.6;
+  color:var(--ink);
+  background:
+    radial-gradient(120vmax 70vmax at 15% -10%, rgba(255,244,220,.20), transparent 60%),
+    radial-gradient(90vmax 60vmax at 110% 110%, rgba(60,40,20,.14), transparent 55%),
+    var(--kraft);
+  overflow-x:hidden;
+}
+
+/* ---------- grain: the cross-cutting law (SVG feTurbulence data-URI) ---------- */
+body::after{
+  content:""; position:fixed; inset:0; z-index:2147483000; pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:.07; mix-blend-mode:multiply;
+}
+
+/* ---------- a11y utilities ---------- */
+.sr-only{
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;
+}
+.skip-link{
+  position:absolute; left:var(--pad); top:-48px; z-index:200;
+  background:var(--ink); color:var(--paper); font-family:var(--mono);
+  font-size:var(--step--1); text-transform:uppercase; letter-spacing:.08em;
+  padding:.6em 1em; text-decoration:none; transition:top .2s;
+}
+.skip-link:focus-visible{ top:12px; }
+a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-visible{
+  outline:3px solid var(--ink); outline-offset:3px; border-radius:2px;
+}
+.on-dark a:focus-visible, .on-dark button:focus-visible, .on-dark input:focus-visible{
+  outline-color:var(--paper);
+}
+
+/* ---------- type helpers ---------- */
+h1,h2,h3{ font-family:var(--serif); line-height:1.04; text-wrap:balance; }
+p{ text-wrap:pretty; }
+.mono{ font-family:var(--mono); }
+.kicker{
+  font-family:var(--mono); font-size:var(--step--1); font-weight:700;
+  text-transform:uppercase; letter-spacing:.18em;
+  display:flex; align-items:center; gap:.8em;
+}
+.kicker::before{
+  content:""; width:2.4em; height:2px; background:var(--ink); flex:none;
+}
+.index-no{ font-weight:400; opacity:.65; font-variant-numeric:tabular-nums; }
+
+.wrap{ max-width:1180px; margin-inline:auto; padding-inline:var(--pad); }
+
+/* ---------- buttons: stamped tickets ---------- */
+.btn{
+  display:inline-flex; align-items:center; gap:.6em;
+  font-family:var(--mono); font-weight:700; font-size:var(--step--1);
+  text-transform:uppercase; letter-spacing:.12em; text-decoration:none;
+  border:2px solid var(--ink); background:var(--paper); color:var(--ink);
+  padding:.95em 1.6em; cursor:pointer;
+  box-shadow:3px 3px 0 rgba(43,33,24,.28);
+  transition:transform .15s ease, box-shadow .15s ease, background-color .15s ease, color .15s ease;
+}
+.btn:hover{ background:var(--ink); color:var(--paper); }
+.btn:active{ transform:translate(2px,2px); box-shadow:1px 1px 0 rgba(43,33,24,.28); }
+.btn--ink{ background:var(--ink); color:var(--paper); }
+.btn--ink:hover{ background:var(--stamp); border-color:var(--stamp); color:var(--paper); }
+.btn--ghost{ background:transparent; box-shadow:none; }
+.btn--ghost:hover{ background:var(--ink); color:var(--paper); }
+
+/* ================================================================
+   HEADER
+   ================================================================ */
+.topstrip{
+  font-family:var(--mono); font-size:.68rem; letter-spacing:.14em; text-transform:uppercase;
+  border-bottom:1px solid var(--hair);
+  display:flex; justify-content:space-between; gap:1.5em;
+  padding:.5em var(--pad);
+  background:var(--kraft);
+}
+.topstrip span{ white-space:nowrap; }
+.topstrip span + span{ padding-left:1.5em; border-left:1px solid var(--hair-soft); }
+
+.site-header{
+  position:sticky; top:0; z-index:100;
+  background:var(--kraft);
+  border-bottom:2px solid var(--ink);
+}
+.header-bar{
+  display:flex; align-items:center; justify-content:space-between; gap:1rem;
+  padding:.85rem var(--pad);
+}
+.brand{
+  display:flex; align-items:center; gap:.7rem; text-decoration:none;
+}
+.brand svg{ width:36px; height:36px; flex:none; }
+.brand-name{
+  font-family:var(--mono); font-weight:700; font-size:.85rem;
+  letter-spacing:.14em; text-transform:uppercase; line-height:1.25;
+}
+.brand-name small{
+  display:block; font-weight:400; font-size:.62rem; letter-spacing:.22em; opacity:.75;
+}
+.site-nav ul{
+  list-style:none; display:flex; gap:clamp(1rem,2.5vw,2.2rem);
+}
+.site-nav a{
+  font-family:var(--mono); font-size:.74rem; font-weight:700;
+  letter-spacing:.14em; text-transform:uppercase; text-decoration:none;
+  padding:.4em .1em; border-bottom:2px solid transparent;
+}
+.site-nav a:hover{ border-bottom-color:var(--stamp); color:var(--stamp); }
+.header-actions{ display:flex; align-items:center; gap:.8rem; }
+.cart-btn{
+  display:inline-flex; align-items:center; gap:.55em;
+  font-family:var(--mono); font-weight:700; font-size:.74rem;
+  letter-spacing:.1em; text-transform:uppercase;
+  border:2px solid var(--ink); background:var(--paper);
+  padding:.55em 1em; cursor:pointer;
+  box-shadow:3px 3px 0 rgba(43,33,24,.28);
+}
+.cart-btn:hover{ background:var(--ink); color:var(--paper); }
+.cart-count{
+  display:inline-grid; place-items:center; min-width:1.55em; height:1.55em;
+  border-radius:50%; background:var(--stamp); color:var(--paper);
+  font-size:.85em; font-variant-numeric:tabular-nums;
+}
+@media (prefers-reduced-motion: no-preference){
+  .cart-btn.bump{ animation:bump .45s cubic-bezier(.2,1.6,.4,1); }
+}
+@keyframes bump{ 30%{ transform:scale(1.12) rotate(-2deg); } }
+
+.menu-btn{
+  display:none; border:2px solid var(--ink); background:var(--paper);
+  font-family:var(--mono); font-weight:700; font-size:.74rem;
+  letter-spacing:.1em; text-transform:uppercase;
+  padding:.55em 1em; cursor:pointer; box-shadow:3px 3px 0 rgba(43,33,24,.28);
+}
+
+/* ================================================================
+   HERO
+   ================================================================ */
+.hero{
+  position:relative;
+  min-height:100vh;      /* fallback */
+  min-height:100svh;
+  display:flex; flex-direction:column; justify-content:center;
+  padding-block:clamp(3rem,7vh,5rem) clamp(2.5rem,6vh,4rem);
+  border-bottom:2px solid var(--ink);
+  overflow:hidden;
+}
+/* exposed tight grid — column rules as a design feature */
+.hero::before{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:
+    repeating-linear-gradient(to right,
+      transparent 0, transparent calc(100%/12 - 1px),
+      var(--hair-soft) calc(100%/12 - 1px), var(--hair-soft) calc(100%/12));
+  opacity:.5;
+}
+.hero-grid{
+  position:relative;
+  display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.85fr);
+  gap:clamp(2rem,5vw,4.5rem); align-items:center;
+}
+.hero h1{
+  font-size:var(--step-4); font-weight:900;
+  letter-spacing:-.015em; line-height:.98;
+  margin-block:.45em .35em;
+}
+.hero h1 em{
+  font-style:italic; font-weight:400; color:var(--stamp);
+}
+.hero-story{
+  max-width:52ch; font-size:var(--step-1); line-height:1.55;
+}
+.hero-story strong{ font-weight:600; }
+.hero-ctas{ display:flex; flex-wrap:wrap; gap:1rem; margin-top:2rem; }
+
+/* roast ticket — mono provenance log */
+.roast-ticket{
+  margin-top:2.4rem; max-width:430px;
+  border:2px dashed var(--ink); background:var(--paper);
+  padding:1rem 1.2rem;
+  font-family:var(--mono); font-size:.74rem; letter-spacing:.06em;
+}
+.roast-ticket .tk-head{
+  display:flex; justify-content:space-between; font-weight:700;
+  text-transform:uppercase; letter-spacing:.16em;
+  border-bottom:1px solid var(--hair); padding-bottom:.5em; margin-bottom:.6em;
+}
+.roast-ticket dl{
+  display:grid; grid-template-columns:auto 1fr; gap:.28em 1.4em;
+}
+.roast-ticket dt{ text-transform:uppercase; opacity:.7; }
+.roast-ticket dd{ text-align:right; font-variant-numeric:tabular-nums; }
+
+/* hero figure: bag + circular stamp */
+.hero-figure{ position:relative; justify-self:center; width:min(100%,420px); }
+.hero-bag{ width:100%; height:auto; filter:drop-shadow(0 18px 22px rgba(43,33,24,.22)); }
+
+.stamp{
+  position:absolute; top:-7%; right:-9%;
+  width:clamp(130px,16vw,196px); height:auto;
+  mix-blend-mode:multiply; transform:rotate(9deg);
+}
+@media (prefers-reduced-motion: no-preference){
+  .stamp-spin{ animation:spin 30s linear infinite; transform-origin:110px 110px; }
+}
+@keyframes spin{ to{ transform:rotate(360deg); } }
+
+.hero-scrollcue{
+  position:absolute; bottom:1.2rem; left:50%; transform:translateX(-50%);
+  font-family:var(--mono); font-size:.66rem; letter-spacing:.3em;
+  text-transform:uppercase; opacity:.7;
+}
+
+/* ================================================================
+   MARQUEE
+   ================================================================ */
+.marquee{
+  overflow:hidden; background:var(--ink); color:var(--paper);
+  border-bottom:2px solid var(--ink);
+}
+.marquee-track{
+  display:flex; width:max-content;
+  font-family:var(--mono); font-size:.78rem; font-weight:700;
+  letter-spacing:.2em; text-transform:uppercase;
+  padding-block:.75em; white-space:nowrap;
+}
+.marquee-track > span{ padding-inline:.5em; }
+@media (prefers-reduced-motion: no-preference){
+  .marquee-track{ animation:marquee 30s linear infinite; }
+}
+@keyframes marquee{ to{ transform:translateX(-50%); } }
+.marquee .dot{ color:var(--stamp); padding-inline:1em; }
+
+/* ================================================================
+   SECTION SCAFFOLD
+   ================================================================ */
+.section{ padding-block:clamp(4rem,9vh,7rem); }
+.section + .section{ border-top:2px dashed var(--hair); }
+.section-head{
+  display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between;
+  gap:1.2rem; margin-bottom:clamp(2rem,5vh,3.5rem);
+}
+.section-head h2{ font-size:var(--step-3); font-weight:900; letter-spacing:-.01em; }
+.section-head .side-note{
+  font-family:var(--mono); font-size:var(--step--1);
+  max-width:34ch; line-height:1.65; opacity:.85;
+}
+
+/* ================================================================
+   CURRENT ROASTS — label/stamp product cards
+   ================================================================ */
+.roast-grid{
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:clamp(1rem,2vw,1.6rem);
+}
+.roast-card{
+  position:relative;
+  border:2px solid var(--ink); background:var(--paper);
+  box-shadow:4px 4px 0 rgba(43,33,24,.22);
+  display:flex; flex-direction:column;
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.roast-card:hover{ transform:translateY(-4px); box-shadow:7px 8px 0 rgba(43,33,24,.22); }
+.roast-card .bag-window{
+  padding:1.4rem 1.4rem .6rem;
+  background:
+    repeating-linear-gradient(-45deg, transparent 0 10px, rgba(43,33,24,.03) 10px 20px),
+    var(--paper-2);
+  border-bottom:2px solid var(--ink);
+}
+.roast-card .bag{ width:72%; margin-inline:auto; height:auto; }
+
+/* small rubber roast-date stamp, hand-rotated */
+.date-stamp{
+  position:absolute; top:.9rem; left:-.55rem; z-index:2;
+  transform:rotate(-7deg);
+  font-family:var(--mono); font-size:.62rem; font-weight:700;
+  letter-spacing:.14em; text-transform:uppercase;
+  color:var(--stamp); background:var(--paper);
+  border:2px solid var(--stamp); padding:.35em .7em;
+  box-shadow:2px 2px 0 rgba(43,33,24,.18);
+}
+.roast-card:nth-child(2n) .date-stamp{ transform:rotate(4deg); left:auto; right:-.55rem; }
+
+.roast-body{ padding:1.1rem 1.2rem 1.3rem; display:flex; flex-direction:column; gap:.8rem; flex:1; }
+.roast-name-row{
+  display:flex; justify-content:space-between; align-items:baseline; gap:.8rem;
+}
+.roast-name{ font-size:var(--step-1); font-weight:900; letter-spacing:-.01em; }
+.roast-price{
+  font-family:var(--mono); font-weight:700; font-size:var(--step-0);
+  font-variant-numeric:tabular-nums;
+}
+.tasting-notes{
+  list-style:none; display:flex; flex-wrap:wrap; gap:.4rem;
+}
+.tasting-notes li{
+  font-family:var(--mono); font-size:.64rem; letter-spacing:.08em; text-transform:uppercase;
+  border:1.5px solid var(--hair); border-radius:999px; padding:.3em .8em;
+}
+/* mono provenance table */
+.provenance{
+  font-family:var(--mono); font-size:.68rem; letter-spacing:.05em;
+  border-top:1px solid var(--hair); border-bottom:1px solid var(--hair);
+  padding-block:.55rem;
+  display:grid; grid-template-columns:auto 1fr; gap:.22em 1.2em;
+}
+.provenance dt{ text-transform:uppercase; opacity:.66; }
+.provenance dd{ text-align:right; }
+/* roast level beans */
+.roast-level{ display:flex; align-items:center; gap:.45rem; }
+.roast-level .lvl-label{
+  font-family:var(--mono); font-size:.64rem; letter-spacing:.12em; text-transform:uppercase; opacity:.75;
+}
+.roast-level .beans{ display:flex; gap:.28rem; }
+.roast-level .bean{
+  width:.65rem; height:.85rem; border-radius:50% / 60%;
+  border:1.5px solid var(--ink); transform:rotate(18deg);
+}
+.roast-level .bean.filled{ background:var(--ink); }
+.roast-body .btn{ margin-top:auto; justify-content:center; }
+
+/* barcode footer on cards */
+.barcode{ height:26px; width:100%; opacity:.85; }
+
+/* ================================================================
+   BREW GUIDES teaser
+   ================================================================ */
+.guides-grid{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(1rem,2vw,1.6rem);
+}
+.guide-card{
+  position:relative; border:2px solid var(--ink); background:var(--kraft-2);
+  padding:1.6rem 1.5rem 1.5rem;
+  box-shadow:4px 4px 0 rgba(43,33,24,.22);
+  display:flex; flex-direction:column; gap:1rem;
+}
+/* masking-tape corner */
+.guide-card::before{
+  content:""; position:absolute; top:-12px; left:50%;
+  width:96px; height:26px; transform:translateX(-50%) rotate(-2.5deg);
+  background:rgba(244,237,223,.72);
+  border-inline:1px dashed rgba(43,33,24,.25);
+  box-shadow:0 1px 2px rgba(43,33,24,.15);
+}
+.guide-no{
+  font-family:var(--mono); font-weight:700; font-size:.7rem;
+  letter-spacing:.2em; text-transform:uppercase; color:var(--paper);
+  background:var(--ink); align-self:flex-start; padding:.35em .9em;
+}
+.guide-card h3{ font-size:var(--step-2); font-weight:900; }
+.guide-card .guide-mood{ font-style:italic; font-size:var(--step-0); }
+.guide-spec{
+  font-family:var(--mono); font-size:.7rem; letter-spacing:.06em;
+  border:1.5px dashed var(--ink); background:var(--paper);
+  padding:.7rem .9rem;
+  display:grid; grid-template-columns:auto 1fr; gap:.25em 1.2em;
+}
+.guide-spec dt{ text-transform:uppercase; opacity:.68; }
+.guide-spec dd{ text-align:right; font-variant-numeric:tabular-nums; }
+.guide-link{
+  font-family:var(--mono); font-size:.74rem; font-weight:700;
+  letter-spacing:.12em; text-transform:uppercase; text-decoration:none;
+  border-bottom:2px solid var(--stamp); align-self:flex-start; padding-bottom:.2em;
+}
+.guide-link:hover{ color:var(--stamp); }
+
+/* ================================================================
+   SUBSCRIPTION — punch-card parcel
+   ================================================================ */
+.sub-band{ background:var(--roast); color:var(--paper); border-block:2px solid var(--ink); }
+.sub-band .kicker::before{ background:var(--paper); }
+.sub-card{
+  position:relative;
+  display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  gap:clamp(2rem,4vw,3.5rem);
+  border:2px solid var(--paper); background:var(--roast);
+  padding:clamp(1.8rem,4vw,3rem);
+}
+/* punched-hole strip: holes reveal the panel behind */
+.sub-card::before{
+  content:""; position:absolute; top:10px; bottom:10px; left:14px; width:14px;
+  background-image:radial-gradient(circle at 50% 50%, var(--kraft-3) 4.5px, transparent 5.5px);
+  background-size:14px 30px; background-repeat:repeat-y;
+  opacity:.9;
+}
+.sub-copy{ padding-left:clamp(1.4rem,3vw,2rem); }
+.sub-copy h2{ font-size:var(--step-3); font-weight:900; margin-bottom:.4em; }
+.sub-copy .sub-lede{ font-size:var(--step-1); max-width:44ch; }
+.sub-perks{
+  list-style:none; margin-top:1.6rem;
+  display:grid; gap:.65rem;
+  font-family:var(--mono); font-size:.78rem; letter-spacing:.05em;
+}
+.sub-perks li{ display:flex; gap:.7em; align-items:baseline; }
+.sub-perks li::before{
+  content:"✓"; font-weight:700; color:var(--kraft);
+  border:1.5px solid var(--kraft); border-radius:50%;
+  width:1.5em; height:1.5em; display:inline-grid; place-items:center; flex:none;
+  font-size:.85em;
+}
+.sub-panel{
+  position:relative;
+  border:2px dashed var(--kraft); padding:1.6rem 1.5rem;
+  display:flex; flex-direction:column; gap:1rem; align-self:center;
+}
+.sub-price-row{ display:flex; align-items:baseline; gap:.6rem; flex-wrap:wrap; }
+.sub-price{
+  font-family:var(--mono); font-weight:700; font-size:var(--step-3);
+  font-variant-numeric:tabular-nums; line-height:1;
+}
+.sub-price-note{ font-family:var(--mono); font-size:.72rem; opacity:.8; letter-spacing:.06em; }
+.sub-panel .btn{ border-color:var(--paper); background:var(--paper); color:var(--roast); box-shadow:3px 3px 0 rgba(0,0,0,.4); }
+.sub-panel .btn:hover{ background:var(--stamp); border-color:var(--stamp); color:var(--paper); }
+.save-stamp{
+  position:absolute; top:-1.6rem; right:-.9rem; transform:rotate(8deg);
+  font-family:var(--mono); font-weight:700; font-size:.72rem;
+  letter-spacing:.16em; text-transform:uppercase;
+  color:var(--paper); border:2.5px solid var(--paper);
+  border-radius:999px; padding:.75em 1.1em;
+  background:var(--stamp); mix-blend-mode:normal;
+  box-shadow:2px 3px 0 rgba(0,0,0,.35);
+}
+
+/* ================================================================
+   VISIT — hours / location
+   ================================================================ */
+.visit-grid{
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(2rem,4vw,4rem); align-items:start;
+}
+.visit-copy h2{ font-size:var(--step-3); font-weight:900; margin-block:.35em .4em; }
+.address{
+  font-style:normal; font-family:var(--mono); font-size:.8rem;
+  letter-spacing:.06em; line-height:1.9; margin-block:1.2rem;
+  border-left:3px solid var(--stamp); padding-left:1.1em;
+}
+.coords{ opacity:.7; }
+.hours{
+  width:100%; border-collapse:collapse;
+  font-family:var(--mono); font-size:.8rem; letter-spacing:.05em;
+  border:2px solid var(--ink); background:var(--paper);
+  box-shadow:4px 4px 0 rgba(43,33,24,.22);
+}
+.hours th,.hours td{
+  text-align:left; padding:.8em 1.1em; border-bottom:1px dashed var(--hair);
+}
+.hours tr:last-child th,.hours tr:last-child td{ border-bottom:none; }
+.hours th{ text-transform:uppercase; font-size:.72rem; letter-spacing:.14em; width:38%; }
+.hours td{ font-variant-numeric:tabular-nums; }
+.hours .closed{ color:var(--stamp); font-weight:700; }
+.visit-map{
+  border:2px solid var(--ink); background:var(--paper);
+  box-shadow:4px 4px 0 rgba(43,33,24,.22);
+}
+.visit-map svg{ width:100%; height:auto; }
+.map-caption{
+  font-family:var(--mono); font-size:.66rem; letter-spacing:.12em;
+  text-transform:uppercase; padding:.7em 1em; border-top:2px solid var(--ink);
+  display:flex; justify-content:space-between; gap:1em;
+}
+
+/* ================================================================
+   FOOTER
+   ================================================================ */
+.site-footer{ background:var(--roast); color:var(--paper); border-top:2px solid var(--ink); overflow:hidden; }
+.footer-news{
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(1.5rem,4vw,4rem); align-items:center;
+  padding-block:clamp(2.5rem,6vh,4rem);
+  border-bottom:1px solid rgba(244,237,223,.25);
+}
+.footer-news h2{ font-size:var(--step-2); font-weight:900; }
+.footer-news p{ font-size:var(--step-0); opacity:.85; max-width:40ch; margin-top:.4em; }
+.news-form{ display:flex; flex-wrap:wrap; gap:.8rem; }
+.news-form label{ flex-basis:100%; font-family:var(--mono); font-size:.68rem; letter-spacing:.16em; text-transform:uppercase; opacity:.8; }
+.news-form input{
+  flex:1 1 220px; min-width:0;
+  font-family:var(--mono); font-size:.85rem;
+  background:transparent; color:var(--paper);
+  border:2px solid var(--paper); padding:.85em 1em;
+}
+.news-form input::placeholder{ color:rgba(244,237,223,.55); }
+.news-form .btn{ border-color:var(--paper); background:var(--paper); color:var(--roast); box-shadow:3px 3px 0 rgba(0,0,0,.4); }
+.news-form .btn:hover{ background:var(--stamp); border-color:var(--stamp); color:var(--paper); }
+.news-msg{ flex-basis:100%; font-family:var(--mono); font-size:.74rem; letter-spacing:.06em; color:var(--kraft); min-height:1.4em; }
+
+.footer-cols{
+  display:grid; grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:clamp(1.5rem,3vw,3rem);
+  padding-block:clamp(2rem,5vh,3.5rem);
+}
+.footer-cols h3{
+  font-family:var(--mono); font-size:.7rem; font-weight:700;
+  letter-spacing:.2em; text-transform:uppercase; margin-bottom:1em; opacity:.7;
+}
+.footer-cols ul{ list-style:none; display:grid; gap:.55em; }
+.footer-cols a{
+  font-family:var(--mono); font-size:.78rem; letter-spacing:.05em; text-decoration:none;
+  border-bottom:1.5px solid transparent;
+}
+.footer-cols a:hover{ border-bottom-color:var(--stamp); color:var(--kraft); }
+.footer-about p{ font-size:.9rem; opacity:.8; max-width:34ch; line-height:1.7; }
+.footer-wordmark{
+  font-weight:900; font-size:clamp(4rem,14vw,11rem); line-height:.85;
+  letter-spacing:-.02em; text-align:center;
+  color:rgba(244,237,223,.12);
+  user-select:none; pointer-events:none;
+  margin-bottom:-.12em; white-space:nowrap;
+}
+.footer-legal{
+  display:flex; flex-wrap:wrap; justify-content:space-between; gap:1em;
+  padding-block:1.2rem; border-top:1px solid rgba(244,237,223,.25);
+  font-family:var(--mono); font-size:.66rem; letter-spacing:.1em; text-transform:uppercase; opacity:.75;
+}
+
+/* ================================================================
+   TOAST (cart, aria-live)
+   ================================================================ */
+.toast{
+  position:fixed; left:50%; bottom:1.4rem; z-index:2147483001;
+  transform:translate(-50%, 140%);
+  background:var(--ink); color:var(--paper);
+  font-family:var(--mono); font-size:.76rem; font-weight:700; letter-spacing:.08em;
+  border:2px solid var(--paper); padding:.9em 1.5em;
+  box-shadow:4px 4px 0 rgba(43,33,24,.4);
+  transition:transform .3s cubic-bezier(.2,.9,.3,1.2);
+  max-width:min(90vw, 420px); text-align:center;
+}
+.toast.show{ transform:translate(-50%, 0); }
+
+/* ================================================================
+   REVEALS — gated: hidden state exists ONLY when JS runs AND motion is OK
+   ================================================================ */
+@media (prefers-reduced-motion: no-preference){
+  html.js .rv{
+    opacity:0; transform:translateY(18px);
+    transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1);
+    transition-delay:var(--d, 0s);
+  }
+  html.js .rv.in{ opacity:1; transform:none; }
+}
+
+/* ================================================================
+   REDUCED MOTION — universal reset (plus each effect's fallback above)
+   ================================================================ */
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+    scroll-behavior:auto !important;
+  }
+}
+
+/* ================================================================
+   CONTRAST / TRANSPARENCY PREFERENCES
+   ================================================================ */
+@media (prefers-contrast: more){
+  body::after{ opacity:0; }
+  :root{ --hair:rgba(43,33,24,.6); --hair-soft:rgba(43,33,24,.4); }
+}
+
+/* ================================================================
+   RESPONSIVE — mobile-first adjustments
+   ================================================================ */
+@media (max-width: 960px){
+  .roast-grid{ grid-template-columns:repeat(2,1fr); }
+  .guides-grid{ grid-template-columns:1fr; max-width:560px; margin-inline:auto; }
+  .hero-grid{ grid-template-columns:1fr; }
+  .hero-figure{ width:min(70%,340px); margin-inline:auto; }
+  .stamp{ right:-4%; }
+  .sub-card{ grid-template-columns:1fr; }
+  .visit-grid{ grid-template-columns:1fr; }
+  .footer-cols{ grid-template-columns:1fr 1fr; }
+  .footer-news{ grid-template-columns:1fr; }
+  .topstrip{ justify-content:center; }
+  .topstrip span:nth-child(3){ display:none; }
+}
+@media (max-width: 720px){
+  .site-nav{
+    position:absolute; top:100%; left:0; right:0;
+    background:var(--kraft); border-bottom:2px solid var(--ink);
+    display:none; padding:1.2rem var(--pad) 1.6rem;
+  }
+  body.nav-open .site-nav{ display:block; }
+  .site-nav ul{ flex-direction:column; gap:1rem; }
+  .site-nav a{ font-size:.9rem; display:block; }
+  .menu-btn{ display:inline-flex; }
+}
+@media (max-width: 560px){
+  .roast-grid{ grid-template-columns:1fr; max-width:420px; margin-inline:auto; }
+  .topstrip span:nth-child(2){ display:none; }
+  .hero h1{ font-size:clamp(2.4rem, 11vw, 3.4rem); }
+  .cart-btn .cart-word{ display:none; }
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="topstrip mono" aria-hidden="true">
+  <span>Dellwick Harbor — 51.203° N / 3.884° W</span>
+  <span>Roast day: Tuesday</span>
+  <span>Ships worldwide in 48 h</span>
+</div>
+
+<header class="site-header">
+  <div class="header-bar">
+    <a class="brand" href="#top" aria-label="Emberline Roasting Co. — home">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="21" fill="none" stroke="#2B2118" stroke-width="2.5"/>
+        <ellipse cx="24" cy="24" rx="8.5" ry="12.5" fill="none" stroke="#2B2118" stroke-width="2.5" transform="rotate(18 24 24)"/>
+        <path d="M21.5 13.5 C27 19 20 29 25.5 34.5" fill="none" stroke="#2B2118" stroke-width="2.5" transform="rotate(18 24 24)"/>
+      </svg>
+      <span class="brand-name">Emberline<small>Roasting Co. — Est. 2019</small></span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="#roasts">Roasts</a></li>
+        <li><a href="#guides">Brew Guides</a></li>
+        <li><a href="#subscribe">Standing Order</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button class="cart-btn" id="cart-btn" type="button" aria-label="Cart, 0 items">
+        <span class="cart-word" aria-hidden="true">Cart</span>
+        <span class="cart-count" id="cart-count" aria-hidden="true">0</span>
+      </button>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============================ HERO ============================ -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">Small-batch roastery <span class="index-no">— Dellwick, since 2019</span></p>
+        <h1 id="hero-title">Coffee that tells you <em>when it was born.</em></h1>
+        <p class="hero-story">
+          We roast <strong>eight kilos at a time</strong> in a 1962 drum roaster, in the old grain
+          depot on Dellwick harbor. Every bag gets its lot number, its drop temperature, and a
+          roast date stamped by hand — because fresh is a fact, not a feeling.
+        </p>
+        <div class="hero-ctas">
+          <a class="btn btn--ink" href="#roasts">Shop the beans</a>
+          <a class="btn btn--ghost" href="#guides">Read the brew guides</a>
+        </div>
+
+        <div class="roast-ticket" role="group" aria-label="Latest roast log">
+          <div class="tk-head"><span>Roast log</span><span>Lot 214</span></div>
+          <dl>
+            <dt>Roasted</dt><dd data-roast-date>01.07.2026</dd>
+            <dt>Drum</dt><dd>No. 02 “Old Iron”</dd>
+            <dt>Charge</dt><dd>11.4 kg</dd>
+            <dt>First crack</dt><dd>08:42</dd>
+            <dt>Drop temp</dt><dd>211 °C</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="hero-figure">
+        <!-- hero bag illustration -->
+        <svg class="hero-bag" viewBox="0 0 300 380" role="img" aria-label="Illustrated kraft coffee bag with a cream Emberline label and a hand-stamped roast date">
+          <ellipse cx="150" cy="362" rx="105" ry="12" fill="rgba(43,33,24,.18)"/>
+          <path d="M52 92 L248 92 L262 340 Q262 358 242 358 L58 358 Q38 358 38 340 Z"
+                fill="#BF9A64" stroke="#2B2118" stroke-width="3"/>
+          <path d="M74 92 L84 358" stroke="rgba(43,33,24,.22)" stroke-width="2" fill="none"/>
+          <path d="M226 92 L216 358" stroke="rgba(43,33,24,.22)" stroke-width="2" fill="none"/>
+          <rect x="44" y="54" width="212" height="44" rx="6" fill="#A5824E" stroke="#2B2118" stroke-width="3"/>
+          <line x1="56" y1="76" x2="244" y2="76" stroke="#F4EDDF" stroke-width="3" stroke-dasharray="9 7"/>
+          <!-- label -->
+          <rect x="76" y="140" width="148" height="164" fill="#F4EDDF" stroke="#2B2118" stroke-width="3"/>
+          <rect x="76" y="140" width="148" height="24" fill="#A8402A"/>
+          <text x="150" y="157" text-anchor="middle" font-family="Space Mono, Courier New, monospace" font-size="11" font-weight="700" letter-spacing="3" fill="#F4EDDF">FILTER ROAST</text>
+          <ellipse cx="150" cy="212" rx="20" ry="28" fill="none" stroke="#2B2118" stroke-width="3.5" transform="rotate(18 150 212)"/>
+          <path d="M144 188 C158 200 140 224 154 236" fill="none" stroke="#2B2118" stroke-width="3.5" transform="rotate(18 150 212)"/>
+          <text x="150" y="264" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="19" font-weight="900" fill="#2B2118">EMBERLINE</text>
+          <text x="150" y="281" text-anchor="middle" font-family="Space Mono, Courier New, monospace" font-size="8.5" letter-spacing="2" fill="#2B2118">WHOLE BEAN — 250 g</text>
+          <g transform="rotate(-6 150 296)">
+            <text x="150" y="298" text-anchor="middle" font-family="Space Mono, Courier New, monospace" font-size="9.5" font-weight="700" letter-spacing="1.5" fill="#A8402A" data-roast-date-short>ROASTED 01.07</text>
+          </g>
+          <!-- barcode strip -->
+          <g fill="#2B2118">
+            <rect x="98" y="318" width="3" height="22"/><rect x="104" y="318" width="1.6" height="22"/>
+            <rect x="109" y="318" width="4" height="22"/><rect x="116" y="318" width="1.6" height="22"/>
+            <rect x="121" y="318" width="2.6" height="22"/><rect x="127" y="318" width="4.6" height="22"/>
+            <rect x="135" y="318" width="1.6" height="22"/><rect x="140" y="318" width="3" height="22"/>
+            <rect x="146" y="318" width="1.6" height="22"/><rect x="151" y="318" width="4" height="22"/>
+            <rect x="158" y="318" width="2.6" height="22"/><rect x="164" y="318" width="1.6" height="22"/>
+            <rect x="169" y="318" width="4.6" height="22"/><rect x="177" y="318" width="1.6" height="22"/>
+            <rect x="182" y="318" width="3" height="22"/><rect x="188" y="318" width="1.6" height="22"/>
+            <rect x="193" y="318" width="4" height="22"/><rect x="200" y="318" width="2.6" height="22"/>
+          </g>
+        </svg>
+
+        <!-- circular rubber stamp — the signature motif -->
+        <svg class="stamp" viewBox="0 0 220 220" role="img" aria-label="Circular rubber stamp reading: fresh roast, Emberline Roasting Co., small batch, lot 214">
+          <defs>
+            <path id="stamp-circ" d="M110,110 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/>
+          </defs>
+          <g class="stamp-spin">
+            <circle cx="110" cy="110" r="103" fill="none" stroke="#A8402A" stroke-width="4"/>
+            <circle cx="110" cy="110" r="94" fill="none" stroke="#A8402A" stroke-width="1.8" stroke-dasharray="3 6"/>
+            <text font-family="Space Mono, Courier New, monospace" font-size="13.5" font-weight="700" letter-spacing="3.5" fill="#A8402A">
+              <textPath href="#stamp-circ">FRESH ROAST • EMBERLINE ROASTING CO. • SMALL BATCH •</textPath>
+            </text>
+          </g>
+          <circle cx="110" cy="110" r="56" fill="none" stroke="#A8402A" stroke-width="2.5"/>
+          <text x="110" y="96" text-anchor="middle" font-family="Space Mono, Courier New, monospace" font-size="12" font-weight="700" letter-spacing="2.5" fill="#A8402A">ROASTED</text>
+          <text x="110" y="118" text-anchor="middle" font-family="Space Mono, Courier New, monospace" font-size="14" font-weight="700" letter-spacing="1" fill="#A8402A" data-roast-date>01.07.2026</text>
+          <text x="110" y="138" text-anchor="middle" font-family="Space Mono, Courier New, monospace" font-size="9.5" letter-spacing="2.5" fill="#A8402A">DELLWICK</text>
+        </svg>
+      </div>
+    </div>
+    <p class="hero-scrollcue" aria-hidden="true">▼ Scroll for the current lots</p>
+  </section>
+
+  <!-- ============================ MARQUEE ============================ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Roasted weekly <span class="dot">✱</span> Ships in 48 hours <span class="dot">✱</span> Free shipping over $35 <span class="dot">✱</span> Whole bean or ground <span class="dot">✱</span> Roast date on every bag <span class="dot">✱</span></span>
+      <span>Roasted weekly <span class="dot">✱</span> Ships in 48 hours <span class="dot">✱</span> Free shipping over $35 <span class="dot">✱</span> Whole bean or ground <span class="dot">✱</span> Roast date on every bag <span class="dot">✱</span></span>
+    </div>
+  </div>
+
+  <!-- ============================ CURRENT ROASTS ============================ -->
+  <section class="section" id="roasts" aria-labelledby="roasts-title">
+    <div class="wrap">
+      <div class="section-head rv">
+        <div>
+          <p class="kicker"><span class="index-no">01 /</span> Current roasts</p>
+          <h2 id="roasts-title">This week on the shelf.</h2>
+        </div>
+        <p class="side-note">Four lots, roasted Tuesday, packed the same afternoon. When a lot runs out, it’s gone until the next drum.</p>
+      </div>
+
+      <ul class="roast-grid" role="list">
+
+        <!-- 1 · KITE LINE -->
+        <li class="roast-card rv" style="--d:.05s">
+          <p class="date-stamp"><span data-roast-date-short>Roasted 01.07</span></p>
+          <div class="bag-window">
+            <svg class="bag" viewBox="0 0 200 250" role="img" aria-label="Kraft coffee bag with a slate-blue label band for Kite Line" style="--acc:#56707F">
+              <ellipse cx="100" cy="238" rx="66" ry="8" fill="rgba(43,33,24,.16)"/>
+              <path d="M38 62 L162 62 L170 224 Q170 236 158 236 L42 236 Q30 236 30 224 Z" fill="#BF9A64" stroke="#2B2118" stroke-width="2.5"/>
+              <path d="M52 62 L58 236" stroke="rgba(43,33,24,.22)" stroke-width="1.6" fill="none"/>
+              <path d="M148 62 L142 236" stroke="rgba(43,33,24,.22)" stroke-width="1.6" fill="none"/>
+              <rect x="32" y="36" width="136" height="30" rx="4" fill="#A5824E" stroke="#2B2118" stroke-width="2.5"/>
+              <line x1="42" y1="51" x2="158" y2="51" stroke="#F4EDDF" stroke-width="2" stroke-dasharray="6 5"/>
+              <rect x="54" y="94" width="92" height="106" fill="#F4EDDF" stroke="#2B2118" stroke-width="2.5"/>
+              <rect x="54" y="94" width="92" height="16" fill="var(--acc)"/>
+              <ellipse cx="100" cy="140" rx="13" ry="18" fill="none" stroke="#2B2118" stroke-width="2.5" transform="rotate(18 100 140)"/>
+              <path d="M96 125 C105 133 94 148 103 156" fill="none" stroke="#2B2118" stroke-width="2.5" transform="rotate(18 100 140)"/>
+              <text x="100" y="174" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="12" font-weight="900" fill="#2B2118">EMBERLINE</text>
+              <text x="100" y="186" text-anchor="middle" font-family="Space Mono, Courier New, monospace" font-size="6.5" letter-spacing="1.5" fill="#2B2118">250 g — WHOLE BEAN</text>
+            </svg>
+          </div>
+          <div class="roast-body">
+            <div class="roast-name-row">
+              <h3 class="roast-name">Kite Line</h3>
+              <p class="roast-price">$19</p>
+            </div>
+            <ul class="tasting-notes" aria-label="Tasting notes">
+              <li>Jasmine</li><li>Apricot</li><li>Bergamot</li>
+            </ul>
+            <dl class="provenance">
+              <dt>Origin</dt><dd>Guji, Ethiopia</dd>
+              <dt>Process</dt><dd>Washed</dd>
+              <dt>Altitude</dt><dd>2,100 m</dd>
+              <dt>Lot</dt><dd>214-A</dd>
+            </dl>
+            <div class="roast-level" aria-label="Roast level: light, 2 of 5">
+              <span class="lvl-label" aria-hidden="true">Roast</span>
+              <span class="beans" aria-hidden="true">
+                <span class="bean filled"></span><span class="bean filled"></span><span class="bean"></span><span class="bean"></span><span class="bean"></span>
+              </span>
+            </div>
+            <button class="btn" type="button" data-add="Kite Line"><span class="btn-label">Add to cart — $19</span></button>
+          </div>
+        </li>
+
+        <!-- 2 · DELLWICK BREAKFAST -->
+        <li class="roast-card rv" style="--d:.1s">
+          <p class="date-stamp"><span data-roast-date-short>Roasted 01.07</span></p>
+          <div class="bag-window">
+            <svg class="bag" viewBox="0 0 200 250" role="img" aria-label="Kraft coffee bag with a stamp-red label band for Dellwick Breakfast" style="--acc:#A8402A">
+              <ellipse cx="100" cy="238" rx="66" ry="8" fill="rgba(43,33,24,.16)"/>
+              <path d="M38 62 L162 62 L170 224 Q170 236 158 236 L42 236 Q30 236 30 224 Z" fill="#BF9A64" stroke="#2B2118" stroke-width="2.5"/>
+              <path d="M52 62 L58 236" stroke="rgba(43,33,24,.22)" stroke-width="1.6" fill="none"/>
+              <path d="M148 62 L142 236" stroke="rgba(43,33,24,.22)" stroke-width="1.6" fill="none"/>
+              <rect x="32" y="36" width="136" height="30" rx="4" fill="#A5824E" stroke="#2B2118" stroke-width="2.5"/>
+              <line x1="42" y1="51" x2="158" y2="51" stroke="#F4EDDF" stroke-width="2" stroke-dasharray="6 5"/>
+              <rect x="54" y="94" width="92" height="106" fill="#F4EDDF" stroke="#2B2118" stroke-width="2.5"/>
+              <rect x="54" y="94" width="92" height="16" fill="var(--acc)"/>
+              <ellipse cx="100" cy="140" rx="13" ry="18" fill="none" stroke="#2B2118" stroke-width="2.5" transform="rotate(18 100 140)"/>
+              <path d="M96 125 C105 133 94 148 103 156" fill="none" stroke="#2B2118" stroke-width="2.5" transform="rotate(18 100 140)"/>
+              <text x="100" y="174" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="12" font-weight="900" fill="#2B2118">EMBERLINE</text>
+              <text x="100" y="186" text-anchor="middle" font-family="Space Mono, Courier New, monospace" font-size="6.5" letter-spacing="1.5" fill="#2B2118">250 g — WHOLE BEAN</text>
+            </svg>
+          </div>
+          <div class="roast-body">
+            <div class="roast-name-row">
+              <h3 class="roast-name">Dellwick Breakfast</h3>
+              <p class="roast-price">$16</p>
+            </div>
+            <ul class="tasting-notes" aria-label="Tasting notes">
+              <li>Cocoa</li><li>Hazelnut</li><li>Brown sugar</li>
+            </ul>
+            <dl class="provenance">
+              <dt>Origin</dt><dd>Brazil + Ethiopia</dd>
+              <dt>Process</dt><dd>Natural blend</dd>
+              <dt>Altitude</dt><dd>1,100–1,900 m</dd>
+              <dt>Lot</dt><dd>214-B</dd>
+            </dl>
+            <div class="roast-level" aria-label="Roast level: medium, 3 of 5">
+              <span class="lvl-label" aria-hidden="true">Roast</span>
+              <span class="beans" aria-hidden="true">
+                <span class="bean filled"></span><span class="bean filled"></span><span class="bean filled"></span><span class="bean"></span><span class="bean"></span>
+              </span>
+            </div>
+            <button class="btn" type="button" data-add="Dellwick Breakfast"><span class="btn-label">Add to cart — $16</span></button>
+          </div>
+        </li>
+
+        <!-- 3 · PAPER MOON -->
+        <li class="roast-card rv" style="--d:.15s">
+          <p class="date-stamp"><span data-roast-date-short>Roasted 01.07</span></p>
+          <div class="bag-window">
+            <svg class="bag" viewBox="0 0 200 250" role="img" aria-label="Kraft coffee bag with a leaf-green label band for Paper Moon" style="--acc:#5F6F44">
+              <ellipse cx="100" cy="238" rx="66" ry="8" fill="rgba(43,33,24,.16)"/>
+              <path d="M38 62 L162 62 L170 224 Q170 236 158 236 L42 236 Q30 236 30 224 Z" fill="#BF9A64" stroke="#2B2118" stroke-width="2.5"/>
+              <path d="M52 62 L58 236" stroke="rgba(43,33,24,.22)" stroke-width="1.6" fill="none"/>
+              <path d="M148 62 L142 236" stroke="rgba(43,33,24,.22)" stroke-width="1.6" fill="none"/>
+              <rect x="32" y="36" width="136" height="30" rx="4" fill="#A5824E" stroke="#2B2118" stroke-width="2.5"/>
+              <line x1="42" y1="51" x2="158" y2="51" stroke="#F4EDDF" stroke-width="2" stroke-dasharray="6 5"/>
+              <rect x="54" y="94" width="92" height="106" fill="#F4EDDF" stroke="#2B2118" stroke-width="2.5"/>
+              <rect x="54" y="94" width="92" height="16" fill="var(--acc)"/>
+              <ellipse cx="100" cy="140" rx="13" ry="18" fill="none" stroke="#2B2118" stroke-width="2.5" transform="rotate(18 100 140)"/>
+              <path d="M96 125 C105 133 94 148 103 156" fill="none" stroke="#2B2118" stroke-width="2.5" transform="rotate(18 100 140)"/>
+              <text x="100" y="174" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="12" font-weight="900" fill="#2B2118">EMBERLINE</text>
+              <text x="100" y="186" text-anchor="middle" font-family="Space Mono, Courier New, monospace" font-size="6.5" letter-spacing="1.5" fill="#2B2118">250 g — WHOLE BEAN</text>
+            </svg>
+          </div>
+          <div class="roast-body">
+            <div class="roast-name-row">
+              <h3 class="roast-name">Paper Moon</h3>
+              <p class="roast-price">$18</p>
+            </div>
+            <ul class="tasting-notes" aria-label="Tasting notes">
+              <li>Caramel</li><li>Red apple</li><li>Plum</li>
+            </ul>
+            <dl class="provenance">
+              <dt>Origin</dt><dd>Huila, Colombia</dd>
+              <dt>Process</dt><dd>Honey</dd>
+              <dt>Altitude</dt><dd>1,750 m</dd>
+              <dt>Lot</dt><dd>214-C</dd>
+            </dl>
+            <div class="roast-level" aria-label="Roast level: medium, 3 of 5">
+              <span class="lvl-label" aria-hidden="true">Roast</span>
+              <span class="beans" aria-hidden="true">
+                <span class="bean filled"></span><span class="bean filled"></span><span class="bean filled"></span><span class="bean"></span><span class="bean"></span>
+              </span>
+            </div>
+            <button class="btn" type="button" data-add="Paper Moon"><span class="btn-label">Add to cart — $18</span></button>
+          </div>
+        </li>
+
+        <!-- 4 · SLOW FURNACE -->
+        <li class="roast-card rv" style="--d:.2s">
+          <p class="date-stamp"><span data-roast-date-short>Roasted 01.07</span></p>
+          <div class="bag-window">
+            <svg class="bag" viewBox="0 0 200 250" role="img" aria-label="Kraft coffee bag with a dark roast-brown label band for Slow Furnace" style="--acc:#33261A">
+              <ellipse cx="100" cy="238" rx="66" ry="8" fill="rgba(43,33,24,.16)"/>
+              <path d="M38 62 L162 62 L170 224 Q170 236 158 236 L42 236 Q30 236 30 224 Z" fill="#BF9A64" stroke="#2B2118" stroke-width="2.5"/>
+              <path d="M52 62 L58 236" stroke="rgba(43,33,24,.22)" stroke-width="1.6" fill="none"/>
+              <path d="M148 62 L142 236" stroke="rgba(43,33,24,.22)" stroke-width="1.6" fill="none"/>
+              <rect x="32" y="36" width="136" height="30" rx="4" fill="#A5824E" stroke="#2B2118" stroke-width="2.5"/>
+              <line x1="42" y1="51" x2="158" y2="51" stroke="#F4EDDF" stroke-width="2" stroke-dasharray="6 5"/>
+              <rect x="54" y="94" width="92" height="106" fill="#F4EDDF" stroke="#2B2118" stroke-width="2.5"/>
+              <rect x="54" y="94" width="92" height="16" fill="var(--acc)"/>
+              <ellipse cx="100" cy="140" rx="13" ry="18" fill="none" stroke="#2B2118" stroke-width="2.5" transform="rotate(18 100 140)"/>
+              <path d="M96 125 C105 133 94 148 103 156" fill="none" stroke="#2B2118" stroke-width="2.5" transform="rotate(18 100 140)"/>
+              <text x="100" y="174" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="12" font-weight="900" fill="#2B2118">EMBERLINE</text>
+              <text x="100" y="186" text-anchor="middle" font-family="Space Mono, Courier New, monospace" font-size="6.5" letter-spacing="1.5" fill="#2B2118">250 g — WHOLE BEAN</text>
+            </svg>
+          </div>
+          <div class="roast-body">
+            <div class="roast-name-row">
+              <h3 class="roast-name">Slow Furnace</h3>
+              <p class="roast-price">$17</p>
+            </div>
+            <ul class="tasting-notes" aria-label="Tasting notes">
+              <li>Molasses</li><li>Cedar</li><li>Dark chocolate</li>
+            </ul>
+            <dl class="provenance">
+              <dt>Origin</dt><dd>Kerinci, Sumatra</dd>
+              <dt>Process</dt><dd>Wet-hulled</dd>
+              <dt>Altitude</dt><dd>1,400 m</dd>
+              <dt>Lot</dt><dd>214-D</dd>
+            </dl>
+            <div class="roast-level" aria-label="Roast level: dark, 5 of 5">
+              <span class="lvl-label" aria-hidden="true">Roast</span>
+              <span class="beans" aria-hidden="true">
+                <span class="bean filled"></span><span class="bean filled"></span><span class="bean filled"></span><span class="bean filled"></span><span class="bean filled"></span>
+              </span>
+            </div>
+            <button class="btn" type="button" data-add="Slow Furnace"><span class="btn-label">Add to cart — $17</span></button>
+          </div>
+        </li>
+
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================ BREW GUIDES ============================ -->
+  <section class="section" id="guides" aria-labelledby="guides-title">
+    <div class="wrap">
+      <div class="section-head rv">
+        <div>
+          <p class="kicker"><span class="index-no">02 /</span> Brew guides</p>
+          <h2 id="guides-title">Recipes off the roastery wall.</h2>
+        </div>
+        <p class="side-note">The exact recipes taped above our brew bar, transcribed. No lore, no ceremony — grams, degrees, minutes.</p>
+      </div>
+
+      <div class="guides-grid">
+        <article class="guide-card rv" style="--d:.05s">
+          <p class="guide-no">Guide No. 01</p>
+          <h3>The V60</h3>
+          <p class="guide-mood">“Bright and articulate. Best seat in the house for Kite Line.”</p>
+          <dl class="guide-spec">
+            <dt>Dose</dt><dd>15 g : 250 g</dd>
+            <dt>Water</dt><dd>94 °C</dd>
+            <dt>Grind</dt><dd>Medium-fine</dd>
+            <dt>Total time</dt><dd>2:45</dd>
+          </dl>
+          <a class="guide-link" href="#guides" aria-label="Read the full V60 guide">Read the guide →</a>
+        </article>
+
+        <article class="guide-card rv" style="--d:.1s">
+          <p class="guide-no">Guide No. 02</p>
+          <h3>The French Press</h3>
+          <p class="guide-mood">“A heavy blanket of a cup. Give it Slow Furnace and a slow morning.”</p>
+          <dl class="guide-spec">
+            <dt>Dose</dt><dd>30 g : 420 g</dd>
+            <dt>Water</dt><dd>96 °C</dd>
+            <dt>Grind</dt><dd>Coarse</dd>
+            <dt>Total time</dt><dd>4:00</dd>
+          </dl>
+          <a class="guide-link" href="#guides" aria-label="Read the full French press guide">Read the guide →</a>
+        </article>
+
+        <article class="guide-card rv" style="--d:.15s">
+          <p class="guide-no">Guide No. 03</p>
+          <h3>The Espresso</h3>
+          <p class="guide-mood">“Short and serious. Dellwick Breakfast pulls like it was born for it.”</p>
+          <dl class="guide-spec">
+            <dt>Dose</dt><dd>18 g in : 36 g out</dd>
+            <dt>Water</dt><dd>93 °C</dd>
+            <dt>Grind</dt><dd>Fine</dd>
+            <dt>Shot time</dt><dd>27 s</dd>
+          </dl>
+          <a class="guide-link" href="#guides" aria-label="Read the full espresso guide">Read the guide →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ SUBSCRIPTION ============================ -->
+  <section class="section sub-band on-dark" id="subscribe" aria-labelledby="sub-title">
+    <div class="wrap">
+      <div class="sub-card rv">
+        <div class="sub-copy">
+          <p class="kicker"><span class="index-no">03 /</span> The Standing Order</p>
+          <h2 id="sub-title">Never meet a stale bag again.</h2>
+          <p class="sub-lede">
+            Pick your roasts, pick your rhythm — every one, two, or four weeks. We roast your
+            order the morning it ships, stamp it, and walk it to the post office ourselves.
+          </p>
+          <ul class="sub-perks">
+            <li>15% off every bag, forever</li>
+            <li>Roasted-to-order — never from a shelf</li>
+            <li>Swap roasts, skip a month, cancel any time</li>
+            <li>Lot notes and brew recipe tucked in every parcel</li>
+          </ul>
+        </div>
+        <div class="sub-panel">
+          <p class="save-stamp" aria-label="Save 15 percent, never stale">Save 15% — never stale</p>
+          <p class="mono" style="font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; opacity:.8;">From</p>
+          <p class="sub-price-row">
+            <span class="sub-price">$13.60</span>
+            <span class="sub-price-note">/ 250 g bag · shipping on us</span>
+          </p>
+          <a class="btn" href="#subscribe">Start a standing order</a>
+          <p class="mono" style="font-size:.68rem; letter-spacing:.08em; opacity:.7;">No lock-in. Pause from any email we send you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ VISIT ============================ -->
+  <section class="section" id="visit" aria-labelledby="visit-title">
+    <div class="wrap visit-grid">
+      <div class="visit-copy rv">
+        <p class="kicker"><span class="index-no">04 /</span> The roastery bar</p>
+        <h2 id="visit-title">Come watch the drum turn.</h2>
+        <p>
+          The bar pours everything on this page, brewed the way the guides say. Tuesdays the
+          roaster runs all day — the whole street smells like first crack and you can taste
+          lots before they’re bagged.
+        </p>
+        <address class="address">
+          Emberline Roasting Co.<br>
+          14 Granary Row, the old grain depot<br>
+          Dellwick Harbor, DL2 4RR<br>
+          <span class="coords">51.203° N / 3.884° W</span>
+        </address>
+        <table class="hours">
+          <caption class="sr-only">Cafe opening hours</caption>
+          <tbody>
+            <tr><th scope="row">Mon – Fri</th><td>07:00 – 17:00</td></tr>
+            <tr><th scope="row">Saturday</th><td>08:00 – 16:00</td></tr>
+            <tr><th scope="row">Sunday</th><td class="closed">Closed — drum maintenance</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="visit-map rv" style="--d:.1s">
+        <svg viewBox="0 0 460 340" role="img" aria-label="Hand-drawn map of Dellwick harbor: the roastery is marked with an X at the corner of Granary Row and Harbour Lane, beside the water">
+          <rect width="460" height="340" fill="#F4EDDF"/>
+          <!-- water -->
+          <path d="M0 250 Q80 230 160 252 T320 250 T460 248 L460 340 L0 340 Z" fill="#56707F" opacity=".28"/>
+          <path d="M20 272 q22 -8 44 0 M110 288 q22 -8 44 0 M230 276 q22 -8 44 0 M340 292 q22 -8 44 0"
+                fill="none" stroke="#56707F" stroke-width="2.5" opacity=".7"/>
+          <!-- roads -->
+          <path d="M60 0 L60 250" stroke="#2B2118" stroke-width="3" fill="none"/>
+          <path d="M60 120 L460 96" stroke="#2B2118" stroke-width="3" fill="none"/>
+          <path d="M200 0 L216 250" stroke="#2B2118" stroke-width="3" fill="none"/>
+          <!-- dashed walking route -->
+          <path d="M60 236 Q140 214 208 196 T336 150" stroke="#A8402A" stroke-width="2.5"
+                stroke-dasharray="7 6" fill="none"/>
+          <!-- blocks -->
+          <rect x="84" y="140" width="76" height="52" fill="none" stroke="#2B2118" stroke-width="2"/>
+          <rect x="250" y="130" width="88" height="58" fill="none" stroke="#2B2118" stroke-width="2"/>
+          <rect x="96" y="30" width="70" height="56" fill="none" stroke="#2B2118" stroke-width="2"/>
+          <!-- the roastery -->
+          <g transform="rotate(-4 350 142)">
+            <circle cx="350" cy="142" r="26" fill="none" stroke="#A8402A" stroke-width="3.5"/>
+            <path d="M338 130 L362 154 M362 130 L338 154" stroke="#A8402A" stroke-width="4.5"/>
+          </g>
+          <!-- labels -->
+          <text x="70" y="20" font-family="Space Mono, Courier New, monospace" font-size="10" letter-spacing="2" fill="#2B2118" transform="rotate(90 70 20)">HARBOUR LANE</text>
+          <text x="235" y="112" font-family="Space Mono, Courier New, monospace" font-size="10" letter-spacing="2" fill="#2B2118" transform="rotate(-3.4 235 112)">GRANARY ROW</text>
+          <text x="30" y="322" font-family="Space Mono, Courier New, monospace" font-size="10" letter-spacing="3" fill="#2B2118" opacity=".8">DELLWICK HARBOR</text>
+          <text x="308" y="196" font-family="Space Mono, Courier New, monospace" font-size="9.5" font-weight="700" letter-spacing="1.5" fill="#A8402A">YOU WANT TO BE HERE</text>
+        </svg>
+        <figcaption class="map-caption">
+          <span>Fig. 04 — Not to scale</span>
+          <span>Follow the smell of first crack</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="site-footer on-dark">
+  <div class="wrap">
+    <div class="footer-news">
+      <div>
+        <h2>The Roast Sheet</h2>
+        <p>One email per roast day. Lot notes, the week’s brew recipe, and first dibs on small lots that never reach this page.</p>
+      </div>
+      <form class="news-form" id="news-form">
+        <label for="news-email">Your email, legibly</label>
+        <input type="email" id="news-email" name="email" placeholder="you@somewhere.tld" required autocomplete="email">
+        <button class="btn" type="submit">Sign me up</button>
+        <p class="news-msg" id="news-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <div class="footer-cols">
+      <div class="footer-about">
+        <h3>Emberline Roasting Co.</h3>
+        <p>A four-person roastery in an old grain depot on Dellwick harbor. One drum, eight kilos at a time, roast date stamped by hand since 2019.</p>
+      </div>
+      <nav aria-label="Shop">
+        <h3>Shop</h3>
+        <ul>
+          <li><a href="#roasts">Current roasts</a></li>
+          <li><a href="#subscribe">Standing Order</a></li>
+          <li><a href="#roasts">Gift a bag</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Learn">
+        <h3>Learn</h3>
+        <ul>
+          <li><a href="#guides">Brew guides</a></li>
+          <li><a href="#top">Roast log</a></li>
+          <li><a href="#visit">The roastery bar</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Contact">
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="mailto:hello@emberline.example">hello@emberline.example</a></li>
+          <li><a href="#visit">14 Granary Row</a></li>
+          <li><a href="#visit">Dellwick DL2 4RR</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <p class="footer-wordmark" aria-hidden="true">EMBERLINE</p>
+
+  <div class="wrap footer-legal">
+    <p>© 2026 Emberline Roasting Co. — a fictional demo brand.</p>
+    <p>Set in Fraunces &amp; Space Mono on kraft. No beans were rushed.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+  var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- roast date: always "two days ago", stamped everywhere ---------- */
+  var d = new Date(Date.now() - 2 * 864e5);
+  var p = function(n){ return String(n).padStart(2, '0'); };
+  var full = p(d.getDate()) + '.' + p(d.getMonth() + 1) + '.' + d.getFullYear();
+  var brief = 'ROASTED ' + p(d.getDate()) + '.' + p(d.getMonth() + 1);
+  document.querySelectorAll('[data-roast-date]').forEach(function(el){ el.textContent = full; });
+  document.querySelectorAll('[data-roast-date-short]').forEach(function(el){ el.textContent = brief; });
+
+  /* ---------- cart ---------- */
+  var count = 0;
+  var cartBtn = document.getElementById('cart-btn');
+  var cartCount = document.getElementById('cart-count');
+  var toast = document.getElementById('toast');
+  var toastTimer;
+
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2400);
+  }
+
+  document.querySelectorAll('[data-add]').forEach(function(btn){
+    var label = btn.querySelector('.btn-label');
+    var original = label.textContent;
+    var revertTimer;
+    btn.addEventListener('click', function(){
+      count++;
+      cartCount.textContent = count;
+      cartBtn.setAttribute('aria-label', 'Cart, ' + count + (count === 1 ? ' item' : ' items'));
+      showToast(btn.dataset.add + ' added to your cart');
+      label.textContent = 'Stamped in ✓';
+      clearTimeout(revertTimer);
+      revertTimer = setTimeout(function(){ label.textContent = original; }, 1500);
+      if (!reduceMotion){
+        cartBtn.classList.remove('bump');
+        void cartBtn.offsetWidth; /* restart animation */
+        cartBtn.classList.add('bump');
+      }
+    });
+  });
+
+  cartBtn.addEventListener('click', function(){
+    showToast(count === 0
+      ? 'Your cart is empty — the shelf is right there.'
+      : 'Cart: ' + count + (count === 1 ? ' bag' : ' bags') + '. Checkout is a demo away.');
+  });
+
+  /* ---------- mobile menu ---------- */
+  var menuBtn = document.getElementById('menu-btn');
+  menuBtn.addEventListener('click', function(){
+    var open = document.body.classList.toggle('nav-open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.textContent = open ? 'Close' : 'Menu';
+  });
+  document.querySelectorAll('.site-nav a').forEach(function(link){
+    link.addEventListener('click', function(){
+      document.body.classList.remove('nav-open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = 'Menu';
+    });
+  });
+
+  /* ---------- newsletter (demo) ---------- */
+  var form = document.getElementById('news-form');
+  var msg = document.getElementById('news-msg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    msg.textContent = 'Signed and stamped. The next Roast Sheet lands on roast day.';
+    form.reset();
+  });
+
+  /* ---------- scroll reveals — only when motion is welcome ----------
+     Fallback chain: no JS → everything visible (hidden state requires html.js);
+     reduced motion → media query never hides anything. */
+  if (!reduceMotion && 'IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+    document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>

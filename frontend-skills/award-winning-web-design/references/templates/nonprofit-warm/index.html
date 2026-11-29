@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Threadbare Common — everyone deserves a warm table</title>
+<meta name="description" content="Threadbare Common is a neighbourhood charity turning empty chairs into shared tables — meals, warmth and belonging for people on the edge of falling through." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet" />
+<style>
+  /* ============ TOKENS ============ */
+  :root{
+    /* warm cream + earthy + one hopeful marigold accent */
+    --cream:#f7efe0;        /* dominant warm paper */
+    --cream-2:#fbf6ec;      /* lifted paper (cards) */
+    --sand:#ecdfc8;         /* warm tint band */
+    --sand-deep:#ddc9a6;    /* deeper sand line */
+    --clay:#b8532e;         /* earthy terracotta (structural warm) */
+    --clay-deep:#8f3c1f;    /* darkened clay for text-on-cream */
+    --bark:#4a2f21;         /* deep earthy brown ink */
+    --olive:#5d6448;        /* grounded green */
+    --marigold:#e8a13a;     /* THE hopeful accent (donate) */
+    --marigold-deep:#c67e18;/* darkened marigold for accent text */
+    --ink:#2c2016;          /* body ink on cream */
+    --ink-soft:#5c4a3b;     /* secondary text (≥4.5:1 on cream) */
+    --ink-faint:#8a745f;    /* meta/labels */
+    --line:rgba(74,47,33,.16);
+    --line-soft:rgba(74,47,33,.09);
+
+    --font-display:"Fraunces", "Hoefler Text", "Iowan Old Style", Georgia, "Times New Roman", serif;
+    --font-ui:"Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+    --maxw:1240px;
+    --pad:clamp(20px, 5vw, 76px);
+    --radius:20px;
+    --radius-lg:30px;
+
+    /* fluid type (Utopia-style clamps, rem term kept for zoom) */
+    --step--1:clamp(.82rem, .78rem + .18vw, .92rem);
+    --step-0: clamp(1rem, .94rem + .3vw, 1.16rem);
+    --step-1: clamp(1.2rem, 1.08rem + .55vw, 1.55rem);
+    --step-2: clamp(1.5rem, 1.28rem + .95vw, 2.1rem);
+    --step-3: clamp(1.95rem, 1.5rem + 1.9vw, 3rem);
+    --step-4: clamp(2.5rem, 1.7rem + 3.4vw, 4.4rem);
+    --step-5: clamp(3.1rem, 1.6rem + 6.4vw, 7rem);
+
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --spring:cubic-bezier(.34,1.4,.5,1);
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0; background:var(--cream); color:var(--ink);
+    font-family:var(--font-ui);
+    font-size:var(--step-0); line-height:1.6;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{ font-family:var(--font-display); font-weight:500; line-height:1.02;
+    letter-spacing:-.015em; margin:0; text-wrap:balance; font-optical-sizing:auto; }
+  p{ margin:0; text-wrap:pretty; }
+  a{ color:inherit; text-decoration:none; }
+  img,svg{ display:block; max-width:100%; }
+  button{ font:inherit; color:inherit; cursor:pointer; border:0; background:none; }
+  ::selection{ background:var(--marigold); color:var(--bark); }
+
+  :focus-visible{ outline:3px solid var(--clay-deep); outline-offset:3px; border-radius:6px; }
+
+  /* film grain — the "materially designed" finish */
+  body::before{
+    content:""; position:fixed; inset:0; z-index:60; pointer-events:none; opacity:.05;
+    mix-blend-mode:multiply;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .wrap{ width:100%; max-width:var(--maxw); margin-inline:auto; padding-inline:var(--pad); }
+  .eyebrow{ font-family:var(--font-ui); font-weight:600; font-size:var(--step--1);
+    letter-spacing:.18em; text-transform:uppercase; color:var(--clay-deep);
+    display:inline-flex; align-items:center; gap:.6em; }
+  .eyebrow::before{ content:""; width:26px; height:2px; background:var(--clay); border-radius:2px; }
+
+  /* skip link */
+  .skip{ position:absolute; left:14px; top:-60px; z-index:200; background:var(--bark); color:var(--cream);
+    padding:12px 18px; border-radius:12px; transition:top .2s var(--ease); font-weight:600; }
+  .skip:focus{ top:14px; }
+
+  .js .reveal{ opacity:0; transform:translateY(26px); transition:opacity .8s var(--ease), transform .9s var(--ease); }
+  .js .reveal.in{ opacity:1; transform:none; }
+  .js .reveal[data-d="1"]{ transition-delay:.09s; }
+  .js .reveal[data-d="2"]{ transition-delay:.18s; }
+  .js .reveal[data-d="3"]{ transition-delay:.27s; }
+
+  /* ============ HEADER ============ */
+  .site-head{ position:fixed; inset:0 0 auto 0; z-index:50; transition:padding .35s var(--ease); }
+  .head-inner{
+    display:flex; align-items:center; justify-content:space-between; gap:20px;
+    width:100%; max-width:var(--maxw); margin-inline:auto; padding:20px var(--pad);
+    transition:padding .35s var(--ease);
+  }
+  .site-head::after{
+    content:""; position:absolute; inset:0; z-index:-1; background:rgba(247,239,224,.82);
+    backdrop-filter:blur(10px); border-bottom:1px solid transparent;
+    opacity:0; transition:opacity .4s var(--ease), border-color .4s var(--ease);
+  }
+  .site-head.stuck::after{ opacity:1; border-bottom-color:var(--line); }
+  .site-head.stuck .head-inner{ padding-top:12px; padding-bottom:12px; }
+
+  .brand{ display:inline-flex; align-items:center; gap:12px; font-family:var(--font-display);
+    font-size:1.28rem; font-weight:600; letter-spacing:-.02em; color:var(--bark); }
+  .brand .mark{ width:38px; height:38px; flex:0 0 auto; }
+  .brand small{ display:block; font-family:var(--font-ui); font-weight:600; font-size:.56rem;
+    letter-spacing:.24em; text-transform:uppercase; color:var(--clay-deep); margin-top:2px; }
+
+  .nav{ display:flex; align-items:center; gap:30px; }
+  .nav a{ font-weight:500; font-size:.96rem; color:var(--ink-soft); position:relative; padding:4px 0; }
+  .nav a::after{ content:""; position:absolute; left:0; bottom:-1px; width:0; height:2px;
+    background:var(--clay); border-radius:2px; transition:width .3s var(--ease); }
+  .nav a:hover{ color:var(--bark); } .nav a:hover::after{ width:100%; }
+
+  .btn{ display:inline-flex; align-items:center; justify-content:center; gap:.55em;
+    font-family:var(--font-ui); font-weight:600; font-size:.98rem; line-height:1;
+    padding:.85em 1.5em; border-radius:100px; transition:transform .3s var(--spring), box-shadow .3s var(--ease), background .3s var(--ease); }
+  .btn-give{ background:var(--marigold); color:var(--bark); box-shadow:0 10px 26px -12px rgba(200,126,24,.9); }
+  .btn-give:hover{ transform:translateY(-3px); box-shadow:0 16px 34px -12px rgba(200,126,24,.95); }
+  .btn-give .heart{ width:16px; height:16px; }
+  .btn-ghost{ border:1.5px solid var(--line); color:var(--bark); background:var(--cream-2); }
+  .btn-ghost:hover{ border-color:var(--clay); transform:translateY(-3px); }
+  .btn-clay{ background:var(--clay); color:var(--cream); }
+  .btn-clay:hover{ background:var(--clay-deep); transform:translateY(-3px); }
+
+  .head-cta{ display:flex; align-items:center; gap:14px; }
+
+  .burger{ display:none; width:46px; height:46px; border-radius:14px; border:1.5px solid var(--line);
+    background:var(--cream-2); align-items:center; justify-content:center; }
+  .burger span{ position:relative; width:20px; height:2px; background:var(--bark); border-radius:2px; }
+  .burger span::before,.burger span::after{ content:""; position:absolute; left:0; width:20px; height:2px;
+    background:var(--bark); border-radius:2px; transition:transform .3s var(--ease); }
+  .burger span::before{ top:-6px; } .burger span::after{ top:6px; }
+
+  /* mobile overlay menu */
+  .m-menu{ position:fixed; inset:0; z-index:70; background:var(--bark); color:var(--cream);
+    display:flex; flex-direction:column; justify-content:center; padding:var(--pad);
+    transform:translateY(-100%); transition:transform .55s var(--ease); }
+  .m-menu.open{ transform:none; }
+  .m-menu a{ font-family:var(--font-display); font-size:clamp(2rem,9vw,3.4rem); font-weight:500;
+    padding:.18em 0; border-bottom:1px solid rgba(247,239,224,.14); color:var(--cream); }
+  .m-menu a em{ color:var(--marigold); font-style:normal; }
+  .m-close{ position:absolute; top:20px; right:var(--pad); width:46px; height:46px; border-radius:14px;
+    border:1px solid rgba(247,239,224,.3); color:var(--cream); font-size:1.4rem; }
+  .m-give{ margin-top:34px; }
+
+  /* ============ HERO ============ */
+  .hero{ position:relative; min-height:100svh; display:flex; align-items:flex-end;
+    padding-top:132px; padding-bottom:clamp(40px,6vh,80px); overflow:hidden; }
+  .hero-grid{ display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(28px,4vw,64px); align-items:end; width:100%; }
+
+  .hero-kicker{ margin-bottom:22px; }
+  .hero h1{ font-size:var(--step-5); font-weight:500; letter-spacing:-.03em; color:var(--bark); }
+  .hero h1 em{ font-style:italic; color:var(--clay-deep); }
+  .hero h1 .u{ position:relative; white-space:nowrap; }
+  .hero h1 .u svg{ position:absolute; left:0; right:0; bottom:-.12em; width:100%; height:.28em; overflow:visible; }
+  .hero-lead{ margin-top:26px; max-width:44ch; font-size:var(--step-1); color:var(--ink-soft); line-height:1.5; }
+  .hero-actions{ margin-top:34px; display:flex; flex-wrap:wrap; gap:14px; align-items:center; }
+  .hero-actions .btn{ padding:1.05em 1.9em; font-size:1.02rem; }
+
+  /* impact stat card sitting under the hero copy */
+  .hero-stat{ margin-top:40px; display:inline-flex; align-items:center; gap:18px;
+    padding:18px 24px; background:var(--cream-2); border:1px solid var(--line-soft);
+    border-radius:var(--radius); box-shadow:0 24px 50px -34px rgba(74,47,33,.55); }
+  .hero-stat .n{ font-family:var(--font-display); font-size:clamp(2.4rem,5vw,3.4rem); font-weight:600;
+    color:var(--clay-deep); line-height:.9; letter-spacing:-.02em; }
+  .hero-stat .t{ font-size:.92rem; color:var(--ink-soft); max-width:20ch; line-height:1.35; }
+
+  /* hero image plate — hand-drawn community scene, all inline SVG */
+  .plate{ position:relative; border-radius:var(--radius-lg); overflow:hidden;
+    box-shadow:0 50px 90px -50px rgba(74,47,33,.7); aspect-ratio:4/5; }
+  .plate svg.scene{ width:100%; height:100%; }
+  .plate .tag{ position:absolute; display:inline-flex; align-items:center; gap:8px;
+    background:var(--cream-2); color:var(--bark); font-family:var(--font-ui); font-weight:600;
+    font-size:.82rem; padding:9px 14px; border-radius:100px; box-shadow:0 12px 24px -12px rgba(74,47,33,.6); }
+  .plate .tag .dot{ width:9px; height:9px; border-radius:50%; background:var(--olive); }
+  .plate .tag.t1{ top:20px; left:20px; }
+  .plate .tag.t2{ bottom:22px; right:20px; }
+  .plate .tag.t2 .dot{ background:var(--marigold); }
+
+  .js .plate.floaty{ animation:none; }
+  @media (prefers-reduced-motion: no-preference){
+    .js .plate .tag.t1{ animation:bob 6s var(--ease) infinite alternate; }
+    .js .plate .tag.t2{ animation:bob 7s var(--ease) infinite alternate .8s; }
+  }
+  @keyframes bob{ to{ transform:translateY(-9px); } }
+
+  /* soft warm blobs behind hero */
+  .hero-bg{ position:absolute; inset:0; z-index:-1; pointer-events:none; }
+  .hero-bg .b{ position:absolute; border-radius:50%; filter:blur(70px); opacity:.55; }
+  .hero-bg .b1{ width:44vmax; height:44vmax; background:var(--sand); top:-18%; right:-10%; }
+  .hero-bg .b2{ width:30vmax; height:30vmax; background:#f0c98a; bottom:-14%; left:-8%; opacity:.4; }
+
+  /* ============ SUPPORTER MARQUEE ============ */
+  .marquee{ border-block:1px solid var(--line); background:var(--sand); overflow:hidden; }
+  .mq-track{ display:flex; gap:56px; white-space:nowrap; padding:16px 0; width:max-content;
+    font-family:var(--font-display); font-size:1.15rem; color:var(--clay-deep); font-style:italic; }
+  .mq-track span{ display:inline-flex; align-items:center; gap:56px; }
+  .mq-track .star{ font-style:normal; color:var(--olive); }
+  @media (prefers-reduced-motion: no-preference){
+    .js .mq-track{ animation:mq 42s linear infinite; }
+  }
+  @keyframes mq{ to{ transform:translateX(-50%); } }
+
+  /* ============ SECTION SHELL ============ */
+  section{ padding-block:clamp(64px,10vh,132px); position:relative; }
+  .sec-head{ max-width:64ch; margin-bottom:clamp(36px,6vh,64px); }
+  .sec-head h2{ font-size:var(--step-4); color:var(--bark); margin-top:18px; }
+  .sec-head h2 em{ font-style:italic; color:var(--clay-deep); }
+  .sec-head p{ margin-top:20px; font-size:var(--step-1); color:var(--ink-soft); max-width:52ch; }
+
+  /* ============ THE CAUSE ============ */
+  #cause{ background:var(--cream-2); border-block:1px solid var(--line-soft); }
+  .cause-grid{ display:grid; grid-template-columns:.9fr 1.1fr; gap:clamp(30px,5vw,72px); align-items:center; }
+  .cause-plate{ border-radius:var(--radius-lg); overflow:hidden; box-shadow:0 44px 80px -50px rgba(74,47,33,.6);
+    aspect-ratio:1/1; }
+  .cause-plate svg{ width:100%; height:100%; }
+  .cause-body h2{ font-size:var(--step-3); color:var(--bark); }
+  .cause-body h2 em{ font-style:italic; color:var(--clay-deep); }
+  .cause-body p{ margin-top:20px; color:var(--ink-soft); font-size:var(--step-0); }
+  .cause-points{ margin-top:28px; display:grid; gap:14px; }
+  .cause-points li{ list-style:none; display:flex; gap:14px; align-items:flex-start; }
+  .cause-points .ic{ flex:0 0 auto; width:34px; height:34px; border-radius:11px; background:var(--sand);
+    display:grid; place-items:center; color:var(--clay-deep); }
+  .cause-points .ic svg{ width:18px; height:18px; }
+  .cause-points strong{ display:block; color:var(--bark); font-family:var(--font-ui); font-weight:600; }
+  .cause-points span{ color:var(--ink-soft); font-size:.94rem; }
+
+  /* ============ IMPACT NUMBERS ============ */
+  #impact{ background:var(--bark); color:var(--cream); }
+  #impact .eyebrow{ color:var(--marigold); } #impact .eyebrow::before{ background:var(--marigold); }
+  #impact .sec-head h2{ color:var(--cream); } #impact .sec-head h2 em{ color:var(--marigold); }
+  #impact .sec-head p{ color:rgba(247,239,224,.78); }
+  .stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(18px,2.4vw,34px); }
+  .stat{ padding:30px 26px; border:1px solid rgba(247,239,224,.14); border-radius:var(--radius);
+    background:rgba(247,239,224,.03); }
+  .stat .n{ font-family:var(--font-display); font-size:clamp(2.6rem,5vw,3.8rem); font-weight:600;
+    line-height:.9; letter-spacing:-.02em; color:var(--marigold); }
+  .stat .n .suf{ font-size:.5em; color:var(--cream); }
+  .stat .l{ margin-top:14px; font-size:.96rem; color:rgba(247,239,224,.8); line-height:1.4; }
+
+  /* ============ PROGRAMS ============ */
+  .programs{ display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(18px,2.2vw,28px); }
+  .program{ position:relative; background:var(--cream-2); border:1px solid var(--line-soft);
+    border-radius:var(--radius-lg); padding:0 0 28px; overflow:hidden;
+    transition:transform .4s var(--spring), box-shadow .4s var(--ease); }
+  .program:hover{ transform:translateY(-8px); box-shadow:0 40px 70px -46px rgba(74,47,33,.6); }
+  .program .top{ height:170px; position:relative; overflow:hidden; }
+  .program .top svg{ width:100%; height:100%; }
+  .program .num{ position:absolute; top:14px; left:16px; font-family:var(--font-display);
+    font-size:.9rem; color:var(--cream); background:rgba(74,47,33,.55); backdrop-filter:blur(4px);
+    padding:4px 11px; border-radius:100px; font-weight:600; letter-spacing:.04em; }
+  .program .in{ padding:24px 26px 0; }
+  .program h3{ font-size:var(--step-2); color:var(--bark); }
+  .program p{ margin-top:12px; color:var(--ink-soft); font-size:.96rem; }
+  .program .go{ margin-top:18px; display:inline-flex; align-items:center; gap:7px;
+    font-family:var(--font-ui); font-weight:600; color:var(--clay-deep); font-size:.92rem; }
+  .program .go svg{ width:15px; height:15px; transition:transform .3s var(--ease); }
+  .program:hover .go svg{ transform:translateX(4px); }
+
+  /* ============ STORIES / TESTIMONIALS ============ */
+  #stories{ background:var(--sand); border-block:1px solid var(--sand-deep); }
+  .stories-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(18px,2.2vw,26px); }
+  .story{ background:var(--cream-2); border:1px solid var(--line-soft); border-radius:var(--radius-lg);
+    padding:28px 28px 26px; transition:transform .4s var(--spring); }
+  .story:nth-child(2){ transform:rotate(-1.1deg); } .story:nth-child(2):hover{ transform:rotate(0); }
+  .story:nth-child(1):hover,.story:nth-child(3):hover{ transform:translateY(-6px); }
+  .story .q{ font-family:var(--font-display); font-size:1.28rem; line-height:1.4; color:var(--bark);
+    font-style:italic; }
+  .story .q::before{ content:"\201C"; color:var(--clay); font-size:2.4rem; line-height:0; vertical-align:-.35em;
+    margin-right:.06em; }
+  .story .who{ margin-top:22px; display:flex; align-items:center; gap:13px; }
+  .story .who .av{ width:46px; height:46px; border-radius:50%; overflow:hidden; flex:0 0 auto;
+    box-shadow:0 0 0 2px var(--cream), 0 0 0 3px var(--sand-deep); }
+  .story .who .av svg{ width:100%; height:100%; }
+  .story .who b{ display:block; color:var(--bark); font-family:var(--font-ui); font-weight:600; font-size:.98rem; }
+  .story .who span{ color:var(--ink-faint); font-size:.86rem; }
+
+  /* ============ WAYS TO HELP / DONATE ============ */
+  #give{ background:var(--cream-2); border-top:1px solid var(--line-soft); }
+  .give-grid{ display:grid; grid-template-columns:1fr .92fr; gap:clamp(30px,4.5vw,70px); align-items:start; }
+  .give-copy h2{ font-size:var(--step-3); color:var(--bark); }
+  .give-copy h2 em{ font-style:italic; color:var(--clay-deep); }
+  .give-copy p{ margin-top:20px; color:var(--ink-soft); }
+
+  .ways{ margin-top:30px; display:grid; gap:14px; }
+  .way{ display:flex; gap:16px; align-items:center; padding:16px 18px; border-radius:var(--radius);
+    border:1px solid var(--line-soft); background:var(--cream); }
+  .way .ic{ flex:0 0 auto; width:44px; height:44px; border-radius:13px; background:var(--sand);
+    display:grid; place-items:center; color:var(--clay-deep); }
+  .way .ic svg{ width:22px; height:22px; }
+  .way b{ display:block; color:var(--bark); font-family:var(--font-ui); font-weight:600; }
+  .way span{ color:var(--ink-soft); font-size:.92rem; }
+
+  /* the signature: donate flow with amount tiers + live impact translator */
+  .donate-card{ background:var(--bark); color:var(--cream); border-radius:var(--radius-lg);
+    padding:clamp(26px,3vw,40px); box-shadow:0 50px 90px -50px rgba(74,47,33,.9); position:sticky; top:100px; }
+  .donate-card h3{ font-family:var(--font-display); font-size:var(--step-2); color:var(--cream); }
+  .donate-card h3 em{ font-style:italic; color:var(--marigold); }
+  .donate-card .sub{ margin-top:10px; color:rgba(247,239,224,.72); font-size:.94rem; }
+
+  .toggle{ margin-top:24px; display:inline-flex; padding:5px; background:rgba(247,239,224,.08);
+    border-radius:100px; gap:4px; }
+  .toggle button{ padding:.5em 1.15em; border-radius:100px; font-family:var(--font-ui); font-weight:600;
+    font-size:.9rem; color:rgba(247,239,224,.72); transition:color .25s var(--ease), background .25s var(--ease); }
+  .toggle button[aria-pressed="true"]{ background:var(--marigold); color:var(--bark); }
+
+  .amounts{ margin-top:22px; display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .amt{ padding:16px 8px; border-radius:15px; border:1.5px solid rgba(247,239,224,.16);
+    background:rgba(247,239,224,.03); color:var(--cream); font-family:var(--font-display);
+    font-size:1.5rem; font-weight:600; transition:border-color .25s var(--ease), background .25s var(--ease), transform .25s var(--spring); }
+  .amt:hover{ border-color:var(--marigold); transform:translateY(-2px); }
+  .amt[aria-pressed="true"]{ border-color:var(--marigold); background:var(--marigold); color:var(--bark); }
+  .amt.custom{ font-family:var(--font-ui); font-size:1rem; grid-column:span 3; display:flex;
+    align-items:center; gap:8px; justify-content:center; padding:14px; }
+  .amt.custom input{ width:96px; background:transparent; border:0; border-bottom:2px solid rgba(247,239,224,.3);
+    color:var(--cream); font-family:var(--font-display); font-size:1.4rem; font-weight:600; text-align:center;
+    padding:2px 4px; -moz-appearance:textfield; }
+  .amt.custom input::-webkit-outer-spin-button,.amt.custom input::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0; }
+  .amt.custom input:focus{ outline:none; border-bottom-color:var(--marigold); }
+  .amt.custom .cur{ font-family:var(--font-display); font-size:1.4rem; color:var(--marigold); }
+
+  .translator{ margin-top:24px; padding:20px; border-radius:var(--radius); background:rgba(232,161,58,.1);
+    border:1px solid rgba(232,161,58,.28); display:flex; gap:15px; align-items:center; min-height:96px; }
+  .translator .tic{ flex:0 0 auto; width:46px; height:46px; }
+  .translator .tt{ font-family:var(--font-display); font-size:1.28rem; line-height:1.25; color:var(--cream); }
+  .translator .tt b{ color:var(--marigold); font-weight:600; }
+
+  .donate-card .btn-give{ width:100%; margin-top:24px; padding:1.1em; font-size:1.06rem; }
+  .donate-card .fine{ margin-top:16px; text-align:center; font-size:.8rem; color:rgba(247,239,224,.55);
+    display:flex; align-items:center; justify-content:center; gap:7px; }
+  .donate-card .fine svg{ width:14px; height:14px; }
+
+  /* ============ FOOTER ============ */
+  footer{ background:var(--bark); color:var(--cream); padding-block:clamp(56px,8vh,96px) 34px; }
+  .foot-top{ display:grid; grid-template-columns:1.4fr 1fr; gap:clamp(30px,5vw,72px); align-items:end;
+    padding-bottom:44px; border-bottom:1px solid rgba(247,239,224,.14); }
+  .foot-news h2{ font-family:var(--font-display); font-size:var(--step-3); color:var(--cream); }
+  .foot-news h2 em{ font-style:italic; color:var(--marigold); }
+  .foot-news p{ margin-top:14px; color:rgba(247,239,224,.72); max-width:44ch; }
+  .news-form{ margin-top:26px; display:flex; gap:10px; max-width:460px; flex-wrap:wrap; }
+  .news-form label{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+  .news-form input{ flex:1 1 220px; padding:1em 1.2em; border-radius:100px; border:1.5px solid rgba(247,239,224,.22);
+    background:rgba(247,239,224,.05); color:var(--cream); font:inherit; }
+  .news-form input::placeholder{ color:rgba(247,239,224,.5); }
+  .news-form input:focus{ outline:none; border-color:var(--marigold); }
+  .news-form button{ flex:0 0 auto; }
+  .news-status{ margin-top:12px; font-size:.9rem; color:var(--marigold); min-height:1.2em; }
+
+  .foot-cta{ text-align:right; }
+  .foot-cta .big{ font-family:var(--font-display); font-size:clamp(3rem,8vw,6rem); font-weight:500;
+    line-height:.95; color:rgba(247,239,224,.14); letter-spacing:-.03em; }
+
+  .foot-cols{ display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:30px; padding-block:44px; }
+  .foot-brand .brand{ color:var(--cream); }
+  .foot-brand .brand small{ color:var(--marigold); }
+  .foot-brand p{ margin-top:16px; color:rgba(247,239,224,.62); font-size:.92rem; max-width:34ch; }
+  .foot-col h4{ font-family:var(--font-ui); font-weight:600; font-size:.78rem; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--marigold); margin-bottom:14px; }
+  .foot-col a{ display:block; padding:6px 0; color:rgba(247,239,224,.74); font-size:.94rem; }
+  .foot-col a:hover{ color:var(--cream); }
+  .socials{ display:flex; gap:10px; margin-top:6px; }
+  .socials a{ width:40px; height:40px; border-radius:12px; border:1px solid rgba(247,239,224,.2);
+    display:grid; place-items:center; color:var(--cream); transition:background .25s var(--ease), transform .25s var(--spring); }
+  .socials a:hover{ background:var(--marigold); color:var(--bark); transform:translateY(-3px); }
+  .socials svg{ width:18px; height:18px; }
+  .foot-bottom{ display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    padding-top:26px; border-top:1px solid rgba(247,239,224,.12); color:rgba(247,239,224,.55); font-size:.84rem; }
+  .foot-bottom .reg{ display:inline-flex; align-items:center; gap:8px; }
+
+  /* ============ CUSTOM CURSOR ============ */
+  .cursor,.cursor-d{ display:none; }
+  @media (hover:hover) and (pointer:fine){
+    .cursor{ display:block; position:fixed; top:0; left:0; z-index:120; width:9px; height:9px;
+      border-radius:50%; background:var(--clay); pointer-events:none; transform:translate(-50%,-50%); }
+    .cursor-d{ display:block; position:fixed; top:0; left:0; z-index:119; width:38px; height:38px;
+      border-radius:50%; border:1.5px solid var(--clay); pointer-events:none;
+      transform:translate(-50%,-50%); transition:width .25s var(--ease), height .25s var(--ease),
+      background .25s var(--ease), border-color .25s var(--ease); }
+    .cursor-d.grow{ width:64px; height:64px; background:rgba(232,161,58,.16); border-color:var(--marigold); }
+    body.has-cursor, body.has-cursor a, body.has-cursor button{ cursor:none; }
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:960px){
+    .nav,.head-cta .btn-ghost{ display:none; }
+    .burger{ display:inline-flex; }
+    .hero-grid{ grid-template-columns:1fr; gap:36px; }
+    .plate{ aspect-ratio:16/12; max-width:560px; }
+    .cause-grid,.give-grid,.foot-top,.foot-cols{ grid-template-columns:1fr; }
+    .stats{ grid-template-columns:repeat(2,1fr); }
+    .programs,.stories-grid{ grid-template-columns:1fr 1fr; }
+    .foot-cta{ text-align:left; }
+    .foot-cta .big{ font-size:clamp(2.6rem,14vw,4rem); }
+    .donate-card{ position:static; }
+    .foot-cols{ grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width:600px){
+    .stats,.programs,.stories-grid,.foot-cols{ grid-template-columns:1fr; }
+    .story:nth-child(2){ transform:none; }
+    .hero-stat{ flex-direction:column; align-items:flex-start; gap:10px; }
+    .amounts{ grid-template-columns:repeat(3,1fr); }
+  }
+
+  /* reduced motion universal reset */
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important;
+      transition-duration:.001ms !important; scroll-behavior:auto !important; }
+    .js .reveal{ opacity:1 !important; transform:none !important; }
+    .cursor,.cursor-d{ display:none !important; }
+  }
+  /* reduced transparency → solid header */
+  @media (prefers-reduced-transparency: reduce){
+    .site-head::after{ backdrop-filter:none; background:var(--cream); }
+  }
+  /* higher contrast safety net */
+  @media (prefers-contrast: more){
+    :root{ --ink-soft:#40301f; --ink-faint:#5a4632; }
+    body::before{ display:none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ HEADER ============ -->
+<header class="site-head" id="top">
+  <div class="head-inner">
+    <a class="brand" href="#top" aria-label="Threadbare Common — home">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="19" fill="#b8532e"/>
+        <path d="M12 25c0-5 3.6-9 8-9s8 4 8 9" fill="none" stroke="#f7efe0" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="20" cy="13.5" r="3.4" fill="#e8a13a"/>
+        <path d="M8 30h24" stroke="#f7efe0" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <span>Threadbare Common<small>Neighbourhood charity</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#cause">The cause</a>
+      <a href="#impact">Impact</a>
+      <a href="#programs">Programs</a>
+      <a href="#stories">Stories</a>
+      <a href="#give">Ways to help</a>
+    </nav>
+    <div class="head-cta">
+      <a class="btn btn-ghost" href="#stories">Read stories</a>
+      <a class="btn btn-give" href="#give">
+        <svg class="heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.3C.3 8.2 1.7 4.5 5.2 4.5c2 0 3.4 1.1 4.3 2.4.9-1.3 2.3-2.4 4.3-2.4 3.5 0 4.9 3.7 3.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+        Donate
+      </a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mMenu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- mobile menu -->
+<div class="m-menu" id="mMenu" aria-hidden="true">
+  <button class="m-close" id="mClose" aria-label="Close menu">&times;</button>
+  <nav aria-label="Mobile">
+    <a href="#cause">The <em>cause</em></a>
+    <a href="#impact"><em>Impact</em></a>
+    <a href="#programs">Programs</a>
+    <a href="#stories">Stories</a>
+    <a href="#give">Ways to <em>help</em></a>
+  </nav>
+  <a class="btn btn-give m-give" href="#give">Donate now</a>
+</div>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="hero-bg" aria-hidden="true"><div class="b b1"></div><div class="b b2"></div></div>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker eyebrow reveal">Warmth, shared · Est. 2011</div>
+          <h1 id="hero-h" class="reveal" data-d="1">
+            Everyone deserves a
+            <span class="u">warm table
+              <svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13c60-9 234-9 294-2" fill="none" stroke="#e8a13a" stroke-width="6" stroke-linecap="round"/></svg>
+            </span>
+            to sit at — and <em>hands</em> that pull one up.
+          </h1>
+          <p class="hero-lead reveal" data-d="2">Threadbare Common turns empty chairs into shared tables. We cook, we listen, and we walk alongside neighbours on the edge of falling through — until warmth feels ordinary again.</p>
+          <div class="hero-actions reveal" data-d="3">
+            <a class="btn btn-give" href="#give">
+              <svg class="heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.3C.3 8.2 1.7 4.5 5.2 4.5c2 0 3.4 1.1 4.3 2.4.9-1.3 2.3-2.4 4.3-2.4 3.5 0 4.9 3.7 3.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+              Give a warm meal
+            </a>
+            <a class="btn btn-ghost" href="#cause">See the need</a>
+          </div>
+          <div class="hero-stat reveal" data-d="3">
+            <span class="n" data-count="128000" data-suffix="">0</span>
+            <span class="t">meals shared around our tables last winter — one chair at a time.</span>
+          </div>
+        </div>
+
+        <div class="hero-plate">
+          <div class="plate">
+            <!-- hand-drawn community-table scene, all inline SVG -->
+            <svg class="scene" viewBox="0 0 400 500" role="img" aria-label="Illustration of neighbours sharing a meal around a long communal table under warm evening light">
+              <defs>
+                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#f3c98a"/><stop offset="1" stop-color="#e79b57"/>
+                </linearGradient>
+                <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#c17a44"/><stop offset="1" stop-color="#8f5227"/>
+                </linearGradient>
+              </defs>
+              <rect width="400" height="500" fill="url(#sky)"/>
+              <!-- warm sun -->
+              <circle cx="300" cy="120" r="70" fill="#f7d99a" opacity=".7"/>
+              <circle cx="300" cy="120" r="44" fill="#fbe8b8" opacity=".9"/>
+              <!-- rolling ground -->
+              <path d="M0 330 Q200 290 400 330 L400 500 L0 500Z" fill="url(#floor)"/>
+              <path d="M0 350 Q200 318 400 350" fill="none" stroke="#a9662f" stroke-width="3" opacity=".5"/>
+              <!-- string lights -->
+              <path d="M20 90 Q200 150 380 90" fill="none" stroke="#4a2f21" stroke-width="2" opacity=".55"/>
+              <g fill="#e8a13a"><circle cx="70" cy="118" r="5"/><circle cx="130" cy="132" r="5"/><circle cx="200" cy="138" r="5"/><circle cx="270" cy="132" r="5"/><circle cx="330" cy="118" r="5"/></g>
+              <!-- long table -->
+              <rect x="40" y="360" width="320" height="26" rx="6" fill="#8a4e28"/>
+              <rect x="40" y="360" width="320" height="10" rx="5" fill="#a5663a"/>
+              <rect x="70" y="386" width="12" height="70" fill="#6f3d1f"/>
+              <rect x="318" y="386" width="12" height="70" fill="#6f3d1f"/>
+              <!-- bowls of food -->
+              <g><ellipse cx="120" cy="360" rx="22" ry="7" fill="#f2ddb6"/><path d="M100 356a20 8 0 0040 0z" fill="#d98a4a"/>
+                 <ellipse cx="200" cy="360" rx="22" ry="7" fill="#f2ddb6"/><path d="M180 356a20 8 0 0040 0z" fill="#c9743a"/>
+                 <ellipse cx="280" cy="360" rx="22" ry="7" fill="#f2ddb6"/><path d="M260 356a20 8 0 0040 0z" fill="#dd9a52"/></g>
+              <!-- steam -->
+              <g stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".55">
+                <path d="M120 344c-5-6 5-10 0-16"/><path d="M200 344c-5-6 5-10 0-16"/><path d="M280 344c-5-6 5-10 0-16"/></g>
+              <!-- people around the table (simple warm figures) -->
+              <g>
+                <!-- left person -->
+                <circle cx="95" cy="300" r="20" fill="#6a4a34"/><path d="M70 360c0-20 11-34 25-34s25 14 25 34z" fill="#b8532e"/>
+                <!-- centre-left -->
+                <circle cx="165" cy="292" r="21" fill="#8a5a3a"/><path d="M139 360c0-22 12-37 26-37s26 15 26 37z" fill="#5d6448"/>
+                <!-- centre child -->
+                <circle cx="228" cy="308" r="16" fill="#a06a44"/><path d="M209 360c0-16 8-28 19-28s19 12 19 28z" fill="#e8a13a"/>
+                <!-- right person -->
+                <circle cx="300" cy="296" r="21" fill="#734e34"/><path d="M274 360c0-22 12-37 26-37s26 15 26 37z" fill="#8f3c1f"/>
+              </g>
+              <!-- hands meeting in the middle -->
+              <path d="M190 340c8-6 18-6 26 0" fill="none" stroke="#fbe8b8" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            <span class="tag t1"><span class="dot"></span>Open 6 nights a week</span>
+            <span class="tag t2"><span class="dot"></span>Everyone eats free</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SUPPORTER MARQUEE ============ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="mq-track">
+      <span>Cooked with love <span class="star">✦</span> No questions asked <span class="star">✦</span> A seat for everyone <span class="star">✦</span> Run by neighbours <span class="star">✦</span> Warm, not wasteful <span class="star">✦</span>&nbsp;</span>
+      <span>Cooked with love <span class="star">✦</span> No questions asked <span class="star">✦</span> A seat for everyone <span class="star">✦</span> Run by neighbours <span class="star">✦</span> Warm, not wasteful <span class="star">✦</span>&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- ============ THE CAUSE ============ -->
+  <section id="cause" aria-labelledby="cause-h">
+    <div class="wrap">
+      <div class="cause-grid">
+        <div class="cause-plate reveal">
+          <svg viewBox="0 0 400 400" role="img" aria-label="Illustration of a lone figure and an empty chair at dusk, representing isolation and food insecurity in the neighbourhood">
+            <defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9b877"/><stop offset="1" stop-color="#b56a3b"/></linearGradient></defs>
+            <rect width="400" height="400" fill="url(#dusk)"/>
+            <circle cx="120" cy="120" r="150" fill="#f2cf94" opacity=".4"/>
+            <path d="M0 300 Q200 268 400 300 L400 400 L0 400Z" fill="#7a4526"/>
+            <!-- empty chair -->
+            <g stroke="#4a2f21" stroke-width="7" stroke-linecap="round" fill="none">
+              <path d="M250 220 L250 320"/><path d="M320 220 L320 320"/><path d="M250 260 L320 260"/><path d="M244 220 L326 220"/><path d="M244 220 L244 175"/><path d="M326 220 L326 175"/><path d="M244 178 L326 178"/>
+            </g>
+            <!-- lone figure -->
+            <circle cx="120" cy="215" r="30" fill="#5a3d29"/>
+            <path d="M78 320c0-32 18-54 42-54s42 22 42 54z" fill="#8f3c1f"/>
+            <!-- small window of light -->
+            <rect x="30" y="60" width="60" height="80" rx="6" fill="#fbe8b8" opacity=".85"/>
+            <path d="M60 60 L60 140 M30 100 L90 100" stroke="#b56a3b" stroke-width="3"/>
+          </svg>
+        </div>
+        <div class="cause-body">
+          <div class="eyebrow reveal">The quiet emergency next door</div>
+          <h2 id="cause-h" class="reveal" data-d="1">Hunger here is rarely loud. It looks like an <em>empty chair</em> and a skipped meal.</h2>
+          <p class="reveal" data-d="2">In our own postcode, one in six neighbours has gone to bed hungry this year — older folk stretching a pension, families choosing between heat and food, young people newly on their own. The hardest part isn't only the empty plate. It's eating it alone.</p>
+          <ul class="cause-points reveal" data-d="2">
+            <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h18M12 3v18"/></svg></span><div><strong>1 in 6 neighbours</strong><span>skipped meals in the last 12 months to cover other bills.</span></div></li>
+            <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><strong>Half arrive alone</strong><span>and say the company matters as much as the meal.</span></div></li>
+            <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-4.3-9.3-8.7C1 9 2.3 5.5 5.5 5.5c1.8 0 3.1 1 3.9 2.2.8-1.2 2.1-2.2 3.9-2.2 3.2 0 4.5 3.5 2.8 6.8C19 16.7 12 21 12 21z"/></svg></span><div><strong>No one is turned away</strong><span>no referral, no proof, no questions — just pull up a chair.</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ IMPACT NUMBERS ============ -->
+  <section id="impact" aria-labelledby="impact-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow reveal">What warmth adds up to</div>
+        <h2 id="impact-h" class="reveal" data-d="1">Small kindnesses, kept up for <em>fourteen years</em>.</h2>
+        <p class="reveal" data-d="2">Every figure below is a real chair filled, a real evening that felt a little less lonely. Numbers audited by our neighbours, not just our accountants.</p>
+      </div>
+      <div class="stats">
+        <div class="stat reveal"><div class="n" data-count="128000">0</div><div class="l">meals shared around our tables last year</div></div>
+        <div class="stat reveal" data-d="1"><div class="n" data-count="42">0<span class="suf">k</span></div><div class="l">hours given by volunteer neighbours</div></div>
+        <div class="stat reveal" data-d="2"><div class="n" data-count="6">0</div><div class="l">nights a week the kitchen stays open</div></div>
+        <div class="stat reveal" data-d="3"><div class="n" data-count="94">0<span class="suf">%</span></div><div class="l">of every gift spent directly on the table</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROGRAMS ============ -->
+  <section id="programs" aria-labelledby="prog-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow reveal">How we show up</div>
+        <h2 id="prog-h" class="reveal" data-d="1">Four ways we keep the <em>kettle on</em>.</h2>
+        <p class="reveal" data-d="2">Different needs, one welcome. Each program is run by trained neighbours who live on the same streets.</p>
+      </div>
+      <div class="programs">
+        <article class="program reveal">
+          <div class="top">
+            <svg viewBox="0 0 300 170" aria-hidden="true"><rect width="300" height="170" fill="#e8a13a"/><path d="M0 130 Q150 100 300 130 L300 170 L0 170Z" fill="#c67e18"/><rect x="110" y="60" width="80" height="60" rx="8" fill="#4a2f21"/><path d="M110 74h80" stroke="#e8a13a" stroke-width="3"/><circle cx="150" cy="98" r="10" fill="#e8a13a"/><g stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"><path d="M140 52c-4-5 4-8 0-13"/><path d="M160 52c-4-5 4-8 0-13"/></g></svg>
+            <span class="num">01</span>
+          </div>
+          <div class="in">
+            <h3>The Common Table</h3>
+            <p>Six evenings a week, a hot three-course meal cooked from rescued produce — eaten together, never on your own.</p>
+            <a class="go" href="#give">Support a night <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+        <article class="program reveal" data-d="1">
+          <div class="top">
+            <svg viewBox="0 0 300 170" aria-hidden="true"><rect width="300" height="170" fill="#5d6448"/><path d="M0 120 Q150 96 300 120 L300 170 L0 170Z" fill="#454b34"/><rect x="120" y="70" width="60" height="46" rx="6" fill="#f7efe0"/><path d="M120 116l30-24 30 24" fill="#e8a13a"/><rect x="140" y="98" width="20" height="18" fill="#4a2f21"/></svg>
+            <span class="num">02</span>
+          </div>
+          <div class="in">
+            <h3>Doorstep Rounds</h3>
+            <p>For those who can't make it out, volunteers deliver a warm meal and ten unhurried minutes of conversation.</p>
+            <a class="go" href="#give">Fund a round <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+        <article class="program reveal" data-d="2">
+          <div class="top">
+            <svg viewBox="0 0 300 170" aria-hidden="true"><rect width="300" height="170" fill="#b8532e"/><path d="M0 125 Q150 100 300 125 L300 170 L0 170Z" fill="#8f3c1f"/><circle cx="120" cy="80" r="16" fill="#f7efe0"/><circle cx="170" cy="86" r="14" fill="#e8a13a"/><path d="M96 130c0-16 11-27 24-27s24 11 24 27z" fill="#f7efe0"/><path d="M150 132c0-14 10-24 21-24s21 10 21 24z" fill="#e8a13a"/></svg>
+            <span class="num">03</span>
+          </div>
+          <div class="in">
+            <h3>Growing Together</h3>
+            <p>A community garden and cook-school where neighbours grow, cook and gain the confidence — and skills — to lift others.</p>
+            <a class="go" href="#give">Sponsor a plot <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+        <article class="program reveal" data-d="3">
+          <div class="top">
+            <svg viewBox="0 0 300 170" aria-hidden="true"><rect width="300" height="170" fill="#ddc9a6"/><path d="M0 128 Q150 104 300 128 L300 170 L0 170Z" fill="#c2ab82"/><rect x="118" y="66" width="64" height="52" rx="8" fill="#4a2f21"/><circle cx="150" cy="86" r="12" fill="#e8a13a"/><path d="M132 110c0-10 8-16 18-16s18 6 18 16z" fill="#f7efe0"/></svg>
+            <span class="num">04</span>
+          </div>
+          <div class="in">
+            <h3>Winter Warm-Ups</h3>
+            <p>When the cold bites, we open all day — soup, a warm room, blankets, and a friendly face to point the way to help.</p>
+            <a class="go" href="#give">Keep us warm <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STORIES ============ -->
+  <section id="stories" aria-labelledby="stories-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow reveal">Voices from the table</div>
+        <h2 id="stories-h" class="reveal" data-d="1">The chairs remember every <em>name</em>.</h2>
+        <p class="reveal" data-d="2">Real neighbours, in their own words. Some came to be fed and stayed to feed others.</p>
+      </div>
+      <div class="stories-grid">
+        <figure class="story reveal">
+          <blockquote class="q">I came for the soup on the worst week of my life. I stayed for the people who saved a seat for me — every single night since.</blockquote>
+          <figcaption class="who">
+            <span class="av"><svg viewBox="0 0 46 46" aria-hidden="true"><rect width="46" height="46" fill="#e8a13a"/><circle cx="23" cy="18" r="10" fill="#4a2f21"/><path d="M6 46c0-11 7-18 17-18s17 7 17 18z" fill="#b8532e"/></svg></span>
+            <span><b>Mariam O.</b><span>Guest, now a Tuesday cook</span></span>
+          </figcaption>
+        </figure>
+        <figure class="story reveal" data-d="1">
+          <blockquote class="q">After my wife passed, the flat was so quiet. The doorstep round is ten minutes a day — but it's the ten I get dressed for.</blockquote>
+          <figcaption class="who">
+            <span class="av"><svg viewBox="0 0 46 46" aria-hidden="true"><rect width="46" height="46" fill="#5d6448"/><circle cx="23" cy="18" r="10" fill="#4a2f21"/><path d="M6 46c0-11 7-18 17-18s17 7 17 18z" fill="#8f3c1f"/></svg></span>
+            <span><b>Derek H.</b><span>Doorstep Rounds, age 81</span></span>
+          </figcaption>
+        </figure>
+        <figure class="story reveal" data-d="2">
+          <blockquote class="q">My kids think the Common is just where we go for dinner and friends. That's exactly the point. To them it was never charity — it was home.</blockquote>
+          <figcaption class="who">
+            <span class="av"><svg viewBox="0 0 46 46" aria-hidden="true"><rect width="46" height="46" fill="#b8532e"/><circle cx="23" cy="18" r="10" fill="#4a2f21"/><path d="M6 46c0-11 7-18 17-18s17 7 17 18z" fill="#5d6448"/></svg></span>
+            <span><b>Priya &amp; family</b><span>Common Table regulars</span></span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WAYS TO HELP / DONATE ============ -->
+  <section id="give" aria-labelledby="give-h">
+    <div class="wrap">
+      <div class="give-grid">
+        <div class="give-copy">
+          <div class="eyebrow reveal">Ways to help</div>
+          <h2 id="give-h" class="reveal" data-d="1">Pull up a chair for someone who <em>needs one</em>.</h2>
+          <p class="reveal" data-d="2">However you give — money, time, or a warm loaf — it lands on a real table this week. Choose what fits, and watch your gift turn into meals in real time.</p>
+          <div class="ways reveal" data-d="2">
+            <div class="way">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-4.3-9.3-8.7C1 9 2.3 5.5 5.5 5.5c1.8 0 3.1 1 3.9 2.2.8-1.2 2.1-2.2 3.9-2.2 3.2 0 4.5 3.5 2.8 6.8C19 16.7 12 21 12 21z"/></svg></span>
+              <div><b>Give a gift</b><span>One-off or monthly — the fastest way to fill a chair.</span></div>
+            </div>
+            <div class="way">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span>
+              <div><b>Volunteer an evening</b><span>Cook, serve, or just sit and share a story.</span></div>
+            </div>
+            <div class="way">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16v13H4zM4 7l3-4h10l3 4M9 12h6"/></svg></span>
+              <div><b>Donate goods</b><span>Surplus produce, blankets, and dry stores are gold.</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SIGNATURE: donate flow with tiers + live impact translator -->
+        <div class="donate-card reveal" data-d="1" aria-labelledby="donate-h">
+          <h3 id="donate-h">Give a <em>warm meal</em> today</h3>
+          <p class="sub">Choose an amount and see, right now, what it puts on the table.</p>
+
+          <div class="toggle" role="group" aria-label="Donation frequency">
+            <button id="freqOnce" aria-pressed="true">One-off</button>
+            <button id="freqMonthly" aria-pressed="false">Monthly</button>
+          </div>
+
+          <div class="amounts" role="group" aria-label="Choose an amount">
+            <button class="amt" data-amt="15">£15</button>
+            <button class="amt" data-amt="35" aria-pressed="true">£35</button>
+            <button class="amt" data-amt="75">£75</button>
+            <label class="amt custom">
+              <span class="cur">£</span>
+              <span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Custom amount in pounds</span>
+              <input type="number" id="customAmt" min="1" step="1" inputmode="numeric" placeholder="other" aria-label="Custom donation amount in pounds" />
+            </label>
+          </div>
+
+          <div class="translator" aria-live="polite" id="translator">
+            <svg class="tic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="rgba(232,161,58,.2)"/><path d="M14 30h20M18 22a6 6 0 0112 0" fill="none" stroke="#e8a13a" stroke-width="2.4" stroke-linecap="round"/><circle cx="24" cy="15" r="2.6" fill="#e8a13a"/></svg>
+            <p class="tt" id="transText">Your <b>£35</b> serves <b>14 warm meals</b> around the Common Table.</p>
+          </div>
+
+          <button class="btn btn-give" id="donateBtn">
+            <svg class="heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.3C.3 8.2 1.7 4.5 5.2 4.5c2 0 3.4 1.1 4.3 2.4.9-1.3 2.3-2.4 4.3-2.4 3.5 0 4.9 3.7 3.2 7.2C19.5 16.4 12 21 12 21z"/></svg>
+            <span id="donateLabel">Donate £35</span>
+          </button>
+          <p class="fine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg> Secure giving · Registered charity no. 118 372 40</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer aria-labelledby="foot-h">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-news">
+        <div class="eyebrow" style="color:var(--marigold)">Stay close</div>
+        <h2 id="foot-h">Get the <em>warm letter</em> — real stories, once a month.</h2>
+        <p>No fundraising noise. Just who sat down this month, and the difference your neighbours made. Unsubscribe anytime.</p>
+        <form class="news-form" id="newsForm" novalidate>
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" placeholder="you@neighbourhood.org" autocomplete="email" required />
+          <button class="btn btn-give" type="submit">Send it to me</button>
+        </form>
+        <p class="news-status" id="newsStatus" role="status" aria-live="polite"></p>
+      </div>
+      <div class="foot-cta" aria-hidden="true">
+        <div class="big">A seat<br>for<br>everyone.</div>
+      </div>
+    </div>
+
+    <div class="foot-cols">
+      <div class="foot-brand">
+        <a class="brand" href="#top" aria-label="Threadbare Common — home">
+          <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="19" fill="#b8532e"/>
+            <path d="M12 25c0-5 3.6-9 8-9s8 4 8 9" fill="none" stroke="#f7efe0" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="20" cy="13.5" r="3.4" fill="#e8a13a"/>
+            <path d="M8 30h24" stroke="#f7efe0" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+          <span>Threadbare Common<small>Neighbourhood charity</small></span>
+        </a>
+        <p>A neighbour-led charity making sure no one in our postcode eats alone. Cooked with love since 2011.</p>
+        <div class="socials">
+          <a href="#" aria-label="Threadbare Common on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#" aria-label="Threadbare Common on Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v6h3v-6h3l1-3h-4v-2c0-.6.4-1 1-1z"/></svg></a>
+          <a href="#" aria-label="Threadbare Common on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h4v16H4zM6 2.5A2.5 2.5 0 116 7.5 2.5 2.5 0 016 2.5zM10 8h3.8v2.2h.05C14.4 8.9 16 8 18 8c4 0 4.7 2.6 4.7 6V20h-4v-5.3c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V20h-4z"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="#cause">The cause</a>
+        <a href="#impact">Our impact</a>
+        <a href="#programs">Programs</a>
+        <a href="#stories">Stories</a>
+      </div>
+      <div class="foot-col">
+        <h4>Get involved</h4>
+        <a href="#give">Donate</a>
+        <a href="#give">Volunteer</a>
+        <a href="#give">Give goods</a>
+        <a href="#give">Fundraise</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <a href="#">hello@threadbarecommon.org</a>
+        <a href="#">The Old Bakehouse, Elm Row</a>
+        <a href="#">+44 (0)20 7946 0110</a>
+        <a href="#">Press &amp; partnerships</a>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© 2025 Threadbare Common. A fictional charity for demonstration.</span>
+      <span class="reg"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7z"/></svg> Registered charity no. 118 372 40 · Privacy · Cookies</span>
+    </div>
+  </div>
+</footer>
+
+<!-- custom cursor -->
+<div class="cursor" aria-hidden="true"></div>
+<div class="cursor-d" aria-hidden="true"></div>
+
+<script>
+(function(){
+  "use strict";
+  var root=document.documentElement;
+  root.classList.add("js");
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- sticky header state ---- */
+  var head=document.getElementById("top") || document.querySelector(".site-head");
+  var siteHead=document.querySelector(".site-head");
+  function onScroll(){ siteHead.classList.toggle("stuck", window.scrollY>24); }
+  onScroll(); window.addEventListener("scroll", onScroll, {passive:true});
+
+  /* ---- mobile menu ---- */
+  var burger=document.getElementById("burger"),
+      menu=document.getElementById("mMenu"),
+      mClose=document.getElementById("mClose");
+  function openMenu(){ menu.classList.add("open"); menu.setAttribute("aria-hidden","false");
+    burger.setAttribute("aria-expanded","true"); document.body.style.overflow="hidden"; }
+  function closeMenu(){ menu.classList.remove("open"); menu.setAttribute("aria-hidden","true");
+    burger.setAttribute("aria-expanded","false"); document.body.style.overflow=""; }
+  burger.addEventListener("click", openMenu);
+  mClose.addEventListener("click", closeMenu);
+  menu.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", closeMenu); });
+  document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeMenu(); });
+
+  /* ---- reveal on scroll ---- */
+  var revs=[].slice.call(document.querySelectorAll(".reveal"));
+  if(reduce || !("IntersectionObserver" in window)){
+    revs.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, {threshold:.14, rootMargin:"0px 0px -8% 0px"});
+    revs.forEach(function(el){ io.observe(el); });
+  }
+
+  /* ---- count-up stats ---- */
+  function fmt(n){ return n>=1000 ? Math.round(n).toLocaleString("en-GB") : Math.round(n).toString(); }
+  function runCount(el){
+    var target=parseFloat(el.getAttribute("data-count"))||0;
+    var sufEl=el.querySelector(".suf");
+    var suf=sufEl ? sufEl.outerHTML : "";
+    function finish(){ el.innerHTML=fmt(target)+suf; }
+    if(reduce){ finish(); return; }
+    var start=null, dur=1500, done=false;
+    // safety net: if rAF is throttled (background/hidden tab) never leave the stat at 0
+    var guard=setTimeout(function(){ if(!done){ done=true; finish(); } }, dur+900);
+    function step(ts){ if(done) return; if(!start)start=ts; var p=Math.min((ts-start)/dur,1);
+      var eased=1-Math.pow(1-p,3);
+      el.innerHTML=fmt(target*eased)+suf;
+      if(p<1){ requestAnimationFrame(step); } else { done=true; clearTimeout(guard); finish(); } }
+    requestAnimationFrame(step);
+  }
+  var counters=[].slice.call(document.querySelectorAll("[data-count]"));
+  if(!("IntersectionObserver" in window)){
+    counters.forEach(runCount);
+  } else {
+    var cio=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ runCount(en.target); cio.unobserve(en.target); } });
+    }, {threshold:.15, rootMargin:"0px 0px -12% 0px"});
+    counters.forEach(function(el){ cio.observe(el); });
+  }
+
+  /* ---- SIGNATURE: donate flow + live impact translator ---- */
+  var MEAL=2.5; // £ per meal
+  var amtBtns=[].slice.call(document.querySelectorAll(".amt[data-amt]"));
+  var customInput=document.getElementById("customAmt");
+  var transText=document.getElementById("transText");
+  var donateLabel=document.getElementById("donateLabel");
+  var freqOnce=document.getElementById("freqOnce"),
+      freqMonthly=document.getElementById("freqMonthly");
+  var current=35, monthly=false;
+
+  function impactLine(amt){
+    var meals=Math.max(1, Math.round(amt/MEAL));
+    if(monthly){
+      var yr=meals*12;
+      return "Your <b>£"+amt+"/month</b> serves <b>"+meals+" meals</b> every month — <b>"+yr.toLocaleString("en-GB")+" a year</b>.";
+    }
+    if(amt>=75) return "Your <b>£"+amt+"</b> keeps the kitchen open for <b>a full evening</b> — around <b>"+meals+" warm meals</b>.";
+    if(amt>=35) return "Your <b>£"+amt+"</b> serves <b>"+meals+" warm meals</b> around the Common Table.";
+    return "Your <b>£"+amt+"</b> puts <b>"+meals+" warm meals</b> in front of a hungry neighbour.";
+  }
+  function render(){
+    if(transText) transText.innerHTML=impactLine(current);
+    if(donateLabel) donateLabel.textContent="Donate £"+current+(monthly?"/mo":"");
+  }
+  function setAmount(v, fromCustom){
+    current=Math.max(1, Math.round(v)||1);
+    amtBtns.forEach(function(b){ b.setAttribute("aria-pressed", (!fromCustom && parseInt(b.getAttribute("data-amt"),10)===current) ? "true":"false"); });
+    if(!fromCustom) customInput.value="";
+    render();
+  }
+  amtBtns.forEach(function(b){
+    b.addEventListener("click", function(){ setAmount(parseInt(b.getAttribute("data-amt"),10), false); });
+  });
+  customInput.addEventListener("input", function(){
+    var v=parseInt(customInput.value,10);
+    if(customInput.value===""||isNaN(v)) return;
+    setAmount(v, true);
+  });
+  function setFreq(m){
+    monthly=m;
+    freqOnce.setAttribute("aria-pressed", m?"false":"true");
+    freqMonthly.setAttribute("aria-pressed", m?"true":"false");
+    render();
+  }
+  freqOnce.addEventListener("click", function(){ setFreq(false); });
+  freqMonthly.addEventListener("click", function(){ setFreq(true); });
+
+  document.getElementById("donateBtn").addEventListener("click", function(){
+    var meals=Math.max(1, Math.round(current/MEAL));
+    toast("Thank you — your £"+current+(monthly?"/month":"")+" would fill "+meals+" "+(meals===1?"chair":"chairs")+". (Demo only.)");
+  });
+  render();
+
+  /* ---- newsletter ---- */
+  var form=document.getElementById("newsForm"),
+      status=document.getElementById("newsStatus"),
+      email=document.getElementById("email");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var v=(email.value||"").trim();
+    var ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    if(!ok){ status.style.color="#f0b4a0"; status.textContent="Please enter a valid email so we can reach you."; email.focus(); return; }
+    status.style.color="var(--marigold)"; status.textContent="You're in — watch for the next warm letter. Thank you!";
+    email.value="";
+  });
+
+  /* ---- toast (aria-live) ---- */
+  var toastEl=null, toastT=null;
+  function toast(msg){
+    if(!toastEl){
+      toastEl=document.createElement("div");
+      toastEl.setAttribute("role","status");
+      toastEl.setAttribute("aria-live","polite");
+      toastEl.style.cssText="position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);"+
+        "background:#4a2f21;color:#f7efe0;padding:14px 22px;border-radius:100px;font-family:var(--font-ui);"+
+        "font-weight:600;font-size:.94rem;box-shadow:0 18px 40px -16px rgba(0,0,0,.6);z-index:200;opacity:0;"+
+        "transition:opacity .3s ease, transform .3s ease;max-width:calc(100% - 40px);text-align:center;";
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent=msg;
+    requestAnimationFrame(function(){ toastEl.style.opacity="1"; toastEl.style.transform="translateX(-50%) translateY(0)"; });
+    clearTimeout(toastT);
+    toastT=setTimeout(function(){ toastEl.style.opacity="0"; toastEl.style.transform="translateX(-50%) translateY(20px)"; }, 4200);
+  }
+
+  /* ---- custom cursor (desktop, fine pointer, motion allowed) ---- */
+  var fine=window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  if(fine && !reduce){
+    var dot=document.querySelector(".cursor"),
+        ring=document.querySelector(".cursor-d");
+    document.body.classList.add("has-cursor");
+    var mx=innerWidth/2, my=innerHeight/2, rx=mx, ry=my;
+    window.addEventListener("pointermove", function(e){
+      mx=e.clientX; my=e.clientY;
+      dot.style.transform="translate("+mx+"px,"+my+"px) translate(-50%,-50%)";
+    }, {passive:true});
+    (function loop(){ rx+=(mx-rx)*.16; ry+=(my-ry)*.16;
+      ring.style.transform="translate("+rx+"px,"+ry+"px) translate(-50%,-50%)";
+      requestAnimationFrame(loop); })();
+    document.querySelectorAll("a,button,input").forEach(function(el){
+      el.addEventListener("pointerenter", function(){ ring.classList.add("grow"); });
+      el.addEventListener("pointerleave", function(){ ring.classList.remove("grow"); });
+    });
+  }
+})();
+</script>
+</body>
+</html>

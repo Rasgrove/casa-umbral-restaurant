@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grit &amp; Girder — Heavy Civil &amp; Industrial Contracting</title>
+<meta name="description" content="Grit & Girder is a self-performing heavy-civil and industrial contractor. 31 years, 212 projects, zero missed handovers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ================================================================
+   GRIT & GIRDER — Industrial Bold
+   Safety-yellow / steel · condensed display · blueprint grid ·
+   hazard-stripe accents used as hairline dividers, never wallpaper
+   ================================================================ */
+:root{
+  --ink:#0F1216;            /* steel black */
+  --steel:#161B22;          /* panel */
+  --steel-2:#1E252E;        /* card */
+  --steel-3:#2A323E;        /* raised */
+  --line:rgba(233,236,240,.10);
+  --line-strong:rgba(233,236,240,.24);
+  --text:#E9ECF0;
+  --muted:#9AA5B1;
+  --safety:#FFC400;         /* safety yellow */
+  --safety-deep:#E5AF00;
+  --blueprint:#0C2D52;      /* blueprint paper */
+  --bp-line:rgba(210,231,255,.13);
+  --bp-line-strong:rgba(210,231,255,.28);
+  --font-display:'Anton','Arial Narrow',Impact,'Franklin Gothic Medium',sans-serif;
+  --font-cond:'Barlow Condensed','Arial Narrow','Franklin Gothic Medium',sans-serif;
+  --font-body:'Barlow','Segoe UI',system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono',Consolas,'Courier New',monospace;
+  --step-0:clamp(1rem,.93rem + .35vw,1.15rem);
+  --step-1:clamp(1.15rem,1rem + .7vw,1.5rem);
+  --step-2:clamp(1.6rem,1.25rem + 1.6vw,2.6rem);
+  --step-3:clamp(2.2rem,1.5rem + 3.4vw,4.2rem);
+  --step-hero:clamp(2.9rem,1.4rem + 7.6vw,8.2rem);
+  --pad:clamp(1.25rem,4vw,4rem);
+  --maxw:1240px;
+}
+
+*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+
+/* Universal reduced-motion safety net */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+    scroll-behavior:auto !important;
+  }
+}
+@media (prefers-reduced-motion: no-preference){
+  html{ scroll-behavior:smooth; }
+}
+
+html{ -webkit-text-size-adjust:100%; }
+body{
+  background:var(--ink);
+  color:var(--text);
+  font-family:var(--font-body);
+  font-size:var(--step-0);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+/* film grain over everything — kills banding, adds tooth */
+body::after{
+  content:""; position:fixed; inset:0; z-index:2000; pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:.05; mix-blend-mode:overlay;
+}
+@media (prefers-contrast: more){
+  body::after{ opacity:0; }
+  :root{ --muted:#C3CCD6; --line:rgba(233,236,240,.4); }
+}
+
+::selection{ background:var(--safety); color:var(--ink); }
+:focus-visible{ outline:3px solid var(--safety); outline-offset:3px; }
+
+img,svg{ max-width:100%; height:auto; display:block; }
+a{ color:inherit; }
+h1,h2,h3{ text-wrap:balance; }
+p{ text-wrap:pretty; }
+
+.skip{
+  position:absolute; left:-999px; top:0; z-index:3000;
+  background:var(--safety); color:var(--ink); padding:.8rem 1.4rem;
+  font-family:var(--font-cond); font-weight:700; text-transform:uppercase;
+  letter-spacing:.08em; text-decoration:none;
+}
+.skip:focus{ left:0; }
+
+.wrap{ max-width:var(--maxw); margin-inline:auto; padding-inline:var(--pad); }
+
+/* ---- shared texture: blueprint grid ---- */
+.bp-grid{
+  background-color:var(--ink);
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px),
+    linear-gradient(rgba(233,236,240,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(233,236,240,.045) 1px, transparent 1px);
+  background-size:132px 132px,132px 132px,22px 22px,22px 22px;
+}
+
+/* ---- hazard stripe: thin, deliberate ---- */
+.hazard-strip{
+  height:10px;
+  background:repeating-linear-gradient(-45deg, var(--safety) 0 16px, var(--ink) 16px 32px);
+  border-top:1px solid var(--line-strong);
+  border-bottom:1px solid var(--line-strong);
+}
+
+/* ---- type helpers ---- */
+.mono{ font-family:var(--font-mono); font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.display{ font-family:var(--font-display); font-weight:400; text-transform:uppercase; line-height:.94; letter-spacing:.005em; }
+
+/* ---- buttons ---- */
+.btn{
+  display:inline-flex; align-items:center; gap:.6rem;
+  font-family:var(--font-cond); font-weight:700; font-size:1.05rem;
+  text-transform:uppercase; letter-spacing:.09em; text-decoration:none;
+  padding:.95rem 1.7rem; border:2px solid var(--safety); cursor:pointer;
+  background:var(--safety); color:var(--ink);
+  box-shadow:6px 6px 0 rgba(255,196,0,.22);
+  transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.btn:hover{ transform:translate(3px,3px); box-shadow:2px 2px 0 rgba(255,196,0,.22); }
+.btn--ghost{
+  background:transparent; color:var(--text); border-color:var(--line-strong);
+  box-shadow:6px 6px 0 rgba(233,236,240,.08);
+}
+.btn--ghost:hover{ border-color:var(--safety); color:var(--safety); box-shadow:2px 2px 0 rgba(233,236,240,.08); }
+
+/* ---- reveals: visible by default, animated only when JS + motion OK ---- */
+.reveal{ opacity:1; transform:none; }
+.js-anim .reveal{ opacity:0; transform:translateY(26px); transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+.js-anim .reveal.in{ opacity:1; transform:none; }
+@media (prefers-reduced-motion: reduce){
+  .js-anim .reveal{ opacity:1; transform:none; }
+}
+
+/* ================= HEADER ================= */
+.site-head{
+  position:sticky; top:0; z-index:100;
+  background:rgba(15,18,22,.94);
+  border-bottom:1px solid var(--line);
+}
+.site-head__bar{
+  display:flex; align-items:center; justify-content:space-between; gap:1rem;
+  max-width:var(--maxw); margin-inline:auto; padding:1rem var(--pad);
+  transition:padding .25s ease;
+}
+.site-head.scrolled .site-head__bar{ padding-block:.55rem; }
+.brand{
+  display:flex; align-items:center; gap:.7rem; text-decoration:none;
+}
+.brand svg{ width:38px; height:38px; flex:none; }
+.brand__name{
+  font-family:var(--font-display); font-size:1.25rem; letter-spacing:.03em;
+  text-transform:uppercase; line-height:1;
+}
+.brand__name em{ font-style:normal; color:var(--safety); }
+.nav-links{
+  display:flex; align-items:center; gap:1.9rem; list-style:none;
+}
+.nav-links a:not(.btn){
+  font-family:var(--font-cond); font-weight:600; font-size:1rem;
+  text-transform:uppercase; letter-spacing:.1em; text-decoration:none;
+  color:var(--muted); padding:.3rem 0; border-bottom:2px solid transparent;
+  transition:color .15s ease, border-color .15s ease;
+}
+.nav-links a:not(.btn):hover{ color:var(--safety); border-color:var(--safety); }
+.nav-links .btn{ padding:.55rem 1.1rem; font-size:.92rem; box-shadow:4px 4px 0 rgba(255,196,0,.22); }
+.nav-links .btn:hover{ box-shadow:1px 1px 0 rgba(255,196,0,.22); }
+.menu-btn{
+  display:none; background:none; border:2px solid var(--line-strong);
+  color:var(--text); padding:.5rem .8rem; cursor:pointer;
+  font-family:var(--font-cond); font-weight:700; text-transform:uppercase; letter-spacing:.1em;
+}
+.menu-btn:hover{ border-color:var(--safety); color:var(--safety); }
+
+/* ================= HERO ================= */
+.hero{
+  position:relative;
+  min-height:100vh; min-height:100svh;
+  display:flex; align-items:center;
+  padding-block:clamp(6rem,12vh,9rem) clamp(3rem,8vh,5rem);
+  border-bottom:1px solid var(--line);
+  overflow:hidden;
+}
+.hero::before{ /* yellow survey corner, top-left */
+  content:""; position:absolute; top:0; left:0; width:120px; height:120px;
+  border-left:4px solid var(--safety); border-top:4px solid var(--safety);
+  pointer-events:none;
+}
+.hero__grid{
+  display:grid; grid-template-columns:1.15fr .85fr; gap:clamp(2rem,5vw,4.5rem);
+  align-items:center; width:100%;
+}
+.hero__kicker{
+  display:inline-block; margin-bottom:1.4rem;
+  border:1px solid var(--line-strong); padding:.45rem .8rem;
+}
+.hero h1{
+  font-size:var(--step-hero);
+}
+.hero h1 .accent{ color:var(--safety); }
+.hero h1 .stroke{
+  color:transparent; -webkit-text-stroke:2px var(--text);
+}
+@supports not (-webkit-text-stroke:2px black){
+  .hero h1 .stroke{ color:var(--text); }
+}
+.hero__lede{
+  max-width:52ch; margin-top:1.6rem; color:var(--muted); font-size:var(--step-1); line-height:1.55;
+}
+.hero__cta{ display:flex; flex-wrap:wrap; gap:1rem; margin-top:2.2rem; }
+.hero__stats{
+  display:flex; flex-wrap:wrap; align-items:flex-end; gap:2.5rem;
+  margin-top:3rem; padding-top:1.6rem; border-top:1px solid var(--line);
+}
+.stat-big{ display:flex; flex-direction:column; gap:.2rem; }
+.stat-big__num{
+  font-family:var(--font-display); font-size:clamp(2.6rem,2rem + 3vw,4.6rem);
+  line-height:1; color:var(--safety); font-variant-numeric:tabular-nums;
+}
+.stat-big__label{ font-family:var(--font-cond); font-weight:600; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); }
+.stat-small{ display:flex; flex-direction:column; gap:.15rem; }
+.stat-small__num{ font-family:var(--font-display); font-size:1.7rem; line-height:1; font-variant-numeric:tabular-nums; }
+.stat-small__label{ font-family:var(--font-mono); font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+
+.hero__fig{ position:relative; }
+.hero__fig svg{ width:100%; height:auto; }
+.crane line,.crane polyline,.crane path,.crane rect,.crane circle{ vector-effect:non-scaling-stroke; }
+@media (prefers-reduced-motion: no-preference){
+  .beacon{ animation:beacon 2.2s steps(2,jump-none) infinite; }
+}
+@keyframes beacon{ 50%{ opacity:.15; } }
+
+.scroll-cue{
+  position:absolute; bottom:1.4rem; left:50%; transform:translateX(-50%);
+  font-family:var(--font-mono); font-size:.72rem; letter-spacing:.2em;
+  text-transform:uppercase; color:var(--muted); text-decoration:none;
+}
+.scroll-cue:hover{ color:var(--safety); }
+
+/* ================= MARQUEE ================= */
+.marquee{
+  overflow:hidden; border-bottom:1px solid var(--line);
+  background:var(--steel); padding-block:1rem;
+}
+.marquee__track{
+  display:flex; gap:3rem; width:max-content; white-space:nowrap;
+}
+@media (prefers-reduced-motion: no-preference){
+  .marquee__track{ animation:slide 30s linear infinite; }
+}
+@media (prefers-reduced-motion: reduce){
+  .marquee__track{ animation:none; flex-wrap:wrap; width:auto; white-space:normal; }
+}
+@keyframes slide{ to{ transform:translateX(-50%); } }
+.marquee__list{ display:flex; gap:3rem; align-items:center; list-style:none; }
+.marquee__list li{
+  font-family:var(--font-cond); font-weight:700; font-size:1.15rem;
+  text-transform:uppercase; letter-spacing:.14em; color:var(--muted);
+  display:flex; align-items:center; gap:3rem;
+}
+.marquee__list li::after{ content:"▰"; color:var(--safety); font-size:.7em; }
+
+/* ================= SECTIONS ================= */
+.section{ padding-block:clamp(4rem,10vh,7.5rem); border-bottom:1px solid var(--line); }
+.sec-head{ margin-bottom:clamp(2.2rem,5vh,3.6rem); max-width:70ch; }
+.sec-index{
+  display:flex; align-items:center; gap:1rem; margin-bottom:1rem;
+  font-family:var(--font-mono); font-size:.78rem; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--safety);
+}
+.sec-index::after{ content:""; flex:1; height:1px; background:var(--line-strong); max-width:220px; }
+.sec-title{ font-size:var(--step-3); }
+.sec-sub{ margin-top:1rem; color:var(--muted); font-size:var(--step-1); max-width:56ch; }
+
+/* ================= SERVICES ================= */
+.svc-grid{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+  background:var(--line); border:1px solid var(--line);
+}
+.svc{
+  position:relative; background:var(--steel);
+  padding:2rem 1.8rem 2.2rem; display:flex; flex-direction:column; gap:1rem;
+  transition:background .2s ease;
+}
+.svc:hover{ background:var(--steel-2); }
+.svc::before,.svc::after{ /* yellow corner brackets on hover */
+  content:""; position:absolute; width:22px; height:22px; opacity:0;
+  transition:opacity .2s ease;
+  pointer-events:none;
+}
+.svc::before{ top:10px; left:10px; border-top:3px solid var(--safety); border-left:3px solid var(--safety); }
+.svc::after{ bottom:10px; right:10px; border-bottom:3px solid var(--safety); border-right:3px solid var(--safety); }
+.svc:hover::before,.svc:hover::after{ opacity:1; }
+.svc__code{ font-family:var(--font-mono); font-size:.74rem; letter-spacing:.12em; color:var(--muted); }
+.svc__icon{ width:44px; height:44px; color:var(--safety); }
+.svc__icon svg{ width:100%; height:100%; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:square; }
+.svc h3{
+  font-family:var(--font-cond); font-weight:700; font-size:1.5rem;
+  text-transform:uppercase; letter-spacing:.04em; line-height:1.1;
+}
+.svc p{ color:var(--muted); font-size:.98rem; }
+.svc__meta{
+  margin-top:auto; padding-top:1rem; border-top:1px dashed var(--line-strong);
+  font-family:var(--font-mono); font-size:.72rem; letter-spacing:.05em; color:var(--muted);
+}
+
+/* ================= PROJECTS ================= */
+.project{
+  display:grid; grid-template-columns:1.15fr .85fr; gap:clamp(1.5rem,4vw,3.5rem);
+  align-items:stretch; padding-block:clamp(2.2rem,5vh,3.5rem);
+}
+.project + .project{ border-top:1px dashed var(--line-strong); }
+.project:nth-child(even) .project__plate{ order:2; }
+.project__plate{
+  position:relative; border:1px solid var(--line-strong); background:var(--steel);
+}
+.project__plate svg{ width:100%; height:100%; min-height:260px; object-fit:cover; display:block; }
+.project__tag{
+  position:absolute; top:0; left:0;
+  background:var(--safety); color:var(--ink);
+  font-family:var(--font-mono); font-size:.74rem; font-weight:500;
+  letter-spacing:.1em; padding:.4rem .7rem;
+}
+.project__body{ display:flex; flex-direction:column; }
+.project__body h3{ font-family:var(--font-display); font-size:var(--step-2); text-transform:uppercase; line-height:1; }
+.project__body > p{ margin-top:.9rem; color:var(--muted); }
+.spec{
+  margin-top:1.5rem; display:grid; grid-template-columns:auto 1fr; column-gap:1.5rem;
+}
+.spec dt{
+  font-family:var(--font-mono); font-size:.74rem; text-transform:uppercase;
+  letter-spacing:.08em; color:var(--muted); padding:.55rem 0;
+  border-bottom:1px solid var(--line);
+}
+.spec dd{
+  font-family:var(--font-cond); font-weight:600; font-size:1.05rem;
+  text-transform:uppercase; letter-spacing:.03em; text-align:right;
+  padding:.5rem 0; border-bottom:1px solid var(--line);
+  font-variant-numeric:tabular-nums;
+}
+.spec dd.good{ color:var(--safety); }
+
+/* ================= PROCESS (blueprint sheet) ================= */
+.process{
+  background-color:var(--blueprint);
+  background-image:
+    linear-gradient(var(--bp-line-strong) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bp-line-strong) 1px, transparent 1px),
+    linear-gradient(var(--bp-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bp-line) 1px, transparent 1px);
+  background-size:132px 132px,132px 132px,22px 22px,22px 22px;
+  border-block:1px solid var(--line-strong);
+}
+.process .sec-index{ color:#FFD84D; }
+.process .sec-sub{ color:#B9CFE8; }
+.steps{
+  display:grid; grid-template-columns:repeat(5,1fr); gap:1.4rem;
+  counter-reset:step;
+  position:relative;
+}
+.step{
+  position:relative; border:1px dashed var(--bp-line-strong);
+  background:rgba(7,26,48,.55); padding:1.5rem 1.3rem 1.6rem;
+  display:flex; flex-direction:column; gap:.7rem;
+}
+.step__num{
+  font-family:var(--font-display); font-size:2.6rem; line-height:1;
+  color:transparent; -webkit-text-stroke:1.5px rgba(230,240,255,.75);
+}
+@supports not (-webkit-text-stroke:1px black){
+  .step__num{ color:rgba(230,240,255,.45); }
+}
+.step h3{
+  font-family:var(--font-cond); font-weight:700; font-size:1.3rem;
+  text-transform:uppercase; letter-spacing:.05em;
+}
+.step p{ font-size:.92rem; color:#B9CFE8; }
+.step__wk{
+  margin-top:auto; font-family:var(--font-mono); font-size:.72rem;
+  letter-spacing:.1em; text-transform:uppercase; color:#FFD84D;
+}
+.step::after{ /* connector arrow */
+  content:"→"; position:absolute; right:-1.15rem; top:50%; transform:translateY(-50%);
+  color:#FFD84D; font-size:1rem; font-family:var(--font-mono);
+}
+.step:last-child::after{ content:none; }
+.process__stamp{
+  margin-top:2.4rem; display:inline-block;
+  border:2px solid #FFD84D; color:#FFD84D; padding:.55rem 1rem;
+  font-family:var(--font-mono); font-size:.76rem; letter-spacing:.18em; text-transform:uppercase;
+  transform:rotate(-1.5deg);
+}
+
+/* ================= SAFETY ================= */
+.safety-grid{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+  background:var(--line); border:1px solid var(--line); margin-bottom:3rem;
+}
+.counter{
+  background:var(--steel); padding:2rem 1.6rem;
+  display:flex; flex-direction:column; gap:.4rem;
+}
+.counter-num{
+  font-family:var(--font-display); font-size:clamp(2.2rem,1.6rem + 2.4vw,3.8rem);
+  line-height:1; color:var(--safety); font-variant-numeric:tabular-nums;
+}
+.counter-label{ font-family:var(--font-mono); font-size:.74rem; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); line-height:1.6; }
+.badges{
+  display:flex; flex-wrap:wrap; gap:1rem;
+}
+.badge{
+  display:flex; align-items:center; gap:.8rem;
+  border:1px solid var(--line-strong); padding:.9rem 1.3rem;
+  background:var(--steel);
+}
+.badge svg{ width:34px; height:34px; flex:none; }
+.badge span{
+  font-family:var(--font-cond); font-weight:600; font-size:1rem;
+  text-transform:uppercase; letter-spacing:.07em;
+}
+
+/* ================= QUOTE FORM ================= */
+.quote-grid{
+  display:grid; grid-template-columns:.9fr 1.1fr; gap:clamp(2rem,5vw,4rem);
+}
+.quote-side .mono{ display:block; }
+.quote-steps{ list-style:none; margin-top:2rem; display:flex; flex-direction:column; }
+.quote-steps li{
+  display:flex; gap:1rem; padding-block:1.1rem; border-bottom:1px dashed var(--line-strong);
+  color:var(--muted);
+}
+.quote-steps li strong{ color:var(--text); font-family:var(--font-cond); text-transform:uppercase; letter-spacing:.05em; font-weight:700; }
+.quote-steps .qnum{
+  font-family:var(--font-display); color:var(--safety); font-size:1.3rem; line-height:1.4; flex:none;
+}
+.quote-contact{ margin-top:2rem; display:flex; flex-direction:column; gap:.5rem; }
+.quote-contact a{ color:var(--text); text-decoration-color:var(--safety); text-underline-offset:4px; }
+.quote-contact a:hover{ color:var(--safety); }
+
+.qform{ display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; }
+.qform .full{ grid-column:1 / -1; }
+.field{ display:flex; flex-direction:column; gap:.45rem; }
+.field label{
+  font-family:var(--font-mono); font-size:.72rem; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--muted);
+}
+.field label b{ color:var(--safety); font-weight:400; }
+.field input,.field select,.field textarea{
+  background:var(--steel-2); border:1px solid var(--line-strong);
+  color:var(--text); font-family:var(--font-body); font-size:1rem;
+  padding:.85rem 1rem; border-radius:0; width:100%;
+}
+.field textarea{ min-height:130px; resize:vertical; }
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{
+  outline:3px solid var(--safety); outline-offset:2px; border-color:var(--safety);
+}
+.field select{
+  appearance:none; -webkit-appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23FFC400' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 1rem center;
+  padding-right:2.6rem;
+}
+.qform .btn{ justify-self:start; }
+.form-note{ font-family:var(--font-mono); font-size:.72rem; color:var(--muted); align-self:center; }
+.form-success{
+  border:2px solid var(--safety); padding:2.2rem;
+  display:flex; flex-direction:column; gap:.8rem;
+}
+.form-success h3{ font-family:var(--font-display); text-transform:uppercase; font-size:1.6rem; color:var(--safety); }
+.form-success p{ color:var(--muted); }
+
+/* ================= FOOTER ================= */
+.site-foot{ background:var(--steel); }
+.foot-word{
+  font-family:var(--font-display); text-transform:uppercase; line-height:.9;
+  font-size:clamp(3rem,12vw,11rem); letter-spacing:.01em;
+  color:var(--steel-3); user-select:none;
+  padding:clamp(1.5rem,4vh,3rem) var(--pad) 0;
+  max-width:var(--maxw); margin-inline:auto;
+  white-space:nowrap; overflow:hidden;
+}
+.foot-word em{ font-style:normal; color:var(--safety); }
+.foot-grid{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:2rem;
+  padding-block:2.5rem; border-top:1px solid var(--line);
+}
+.foot-grid h3{
+  font-family:var(--font-mono); font-size:.74rem; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--safety); margin-bottom:1rem; font-weight:500;
+}
+.foot-grid p,.foot-grid li{ color:var(--muted); font-size:.95rem; }
+.foot-grid ul{ list-style:none; display:flex; flex-direction:column; gap:.5rem; }
+.foot-grid a{ text-decoration:none; color:var(--muted); }
+.foot-grid a:hover{ color:var(--safety); }
+.foot-bottom{
+  display:flex; flex-wrap:wrap; gap:1rem; justify-content:space-between;
+  padding-block:1.3rem; border-top:1px solid var(--line);
+  font-family:var(--font-mono); font-size:.72rem; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--muted);
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width:1020px){
+  .hero__grid{ grid-template-columns:1fr; }
+  .hero__fig{ max-width:520px; }
+  .svc-grid{ grid-template-columns:repeat(2,1fr); }
+  .steps{ grid-template-columns:repeat(2,1fr); }
+  .step::after{ content:none; }
+  .safety-grid{ grid-template-columns:repeat(2,1fr); }
+  .project,.project:nth-child(even){ grid-template-columns:1fr; }
+  .project:nth-child(even) .project__plate{ order:0; }
+  .quote-grid{ grid-template-columns:1fr; }
+  .foot-grid{ grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:860px){
+  .menu-btn{ display:inline-flex; }
+  .nav-links{
+    display:none;
+    position:fixed; inset:0; top:0; z-index:90;
+    background:var(--ink);
+    flex-direction:column; justify-content:center; align-items:flex-start;
+    padding:6rem var(--pad) 3rem; gap:1.4rem;
+  }
+  .nav-links.open{ display:flex; }
+  .nav-links a:not(.btn){
+    font-family:var(--font-display); font-size:clamp(2rem,8vw,3.2rem);
+    letter-spacing:.02em; color:var(--text); border-bottom:none;
+  }
+  .nav-links .btn{ margin-top:1rem; font-size:1.1rem; padding:.9rem 1.6rem; }
+  body.menu-open{ overflow:hidden; }
+  .site-head{ z-index:200; }
+}
+@media (max-width:600px){
+  .svc-grid{ grid-template-columns:1fr; }
+  .steps{ grid-template-columns:1fr; }
+  .safety-grid{ grid-template-columns:1fr; }
+  .qform{ grid-template-columns:1fr; }
+  .hero__stats{ gap:1.6rem; }
+  .foot-grid{ grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head" id="top">
+  <div class="site-head__bar">
+    <a class="brand" href="#top" aria-label="Grit &amp; Girder — home">
+      <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <rect x="2" y="2" width="36" height="36" fill="none" stroke="#FFC400" stroke-width="3"/>
+        <path d="M8 12h24M8 28h24M20 12v16" stroke="#E9ECF0" stroke-width="4" fill="none"/>
+      </svg>
+      <span class="brand__name">Grit <em>&amp;</em> Girder</span>
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav aria-label="Primary">
+      <ul class="nav-links" id="primary-nav">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#safety">Safety</a></li>
+        <li><a class="btn" href="#quote">Request a quote</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero bp-grid" aria-labelledby="hero-title">
+    <div class="wrap hero__grid">
+      <div>
+        <p class="hero__kicker mono reveal">EST. 1994 — GENERAL &amp; INDUSTRIAL CONTRACTOR — LIC. 44-0071 — BONDED</p>
+        <h1 id="hero-title" class="display reveal">
+          We pour the <span class="stroke">foundations,</span><br>
+          raise the <span class="stroke">steel,</span><br>
+          <span class="accent">and hit the date.</span>
+        </h1>
+        <p class="hero__lede reveal">Grit &amp; Girder is a self-performing heavy-civil and industrial contractor. We bid hard numbers, put our own crews on the critical path, and hand over buildings that pass punch the first time.</p>
+        <div class="hero__cta reveal">
+          <a class="btn" href="#quote">Request a quote</a>
+          <a class="btn btn--ghost" href="#projects">See the field record</a>
+        </div>
+        <div class="hero__stats reveal">
+          <div class="stat-big">
+            <span class="stat-big__num"><span class="num" data-count="4.2" data-decimals="1">4.2</span>M</span>
+            <span class="stat-big__label">sq ft delivered since 1994</span>
+          </div>
+          <div class="stat-small">
+            <span class="stat-small__num"><span class="num" data-count="212">212</span></span>
+            <span class="stat-small__label">projects closed out</span>
+          </div>
+          <div class="stat-small">
+            <span class="stat-small__num"><span class="num" data-count="0">0</span></span>
+            <span class="stat-small__label">missed handovers</span>
+          </div>
+          <div class="stat-small">
+            <span class="stat-small__num"><span class="num" data-count="0.41" data-decimals="2">0.41</span></span>
+            <span class="stat-small__label">TRIR — 3-yr average</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__fig reveal">
+        <!-- Blueprint tower-crane drawing with dimension callouts -->
+        <svg class="crane" viewBox="0 0 620 660" role="img"
+             aria-label="Blueprint-style line drawing of a tower crane hoisting a steel beam, annotated with dimension callouts: height 46.5 metres, working radius 58 metres."
+             fill="none" stroke="rgba(233,236,240,.55)" stroke-width="1.5">
+          <!-- ground + hatch -->
+          <line x1="30" y1="620" x2="600" y2="620" stroke="rgba(233,236,240,.7)" stroke-width="2"/>
+          <path d="M50 636l14-14M86 636l14-14M122 636l14-14M158 636l14-14M194 636l14-14M230 636l14-14M266 636l14-14M302 636l14-14M338 636l14-14M374 636l14-14M410 636l14-14M446 636l14-14M482 636l14-14M518 636l14-14M554 636l14-14" stroke="rgba(233,236,240,.3)"/>
+          <!-- concrete base -->
+          <rect x="278" y="596" width="88" height="24" stroke="rgba(233,236,240,.7)"/>
+          <path d="M282 616l16-16M298 616l16-16M314 616l16-16M330 616l16-16M346 616l16-16" stroke="rgba(233,236,240,.3)"/>
+          <!-- mast chords -->
+          <line x1="300" y1="596" x2="300" y2="176"/>
+          <line x1="344" y1="596" x2="344" y2="176"/>
+          <!-- mast lattice -->
+          <polyline points="300,596 344,566 300,536 344,506 300,476 344,446 300,416 344,386 300,356 344,326 300,296 344,266 300,236 344,206 300,176"/>
+          <path d="M300 536h44M300 476h44M300 416h44M300 356h44M300 296h44M300 236h44M300 176h44"/>
+          <!-- slew unit + cab -->
+          <rect x="290" y="148" width="64" height="28" stroke="rgba(233,236,240,.8)"/>
+          <rect x="356" y="152" width="18" height="20" fill="#FFC400" stroke="none" opacity=".9"/>
+          <!-- apex -->
+          <polyline points="310,148 322,96 334,148"/>
+          <circle class="beacon" cx="322" cy="90" r="5" fill="#FFC400" stroke="none"/>
+          <!-- jib chords -->
+          <line x1="354" y1="158" x2="598" y2="158" stroke="#FFC400" stroke-width="2"/>
+          <line x1="354" y1="176" x2="566" y2="176" stroke="#FFC400" stroke-width="2"/>
+          <polyline points="354,176 382,158 410,176 438,158 466,176 494,158 522,176 550,158 566,176"/>
+          <!-- counter-jib + weight -->
+          <line x1="290" y1="158" x2="196" y2="158" stroke="#FFC400" stroke-width="2"/>
+          <rect x="184" y="160" width="44" height="38" stroke="rgba(233,236,240,.8)"/>
+          <path d="M188 194l30-30M200 196l26-26" stroke="rgba(233,236,240,.3)"/>
+          <!-- ties -->
+          <line x1="322" y1="96" x2="470" y2="154"/>
+          <line x1="322" y1="96" x2="560" y2="156"/>
+          <line x1="322" y1="96" x2="212" y2="156"/>
+          <!-- trolley + hoist + beam load -->
+          <rect x="466" y="158" width="20" height="12" fill="rgba(233,236,240,.55)" stroke="none"/>
+          <line x1="476" y1="176" x2="476" y2="468" stroke-dasharray="5 5"/>
+          <path d="M476 468v10c0 8-10 8-10 0" stroke="rgba(233,236,240,.8)"/>
+          <rect x="428" y="486" width="96" height="14" fill="#FFC400" stroke="none"/>
+          <path d="M428 486l-14 20h124l-14-20" stroke="rgba(233,236,240,.3)"/>
+          <!-- dimension: height -->
+          <line x1="120" y1="176" x2="120" y2="620" stroke="rgba(255,196,0,.7)"/>
+          <path d="M114 186l6-10 6 10M114 610l6 10 6-10" stroke="rgba(255,196,0,.7)"/>
+          <line x1="108" y1="176" x2="292" y2="176" stroke-dasharray="4 6" stroke="rgba(233,236,240,.3)"/>
+          <text x="104" y="400" transform="rotate(-90 104 400)" text-anchor="middle" fill="#FFC400" stroke="none" font-family="IBM Plex Mono, Consolas, monospace" font-size="14" letter-spacing="2">H = 46.5 m</text>
+          <!-- dimension: radius -->
+          <line x1="354" y1="118" x2="598" y2="118" stroke="rgba(255,196,0,.7)"/>
+          <path d="M364 112l-10 6 10 6M588 112l10 6-10 6" stroke="rgba(255,196,0,.7)"/>
+          <line x1="598" y1="118" x2="598" y2="152" stroke-dasharray="4 6" stroke="rgba(233,236,240,.3)"/>
+          <text x="476" y="108" text-anchor="middle" fill="#FFC400" stroke="none" font-family="IBM Plex Mono, Consolas, monospace" font-size="14" letter-spacing="2">R = 58.0 m</text>
+          <!-- title block -->
+          <rect x="408" y="556" width="192" height="48" stroke="rgba(233,236,240,.5)"/>
+          <line x1="408" y1="580" x2="600" y2="580" stroke="rgba(233,236,240,.3)"/>
+          <text x="418" y="573" fill="rgba(233,236,240,.7)" stroke="none" font-family="IBM Plex Mono, Consolas, monospace" font-size="11" letter-spacing="1">DWG NO. GG-CR-01</text>
+          <text x="418" y="597" fill="rgba(233,236,240,.5)" stroke="none" font-family="IBM Plex Mono, Consolas, monospace" font-size="11" letter-spacing="1">TOWER CRANE — 1:200</text>
+        </svg>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#services">▼ Scope of work</a>
+  </section>
+
+  <div class="hazard-strip" aria-hidden="true"></div>
+
+  <!-- ================= MARQUEE ================= -->
+  <div class="marquee" aria-label="Capabilities">
+    <div class="marquee__track">
+      <ul class="marquee__list">
+        <li>Structural steel</li><li>Concrete &amp; foundations</li><li>Mass excavation</li>
+        <li>Tilt-wall</li><li>Process piping</li><li>Crane service</li>
+        <li>Design-build</li><li>Self-perform</li>
+      </ul>
+      <ul class="marquee__list" aria-hidden="true">
+        <li>Structural steel</li><li>Concrete &amp; foundations</li><li>Mass excavation</li>
+        <li>Tilt-wall</li><li>Process piping</li><li>Crane service</li>
+        <li>Design-build</li><li>Self-perform</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ================= SERVICES ================= -->
+  <section class="section" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-index">S-01 / Services</p>
+        <h2 class="sec-title display" id="services-title">What we take on</h2>
+        <p class="sec-sub">Six trades under one contract. We self-perform the critical path — steel, concrete, dirt — so the schedule answers to us, not a sub&#8217;s sub.</p>
+      </div>
+      <div class="svc-grid">
+        <article class="svc reveal">
+          <span class="svc__code">D-01</span>
+          <span class="svc__icon" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 5L8 35M20 5l12 30M12.5 24a14 14 0 0 0 15 0"/><circle cx="20" cy="8" r="3"/></svg></span>
+          <h3>Pre-Construction</h3>
+          <p>Budgets, buildability and schedule risk mapped before the first stake goes in. We price from quantity take-offs, not vibes.</p>
+          <p class="svc__meta">Estimating · BIM coordination · Permitting</p>
+        </article>
+        <article class="svc reveal">
+          <span class="svc__code">D-02</span>
+          <span class="svc__icon" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M8 8h24M8 32h24M20 8v24M12 8v4M28 8v4M12 32v-4M28 32v-4"/></svg></span>
+          <h3>Structural Steel</h3>
+          <p>Self-performed erection with AWS-certified welders and our own 300-tonne crane fleet. Plumb, torqued, documented.</p>
+          <p class="svc__meta">Erection · Misc. metals · AWS D1.1</p>
+        </article>
+        <article class="svc reveal">
+          <span class="svc__code">D-03</span>
+          <span class="svc__icon" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="7" y="13" width="26" height="20"/><path d="M7 19l6-6M7 27l14-14M13 33L33 13M23 33l10-10M33 31l-2 2"/></svg></span>
+          <h3>Concrete &amp; Foundations</h3>
+          <p>Deep piles, post-tensioned slabs, tilt-wall panels. Flatness numbers on every pour, cylinders broken on schedule.</p>
+          <p class="svc__meta">Piles · Post-tension · Tilt-up</p>
+        </article>
+        <article class="svc reveal">
+          <span class="svc__code">D-04</span>
+          <span class="svc__icon" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="6" y="27" width="18" height="7" rx="3.5"/><path d="M14 27l6-13 12 7-4 6"/><path d="M32 21l3 5h-6"/></svg></span>
+          <h3>Civil &amp; Earthworks</h3>
+          <p>Cut, fill, compact, drain. GPS-graded pads and utility corridors that pass inspection on the first walk.</p>
+          <p class="svc__meta">Mass excavation · Utilities · Paving</p>
+        </article>
+        <article class="svc reveal">
+          <span class="svc__code">D-05</span>
+          <span class="svc__icon" aria-hidden="true"><svg viewBox="0 0 40 40"><polygon points="20,5 33,12.5 33,27.5 20,35 7,27.5 7,12.5"/><circle cx="20" cy="20" r="5"/></svg></span>
+          <h3>Industrial Fit-Out</h3>
+          <p>Process piping, mezzanines, equipment setting and millwright work — installed around live production when it has to be.</p>
+          <p class="svc__meta">Millwright · Piping · MEP coordination</p>
+        </article>
+        <article class="svc reveal">
+          <span class="svc__code">D-06</span>
+          <span class="svc__icon" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M8 6h18l6 6v22H8z"/><path d="M26 6v6h6M13 18h14M13 24h14M13 30h8"/></svg></span>
+          <h3>Design-Build</h3>
+          <p>One contract, one throat to choke. Our engineering partners and our field crews on the same model from day one.</p>
+          <p class="svc__meta">Fixed-price · Fast-track · Single contract</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section class="section" id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-index">S-02 / Field record</p>
+        <h2 class="sec-title display" id="projects-title">Built &amp; handed over</h2>
+        <p class="sec-sub">Three recent jobs, with the numbers we were held to. Every figure below survived a closeout audit.</p>
+      </div>
+
+      <article class="project reveal">
+        <div class="project__plate">
+          <span class="project__tag">P-114</span>
+          <svg viewBox="0 0 800 480" preserveAspectRatio="xMidYMid slice" role="img"
+               aria-label="Stylised dusk illustration of the Meridian Freight Terminal: a long cross-dock warehouse with roof monitors, a gantry crane and stacked containers under a safety-yellow sun.">
+            <defs>
+              <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#39424F"/><stop offset=".65" stop-color="#20262E"/><stop offset="1" stop-color="#14181E"/>
+              </linearGradient>
+            </defs>
+            <rect width="800" height="480" fill="url(#sky1)"/>
+            <circle cx="620" cy="270" r="72" fill="#FFC400" opacity=".85"/>
+            <rect y="360" width="800" height="120" fill="#0B0E12"/>
+            <!-- warehouse -->
+            <rect x="70" y="252" width="430" height="112" fill="#0B0E12"/>
+            <rect x="100" y="234" width="70" height="18" fill="#0B0E12"/>
+            <rect x="220" y="234" width="70" height="18" fill="#0B0E12"/>
+            <rect x="340" y="234" width="70" height="18" fill="#0B0E12"/>
+            <rect x="96" y="300" width="34" height="64" fill="#FFC400" opacity=".8"/>
+            <rect x="160" y="300" width="34" height="64" fill="#1E252E"/>
+            <rect x="224" y="300" width="34" height="64" fill="#1E252E"/>
+            <rect x="288" y="300" width="34" height="64" fill="#1E252E"/>
+            <rect x="352" y="300" width="34" height="64" fill="#1E252E"/>
+            <!-- gantry crane -->
+            <path d="M560 364V212h190M582 212v152M718 212v152" stroke="#0B0E12" stroke-width="12" fill="none"/>
+            <line x1="640" y1="218" x2="640" y2="300" stroke="#0B0E12" stroke-width="4"/>
+            <rect x="622" y="300" width="36" height="22" fill="#0B0E12"/>
+            <!-- containers -->
+            <rect x="672" y="332" width="86" height="32" fill="#1E252E"/>
+            <rect x="672" y="300" width="86" height="28" fill="#2A323E"/>
+            <rect x="690" y="270" width="52" height="26" fill="#FFC400" opacity=".75"/>
+            <!-- light poles -->
+            <path d="M40 364V270h20M530 364V282h-18" stroke="#0B0E12" stroke-width="5" fill="none"/>
+            <circle cx="64" cy="270" r="5" fill="#FFC400"/><circle cx="508" cy="282" r="5" fill="#FFC400"/>
+            <line x1="0" y1="364" x2="800" y2="364" stroke="rgba(233,236,240,.25)" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="project__body">
+          <h3>Meridian Freight Terminal</h3>
+          <p>A 610,000 sq ft cross-dock logistics hub — tilt-wall shell, 118 dock doors, ESFR throughout — delivered while the client&#8217;s rail spur stayed live.</p>
+          <dl class="spec">
+            <dt>Location</dt><dd>Meridian Falls</dd>
+            <dt>Delivery</dt><dd>Design-build</dd>
+            <dt>Floor area</dt><dd>610,000 sq ft</dd>
+            <dt>Duration</dt><dd>14 months</dd>
+            <dt>Contract</dt><dd>$48.2M</dd>
+            <dt>Handover</dt><dd class="good">11 days early</dd>
+          </dl>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project__plate">
+          <span class="project__tag">P-097</span>
+          <svg viewBox="0 0 800 480" preserveAspectRatio="xMidYMid slice" role="img"
+               aria-label="Stylised night illustration of the Ironline River Crossing: a steel truss bridge on two piers spanning dark water, marked with yellow beacon lights.">
+            <defs>
+              <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#26303E"/><stop offset="1" stop-color="#10151C"/>
+              </linearGradient>
+            </defs>
+            <rect width="800" height="480" fill="url(#sky2)"/>
+            <rect y="352" width="800" height="128" fill="#0A0E13"/>
+            <!-- piers -->
+            <rect x="196" y="308" width="36" height="60" fill="#0B0E12"/>
+            <rect x="568" y="308" width="36" height="60" fill="#0B0E12"/>
+            <!-- deck -->
+            <rect x="0" y="296" width="800" height="14" fill="#0B0E12"/>
+            <!-- truss -->
+            <path d="M40 296l60-72 60 72 60-72 60 72 60-72 60 72 60-72 60 72 60-72 60 72 60-72 60 72"
+                  stroke="#0B0E12" stroke-width="10" fill="none"/>
+            <line x1="40" y1="224" x2="760" y2="224" stroke="#0B0E12" stroke-width="10"/>
+            <!-- beacons -->
+            <circle cx="214" cy="218" r="5" fill="#FFC400"/>
+            <circle cx="586" cy="218" r="5" fill="#FFC400"/>
+            <!-- water reflections -->
+            <path d="M120 388h90M320 402h130M560 392h110M220 420h80M420 430h90" stroke="rgba(233,236,240,.18)" stroke-width="3"/>
+            <path d="M196 372h36M568 372h36" stroke="rgba(255,196,0,.4)" stroke-width="4"/>
+          </svg>
+        </div>
+        <div class="project__body">
+          <h3>Ironline River Crossing</h3>
+          <p>A 240-metre continuous steel truss over the Halvern narrows. 3,400 tonnes of fabricated steel, launched in winter, torqued and inspected joint by joint.</p>
+          <dl class="spec">
+            <dt>Location</dt><dd>Halvern County</dd>
+            <dt>Delivery</dt><dd>Heavy civil — bid-build</dd>
+            <dt>Main span</dt><dd>240 m</dd>
+            <dt>Steel erected</dt><dd>3,400 t</dd>
+            <dt>Contract</dt><dd>$61.5M</dd>
+            <dt>Handover</dt><dd class="good">On schedule</dd>
+          </dl>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="project__plate">
+          <span class="project__tag">P-131</span>
+          <svg viewBox="0 0 800 480" preserveAspectRatio="xMidYMid slice" role="img"
+               aria-label="Stylised amber-dusk illustration of the Kiln Street Works: a cement plant with three storage silos, a preheater tower, conveyors and a stack.">
+            <defs>
+              <linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#4A3D20"/><stop offset=".55" stop-color="#2B2418"/><stop offset="1" stop-color="#151209"/>
+              </linearGradient>
+            </defs>
+            <rect width="800" height="480" fill="url(#sky3)"/>
+            <rect y="368" width="800" height="112" fill="#0B0E12"/>
+            <!-- silos -->
+            <rect x="90" y="200" width="74" height="168" rx="10" fill="#0B0E12"/>
+            <rect x="180" y="200" width="74" height="168" rx="10" fill="#0B0E12"/>
+            <rect x="270" y="200" width="74" height="168" rx="10" fill="#0B0E12"/>
+            <path d="M90 232h254M90 300h254" stroke="rgba(255,196,0,.45)" stroke-width="3"/>
+            <!-- preheater tower -->
+            <rect x="470" y="120" width="90" height="248" fill="#0B0E12"/>
+            <path d="M470 160h90M470 212h90M470 264h90M470 316h90" stroke="rgba(233,236,240,.2)" stroke-width="3"/>
+            <rect x="492" y="132" width="20" height="16" fill="#FFC400" opacity=".8"/>
+            <!-- stack -->
+            <rect x="640" y="96" width="26" height="272" fill="#0B0E12"/>
+            <circle cx="653" cy="88" r="6" fill="#FFC400"/>
+            <!-- conveyor -->
+            <path d="M356 368L470 240" stroke="#0B0E12" stroke-width="12"/>
+            <path d="M370 368L474 252" stroke="rgba(255,196,0,.5)" stroke-width="3"/>
+            <!-- pipes -->
+            <path d="M560 300h80M560 316h80" stroke="#0B0E12" stroke-width="8"/>
+            <line x1="0" y1="368" x2="800" y2="368" stroke="rgba(233,236,240,.22)" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="project__body">
+          <h3>Kiln Street Works</h3>
+          <p>Full mechanical retrofit of a live cement plant — six silos re-skinned, preheater rebuilt, conveyors re-run — without one unplanned hour of downtime.</p>
+          <dl class="spec">
+            <dt>Location</dt><dd>Kiln Street, Dockyard</dd>
+            <dt>Delivery</dt><dd>Industrial fit-out</dd>
+            <dt>Silo capacity</dt><dd>6 × 2,400 t</dd>
+            <dt>Unplanned downtime</dt><dd class="good">0 hours</dd>
+            <dt>Contract</dt><dd>$23.8M</dd>
+            <dt>Handover</dt><dd class="good">3 weeks early</dd>
+          </dl>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= PROCESS (blueprint sheet) ================= -->
+  <section class="section process" id="process" aria-labelledby="process-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-index">S-03 / Method</p>
+        <h2 class="sec-title display" id="process-title">How a job moves</h2>
+        <p class="sec-sub">Five gates. Every one has a named owner, a paper trail and a date. Nothing proceeds on a handshake.</p>
+      </div>
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="step__num" aria-hidden="true">01</span>
+          <h3>Survey &amp; bid</h3>
+          <p>Site walk, geotech review, quantity take-offs. You get a hard number, not an allowance salad.</p>
+          <span class="step__wk">WK 00–03</span>
+        </li>
+        <li class="step reveal">
+          <span class="step__num" aria-hidden="true">02</span>
+          <h3>Engineer</h3>
+          <p>Drawings coordinated in a single federated model. Clashes die on screen, not on site.</p>
+          <span class="step__wk">WK 03–08</span>
+        </li>
+        <li class="step reveal">
+          <span class="step__num" aria-hidden="true">03</span>
+          <h3>Mobilize</h3>
+          <p>Crews, cranes, laydown and long-lead steel locked before the fence goes up.</p>
+          <span class="step__wk">WK 08–10</span>
+        </li>
+        <li class="step reveal">
+          <span class="step__num" aria-hidden="true">04</span>
+          <h3>Build</h3>
+          <p>Self-performed critical path. Three-week look-aheads every Monday, photographed daily logs every night.</p>
+          <span class="step__wk">WK 10–58</span>
+        </li>
+        <li class="step reveal">
+          <span class="step__num" aria-hidden="true">05</span>
+          <h3>Handover</h3>
+          <p>Punch list under thirty items, O&amp;M documentation complete, keys in your hand on the contract date.</p>
+          <span class="step__wk">WK 58–60</span>
+        </li>
+      </ol>
+      <p class="process__stamp reveal">Issued for construction — Rev. C</p>
+    </div>
+  </section>
+
+  <!-- ================= SAFETY ================= -->
+  <section class="section" id="safety" aria-labelledby="safety-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-index">S-04 / Safety &amp; certification</p>
+        <h2 class="sec-title display" id="safety-title">Safety is a production number</h2>
+        <p class="sec-sub">We track incidents the way we track concrete strength — daily, in writing, with consequences. The numbers below are audited, not aspirational.</p>
+      </div>
+      <div class="safety-grid reveal">
+        <div class="counter">
+          <span class="counter-num"><span class="num" data-count="0.41" data-decimals="2">0.41</span></span>
+          <span class="counter-label">TRIR, 3-year average — vs. 2.4 industry mean</span>
+        </div>
+        <div class="counter">
+          <span class="counter-num"><span class="num" data-count="912">912</span></span>
+          <span class="counter-label">consecutive days without a lost-time incident</span>
+        </div>
+        <div class="counter">
+          <span class="counter-num"><span class="num" data-count="100">100</span>%</span>
+          <span class="counter-label">of superintendents OSHA-30 certified</span>
+        </div>
+        <div class="counter">
+          <span class="counter-num"><span class="num" data-count="5200">5,200</span></span>
+          <span class="counter-label">crew training hours logged last year</span>
+        </div>
+      </div>
+      <ul class="badges reveal" role="list">
+        <li class="badge">
+          <svg viewBox="0 0 34 34" aria-hidden="true" fill="none" stroke="#FFC400" stroke-width="2"><path d="M17 2l13 5v9c0 8-5.5 13.5-13 16C9.5 29.5 4 24 4 16V7z"/><path d="M11 17l4 4 8-9" stroke="#E9ECF0"/></svg>
+          <span>ISO 9001 — Quality</span>
+        </li>
+        <li class="badge">
+          <svg viewBox="0 0 34 34" aria-hidden="true" fill="none" stroke="#FFC400" stroke-width="2"><path d="M17 2l13 5v9c0 8-5.5 13.5-13 16C9.5 29.5 4 24 4 16V7z"/><path d="M17 10v8M17 22v.5" stroke="#E9ECF0" stroke-linecap="round"/></svg>
+          <span>ISO 45001 — OH&amp;S</span>
+        </li>
+        <li class="badge">
+          <svg viewBox="0 0 34 34" aria-hidden="true" fill="none" stroke="#FFC400" stroke-width="2"><polygon points="17,3 30,10.5 30,23.5 17,31 4,23.5 4,10.5"/><path d="M10 17h14M17 10v14" stroke="#E9ECF0"/></svg>
+          <span>Certified steel erector</span>
+        </li>
+        <li class="badge">
+          <svg viewBox="0 0 34 34" aria-hidden="true" fill="none" stroke="#FFC400" stroke-width="2"><rect x="4" y="8" width="26" height="18"/><path d="M4 14h26M10 20h8" stroke="#E9ECF0"/></svg>
+          <span>Bonded &amp; insured to $50M</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="hazard-strip" aria-hidden="true"></div>
+
+  <!-- ================= QUOTE ================= -->
+  <section class="section bp-grid" id="quote" aria-labelledby="quote-title">
+    <div class="wrap quote-grid">
+      <div class="quote-side reveal">
+        <p class="sec-index">S-05 / Get a number</p>
+        <h2 class="sec-title display" id="quote-title">Price your project</h2>
+        <p class="sec-sub">Plans or a napkin sketch — send what you have. A senior estimator, not a form-bot, reads every request.</p>
+        <ol class="quote-steps">
+          <li><span class="qnum" aria-hidden="true">01</span><p><strong>Within 24 hours</strong> — an estimator replies with clarifying questions.</p></li>
+          <li><span class="qnum" aria-hidden="true">02</span><p><strong>Within a week</strong> — we walk the site with you, boots on.</p></li>
+          <li><span class="qnum" aria-hidden="true">03</span><p><strong>Within 15 working days</strong> — a hard number with a bid-day breakdown.</p></li>
+        </ol>
+        <address class="quote-contact">
+          <a href="tel:+15550147788">(555) 014-7788</a>
+          <a href="mailto:bids@gritandgirder.build">bids@gritandgirder.build</a>
+          <span class="mono">44 Foundry Row, Dockyard District, Meridian Falls</span>
+        </address>
+      </div>
+
+      <div class="reveal">
+        <form class="qform" id="quote-form" novalidate>
+          <div class="field">
+            <label for="q-name">Your name <b>*</b></label>
+            <input id="q-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="q-company">Company</label>
+            <input id="q-company" name="company" type="text" autocomplete="organization">
+          </div>
+          <div class="field full">
+            <label for="q-email">Email <b>*</b></label>
+            <input id="q-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="q-type">Project type</label>
+            <select id="q-type" name="type">
+              <option>Industrial / manufacturing</option>
+              <option>Warehouse / logistics</option>
+              <option>Heavy civil / infrastructure</option>
+              <option>Plant retrofit / fit-out</option>
+              <option>Something else entirely</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="q-budget">Approx. budget</label>
+            <select id="q-budget" name="budget">
+              <option>Under $1M</option>
+              <option>$1M – $10M</option>
+              <option>$10M – $50M</option>
+              <option>$50M+</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="q-brief">Tell us about the job <b>*</b></label>
+            <textarea id="q-brief" name="brief" required placeholder="Site, scope, target dates — whatever you know so far."></textarea>
+          </div>
+          <button class="btn" type="submit">Send the request</button>
+          <p class="form-note">No spam. No sales cadence. One estimator, one reply.</p>
+        </form>
+        <div class="form-success" id="quote-success" hidden role="status">
+          <h3 tabindex="-1" id="quote-success-title">Request logged.</h3>
+          <p>Ticket <strong>GG-2481</strong> opened. An estimator will reply within one working day — check your inbox for a confirmation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-foot">
+  <div class="hazard-strip" aria-hidden="true"></div>
+  <p class="foot-word">Grit<em>&amp;</em>Girder</p>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>Office</h3>
+        <p>44 Foundry Row<br>Dockyard District<br>Meridian Falls</p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="tel:+15550147788">(555) 014-7788</a></li>
+          <li><a href="mailto:bids@gritandgirder.build">bids@gritandgirder.build</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Compliance</h3>
+        <p>GC Lic. 44-0071<br>EMR 0.71 · Bonded<br>ISO 9001 / 45001</p>
+      </div>
+      <div>
+        <h3>Site</h3>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#quote">Request a quote</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> Grit &amp; Girder Contracting Co.</span>
+      <span>Built once. Built right.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var animOK = !reduceMotion.matches;
+  if (animOK) document.documentElement.classList.add("js-anim");
+
+  /* ---- sticky header shrink ---- */
+  var head = document.querySelector(".site-head");
+  var onScroll = function(){
+    head.classList.toggle("scrolled", window.scrollY > 12);
+  };
+  window.addEventListener("scroll", onScroll, { passive:true });
+  onScroll();
+
+  /* ---- mobile menu ---- */
+  var menuBtn = document.querySelector(".menu-btn");
+  var nav = document.getElementById("primary-nav");
+  function closeMenu(){
+    nav.classList.remove("open");
+    document.body.classList.remove("menu-open");
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.textContent = "Menu";
+  }
+  menuBtn.addEventListener("click", function(){
+    var open = nav.classList.toggle("open");
+    document.body.classList.toggle("menu-open", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.textContent = open ? "Close" : "Menu";
+  });
+  nav.addEventListener("click", function(e){
+    if (e.target.closest("a")) closeMenu();
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && nav.classList.contains("open")){ closeMenu(); menuBtn.focus(); }
+  });
+
+  /* ---- scroll reveals (skipped entirely under reduced motion) ---- */
+  if (animOK && "IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold:.12, rootMargin:"0px 0px -8% 0px" });
+    document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  }
+
+  /* ---- stat counters: markup already holds final values (no-JS / reduced-motion fallback) ---- */
+  if (animOK && "IntersectionObserver" in window){
+    var fmt = function(v, dec){
+      return dec > 0 ? v.toFixed(dec)
+                     : Math.round(v).toLocaleString("en-US");
+    };
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        cio.unobserve(en.target);
+        var el = en.target;
+        var target = parseFloat(el.getAttribute("data-count"));
+        var dec = parseInt(el.getAttribute("data-decimals") || "0", 10);
+        var t0 = null, dur = 1400;
+        function tick(ts){
+          if (t0 === null) t0 = ts;
+          var p = Math.min((ts - t0) / dur, 1);
+          var eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = fmt(target * eased, dec);
+          if (p < 1) requestAnimationFrame(tick);
+          else el.textContent = fmt(target, dec);
+        }
+        requestAnimationFrame(tick);
+      });
+    }, { threshold:.6 });
+    document.querySelectorAll(".num").forEach(function(el){ cio.observe(el); });
+  }
+
+  /* ---- quote form: demo submit ---- */
+  var form = document.getElementById("quote-form");
+  var success = document.getElementById("quote-success");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    if (!form.checkValidity()){ form.reportValidity(); return; }
+    form.hidden = true;
+    success.hidden = false;
+    document.getElementById("quote-success-title").focus();
+  });
+
+  /* ---- year ---- */
+  document.getElementById("year").textContent = String(new Date().getFullYear());
+})();
+</script>
+</body>
+</html>

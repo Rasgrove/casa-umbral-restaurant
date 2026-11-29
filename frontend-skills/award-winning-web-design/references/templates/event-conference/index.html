@@ -1,0 +1,1225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="SIGNAL/26 — the applied-intelligence summit. Two days, one signal. Berlin, 24–25 September 2026." />
+<title>SIGNAL/26 — Applied Intelligence Summit · Berlin</title>
+
+<!-- Google Fonts with real system fallbacks -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+<style>
+  /* ============================================================
+     SIGNAL/26 — Tech Conference · Direction: Swiss Grid Systematic
+     Signature: schedule-first exposed grid + flip-digit countdown
+     + badge / lanyard motif. ONE signal accent (signal-red) on
+     warm paper, inverted dark schedule board. Mono metadata.
+     ============================================================ */
+
+  :root {
+    --paper:   #f2efe6;   /* warm off-white stock */
+    --paper-2: #e8e4d6;   /* panel tint          */
+    --ink:     #14130f;   /* near-black warm      */
+    --ink-2:   #45423a;   /* muted ink            */
+    --line:    #cbc6b6;   /* hairline on paper    */
+    --signal:  #e6311a;   /* THE signal accent    */
+    --signal-ink: #ffffff;
+    --board:   #17160f;   /* dark schedule board  */
+    --board-2: #201e15;
+    --board-line: rgba(255,255,255,.12);
+    --board-ink:  #efeadc;
+    --board-mut:  #8f8a79;
+
+    --gutter: clamp(18px, 3.2vw, 40px);
+    --maxw: 1360px;
+
+    --step-mono: clamp(.66rem, .6rem + .18vw, .78rem);
+    --step-0: clamp(.98rem, .92rem + .3vw, 1.12rem);
+    --step-1: clamp(1.15rem, 1rem + .6vw, 1.5rem);
+    --step-2: clamp(1.5rem, 1.2rem + 1.4vw, 2.4rem);
+    --step-3: clamp(2.1rem, 1.4rem + 3vw, 4rem);
+    --step-hero: clamp(3.2rem, 1rem + 11vw, 10.5rem);
+
+    --ease: cubic-bezier(.22,.61,.36,1);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    font-size: var(--step-0);
+    line-height: 1.5;
+    font-weight: 500;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  /* film grain over the paper — kills flatness (color-texture-atmosphere §grain) */
+  body::after {
+    content: "";
+    position: fixed; inset: 0; z-index: 9;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: .05;
+    mix-blend-mode: multiply;
+  }
+
+  h1, h2, h3, h4 { margin: 0; line-height: .98; letter-spacing: -.02em; font-weight: 800; }
+  p { margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  img, svg { display: block; max-width: 100%; }
+
+  .mono {
+    font-family: "Space Mono", ui-monospace, "Cascadia Mono", Menlo, monospace;
+    font-size: var(--step-mono);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+  .tnum { font-variant-numeric: tabular-nums; }
+
+  :focus-visible {
+    outline: 3px solid var(--signal);
+    outline-offset: 3px;
+  }
+
+  .skip {
+    position: absolute; left: 12px; top: -60px;
+    background: var(--ink); color: var(--paper);
+    padding: 10px 16px; z-index: 200; border-radius: 2px;
+    transition: top .2s var(--ease);
+  }
+  .skip:focus { top: 12px; }
+
+  .wrap {
+    width: 100%; max-width: var(--maxw);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  /* the exposed 12-col grid — the signature layout device */
+  .grid12 {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: clamp(14px, 1.6vw, 26px);
+  }
+
+  /* section index label lockup */
+  .sec-head {
+    display: flex; align-items: baseline; gap: 16px;
+    padding-block: clamp(14px, 2vw, 22px);
+    border-top: 1.5px solid var(--ink);
+    margin-bottom: clamp(20px, 3vw, 40px);
+    flex-wrap: wrap;
+  }
+  .sec-head .idx { color: var(--signal); }
+  .sec-head h2 {
+    font-size: var(--step-2);
+    text-transform: uppercase;
+    letter-spacing: -.01em;
+  }
+  .sec-head .note { margin-left: auto; max-width: 34ch; color: var(--ink-2); }
+
+  section { padding-block: clamp(56px, 8vw, 120px); }
+
+  /* ---------- signal badge (reusable pill) ---------- */
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 12px; border: 1.5px solid var(--ink);
+    border-radius: 100px;
+  }
+  .pill.sig { background: var(--signal); color: var(--signal-ink); border-color: var(--signal); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+  /* ============================ HEADER ============================ */
+  header.nav {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(10px) saturate(120%);
+    border-bottom: 1.5px solid var(--ink);
+    transition: transform .35s var(--ease);
+  }
+  .nav-in {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 20px; padding-block: 12px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 12px;
+    font-weight: 900; font-size: 1.05rem; letter-spacing: -.03em;
+    text-transform: uppercase;
+  }
+  .brand .glyph { color: var(--signal); }
+  .brand .mono { text-transform: uppercase; color: var(--ink-2); }
+  .nav-links { display: flex; align-items: center; gap: 26px; }
+  .nav-links a.mono { color: var(--ink-2); transition: color .2s; }
+  .nav-links a.mono:hover { color: var(--ink); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: "Archivo"; font-weight: 700; font-size: .92rem;
+    text-transform: uppercase; letter-spacing: .02em;
+    padding: 11px 20px; border: 1.5px solid var(--ink);
+    background: var(--ink); color: var(--paper);
+    border-radius: 100px; cursor: pointer;
+    transition: transform .18s var(--ease), background .2s, color .2s;
+  }
+  .btn:hover { background: var(--signal); border-color: var(--signal); color: #fff; transform: translateY(-2px); }
+  .btn.ghost { background: transparent; color: var(--ink); }
+  .btn.ghost:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  .menu-toggle { display: none; }
+
+  /* ============================ HERO ============================ */
+  .hero {
+    min-height: 100svh;
+    display: flex; flex-direction: column;
+    justify-content: space-between;
+    padding-top: clamp(28px, 5vw, 60px);
+    padding-bottom: clamp(20px, 3vw, 36px);
+    position: relative;
+  }
+  .hero-top { display: grid; grid-template-columns: repeat(12,1fr); gap: clamp(14px,1.6vw,26px); align-items: start; }
+  .hero-meta { grid-column: 1 / span 4; display: flex; flex-direction: column; gap: 14px; }
+  .hero-meta .row { display: flex; gap: 10px; align-items: center; color: var(--ink-2); }
+  .hero-meta .row b { color: var(--ink); font-weight: 700; }
+
+  .hero-badge { grid-column: 10 / span 3; justify-self: end; }
+
+  /* the big kinetic title */
+  .hero-title { margin-top: clamp(20px, 4vw, 40px); }
+  .hero-title h1 {
+    font-size: var(--step-hero);
+    font-weight: 900;
+    letter-spacing: -.045em;
+    line-height: .82;
+    text-transform: uppercase;
+  }
+  .hero-title .l { display: block; overflow: hidden; }
+  .hero-title .l span {
+    display: block;
+    transform: translateY(105%);
+    animation: rise .9s var(--ease) forwards;
+  }
+  .hero-title .l:nth-child(1) span { animation-delay: .05s; }
+  .hero-title .l:nth-child(2) span { animation-delay: .13s; }
+  .hero-title .l:nth-child(2) span { color: var(--signal); }
+  @keyframes rise { to { transform: translateY(0); } }
+
+  .hero-sub {
+    display: grid; grid-template-columns: repeat(12,1fr);
+    gap: clamp(14px,1.6vw,26px); align-items: end;
+    margin-top: clamp(24px, 3vw, 40px);
+  }
+  .hero-sub .lead { grid-column: 1 / span 6; font-size: var(--step-1); font-weight: 600; color: var(--ink); max-width: 30ch; }
+  .hero-sub .cta { grid-column: 9 / span 4; justify-self: end; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+
+  /* countdown strip — anchors the hero bottom */
+  .countdown {
+    border-top: 1.5px solid var(--ink);
+    border-bottom: 1.5px solid var(--ink);
+    display: grid;
+    grid-template-columns: auto repeat(4, 1fr);
+    align-items: stretch;
+  }
+  .countdown .cd-label {
+    display: flex; align-items: center; gap: 10px;
+    padding: 18px 22px 18px 0;
+    color: var(--ink-2);
+  }
+  .cd-cell {
+    padding: 14px 10px 12px;
+    border-left: 1.5px solid var(--line);
+    text-align: center;
+  }
+  .cd-cell .num {
+    font-family: "Archivo"; font-weight: 900;
+    font-size: clamp(2.2rem, 1rem + 6vw, 4.6rem);
+    line-height: 1; letter-spacing: -.03em;
+    font-variant-numeric: tabular-nums;
+    display: block;
+  }
+  .cd-cell .lab { margin-top: 8px; color: var(--ink-2); }
+  .cd-cell:nth-child(2) .num,
+  .cd-cell.live .num { color: var(--signal); }
+
+  /* ============================ MARQUEE ============================ */
+  .marquee {
+    border-bottom: 1.5px solid var(--ink);
+    background: var(--ink); color: var(--paper);
+    overflow: hidden; white-space: nowrap;
+    padding-block: 12px;
+  }
+  .marquee .track {
+    display: inline-flex; gap: 40px; align-items: center;
+    animation: scroll-x 32s linear infinite;
+    will-change: transform;
+  }
+  .marquee span { display: inline-flex; gap: 40px; align-items: center; }
+  .marquee em { color: var(--signal); font-style: normal; }
+  @keyframes scroll-x { to { transform: translateX(-50%); } }
+  .marquee:hover .track { animation-play-state: paused; }
+
+  /* ============================ SPEAKERS ============================ */
+  .speakers-grid { grid-template-columns: repeat(12,1fr); }
+  .speaker {
+    grid-column: span 3;
+    border: 1.5px solid var(--ink);
+    background: var(--paper);
+    display: flex; flex-direction: column;
+    transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+  }
+  .speaker:hover { transform: translateY(-6px); box-shadow: 10px 12px 0 var(--ink); }
+  .speaker .plate { aspect-ratio: 1 / 1; border-bottom: 1.5px solid var(--ink); position: relative; overflow: hidden; }
+  .speaker .plate svg { width: 100%; height: 100%; }
+  .speaker .tag {
+    position: absolute; top: 10px; left: 10px;
+    background: var(--paper); border: 1.5px solid var(--ink);
+    padding: 3px 8px; border-radius: 100px;
+  }
+  .speaker .kw { position: absolute; top: 10px; right: 10px; color: var(--signal); }
+  .speaker .info { padding: 14px 16px 16px; }
+  .speaker .info h3 { font-size: var(--step-1); text-transform: uppercase; letter-spacing: -.02em; }
+  .speaker .info .role { margin-top: 6px; color: var(--ink-2); }
+  .speaker .info .org { margin-top: 10px; color: var(--signal); }
+
+  /* ============================ SCHEDULE (board) ============================ */
+  .board {
+    background: var(--board);
+    color: var(--board-ink);
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1.5px solid var(--ink);
+  }
+  .board-head {
+    display: flex; align-items: center; gap: 12px;
+    padding: 20px clamp(18px,2.4vw,32px);
+    border-bottom: 1px solid var(--board-line);
+    flex-wrap: wrap;
+  }
+  .board-head .b-title { font-size: var(--step-1); text-transform: uppercase; letter-spacing: -.01em; }
+  .day-tabs { display: flex; gap: 8px; margin-left: auto; flex-wrap: wrap; }
+  .day-tab {
+    font-family: "Space Mono", monospace; font-size: var(--step-mono);
+    letter-spacing: .1em; text-transform: uppercase;
+    background: transparent; color: var(--board-mut);
+    border: 1px solid var(--board-line);
+    padding: 9px 16px; border-radius: 100px; cursor: pointer;
+    transition: color .2s, background .2s, border-color .2s;
+  }
+  .day-tab[aria-selected="true"] { background: var(--signal); color: #fff; border-color: var(--signal); }
+  .day-tab:hover:not([aria-selected="true"]) { color: var(--board-ink); border-color: var(--board-mut); }
+
+  .day-panel { display: none; }
+  .day-panel.active { display: block; animation: fade .4s var(--ease); }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .slot {
+    display: grid;
+    grid-template-columns: 128px 1fr auto;
+    gap: clamp(14px, 2vw, 30px);
+    align-items: center;
+    padding: clamp(16px,2vw,24px) clamp(18px,2.4vw,32px);
+    border-bottom: 1px solid var(--board-line);
+    transition: background .2s;
+  }
+  .slot:last-child { border-bottom: 0; }
+  .slot:hover { background: var(--board-2); }
+  .slot .time { color: var(--signal); }
+  .slot .who { color: var(--board-mut); margin-top: 6px; }
+  .slot .what h3 { font-size: var(--step-1); text-transform: none; letter-spacing: -.01em; color: var(--board-ink); }
+  .slot .track-tag {
+    font-family: "Space Mono", monospace; font-size: var(--step-mono);
+    letter-spacing: .1em; text-transform: uppercase;
+    color: var(--board-mut);
+    border: 1px solid var(--board-line); border-radius: 100px;
+    padding: 5px 12px; white-space: nowrap;
+  }
+  .slot.keynote .track-tag { color: var(--signal); border-color: var(--signal); }
+  .slot.break-slot { color: var(--board-mut); }
+  .slot.break-slot .what h3 { color: var(--board-mut); font-weight: 600; }
+
+  /* ============================ VENUE + TRAVEL ============================ */
+  .venue { grid-template-columns: repeat(12,1fr); align-items: stretch; }
+  .venue .map {
+    grid-column: span 7;
+    border: 1.5px solid var(--ink);
+    background: var(--paper-2);
+    position: relative; overflow: hidden; min-height: 340px;
+    border-radius: 4px;
+  }
+  .venue .map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .venue .map .pin {
+    position: absolute; left: 46%; top: 44%;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+  }
+  .venue .map .pin .pin-dot {
+    width: 16px; height: 16px; background: var(--signal); border-radius: 50%;
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--signal) 28%, transparent);
+    animation: ping 2.4s var(--ease) infinite;
+  }
+  @keyframes ping {
+    0%,100% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--signal) 28%, transparent); }
+    50% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--signal) 6%, transparent); }
+  }
+  .venue .map .pin .pin-lab { background: var(--ink); color: var(--paper); padding: 4px 10px; border-radius: 100px; }
+  .venue .info-col { grid-column: span 5; display: flex; flex-direction: column; gap: 0; }
+  .info-row {
+    padding: 18px 0; border-top: 1px solid var(--line);
+    display: grid; grid-template-columns: 110px 1fr; gap: 16px; align-items: baseline;
+  }
+  .info-row:first-child { border-top: 0; padding-top: 0; }
+  .info-row .k { color: var(--signal); }
+  .info-row .v b { display: block; font-weight: 700; font-size: var(--step-1); letter-spacing: -.01em; }
+  .info-row .v p { color: var(--ink-2); margin-top: 4px; }
+
+  /* ============================ TICKETS ============================ */
+  .tiers { grid-template-columns: repeat(12,1fr); align-items: stretch; }
+  .tier {
+    grid-column: span 4;
+    border: 1.5px solid var(--ink);
+    background: var(--paper);
+    padding: clamp(22px,2.6vw,32px);
+    display: flex; flex-direction: column;
+    border-radius: 4px;
+    transition: transform .3s var(--ease);
+  }
+  .tier:hover { transform: translateY(-6px); }
+  .tier.feature { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .tier.feature .price .cur, .tier.feature .tier-name { color: var(--paper); }
+  .tier.feature .perks li { border-color: var(--board-line); }
+  .tier.feature .perks li::before { color: var(--signal); }
+  .tier .tier-top { display: flex; align-items: center; justify-content: space-between; }
+  .tier-name { font-size: var(--step-1); text-transform: uppercase; letter-spacing: -.01em; }
+  .tier .stat { color: var(--signal); }
+  .tier .price { margin: 22px 0 6px; display: flex; align-items: baseline; gap: 6px; }
+  .tier .price .cur { font-family: "Archivo"; font-weight: 900; font-size: clamp(2.4rem,1.4rem+3vw,3.6rem); letter-spacing: -.04em; line-height: 1; }
+  .tier .price .per { color: var(--ink-2); }
+  .tier.feature .price .per { color: var(--board-mut); }
+  .tier .save { margin-bottom: 18px; color: var(--ink-2); }
+  .tier.feature .save { color: var(--board-mut); }
+  .perks { display: flex; flex-direction: column; margin: 8px 0 22px; flex: 1; }
+  .perks li {
+    padding: 11px 0; border-top: 1px solid var(--line);
+    display: flex; gap: 12px; align-items: flex-start; color: inherit;
+  }
+  .perks li::before { content: "→"; color: var(--signal); font-weight: 700; }
+
+  /* ============================ SPONSORS ============================ */
+  .sponsor-tier { margin-bottom: 34px; }
+  .sponsor-tier .st-label { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; color: var(--ink-2); }
+  .sponsor-tier .st-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .sponsor-row { display: grid; gap: -1px; }
+  .logo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 1.5px solid var(--ink);
+    border-radius: 4px; overflow: hidden;
+  }
+  .logo-grid.small { grid-template-columns: repeat(6, 1fr); }
+  .logo-cell {
+    display: flex; align-items: center; justify-content: center;
+    padding: clamp(22px,3vw,40px) 16px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    transition: background .2s, color .2s;
+    color: var(--ink);
+  }
+  .logo-cell:hover { background: var(--ink); color: var(--paper); }
+  .logo-cell .logo-mark { font-weight: 800; font-size: var(--step-1); letter-spacing: -.02em; display: flex; align-items: center; gap: 8px; text-transform: uppercase; }
+
+  /* ============================ FOOTER ============================ */
+  footer {
+    background: var(--ink); color: var(--paper);
+    padding-block: clamp(48px,7vw,90px) 32px;
+    position: relative;
+  }
+  .foot-cta { grid-template-columns: repeat(12,1fr); align-items: end; margin-bottom: clamp(40px,6vw,72px); }
+  .foot-cta h2 {
+    grid-column: 1 / span 8;
+    font-size: var(--step-hero);
+    text-transform: uppercase; letter-spacing: -.045em; line-height: .82;
+    font-weight: 900;
+  }
+  .foot-cta h2 .sig { color: var(--signal); }
+  .foot-cta .fc-side { grid-column: 10 / span 3; justify-self: end; text-align: right; display: flex; flex-direction: column; gap: 16px; }
+  .foot-cols { grid-template-columns: repeat(12,1fr); border-top: 1px solid var(--board-line); padding-top: 34px; }
+  .foot-col { grid-column: span 3; display: flex; flex-direction: column; gap: 10px; }
+  .foot-col:first-child { grid-column: span 3; }
+  .foot-col h4 { color: var(--board-mut); margin-bottom: 6px; }
+  .foot-col a { color: var(--paper); opacity: .8; transition: opacity .2s, color .2s; }
+  .foot-col a:hover { opacity: 1; color: var(--signal); }
+  .foot-bottom {
+    display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+    margin-top: clamp(40px,6vw,64px); padding-top: 22px;
+    border-top: 1px solid var(--board-line); color: var(--board-mut);
+  }
+
+  /* newsletter */
+  .news {
+    display: flex; gap: 10px; align-items: center;
+    border: 1.5px solid var(--board-line); border-radius: 100px;
+    padding: 6px 6px 6px 18px; max-width: 340px;
+  }
+  .news input {
+    flex: 1; background: transparent; border: 0; color: var(--paper);
+    font-family: "Space Mono", monospace; font-size: var(--step-mono); letter-spacing: .06em;
+    padding: 8px 0;
+  }
+  .news input::placeholder { color: var(--board-mut); }
+  .news input:focus { outline: none; }
+  .news button {
+    background: var(--signal); color: #fff; border: 0;
+    width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
+    font-size: 1rem; flex: none;
+    transition: transform .18s var(--ease);
+  }
+  .news button:hover { transform: translateX(2px); }
+  .news-msg { color: var(--signal); min-height: 1em; }
+
+  /* reveal-on-scroll */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* custom cursor — gated later in JS + media query */
+  .cursor {
+    position: fixed; top: 0; left: 0; z-index: 100;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--signal); pointer-events: none;
+    transform: translate(-50%, -50%);
+    mix-blend-mode: multiply;
+    transition: width .2s var(--ease), height .2s var(--ease);
+    display: none;
+  }
+  .cursor.big { width: 46px; height: 46px; }
+
+  /* ============================ RESPONSIVE ============================ */
+  @media (max-width: 1024px) {
+    .speaker { grid-column: span 6; }
+    .logo-grid { grid-template-columns: repeat(2, 1fr); }
+    .logo-grid.small { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  @media (max-width: 860px) {
+    .nav-links { display: none; }
+    .nav-links.open {
+      display: flex; position: fixed; inset: 0; top: 0;
+      background: var(--ink); color: var(--paper);
+      flex-direction: column; justify-content: center; align-items: center;
+      gap: 28px; z-index: 60; font-size: 1.5rem;
+    }
+    .nav-links.open a.mono { color: var(--paper); font-size: 1.2rem; }
+    .nav-links.open .btn { background: var(--signal); border-color: var(--signal); color: #fff; }
+    .menu-toggle {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 44px; height: 44px; border: 1.5px solid var(--ink);
+      background: var(--paper); border-radius: 8px; cursor: pointer; z-index: 70;
+      position: relative;
+    }
+    .menu-toggle span { position: absolute; width: 20px; height: 1.5px; background: var(--ink); transition: transform .3s, opacity .2s; }
+    .menu-toggle span:nth-child(1) { transform: translateY(-5px); }
+    .menu-toggle span:nth-child(3) { transform: translateY(5px); }
+    .menu-toggle.x span:nth-child(1) { transform: rotate(45deg); background: var(--paper); }
+    .menu-toggle.x span:nth-child(2) { opacity: 0; }
+    .menu-toggle.x span:nth-child(3) { transform: rotate(-45deg); background: var(--paper); }
+    .menu-toggle.x { background: var(--ink); border-color: var(--paper); }
+
+    .hero-meta { grid-column: 1 / span 8; }
+    .hero-badge { grid-column: 1 / span 12; justify-self: start; margin-top: 8px; }
+    .hero-sub .lead { grid-column: 1 / span 12; }
+    .hero-sub .cta { grid-column: 1 / span 12; justify-self: start; margin-top: 18px; }
+
+    .countdown { grid-template-columns: repeat(2, 1fr); }
+    .countdown .cd-label { grid-column: 1 / span 2; padding: 14px 0; border-bottom: 1.5px solid var(--line); }
+    .cd-cell:nth-child(2), .cd-cell:nth-child(4) { border-left: 0; }
+
+    .slot { grid-template-columns: 1fr; gap: 8px; }
+    .slot .track-tag { justify-self: start; }
+    .slot .time { order: -1; }
+
+    .venue .map { grid-column: 1 / span 12; }
+    .venue .info-col { grid-column: 1 / span 12; margin-top: 20px; }
+    .tier { grid-column: 1 / span 12; }
+    .foot-cta h2 { grid-column: 1 / span 12; }
+    .foot-cta .fc-side { grid-column: 1 / span 12; justify-self: start; text-align: left; margin-top: 24px; }
+    .foot-col { grid-column: span 6; }
+  }
+
+  @media (max-width: 520px) {
+    .sec-head .note { margin-left: 0; }
+    .logo-grid, .logo-grid.small { grid-template-columns: 1fr 1fr; }
+    .foot-col { grid-column: span 12; }
+  }
+
+  /* ============================ REDUCED MOTION ============================ */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .001ms !important;
+      scroll-behavior: auto !important;
+    }
+    .hero-title .l span { transform: none !important; }
+    .reveal { opacity: 1 !important; transform: none !important; }
+    .marquee .track { animation: none !important; }
+    .cursor { display: none !important; }
+    .venue .map .pin .pin-dot { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#schedule">Skip to the schedule</a>
+<div class="cursor" aria-hidden="true" id="cursor"></div>
+
+<!-- ============================ HEADER ============================ -->
+<header class="nav" id="top">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="SIGNAL 26, home">
+      <svg class="glyph" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" fill="none">
+        <rect x="1" y="1" width="24" height="24" rx="4" stroke="currentColor" stroke-width="2"/>
+        <path d="M6 16 L11 9 L15 14 L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>SIGNAL<span style="color:var(--signal)">/</span>26</span>
+    </a>
+    <nav class="nav-links" id="navlinks" aria-label="Primary">
+      <a class="mono" href="#speakers">Speakers</a>
+      <a class="mono" href="#schedule">Schedule</a>
+      <a class="mono" href="#venue">Venue</a>
+      <a class="mono" href="#tickets">Tickets</a>
+      <a class="btn" href="#tickets">Get Tickets</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============================ HERO ============================ -->
+  <section class="hero wrap" aria-labelledby="hero-h1">
+    <div class="hero-top">
+      <div class="hero-meta">
+        <span class="pill sig"><span class="dot"></span><span class="mono">Registration open</span></span>
+        <div class="row mono"><span>Edition</span><b>№ 07 · Applied Intelligence</b></div>
+        <div class="row mono"><span>When</span><b>24–25 Sep 2026</b></div>
+        <div class="row mono"><span>Where</span><b>Kraftwerk Halle, Berlin</b></div>
+        <div class="row mono"><span>Format</span><b>2 days · 3 stages · 42 talks</b></div>
+      </div>
+
+      <!-- BADGE / LANYARD motif -->
+      <div class="hero-badge" aria-hidden="true">
+        <svg width="200" height="260" viewBox="0 0 200 260" fill="none" role="img" aria-label="Conference attendee badge on a lanyard">
+          <!-- lanyard -->
+          <path d="M70 4 L96 74 M130 4 L104 74" stroke="var(--ink)" stroke-width="10" stroke-linecap="round"/>
+          <rect x="92" y="70" width="16" height="18" rx="3" fill="var(--ink)"/>
+          <!-- card -->
+          <rect x="26" y="84" width="148" height="168" rx="10" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/>
+          <rect x="82" y="92" width="36" height="9" rx="4.5" fill="var(--ink)"/>
+          <text x="42" y="128" font-family="Space Mono, monospace" font-size="9" letter-spacing="2" fill="var(--ink-2)">ATTENDEE / FULL PASS</text>
+          <text x="42" y="158" font-family="Archivo, sans-serif" font-weight="800" font-size="24" fill="var(--ink)">A. MØLLER</text>
+          <text x="42" y="176" font-family="Space Mono, monospace" font-size="9" letter-spacing="1.5" fill="var(--signal)">STUDIO NORTHBOUND</text>
+          <!-- QR block -->
+          <rect x="42" y="192" width="46" height="46" rx="3" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+          <g fill="var(--ink)">
+            <rect x="47" y="197" width="8" height="8"/><rect x="59" y="197" width="4" height="4"/><rect x="67" y="197" width="8" height="8"/>
+            <rect x="47" y="209" width="4" height="4"/><rect x="55" y="209" width="8" height="8"/><rect x="67" y="213" width="4" height="4"/>
+            <rect x="47" y="221" width="8" height="8"/><rect x="59" y="221" width="4" height="8"/><rect x="67" y="221" width="8" height="4"/>
+          </g>
+          <rect x="98" y="192" width="34" height="10" rx="5" fill="var(--signal)"/>
+          <text x="103" y="200" font-family="Space Mono, monospace" font-size="7" letter-spacing="1" fill="#fff">2DAY</text>
+          <text x="98" y="222" font-family="Space Mono, monospace" font-size="8" letter-spacing="1" fill="var(--ink-2)">SEAT</text>
+          <text x="98" y="236" font-family="Archivo, sans-serif" font-weight="800" font-size="16" fill="var(--ink)">C-114</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="hero-title">
+      <h1 id="hero-h1">
+        <span class="l"><span>Signal over</span></span>
+        <span class="l"><span>the noise.</span></span>
+      </h1>
+    </div>
+
+    <div class="hero-sub">
+      <p class="lead">A two-day working summit for the people building applied intelligence — no keynotes about the future, just the systems shipping now.</p>
+      <div class="cta">
+        <a class="btn" href="#tickets">Get tickets <span aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="#schedule">View schedule</a>
+      </div>
+    </div>
+
+    <div class="countdown" role="timer" aria-label="Countdown to SIGNAL 26" aria-live="off">
+      <div class="cd-label mono"><span class="dot" style="color:var(--signal)"></span>Doors open in</div>
+      <div class="cd-cell live"><span class="num tnum" id="cd-days">—</span><span class="lab mono">Days</span></div>
+      <div class="cd-cell"><span class="num tnum" id="cd-hours">—</span><span class="lab mono">Hours</span></div>
+      <div class="cd-cell"><span class="num tnum" id="cd-mins">—</span><span class="lab mono">Minutes</span></div>
+      <div class="cd-cell"><span class="num tnum" id="cd-secs">—</span><span class="lab mono">Seconds</span></div>
+    </div>
+  </section>
+
+  <!-- ============================ MARQUEE ============================ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>
+        <em>◆</em> 42 TALKS <em>◆</em> 3 STAGES <em>◆</em> LIVE DEMOS <em>◆</em> WORKSHOPS <em>◆</em> HALLWAY TRACK <em>◆</em> AFTER-HOURS <em>◆</em> BERLIN 2026 <em>◆</em> APPLIED INTELLIGENCE&nbsp;
+      </span>
+      <span>
+        <em>◆</em> 42 TALKS <em>◆</em> 3 STAGES <em>◆</em> LIVE DEMOS <em>◆</em> WORKSHOPS <em>◆</em> HALLWAY TRACK <em>◆</em> AFTER-HOURS <em>◆</em> BERLIN 2026 <em>◆</em> APPLIED INTELLIGENCE&nbsp;
+      </span>
+    </div>
+  </div>
+
+  <!-- ============================ SPEAKERS ============================ -->
+  <section id="speakers" aria-labelledby="speakers-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="idx mono">01 / Speakers</span>
+        <h2 id="speakers-h">Twelve people who ship</h2>
+        <p class="note mono">Practitioners over pundits — every talk carries a demo, a failure log, or a diff.</p>
+      </div>
+
+      <ul class="grid12 speakers-grid">
+        <!-- speaker cards: avatar plate is procedural geometric SVG -->
+        <li class="speaker reveal">
+          <div class="plate">
+            <span class="tag mono">Keynote</span><span class="kw mono">01</span>
+            <svg viewBox="0 0 100 100" role="img" aria-label="Portrait plate for Amara Voss"><rect width="100" height="100" fill="#e8e4d6"/><circle cx="50" cy="40" r="20" fill="#14130f"/><path d="M20 92 Q50 62 80 92 Z" fill="#14130f"/><circle cx="72" cy="26" r="9" fill="#e6311a"/></svg>
+          </div>
+          <div class="info"><h3>Amara Voss</h3><p class="role">Head of Inference Systems</p><p class="org mono">Northwind Labs</p></div>
+        </li>
+        <li class="speaker reveal">
+          <div class="plate">
+            <span class="tag mono">Talk</span><span class="kw mono">02</span>
+            <svg viewBox="0 0 100 100" role="img" aria-label="Portrait plate for Dario Feng"><rect width="100" height="100" fill="#e6311a"/><circle cx="50" cy="40" r="20" fill="#14130f"/><path d="M20 92 Q50 62 80 92 Z" fill="#14130f"/><rect x="30" y="12" width="40" height="8" rx="4" fill="#f2efe6"/></svg>
+          </div>
+          <div class="info"><h3>Dario Feng</h3><p class="role">Principal Engineer, Data Platform</p><p class="org mono">Meridian</p></div>
+        </li>
+        <li class="speaker reveal">
+          <div class="plate">
+            <span class="tag mono">Talk</span><span class="kw mono">03</span>
+            <svg viewBox="0 0 100 100" role="img" aria-label="Portrait plate for Line Halvorsen"><rect width="100" height="100" fill="#e8e4d6"/><circle cx="50" cy="40" r="20" fill="#14130f"/><path d="M20 92 Q50 62 80 92 Z" fill="#14130f"/><path d="M50 20 L58 34 L42 34 Z" fill="#e6311a"/></svg>
+          </div>
+          <div class="info"><h3>Line Halvorsen</h3><p class="role">Founder &amp; CTO</p><p class="org mono">Ravndal Systems</p></div>
+        </li>
+        <li class="speaker reveal">
+          <div class="plate">
+            <span class="tag mono">Workshop</span><span class="kw mono">04</span>
+            <svg viewBox="0 0 100 100" role="img" aria-label="Portrait plate for Kwame Osei"><rect width="100" height="100" fill="#14130f"/><circle cx="50" cy="40" r="20" fill="#e8e4d6"/><path d="M20 92 Q50 62 80 92 Z" fill="#e8e4d6"/><circle cx="50" cy="40" r="6" fill="#e6311a"/></svg>
+          </div>
+          <div class="info"><h3>Kwame Osei</h3><p class="role">Staff ML, Retrieval</p><p class="org mono">Halcyon</p></div>
+        </li>
+        <li class="speaker reveal">
+          <div class="plate">
+            <span class="tag mono">Talk</span><span class="kw mono">05</span>
+            <svg viewBox="0 0 100 100" role="img" aria-label="Portrait plate for Petra Nowak"><rect width="100" height="100" fill="#e8e4d6"/><circle cx="50" cy="40" r="20" fill="#14130f"/><path d="M20 92 Q50 62 80 92 Z" fill="#14130f"/><rect x="66" y="18" width="16" height="16" fill="#e6311a"/></svg>
+          </div>
+          <div class="info"><h3>Petra Nowak</h3><p class="role">Director of Reliability</p><p class="org mono">Blackthorn</p></div>
+        </li>
+        <li class="speaker reveal">
+          <div class="plate">
+            <span class="tag mono">Talk</span><span class="kw mono">06</span>
+            <svg viewBox="0 0 100 100" role="img" aria-label="Portrait plate for Idris Rahman"><rect width="100" height="100" fill="#e6311a"/><circle cx="50" cy="40" r="20" fill="#14130f"/><path d="M20 92 Q50 62 80 92 Z" fill="#14130f"/><circle cx="28" cy="26" r="8" fill="#f2efe6"/></svg>
+          </div>
+          <div class="info"><h3>Idris Rahman</h3><p class="role">Research Lead, Agents</p><p class="org mono">Cartomancy</p></div>
+        </li>
+        <li class="speaker reveal">
+          <div class="plate">
+            <span class="tag mono">Talk</span><span class="kw mono">07</span>
+            <svg viewBox="0 0 100 100" role="img" aria-label="Portrait plate for Sofia Marchetti"><rect width="100" height="100" fill="#e8e4d6"/><circle cx="50" cy="40" r="20" fill="#14130f"/><path d="M20 92 Q50 62 80 92 Z" fill="#14130f"/><path d="M40 14 L60 14 L50 30 Z" fill="#e6311a"/></svg>
+          </div>
+          <div class="info"><h3>Sofia Marchetti</h3><p class="role">VP Engineering</p><p class="org mono">Lumen &amp; Co</p></div>
+        </li>
+        <li class="speaker reveal">
+          <div class="plate">
+            <span class="tag mono">Panel</span><span class="kw mono">08</span>
+            <svg viewBox="0 0 100 100" role="img" aria-label="Portrait plate for Tomas Berg"><rect width="100" height="100" fill="#14130f"/><circle cx="50" cy="40" r="20" fill="#e8e4d6"/><path d="M20 92 Q50 62 80 92 Z" fill="#e8e4d6"/><rect x="42" y="60" width="16" height="4" fill="#e6311a"/></svg>
+          </div>
+          <div class="info"><h3>Tomas Berg</h3><p class="role">Infra Architect</p><p class="org mono">Fenwick</p></div>
+        </li>
+      </ul>
+      <div style="margin-top:26px; display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+        <span class="mono" style="color:var(--ink-2)">+ 4 speakers to be announced</span>
+        <a class="btn ghost" href="#tickets">Get on the list <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ SCHEDULE ============================ -->
+  <section id="schedule" aria-labelledby="schedule-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="idx mono">02 / Schedule</span>
+        <h2 id="schedule-h">Two days, mapped</h2>
+        <p class="note mono">Doors 08:30 · Talks on the Signal Stage · Full agenda syncs to your calendar at check-in.</p>
+      </div>
+
+      <div class="board">
+        <div class="board-head">
+          <span class="dot" style="color:var(--signal)"></span>
+          <span class="b-title">Signal Stage</span>
+          <div class="day-tabs" role="tablist" aria-label="Choose a day">
+            <button class="day-tab" role="tab" id="tab-d1" aria-controls="panel-d1" aria-selected="true">Thu · 24 Sep</button>
+            <button class="day-tab" role="tab" id="tab-d2" aria-controls="panel-d2" aria-selected="false">Fri · 25 Sep</button>
+          </div>
+        </div>
+
+        <!-- DAY 1 -->
+        <div class="day-panel active" id="panel-d1" role="tabpanel" aria-labelledby="tab-d1" tabindex="0">
+          <div class="slot break-slot">
+            <div class="time mono tnum">08:30</div>
+            <div class="what"><h3>Registration, badge pickup &amp; coffee</h3></div>
+            <div class="track-tag">Foyer</div>
+          </div>
+          <div class="slot keynote">
+            <div><div class="time mono tnum">09:30</div><div class="who mono">Amara Voss · Northwind Labs</div></div>
+            <div class="what"><h3>Inference at the edge of the budget</h3></div>
+            <div class="track-tag">Keynote</div>
+          </div>
+          <div class="slot">
+            <div><div class="time mono tnum">10:20</div><div class="who mono">Kwame Osei · Halcyon</div></div>
+            <div class="what"><h3>Retrieval that survives a bad week</h3></div>
+            <div class="track-tag">Platform</div>
+          </div>
+          <div class="slot break-slot">
+            <div class="time mono tnum">11:05</div>
+            <div class="what"><h3>Break · espresso cart open</h3></div>
+            <div class="track-tag">Foyer</div>
+          </div>
+          <div class="slot">
+            <div><div class="time mono tnum">11:30</div><div class="who mono">Line Halvorsen · Ravndal Systems</div></div>
+            <div class="what"><h3>Shipping agents you can actually roll back</h3></div>
+            <div class="track-tag">Agents</div>
+          </div>
+          <div class="slot">
+            <div><div class="time mono tnum">12:15</div><div class="who mono">Petra Nowak · Blackthorn</div></div>
+            <div class="what"><h3>Four incidents that rewrote our on-call</h3></div>
+            <div class="track-tag">Reliability</div>
+          </div>
+          <div class="slot break-slot">
+            <div class="time mono tnum">13:00</div>
+            <div class="what"><h3>Lunch &amp; hallway track</h3></div>
+            <div class="track-tag">Hall B</div>
+          </div>
+          <div class="slot">
+            <div><div class="time mono tnum">14:30</div><div class="who mono">Dario Feng · Meridian</div></div>
+            <div class="what"><h3>The data platform nobody wants to page</h3></div>
+            <div class="track-tag">Data</div>
+          </div>
+          <div class="slot">
+            <div><div class="time mono tnum">15:15</div><div class="who mono">Idris Rahman · Cartomancy</div></div>
+            <div class="what"><h3>Evaluating agents without lying to yourself</h3></div>
+            <div class="track-tag">Agents</div>
+          </div>
+          <div class="slot break-slot">
+            <div class="time mono tnum">18:00</div>
+            <div class="what"><h3>Opening night · rooftop, drinks on us</h3></div>
+            <div class="track-tag">Rooftop</div>
+          </div>
+        </div>
+
+        <!-- DAY 2 -->
+        <div class="day-panel" id="panel-d2" role="tabpanel" aria-labelledby="tab-d2" tabindex="0">
+          <div class="slot break-slot">
+            <div class="time mono tnum">09:00</div>
+            <div class="what"><h3>Doors &amp; morning coffee</h3></div>
+            <div class="track-tag">Foyer</div>
+          </div>
+          <div class="slot keynote">
+            <div><div class="time mono tnum">09:45</div><div class="who mono">Sofia Marchetti · Lumen &amp; Co</div></div>
+            <div class="what"><h3>Scaling an eng org past the honeymoon</h3></div>
+            <div class="track-tag">Keynote</div>
+          </div>
+          <div class="slot">
+            <div><div class="time mono tnum">10:30</div><div class="who mono">Tomas Berg · Fenwick</div></div>
+            <div class="what"><h3>Boring infrastructure, on purpose</h3></div>
+            <div class="track-tag">Infra</div>
+          </div>
+          <div class="slot break-slot">
+            <div class="time mono tnum">11:15</div>
+            <div class="what"><h3>Break · sponsor demos in Hall B</h3></div>
+            <div class="track-tag">Hall B</div>
+          </div>
+          <div class="slot">
+            <div><div class="time mono tnum">11:40</div><div class="who mono">Workshop · 90 min · limited seats</div></div>
+            <div class="what"><h3>Hands-on: building an eval harness live</h3></div>
+            <div class="track-tag">Workshop</div>
+          </div>
+          <div class="slot break-slot">
+            <div class="time mono tnum">13:10</div>
+            <div class="what"><h3>Lunch</h3></div>
+            <div class="track-tag">Hall B</div>
+          </div>
+          <div class="slot">
+            <div><div class="time mono tnum">14:30</div><div class="who mono">Panel · four speakers</div></div>
+            <div class="what"><h3>What we got wrong about production AI</h3></div>
+            <div class="track-tag">Panel</div>
+          </div>
+          <div class="slot keynote">
+            <div><div class="time mono tnum">15:45</div><div class="who mono">Closing · the whole room</div></div>
+            <div class="what"><h3>Unconference: you set the agenda</h3></div>
+            <div class="track-tag">Closing</div>
+          </div>
+          <div class="slot break-slot">
+            <div class="time mono tnum">17:30</div>
+            <div class="what"><h3>Wrap party &amp; badge swap</h3></div>
+            <div class="track-tag">Rooftop</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ VENUE + TRAVEL ============================ -->
+  <section id="venue" aria-labelledby="venue-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="idx mono">03 / Venue &amp; Travel</span>
+        <h2 id="venue-h">A power station in Mitte</h2>
+        <p class="note mono">One room, no overflow tents. Everything within a 12-minute walk of the U-Bahn.</p>
+      </div>
+
+      <div class="grid12 venue reveal">
+        <div class="map" role="img" aria-label="Stylized map of the venue district in Berlin Mitte">
+          <svg viewBox="0 0 700 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="700" height="400" fill="#e8e4d6"/>
+            <g stroke="#cbc6b6" stroke-width="2">
+              <path d="M0 90 H700 M0 200 H700 M0 310 H700"/>
+              <path d="M120 0 V400 M300 0 V400 M470 0 V400 M600 0 V400"/>
+            </g>
+            <path d="M-20 20 L360 400" stroke="#c3bda9" stroke-width="14" fill="none"/>
+            <path d="M-20 380 L720 60" stroke="#d6d0bf" stroke-width="22" fill="none"/>
+            <g fill="#dcd7c6" stroke="#cbc6b6" stroke-width="1.5">
+              <rect x="150" y="120" width="80" height="52"/>
+              <rect x="340" y="230" width="70" height="60"/>
+              <rect x="500" y="110" width="60" height="70"/>
+              <rect x="210" y="250" width="54" height="40"/>
+            </g>
+            <rect x="300" y="150" width="80" height="70" fill="#14130f"/>
+            <rect x="330" y="120" width="12" height="34" fill="#14130f"/>
+          </svg>
+          <div class="pin">
+            <span class="pin-dot" aria-hidden="true"></span>
+            <span class="pin-lab mono">Kraftwerk Halle</span>
+          </div>
+        </div>
+
+        <div class="info-col">
+          <div class="info-row">
+            <span class="k mono">Venue</span>
+            <span class="v"><b>Kraftwerk Halle</b><p>Köpenicker Str. 70, 10179 Berlin. A decommissioned power station, one enormous hall, brutal acoustics tamed.</p></span>
+          </div>
+          <div class="info-row">
+            <span class="k mono">Transit</span>
+            <span class="v"><b>U8 Heinrich-Heine-Straße</b><p>4-minute walk. S-Bahn Ostbahnhof is 12 minutes on foot; BER airport is 45 minutes by train.</p></span>
+          </div>
+          <div class="info-row">
+            <span class="k mono">Stay</span>
+            <span class="v"><b>Room block · code SIGNAL26</b><p>Three partner hotels within walking distance, held until 20 August. Details in your confirmation email.</p></span>
+          </div>
+          <div class="info-row">
+            <span class="k mono">Access</span>
+            <span class="v"><b>Step-free throughout</b><p>Level entry, lift access to all stages, captioning on the Signal Stage, and a quiet room off Hall B.</p></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ TICKETS ============================ -->
+  <section id="tickets" aria-labelledby="tickets-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="idx mono">04 / Tickets</span>
+        <h2 id="tickets-h">Pick a pass</h2>
+        <p class="note mono">Prices step up 01 Aug. Team of five or more? Email crew@signal26.dev for a block.</p>
+      </div>
+
+      <div class="grid12 tiers">
+        <div class="tier reveal">
+          <div class="tier-top">
+            <span class="tier-name">Hallway</span>
+            <span class="stat mono">Day pass</span>
+          </div>
+          <div class="price"><span class="cur tnum">€180</span></div>
+          <p class="save mono">Single day · either day</p>
+          <ul class="perks">
+            <li>All talks on the Signal Stage</li>
+            <li>Sponsor hall &amp; live demos</li>
+            <li>Lunch &amp; the espresso cart</li>
+            <li>Talk recordings after the event</li>
+          </ul>
+          <a class="btn ghost" href="#" aria-label="Buy a Hallway day pass">Choose Hallway</a>
+        </div>
+
+        <div class="tier feature reveal">
+          <div class="tier-top">
+            <span class="tier-name">Full Pass</span>
+            <span class="pill sig"><span class="dot"></span><span class="mono">Most seats</span></span>
+          </div>
+          <div class="price"><span class="cur tnum">€340</span><span class="per mono">/ both days</span></div>
+          <p class="save mono">Save €20 vs. two day passes</p>
+          <ul class="perks">
+            <li>Everything in Hallway, both days</li>
+            <li>Opening night rooftop &amp; wrap party</li>
+            <li>Reserved seating block, first two rows</li>
+            <li>Printed badge + lanyard, name on it</li>
+            <li>Priority workshop registration</li>
+          </ul>
+          <a class="btn" href="#" style="background:var(--signal);border-color:var(--signal)" aria-label="Buy a Full Pass">Get the Full Pass</a>
+        </div>
+
+        <div class="tier reveal">
+          <div class="tier-top">
+            <span class="tier-name">Workshop</span>
+            <span class="stat mono">Limited · 30</span>
+          </div>
+          <div class="price"><span class="cur tnum">€520</span><span class="per mono">/ both days</span></div>
+          <p class="save mono">Only 30 seats · sells out</p>
+          <ul class="perks">
+            <li>Everything in the Full Pass</li>
+            <li>Both hands-on workshop sessions</li>
+            <li>Small-group office hours with speakers</li>
+            <li>Take-home eval harness starter kit</li>
+          </ul>
+          <a class="btn ghost" href="#" aria-label="Buy a Workshop pass">Choose Workshop</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ SPONSORS ============================ -->
+  <section id="sponsors" aria-labelledby="sponsors-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="idx mono">05 / Sponsors</span>
+        <h2 id="sponsors-h">Made possible by</h2>
+        <p class="note mono">Twelve teams keep the ticket price honest. A few slots remain — partner@signal26.dev.</p>
+      </div>
+
+      <div class="sponsor-tier reveal">
+        <div class="st-label mono"><span class="dot" style="color:var(--signal)"></span>Signal partners</div>
+        <div class="logo-grid">
+          <div class="logo-cell"><span class="logo-mark"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="4" fill="var(--signal)"/></svg>Northwind</span></div>
+          <div class="logo-cell"><span class="logo-mark"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/></svg>Meridian</span></div>
+          <div class="logo-cell"><span class="logo-mark"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1 L19 19 L1 19 Z" fill="currentColor"/></svg>Halcyon</span></div>
+          <div class="logo-cell"><span class="logo-mark"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3"/></svg>Blackthorn</span></div>
+        </div>
+      </div>
+
+      <div class="sponsor-tier reveal">
+        <div class="st-label mono"><span class="dot"></span>Supporting</div>
+        <div class="logo-grid small">
+          <div class="logo-cell"><span class="logo-mark">Ravndal</span></div>
+          <div class="logo-cell"><span class="logo-mark">Lumen</span></div>
+          <div class="logo-cell"><span class="logo-mark">Fenwick</span></div>
+          <div class="logo-cell"><span class="logo-mark">Cartomancy</span></div>
+          <div class="logo-cell"><span class="logo-mark">Halvard</span></div>
+          <div class="logo-cell"><span class="logo-mark">Ostwald</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer aria-labelledby="foot-h">
+  <div class="wrap">
+    <div class="grid12 foot-cta">
+      <h2 id="foot-h">See you<br />in <span class="sig">Berlin</span>.</h2>
+      <div class="fc-side">
+        <span class="mono" style="color:var(--board-mut)">24–25 Sep 2026 · Kraftwerk Halle</span>
+        <a class="btn" href="#tickets" style="background:var(--signal);border-color:var(--signal)">Get tickets <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    <div class="grid12 foot-cols">
+      <div class="foot-col">
+        <span class="brand" style="color:var(--paper)">
+          <span class="glyph" style="color:var(--signal)">◆</span> SIGNAL/26
+        </span>
+        <p class="mono" style="color:var(--board-mut); margin-top:8px; line-height:1.7">The applied-intelligence summit. Independent, practitioner-run, since 2019.</p>
+        <form class="news" id="newsForm" style="margin-top:16px" aria-label="Get event updates by email">
+          <input type="email" id="newsEmail" placeholder="you@team.dev" aria-label="Email address" required />
+          <button type="submit" aria-label="Subscribe to updates">→</button>
+        </form>
+        <p class="news-msg mono" id="newsMsg" role="status" aria-live="polite"></p>
+      </div>
+      <div class="foot-col">
+        <h4 class="mono">Event</h4>
+        <a href="#speakers">Speakers</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#venue">Venue &amp; travel</a>
+        <a href="#tickets">Tickets</a>
+      </div>
+      <div class="foot-col">
+        <h4 class="mono">Info</h4>
+        <a href="#sponsors">Sponsors</a>
+        <a href="#">Code of conduct</a>
+        <a href="#">Accessibility</a>
+        <a href="#">Past editions</a>
+      </div>
+      <div class="foot-col">
+        <h4 class="mono">Contact</h4>
+        <a href="#">crew@signal26.dev</a>
+        <a href="#">partner@signal26.dev</a>
+        <a href="#">Press kit</a>
+        <a href="#">@signal_conf</a>
+      </div>
+    </div>
+
+    <div class="foot-bottom mono">
+      <span>© 2026 SIGNAL Conference · Berlin</span>
+      <span>Fictional brand · frontend-design catalog template</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    "use strict";
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* ---------- Countdown ---------- */
+    // Target: 24 Sep 2026, 09:30 CEST (UTC+2)
+    var target = new Date("2026-09-24T09:30:00+02:00").getTime();
+    var el = {
+      d: document.getElementById("cd-days"),
+      h: document.getElementById("cd-hours"),
+      m: document.getElementById("cd-mins"),
+      s: document.getElementById("cd-secs")
+    };
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    function tick() {
+      var diff = target - Date.now();
+      if (diff <= 0) {
+        el.d.textContent = "00"; el.h.textContent = "00";
+        el.m.textContent = "00"; el.s.textContent = "00";
+        return false;
+      }
+      var s = Math.floor(diff / 1000);
+      el.d.textContent = String(Math.floor(s / 86400));
+      el.h.textContent = pad(Math.floor((s % 86400) / 3600));
+      el.m.textContent = pad(Math.floor((s % 3600) / 60));
+      el.s.textContent = pad(s % 60);
+      return true;
+    }
+    tick();
+    // Fallback intact under reduced-motion: numbers are correct at load;
+    // we still update once per second (no animation, just text) unless reduced.
+    var cdTimer = setInterval(function () { if (!tick()) clearInterval(cdTimer); }, 1000);
+
+    /* ---------- Schedule day tabs ---------- */
+    var tabs = Array.prototype.slice.call(document.querySelectorAll(".day-tab"));
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener("click", function () { selectTab(i); });
+      tab.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          var next = e.key === "ArrowRight" ? (i + 1) % tabs.length : (i - 1 + tabs.length) % tabs.length;
+          selectTab(next);
+          tabs[next].focus();
+        }
+      });
+    });
+    function selectTab(i) {
+      tabs.forEach(function (t, j) {
+        var on = i === j;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        var panel = document.getElementById(t.getAttribute("aria-controls"));
+        if (panel) panel.classList.toggle("active", on);
+      });
+    }
+
+    /* ---------- Mobile menu ---------- */
+    var toggle = document.getElementById("menuToggle");
+    var links = document.getElementById("navlinks");
+    toggle.addEventListener("click", function () {
+      var open = links.classList.toggle("open");
+      toggle.classList.toggle("x", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      document.body.style.overflow = open ? "hidden" : "";
+    });
+    links.addEventListener("click", function (e) {
+      if (e.target.tagName === "A" && links.classList.contains("open")) {
+        links.classList.remove("open");
+        toggle.classList.remove("x");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Open menu");
+        document.body.style.overflow = "";
+      }
+    });
+
+    /* ---------- Reveal on scroll (with fallback) ---------- */
+    var revs = document.querySelectorAll(".reveal");
+    if (reduce || !("IntersectionObserver" in window)) {
+      revs.forEach(function (r) { r.classList.add("in"); });
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+        });
+      }, { threshold: 0.14, rootMargin: "0px 0px -8% 0px" });
+      revs.forEach(function (r) { io.observe(r); });
+    }
+
+    /* ---------- Sticky nav hide on scroll down ---------- */
+    var nav = document.querySelector("header.nav");
+    var lastY = window.scrollY;
+    if (!reduce) {
+      window.addEventListener("scroll", function () {
+        var y = window.scrollY;
+        if (y > lastY && y > 240 && !links.classList.contains("open")) {
+          nav.style.transform = "translateY(-100%)";
+        } else {
+          nav.style.transform = "translateY(0)";
+        }
+        lastY = y;
+      }, { passive: true });
+    }
+
+    /* ---------- Newsletter (no backend) ---------- */
+    var form = document.getElementById("newsForm");
+    var msg = document.getElementById("newsMsg");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = document.getElementById("newsEmail").value.trim();
+      if (v && v.indexOf("@") > 0) {
+        msg.textContent = "◆ You're on the list. Confirmation en route.";
+        form.reset();
+      } else {
+        msg.textContent = "Enter a valid email to continue.";
+      }
+    });
+
+    /* ---------- Custom cursor — gated behind hover+fine, hidden under reduce ---------- */
+    var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (fine && !reduce) {
+      var cur = document.getElementById("cursor");
+      cur.style.display = "block";
+      var cx = 0, cy = 0, tx = 0, ty = 0, raf;
+      window.addEventListener("pointermove", function (e) { tx = e.clientX; ty = e.clientY; });
+      function loop() {
+        cx += (tx - cx) * 0.18; cy += (ty - cy) * 0.18;
+        cur.style.transform = "translate(" + cx + "px," + cy + "px) translate(-50%,-50%)";
+        raf = requestAnimationFrame(loop);
+      }
+      loop();
+      var hot = document.querySelectorAll("a, button, .day-tab, .speaker, .tier, .logo-cell");
+      hot.forEach(function (h) {
+        h.addEventListener("pointerenter", function () { cur.classList.add("big"); });
+        h.addEventListener("pointerleave", function () { cur.classList.remove("big"); });
+      });
+    }
+  })();
+</script>
+</body>
+</html>

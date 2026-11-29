@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurelle — Beauty Atelier</title>
+<meta name="description" content="Aurelle is a beauty atelier for hair, skin and quiet hours. Considered treatments, unhurried hands, soft light.">
+<meta name="theme-color" content="#FAF6F1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   AURELLE — Beauty Salon · Soft Luxe
+   Palette: cream / blush / petal, one rose-gold accent.
+   Signature: refined price-list typography + soft arch plates.
+   ============================================================ */
+
+:root{
+  --cream:      #FAF6F1;   /* page base — warm paper, never pure white   */
+  --milk:       #FFFDFB;   /* card surface                               */
+  --blush:      #F4E6E0;   /* section wash                               */
+  --petal:      #EAD5CE;   /* deeper blush, plate fills                  */
+  --rose:       #B76E79;   /* THE rose-gold accent (large text/borders)  */
+  --rose-deep:  #9C5560;   /* rose-gold, darkened for small text ≥4.5:1  */
+  --ink:        #41332E;   /* warm espresso ink                          */
+  --muted:      #75605A;   /* secondary text — 5.4:1 on cream            */
+  --hairline:   rgba(65,52,48,.16);
+  --leader:     rgba(65,52,48,.34);
+
+  --serif: 'Cormorant Garamond', 'Georgia', 'Times New Roman', serif;
+  --sans:  'Jost', 'Segoe UI', 'Helvetica Neue', system-ui, sans-serif;
+
+  /* fluid type scale — rem term kept so browser zoom works */
+  --step--1: clamp(.82rem, .78rem + .18vw, .95rem);
+  --step-0:  clamp(1rem, .95rem + .3vw, 1.15rem);
+  --step-1:  clamp(1.25rem, 1.1rem + .7vw, 1.7rem);
+  --step-2:  clamp(1.7rem, 1.4rem + 1.4vw, 2.6rem);
+  --step-3:  clamp(2.3rem, 1.8rem + 2.6vw, 4rem);
+  --step-4:  clamp(3rem, 2rem + 5.4vw, 6.4rem);
+
+  --ease-soft: cubic-bezier(.22,.65,.25,1);
+  --radius-plate: 1.4rem;
+}
+
+*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+
+html{ scroll-padding-top:6.5rem; }
+@media (prefers-reduced-motion: no-preference){
+  html{ scroll-behavior:smooth; }
+}
+
+body{
+  font-family:var(--sans);
+  font-weight:300;
+  font-size:var(--step-0);
+  line-height:1.65;
+  color:var(--ink);
+  background:var(--cream);
+  -webkit-font-smoothing:antialiased;
+  position:relative;
+}
+
+/* --- paper grain: subtle, static, zero-request ------------------ */
+body::after{
+  content:""; position:fixed; inset:0; z-index:60; pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:.04; mix-blend-mode:multiply;
+}
+@media (prefers-contrast: more){
+  body::after{ display:none; }
+}
+
+::selection{ background:var(--petal); color:var(--ink); }
+
+img,svg{ max-width:100%; display:block; }
+
+h1,h2,h3{ font-family:var(--serif); font-weight:400; line-height:1.08; text-wrap:balance; }
+p{ text-wrap:pretty; max-width:62ch; }
+
+a{ color:inherit; }
+button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+
+:focus-visible{
+  outline:2px solid var(--rose-deep);
+  outline-offset:3px;
+  border-radius:2px;
+}
+
+.skip-link{
+  position:absolute; left:1rem; top:-4rem; z-index:200;
+  background:var(--ink); color:var(--cream);
+  padding:.6rem 1.2rem; border-radius:0 0 .6rem .6rem;
+  font-size:var(--step--1); letter-spacing:.08em; text-decoration:none;
+  transition:top .25s var(--ease-soft);
+}
+.skip-link:focus{ top:0; }
+
+.wrap{ width:min(1160px, 100% - 2.5rem); margin-inline:auto; }
+
+/* small-caps sans label used everywhere — the quiet system voice */
+.eyebrow{
+  font-family:var(--sans); font-weight:400;
+  font-size:var(--step--1);
+  letter-spacing:.32em; text-transform:uppercase;
+  color:var(--rose-deep);
+}
+
+.section{ padding-block:clamp(4.5rem, 10vw, 8.5rem); }
+.section-head{ max-width:38rem; margin-bottom:clamp(2.5rem,6vw,4.5rem); }
+.section-head h2{ font-size:var(--step-3); margin-top:.9rem; }
+.section-head p{ margin-top:1.1rem; color:var(--muted); }
+
+/* ============================ HEADER ============================ */
+.site-header{
+  position:fixed; inset:0 0 auto 0; z-index:100;
+  transition:background .35s ease, box-shadow .35s ease;
+}
+.site-header .bar{
+  display:flex; align-items:center; justify-content:space-between;
+  padding-block:1.1rem;
+}
+.site-header.scrolled{
+  background:rgba(250,246,241,.86);
+  -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+  box-shadow:0 1px 0 var(--hairline);
+}
+@media (prefers-reduced-transparency: reduce){
+  .site-header.scrolled{ background:var(--cream); -webkit-backdrop-filter:none; backdrop-filter:none; }
+}
+
+.brand{
+  font-family:var(--serif); font-size:1.5rem; letter-spacing:.04em;
+  text-decoration:none; display:inline-flex; align-items:baseline; gap:.45rem;
+}
+.brand i{ font-style:normal; color:var(--rose); font-size:.8em; }
+
+.primary-nav ul{ display:flex; gap:2.2rem; list-style:none; }
+.primary-nav a{
+  text-decoration:none; font-size:var(--step--1);
+  letter-spacing:.18em; text-transform:uppercase; font-weight:400;
+  position:relative; padding-block:.3rem;
+}
+.primary-nav a::after{
+  content:""; position:absolute; left:0; bottom:0; height:1px; width:100%;
+  background:var(--rose); transform:scaleX(0); transform-origin:right;
+  transition:transform .4s var(--ease-soft);
+}
+.primary-nav a:hover::after,
+.primary-nav a:focus-visible::after{ transform:scaleX(1); transform-origin:left; }
+
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:.6rem;
+  font-family:var(--sans); font-weight:400; font-size:var(--step--1);
+  letter-spacing:.16em; text-transform:uppercase;
+  padding:.95em 2.1em; border-radius:999px;
+  text-decoration:none; white-space:nowrap;
+  transition:background .3s ease, color .3s ease, transform .3s var(--ease-soft), box-shadow .3s ease;
+}
+.btn-rose{
+  background:var(--rose-deep); color:var(--cream);
+  box-shadow:0 14px 30px -14px rgba(156,85,96,.55);
+}
+.btn-rose:hover{ background:#87434e; transform:translateY(-2px); }
+.btn-ghost{
+  border:1px solid var(--rose); color:var(--ink);
+}
+.btn-ghost:hover{ background:var(--blush); }
+.btn-line{
+  padding:0 0 .35em; border-radius:0; letter-spacing:.16em;
+  border-bottom:1px solid var(--rose); color:var(--ink);
+}
+.btn-line:hover{ color:var(--rose-deep); }
+
+.header-book{ display:none; }
+.nav-toggle{
+  display:grid; place-items:center; gap:6px;
+  width:2.9rem; height:2.9rem; border-radius:50%;
+  border:1px solid var(--hairline);
+}
+.nav-toggle span{
+  display:block; width:1.15rem; height:1px; background:var(--ink);
+  transition:transform .35s var(--ease-soft), opacity .3s ease;
+}
+.nav-toggle[aria-expanded="true"] span:first-child{ transform:translateY(3.5px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:last-child{ transform:translateY(-3.5px) rotate(-45deg); }
+
+.mobile-menu{
+  position:fixed; inset:0; z-index:90; display:none;
+  background:var(--blush);
+  padding:7rem 2rem 3rem;
+}
+.mobile-menu.open{ display:block; }
+.mobile-menu ul{ list-style:none; display:grid; gap:1.4rem; }
+.mobile-menu a{
+  font-family:var(--serif); font-size:var(--step-2); text-decoration:none;
+}
+.mobile-menu a:hover{ color:var(--rose-deep); font-style:italic; }
+.mobile-menu .menu-foot{
+  margin-top:3rem; color:var(--muted); font-size:var(--step--1); letter-spacing:.1em;
+}
+
+@media (min-width:860px){
+  .header-book{ display:inline-flex; }
+  .nav-toggle{ display:none; }
+}
+@media (max-width:859.98px){
+  .primary-nav{ display:none; }
+}
+
+/* ============================ HERO ============================== */
+.hero{
+  min-height:100svh;
+  display:grid; align-items:center;
+  padding-top:6.5rem; padding-bottom:3rem;
+  position:relative; overflow:hidden;
+  background:
+    radial-gradient(60vmax 60vmax at 85% -10%, rgba(234,213,206,.55), transparent 60%),
+    radial-gradient(50vmax 50vmax at -10% 100%, rgba(244,230,224,.8), transparent 55%),
+    var(--cream);
+}
+.hero-grid{
+  display:grid; gap:3rem; align-items:center;
+}
+.hero-copy .eyebrow{ display:inline-block; margin-bottom:1.4rem; }
+.hero h1{
+  font-size:var(--step-4);
+  font-weight:300;
+  letter-spacing:-.01em;
+}
+.hero h1 em{ font-style:italic; color:var(--rose-deep); }
+.hero .lede{
+  margin-top:1.6rem; color:var(--muted); font-size:var(--step-1);
+  font-weight:300; line-height:1.55; max-width:34ch;
+}
+.hero-cta{ margin-top:2.4rem; display:flex; flex-wrap:wrap; gap:1.1rem 1.6rem; align-items:center; }
+.hero-note{
+  margin-top:2.6rem; display:flex; gap:.8rem; align-items:center;
+  color:var(--muted); font-size:var(--step--1); letter-spacing:.06em;
+}
+.hero-note svg{ flex:none; }
+
+/* line-mask reveal on the headline — chars stay in DOM for a11y */
+.line{ display:block; overflow:hidden; padding-bottom:.06em; margin-bottom:-.06em; }
+.line-inner{ display:inline-block; }
+@media (prefers-reduced-motion: no-preference){
+  html.js .hero-copy .line-inner{
+    transform:translateY(112%);
+    transition:transform 1.1s var(--ease-soft);
+  }
+  html.js .hero-copy .line:nth-child(2) .line-inner{ transition-delay:.12s; }
+  html.js .hero-copy.in .line-inner{ transform:none; }
+}
+
+/* the hero plate — arched, matted like framed botanical art */
+.plate{
+  position:relative; overflow:hidden;
+  border-radius:var(--radius-plate);
+  box-shadow:0 40px 70px -45px rgba(120,80,70,.45);
+}
+.plate::before{
+  content:""; position:absolute; inset:.9rem; z-index:2;
+  border:1px solid rgba(183,110,121,.35);
+  border-radius:inherit; pointer-events:none;
+}
+.plate--arch{ border-radius:12rem 12rem var(--radius-plate) var(--radius-plate); }
+.plate--oval{ border-radius:50%; }
+
+.hero-plate{
+  width:min(30rem, 100%); margin-inline:auto;
+  aspect-ratio:4/5;
+}
+.hero-plate svg{ width:100%; height:100%; }
+
+/* floating petals — decorative, gated */
+.petal{
+  position:absolute; z-index:1; pointer-events:none;
+  color:var(--petal); opacity:.9;
+}
+.petal--rose{ color:var(--rose); opacity:.35; }
+@media (prefers-reduced-motion: no-preference){
+  .petal{ animation:petal-drift 11s ease-in-out infinite alternate; }
+  .petal:nth-of-type(2){ animation-duration:14s; animation-delay:-4s; }
+  .petal:nth-of-type(3){ animation-duration:9s; animation-delay:-2s; }
+}
+@keyframes petal-drift{
+  from{ transform:translate(0,0) rotate(0deg); }
+  to{ transform:translate(-14px,22px) rotate(14deg); }
+}
+
+@media (min-width:860px){
+  .hero-grid{ grid-template-columns:1.05fr .95fr; gap:4rem; }
+  .hero-plate{ margin-inline:0 0; justify-self:end; }
+}
+
+/* ======================= MARQUEE DIVIDER ======================== */
+.strip{
+  border-block:1px solid var(--hairline);
+  padding-block:1.1rem; overflow:hidden;
+  background:var(--milk);
+}
+.strip-track{ display:inline-flex; white-space:nowrap; }
+.strip-group{
+  display:inline-flex; align-items:center; gap:2.8rem; padding-right:2.8rem;
+  font-family:var(--serif); font-style:italic; font-size:var(--step-1);
+  color:var(--muted);
+}
+.strip-group svg{ color:var(--rose); flex:none; }
+@media (prefers-reduced-motion: no-preference){
+  .strip-track{ animation:strip-slide 36s linear infinite; }
+}
+@keyframes strip-slide{ to{ transform:translateX(-50%); } }
+
+/* ================= SERVICES — THE PRICE LIST ==================== */
+/* The signature: a price list set like a fine menu — serif names,
+   dotted leaders, old-style numerals, small-caps durations.       */
+
+.tabs{
+  display:flex; flex-wrap:wrap; gap:.4rem 2rem;
+  border-bottom:1px solid var(--hairline);
+  margin-bottom:2.6rem;
+}
+.tab{
+  position:relative; padding:.7rem .2rem;
+  font-size:var(--step--1); letter-spacing:.24em; text-transform:uppercase;
+  color:var(--muted);
+  transition:color .3s ease;
+}
+.tab::after{
+  content:""; position:absolute; left:0; right:0; bottom:-1px; height:2px;
+  background:var(--rose); transform:scaleX(0); transform-origin:left;
+  transition:transform .4s var(--ease-soft);
+}
+.tab[aria-selected="true"]{ color:var(--ink); }
+.tab[aria-selected="true"]::after{ transform:scaleX(1); }
+.tab:hover{ color:var(--ink); }
+
+.panel[hidden]{ display:none; }
+.panel-intro{
+  font-family:var(--serif); font-style:italic; font-size:var(--step-1);
+  color:var(--muted); margin-bottom:2.2rem; max-width:44ch;
+}
+
+.price-list{ list-style:none; display:grid; gap:.2rem; }
+.price-row{
+  display:flex; align-items:baseline; gap:1rem;
+  padding:.85rem .9rem; margin-inline:-.9rem;
+  border-radius:.8rem;
+  transition:background .35s ease;
+}
+.price-row:hover{ background:var(--blush); }
+.price-name{
+  font-family:var(--serif); font-size:var(--step-1); font-weight:400;
+  transition:transform .35s var(--ease-soft), color .3s ease;
+}
+.price-row:hover .price-name{ transform:translateX(6px); color:var(--rose-deep); }
+.price-dur{
+  font-size:var(--step--1); letter-spacing:.14em; text-transform:uppercase;
+  color:var(--muted); white-space:nowrap;
+}
+.price-leader{
+  flex:1 1 2rem; min-width:2rem;
+  border-bottom:1px dotted var(--leader);
+  transform:translateY(-.3em);
+}
+.price-amount{
+  font-family:var(--serif); font-size:var(--step-1);
+  font-variant-numeric:oldstyle-nums;
+  white-space:nowrap;
+}
+.price-note{
+  margin-top:2.4rem; color:var(--muted); font-size:var(--step--1);
+  letter-spacing:.05em; font-style:italic; font-family:var(--serif); font-size:1.05rem;
+}
+
+.services-grid{ display:grid; gap:3rem; }
+.services-aside{ display:grid; gap:1.5rem; align-content:start; }
+.aside-card{
+  background:var(--milk); border:1px solid var(--hairline);
+  border-radius:var(--radius-plate); padding:1.9rem;
+}
+.aside-card h3{ font-size:var(--step-1); }
+.aside-card p{ margin-top:.6rem; color:var(--muted); font-size:var(--step--1); line-height:1.7; }
+.aside-card .btn{ margin-top:1.2rem; }
+
+@media (min-width:960px){
+  .services-grid{ grid-template-columns:1.5fr .8fr; gap:4.5rem; }
+}
+
+/* ================== SIGNATURE TREATMENTS ======================== */
+.rituals{ background:var(--blush); }
+.ritual-grid{ display:grid; gap:1.6rem; }
+.ritual{
+  background:var(--milk);
+  border:1px solid rgba(183,110,121,.16);
+  border-radius:var(--radius-plate);
+  padding:2.2rem 1.9rem 2rem;
+  display:flex; flex-direction:column;
+  box-shadow:0 30px 50px -40px rgba(120,80,70,.4);
+  transition:transform .45s var(--ease-soft), box-shadow .45s ease;
+}
+.ritual:hover{
+  transform:translateY(-6px);
+  box-shadow:0 44px 60px -40px rgba(120,80,70,.5);
+}
+.ritual-plate{
+  width:5.4rem; aspect-ratio:4/5;
+  border-radius:3rem 3rem .8rem .8rem;
+  background:linear-gradient(165deg, var(--blush), var(--petal));
+  display:grid; place-items:center;
+  margin-bottom:1.6rem;
+  border:1px solid rgba(183,110,121,.25);
+}
+.ritual-plate svg{ width:2.4rem; height:2.4rem; color:var(--rose-deep); }
+.ritual .no{
+  font-size:var(--step--1); letter-spacing:.3em; color:var(--rose-deep);
+  text-transform:uppercase;
+}
+.ritual h3{ font-size:var(--step-2); margin-top:.5rem; }
+.ritual p{ margin-top:.9rem; color:var(--muted); font-size:var(--step--1); line-height:1.75; flex:1; }
+.ritual-meta{
+  margin-top:1.6rem; padding-top:1.1rem;
+  border-top:1px dotted var(--leader);
+  display:flex; justify-content:space-between; align-items:baseline;
+}
+.ritual-meta .dur{ font-size:var(--step--1); letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+.ritual-meta .amt{ font-family:var(--serif); font-size:var(--step-1); font-variant-numeric:oldstyle-nums; }
+
+@media (min-width:760px){
+  .ritual-grid{ grid-template-columns:repeat(3,1fr); }
+  .ritual:nth-child(2){ transform:translateY(1.6rem); }
+  .ritual:nth-child(2):hover{ transform:translateY(calc(1.6rem - 6px)); }
+}
+
+/* ====================== THE SPACE — GALLERY ===================== */
+.space-grid{
+  display:grid; gap:1.6rem;
+}
+.space-item figcaption{
+  margin-top:1rem; display:flex; align-items:baseline; gap:.9rem;
+}
+.space-item figcaption strong{
+  font-family:var(--serif); font-weight:400; font-size:var(--step-1); white-space:nowrap;
+}
+.space-item figcaption span{ color:var(--muted); font-size:var(--step--1); }
+.space-plate{ width:100%; }
+.space-plate svg{ width:100%; height:auto; }
+
+@media (min-width:760px){
+  .space-grid{
+    grid-template-columns:repeat(12,1fr);
+    align-items:end;
+  }
+  .space-item:nth-child(1){ grid-column:1 / span 5; }
+  .space-item:nth-child(2){ grid-column:7 / span 6; margin-bottom:3.5rem; }
+  .space-item:nth-child(3){ grid-column:2 / span 4; margin-top:-1.5rem; }
+  .space-item:nth-child(4){ grid-column:7 / span 5; }
+}
+
+/* ============================ TEAM ============================== */
+.team{ background:var(--milk); border-block:1px solid var(--hairline); }
+.team-grid{ display:grid; gap:2.5rem 1.6rem; }
+.member{ text-align:center; }
+.member-plate{
+  width:min(15rem, 80%); margin-inline:auto; aspect-ratio:4/5;
+  border-radius:50% 50% 46% 46% / 42% 42% 58% 58%;
+  overflow:hidden; position:relative;
+  border:1px solid rgba(183,110,121,.25);
+  transition:border-radius .6s var(--ease-soft);
+}
+.member:hover .member-plate{ border-radius:8rem 8rem 1.2rem 1.2rem; }
+.member-plate svg{ width:100%; height:100%; }
+.member h3{ margin-top:1.3rem; font-size:var(--step-1); }
+.member .role{
+  margin-top:.25rem; font-size:var(--step--1);
+  letter-spacing:.22em; text-transform:uppercase; color:var(--rose-deep);
+}
+.member .bio{ margin-top:.7rem; color:var(--muted); font-size:var(--step--1); max-width:26ch; margin-inline:auto; }
+
+@media (min-width:640px){ .team-grid{ grid-template-columns:repeat(2,1fr); } }
+@media (min-width:1000px){ .team-grid{ grid-template-columns:repeat(4,1fr); } }
+
+/* ========================= TESTIMONIALS ========================= */
+.voices-grid{ display:grid; gap:2.2rem; }
+.voice{
+  position:relative; padding-top:2.6rem;
+}
+.voice::before{
+  content:"\201C";
+  position:absolute; top:0; left:-.35rem;
+  font-family:var(--serif); font-size:4.6rem; line-height:1;
+  color:var(--rose); opacity:.5;
+}
+.voice blockquote p{
+  font-family:var(--serif); font-size:var(--step-2); font-weight:300;
+  line-height:1.3; font-style:italic;
+}
+.voice figcaption{
+  margin-top:1.3rem; font-size:var(--step--1);
+  letter-spacing:.18em; text-transform:uppercase; color:var(--muted);
+}
+.voice figcaption b{ font-weight:500; color:var(--ink); }
+
+@media (min-width:900px){
+  .voices-grid{ grid-template-columns:repeat(3,1fr); gap:3rem; }
+  .voice:nth-child(2){ margin-top:4rem; }
+  .voice:nth-child(3){ margin-top:1.5rem; }
+}
+
+/* ====================== BOOKING + FOOTER ======================== */
+.book{ background:var(--blush); }
+.book-grid{ display:grid; gap:3rem; }
+
+.book-card{
+  background:var(--milk); border:1px solid rgba(183,110,121,.18);
+  border-radius:var(--radius-plate); padding:clamp(1.8rem,4vw,2.8rem);
+  box-shadow:0 40px 60px -45px rgba(120,80,70,.5);
+}
+.book-card h3{ font-size:var(--step-2); }
+.book-card > p{ margin-top:.7rem; color:var(--muted); font-size:var(--step--1); }
+
+.field{ margin-top:1.5rem; }
+.field label{
+  display:block; font-size:var(--step--1);
+  letter-spacing:.2em; text-transform:uppercase; color:var(--muted);
+  margin-bottom:.4rem;
+}
+.field input,
+.field select{
+  width:100%; background:transparent; color:var(--ink);
+  border:0; border-bottom:1px solid var(--leader);
+  padding:.55rem .1rem; font:inherit; font-family:var(--serif); font-size:var(--step-1);
+  border-radius:0;
+  transition:border-color .3s ease;
+}
+.field select{ appearance:none; -webkit-appearance:none; cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%239C5560' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right .2rem center;
+}
+.field input:focus,
+.field select:focus{ outline:none; border-color:var(--rose-deep); }
+.field input:focus-visible,
+.field select:focus-visible{ outline:2px solid var(--rose-deep); outline-offset:4px; }
+
+.book-card .btn{ margin-top:2rem; width:100%; }
+.book-confirm{
+  margin-top:1.2rem; padding:1rem 1.2rem; border-radius:.8rem;
+  background:var(--blush); color:var(--ink);
+  font-family:var(--serif); font-style:italic; font-size:var(--step-0);
+}
+.book-confirm[hidden]{ display:none; }
+
+.book-info{ display:grid; gap:2.5rem; align-content:start; }
+.hours h3, .find h3{
+  font-size:var(--step-1); margin-bottom:1.1rem;
+  display:flex; align-items:center; gap:.7rem;
+}
+.hours h3 svg, .find h3 svg{ color:var(--rose-deep); flex:none; }
+.hours-list{ list-style:none; display:grid; gap:.45rem; max-width:26rem; }
+.hours-list li{ display:flex; align-items:baseline; gap:.9rem; }
+.hours-list .day{ font-family:var(--serif); font-size:var(--step-0); white-space:nowrap; }
+.hours-list .price-leader{ transform:translateY(-.25em); }
+.hours-list .time{
+  font-variant-numeric:oldstyle-nums; font-family:var(--serif);
+  white-space:nowrap; font-size:var(--step-0);
+}
+.hours-note{ margin-top:.9rem; color:var(--muted); font-size:var(--step--1); font-style:italic; font-family:var(--serif); font-size:1rem; }
+
+.find address{
+  font-style:normal; color:var(--muted); line-height:1.9; font-size:var(--step-0);
+}
+.find address a{ color:var(--ink); text-decoration-color:var(--rose); text-underline-offset:3px; }
+.find address a:hover{ color:var(--rose-deep); }
+.map-plate{ margin-top:1.4rem; max-width:26rem; }
+.map-plate svg{ width:100%; height:auto; }
+
+@media (min-width:920px){
+  .book-grid{ grid-template-columns:1fr 1fr; gap:4.5rem; align-items:start; }
+}
+
+.site-footer{
+  background:var(--ink); color:#EDE2DC;
+  padding-top:clamp(3.5rem,8vw,6rem);
+  overflow:hidden;
+}
+.footer-grid{
+  display:grid; gap:2.5rem;
+  padding-bottom:3rem;
+}
+.footer-col h3{
+  font-family:var(--sans); font-size:var(--step--1); font-weight:400;
+  letter-spacing:.28em; text-transform:uppercase; color:#C9A8A4;
+  margin-bottom:1.1rem;
+}
+.footer-col ul{ list-style:none; display:grid; gap:.55rem; }
+.footer-col a{
+  text-decoration:none; font-size:var(--step-0); color:#EDE2DC;
+}
+.footer-col a:hover{ color:#fff; text-decoration:underline; text-decoration-color:var(--rose); text-underline-offset:4px; }
+.footer-col p{ color:#C9B3AD; font-size:var(--step--1); line-height:1.8; }
+.footer-brand p{ font-family:var(--serif); font-style:italic; font-size:var(--step-1); color:#EDE2DC; max-width:22ch; }
+
+.footer-mark{
+  font-family:var(--serif); font-weight:300;
+  font-size:clamp(4.5rem, 18vw, 15rem); line-height:.85;
+  text-align:center; color:rgba(237,226,220,.14);
+  letter-spacing:.02em; user-select:none;
+  transform:translateY(.12em);
+}
+.footer-legal{
+  border-top:1px solid rgba(237,226,220,.14);
+  padding-block:1.4rem;
+  display:flex; flex-wrap:wrap; gap:.6rem 2rem; justify-content:space-between;
+  font-size:var(--step--1); color:#B79D97; letter-spacing:.06em;
+}
+
+@media (min-width:760px){
+  .footer-grid{ grid-template-columns:1.4fr 1fr 1fr 1.2fr; gap:3rem; }
+}
+
+/* ===================== SCROLL REVEALS =========================== */
+@media (prefers-reduced-motion: no-preference){
+  html.js .reveal{
+    opacity:0; transform:translateY(26px);
+    transition:opacity .9s ease, transform 1s var(--ease-soft);
+    transition-delay:var(--d, 0s);
+  }
+  html.js .reveal.in{ opacity:1; transform:none; }
+}
+
+/* ============ UNIVERSAL REDUCED-MOTION SAFETY NET =============== */
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+    scroll-behavior:auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top">Aurelle<i>&#10047;</i></a>
+
+    <nav class="primary-nav" aria-label="Primary">
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#rituals">Rituals</a></li>
+        <li><a href="#space">The Space</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#voices">Voices</a></li>
+      </ul>
+    </nav>
+
+    <div style="display:flex; align-items:center; gap:1rem;">
+      <a class="btn btn-rose header-book" href="#book">Book a visit</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+  <nav aria-label="Mobile">
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#rituals">Rituals</a></li>
+      <li><a href="#space">The Space</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#voices">Voices</a></li>
+      <li><a href="#book">Book a visit</a></li>
+    </ul>
+  </nav>
+  <p class="menu-foot">14 Willow Lane, St. Anne&rsquo;s Quarter &middot; Tue&ndash;Sun</p>
+</div>
+
+<main id="main">
+
+  <!-- ============================ HERO ========================== -->
+  <section class="hero" aria-label="Welcome">
+    <!-- floating petals (decorative) -->
+    <svg class="petal" aria-hidden="true" width="34" height="46" viewBox="0 0 24 34" style="top:16%; left:6%;">
+      <path d="M12 0C20 8 22 22 12 34C2 22 4 8 12 0Z" fill="currentColor"/>
+    </svg>
+    <svg class="petal petal--rose" aria-hidden="true" width="26" height="36" viewBox="0 0 24 34" style="top:64%; left:44%;">
+      <path d="M12 0C20 8 22 22 12 34C2 22 4 8 12 0Z" fill="currentColor"/>
+    </svg>
+    <svg class="petal" aria-hidden="true" width="42" height="58" viewBox="0 0 24 34" style="top:22%; right:4%;">
+      <path d="M12 0C20 8 22 22 12 34C2 22 4 8 12 0Z" fill="currentColor"/>
+    </svg>
+
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Aurelle &middot; Beauty Atelier</span>
+        <h1>
+          <span class="line"><span class="line-inner">Leave lighter</span></span>
+          <span class="line"><span class="line-inner">than you <em>arrived.</em></span></span>
+        </h1>
+        <p class="lede">An atelier for hair, skin and quiet hours &mdash; considered treatments, unhurried hands, and a chair that&rsquo;s yours for the afternoon.</p>
+        <div class="hero-cta">
+          <a class="btn btn-rose" href="#book">Book your visit</a>
+          <a class="btn btn-line" href="#services">View the price list</a>
+        </div>
+        <p class="hero-note">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="#B76E79" stroke-width="1"/><path d="M8 4.5V8l2.4 1.8" fill="none" stroke="#9C5560" stroke-width="1.2" stroke-linecap="round"/></svg>
+          Open Tuesday to Sunday &middot; walk-ins welcome before noon
+        </p>
+      </div>
+
+      <div class="plate plate--arch hero-plate reveal">
+        <svg viewBox="0 0 480 600" role="img" aria-label="Illustration: a rose-gold line drawing of a magnolia stem in an arched, blush-toned frame with a soft morning sun.">
+          <defs>
+            <linearGradient id="heroWash" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#F7EAE4"/>
+              <stop offset=".55" stop-color="#EFDBD3"/>
+              <stop offset="1" stop-color="#E6CCC3"/>
+            </linearGradient>
+            <radialGradient id="heroSun" cx=".5" cy=".5" r=".5">
+              <stop offset="0" stop-color="#B76E79" stop-opacity=".55"/>
+              <stop offset="1" stop-color="#B76E79" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="480" height="600" fill="url(#heroWash)"/>
+          <circle cx="330" cy="180" r="130" fill="url(#heroSun)"/>
+          <circle cx="330" cy="180" r="74" fill="none" stroke="#B76E79" stroke-opacity=".4" stroke-width="1"/>
+          <!-- magnolia stem -->
+          <g fill="none" stroke="#9C5560" stroke-width="1.6" stroke-linecap="round">
+            <path d="M150 560 C 170 470 160 380 200 300 C 230 240 240 200 235 160"/>
+            <path d="M200 300 C 160 280 130 285 105 310"/>
+            <path d="M200 300 C 240 290 268 296 290 322"/>
+            <!-- leaves -->
+            <path d="M105 310 C 88 290 92 262 118 250 C 132 272 128 298 105 310 Z"/>
+            <path d="M290 322 C 312 306 340 312 348 338 C 326 352 300 344 290 322 Z"/>
+            <path d="M172 430 C 148 418 140 392 158 374 C 178 388 182 414 172 430 Z"/>
+            <!-- blossom -->
+            <path d="M235 160 C 215 130 218 98 240 78 C 260 100 258 136 235 160 Z"/>
+            <path d="M235 160 C 205 152 188 130 192 102 C 220 104 238 130 235 160 Z"/>
+            <path d="M235 160 C 264 150 280 126 276 100 C 250 102 234 130 235 160 Z"/>
+            <path d="M235 160 C 226 186 204 198 182 192 C 190 168 212 156 235 160"/>
+            <path d="M235 160 C 246 186 268 196 288 190 C 282 166 260 154 235 160"/>
+          </g>
+          <!-- ground line -->
+          <path d="M60 560 H 420" stroke="#B76E79" stroke-opacity=".35" stroke-width="1"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MARQUEE DIVIDER ====================== -->
+  <div class="strip" aria-hidden="true">
+    <div class="strip-track">
+      <span class="strip-group">
+        unhurried <svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="2.4" fill="currentColor"/></svg>
+        considered <svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="2.4" fill="currentColor"/></svg>
+        soft-spoken <svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="2.4" fill="currentColor"/></svg>
+        by appointment <svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="2.4" fill="currentColor"/></svg>
+        since 2019 <svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="2.4" fill="currentColor"/></svg>
+      </span>
+      <span class="strip-group">
+        unhurried <svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="2.4" fill="currentColor"/></svg>
+        considered <svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="2.4" fill="currentColor"/></svg>
+        soft-spoken <svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="2.4" fill="currentColor"/></svg>
+        by appointment <svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="2.4" fill="currentColor"/></svg>
+        since 2019 <svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="2.4" fill="currentColor"/></svg>
+      </span>
+    </div>
+  </div>
+
+  <!-- ================ SERVICES + PRICE LIST ===================== -->
+  <section class="section" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <span class="eyebrow">The menu</span>
+        <h2 id="services-title">Services &amp; price list</h2>
+        <p>Every visit begins with tea and a short conversation. Prices are honest and final &mdash; no surprises at the till.</p>
+      </header>
+
+      <div class="services-grid">
+        <div class="reveal">
+          <div class="tabs" role="tablist" aria-label="Treatment categories">
+            <button class="tab" role="tab" id="tab-hair" aria-controls="panel-hair" aria-selected="true">Hair</button>
+            <button class="tab" role="tab" id="tab-skin" aria-controls="panel-skin" aria-selected="false" tabindex="-1">Skin</button>
+            <button class="tab" role="tab" id="tab-body" aria-controls="panel-body" aria-selected="false" tabindex="-1">Body</button>
+            <button class="tab" role="tab" id="tab-hands" aria-controls="panel-hands" aria-selected="false" tabindex="-1">Hands &amp; Feet</button>
+          </div>
+
+          <div class="panel" id="panel-hair" role="tabpanel" aria-labelledby="tab-hair" tabindex="0">
+            <p class="panel-intro">Colour that looks grown, not done. Cuts that behave on the second day.</p>
+            <ul class="price-list">
+              <li class="price-row"><span class="price-name">Cut &amp; silk finish</span><span class="price-dur">60 min</span><span class="price-leader"></span><span class="price-amount">&euro; 68</span></li>
+              <li class="price-row"><span class="price-name">Gloss &amp; tone</span><span class="price-dur">45 min</span><span class="price-leader"></span><span class="price-amount">&euro; 54</span></li>
+              <li class="price-row"><span class="price-name">Lived-in balayage</span><span class="price-dur">180 min</span><span class="price-leader"></span><span class="price-amount">&euro; 190</span></li>
+              <li class="price-row"><span class="price-name">Ritual blow-dry</span><span class="price-dur">40 min</span><span class="price-leader"></span><span class="price-amount">&euro; 38</span></li>
+              <li class="price-row"><span class="price-name">Deep repair masque</span><span class="price-dur">30 min</span><span class="price-leader"></span><span class="price-amount">&euro; 44</span></li>
+            </ul>
+          </div>
+
+          <div class="panel" id="panel-skin" role="tabpanel" aria-labelledby="tab-skin" tabindex="0" hidden>
+            <p class="panel-intro">Skin treated like linen &mdash; gently, and never rushed under bright light.</p>
+            <ul class="price-list">
+              <li class="price-row"><span class="price-name">The signature facial</span><span class="price-dur">75 min</span><span class="price-leader"></span><span class="price-amount">&euro; 110</span></li>
+              <li class="price-row"><span class="price-name">Enzyme resurfacing</span><span class="price-dur">50 min</span><span class="price-leader"></span><span class="price-amount">&euro; 88</span></li>
+              <li class="price-row"><span class="price-name">Sculpting massage facial</span><span class="price-dur">60 min</span><span class="price-leader"></span><span class="price-amount">&euro; 96</span></li>
+              <li class="price-row"><span class="price-name">LED calm &amp; repair</span><span class="price-dur">30 min</span><span class="price-leader"></span><span class="price-amount">&euro; 52</span></li>
+            </ul>
+          </div>
+
+          <div class="panel" id="panel-body" role="tabpanel" aria-labelledby="tab-body" tabindex="0" hidden>
+            <p class="panel-intro">Warm oil, warm towels, a warm room. The rest takes care of itself.</p>
+            <ul class="price-list">
+              <li class="price-row"><span class="price-name">Warm-oil ritual</span><span class="price-dur">90 min</span><span class="price-leader"></span><span class="price-amount">&euro; 120</span></li>
+              <li class="price-row"><span class="price-name">Salt &amp; silk polish</span><span class="price-dur">45 min</span><span class="price-leader"></span><span class="price-amount">&euro; 70</span></li>
+              <li class="price-row"><span class="price-name">Neck, scalp &amp; shoulders</span><span class="price-dur">30 min</span><span class="price-leader"></span><span class="price-amount">&euro; 48</span></li>
+            </ul>
+          </div>
+
+          <div class="panel" id="panel-hands" role="tabpanel" aria-labelledby="tab-hands" tabindex="0" hidden>
+            <p class="panel-intro">Tidy, glossy, quietly perfect &mdash; nails that don&rsquo;t ask for attention.</p>
+            <ul class="price-list">
+              <li class="price-row"><span class="price-name">The considered manicure</span><span class="price-dur">50 min</span><span class="price-leader"></span><span class="price-amount">&euro; 42</span></li>
+              <li class="price-row"><span class="price-name">Gel, done gently</span><span class="price-dur">60 min</span><span class="price-leader"></span><span class="price-amount">&euro; 55</span></li>
+              <li class="price-row"><span class="price-name">Pedicure &amp; warm stones</span><span class="price-dur">70 min</span><span class="price-leader"></span><span class="price-amount">&euro; 64</span></li>
+            </ul>
+          </div>
+
+          <p class="price-note">All prices include tea, a scalp or hand rest, and fifteen quiet minutes that are entirely yours.</p>
+        </div>
+
+        <aside class="services-aside" aria-label="Booking shortcuts">
+          <div class="aside-card reveal" style="--d:.1s">
+            <h3>First visit?</h3>
+            <p>Come fifteen minutes early. We&rsquo;ll pour something warm, look at your hair or skin in honest daylight, and plan &mdash; before anyone picks up scissors.</p>
+            <a class="btn btn-ghost" href="#book">Reserve a consultation</a>
+          </div>
+          <div class="aside-card reveal" style="--d:.2s">
+            <h3>Gift an afternoon</h3>
+            <p>Aurelle cards are hand-written and never expire. The most-loved gift is The Long Afternoon &mdash; three hours, head to toe.</p>
+            <a class="btn btn-ghost" href="#book">Ask about gift cards</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================== SIGNATURE TREATMENTS ==================== -->
+  <section class="section rituals" id="rituals" aria-labelledby="rituals-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <span class="eyebrow">Only at Aurelle</span>
+        <h2 id="rituals-title">Signature rituals</h2>
+        <p>Three treatments we composed ourselves, refined over five years, and never rushed for anyone.</p>
+      </header>
+
+      <div class="ritual-grid">
+        <article class="ritual reveal">
+          <div class="ritual-plate" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+              <path d="M12 3c2.6 2.8 3.4 6.2 0 9.4C8.6 9.2 9.4 5.8 12 3Z"/>
+              <path d="M12 12.4V20"/><path d="M8.5 20h7"/>
+            </svg>
+          </div>
+          <span class="no">No. 01</span>
+          <h3>The Quiet Hour</h3>
+          <p>Sixty minutes with the phones off: a slow facial, a warm-oil scalp rest, and a room that stays at candle-brightness. Most guests fall asleep. That&rsquo;s the point.</p>
+          <div class="ritual-meta"><span class="dur">60 min</span><span class="amt">&euro; 98</span></div>
+        </article>
+
+        <article class="ritual reveal" style="--d:.12s">
+          <div class="ritual-plate" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+              <path d="M12 4c3 3.4 4 7.4 0 11-4-3.6-3-7.6 0-11Z"/>
+              <path d="M6 17c1.8 1.6 4 2.4 6 2.4s4.2-.8 6-2.4"/>
+            </svg>
+          </div>
+          <span class="no">No. 02</span>
+          <h3>Silk Repair</h3>
+          <p>A hair ritual for anything over-coloured or over-lived: bond repair steamed in, a glass gloss, and a finish so soft it needs holding down. Survives three washes, minimum.</p>
+          <div class="ritual-meta"><span class="dur">100 min</span><span class="amt">&euro; 145</span></div>
+        </article>
+
+        <article class="ritual reveal" style="--d:.24s">
+          <div class="ritual-plate" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+              <circle cx="12" cy="8" r="4.5"/>
+              <path d="M12 12.5c0 3-1.6 4.5-1.6 7.5h3.2c0-3-1.6-4.5-1.6-7.5Z"/>
+            </svg>
+          </div>
+          <span class="no">No. 03</span>
+          <h3>The Long Afternoon</h3>
+          <p>Our whole house, in order: skin, scalp, hands, hair &mdash; three hours, one therapist, and lunch from the tea bar in the middle. Booked weeks ahead; worth every one of them.</p>
+          <div class="ritual-meta"><span class="dur">3 hrs</span><span class="amt">&euro; 290</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== THE SPACE ============================ -->
+  <section class="section" id="space" aria-labelledby="space-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <span class="eyebrow">Where you&rsquo;ll be</span>
+        <h2 id="space-title">The space</h2>
+        <p>A former bindery on Willow Lane &mdash; north light, lime-washed walls, and not a single fluorescent tube in the building.</p>
+      </header>
+
+      <div class="space-grid">
+        <figure class="space-item reveal">
+          <div class="plate plate--arch space-plate">
+            <svg viewBox="0 0 480 560" role="img" aria-label="Illustration of the light room: three arched windows in blush tones with morning light falling across the floor.">
+              <defs>
+                <linearGradient id="roomWash" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#F6E8E2"/><stop offset="1" stop-color="#EAD5CE"/>
+                </linearGradient>
+              </defs>
+              <rect width="480" height="560" fill="url(#roomWash)"/>
+              <g fill="#F9F0EB" stroke="#B76E79" stroke-opacity=".45" stroke-width="1.4">
+                <path d="M70 420 V 220 A 50 50 0 0 1 170 220 V 420 Z"/>
+                <path d="M190 420 V 190 A 50 50 0 0 1 290 190 V 420 Z"/>
+                <path d="M310 420 V 220 A 50 50 0 0 1 410 220 V 420 Z"/>
+              </g>
+              <g stroke="#B76E79" stroke-opacity=".35" stroke-width="1">
+                <path d="M120 170 V 420 M70 300 H 170"/>
+                <path d="M240 140 V 420 M190 280 H 290"/>
+                <path d="M360 170 V 420 M310 300 H 410"/>
+              </g>
+              <path d="M40 460 H 440" stroke="#9C5560" stroke-opacity=".4"/>
+              <path d="M190 460 L 150 540 M290 460 L 330 540" stroke="#B76E79" stroke-opacity=".25"/>
+            </svg>
+          </div>
+          <figcaption><strong>The light room</strong><span>cutting &amp; colour under north light</span></figcaption>
+        </figure>
+
+        <figure class="space-item reveal" style="--d:.12s">
+          <div class="plate space-plate">
+            <svg viewBox="0 0 560 400" role="img" aria-label="Illustration of the basin bay: a round mirror above a basin, with a hanging plant trailing down one side.">
+              <defs>
+                <linearGradient id="bayWash" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#F4E6E0"/><stop offset="1" stop-color="#E8CFC7"/>
+                </linearGradient>
+              </defs>
+              <rect width="560" height="400" fill="url(#bayWash)"/>
+              <circle cx="280" cy="150" r="85" fill="#F9F0EB" stroke="#B76E79" stroke-opacity=".5" stroke-width="1.5"/>
+              <circle cx="280" cy="150" r="70" fill="none" stroke="#B76E79" stroke-opacity=".25" stroke-width="1"/>
+              <path d="M180 300 H 380 V 330 Q 280 350 180 330 Z" fill="#F9F0EB" stroke="#9C5560" stroke-opacity=".4" stroke-width="1.4"/>
+              <path d="M270 300 V 270 M290 300 V 270 M262 268 H 298" stroke="#9C5560" stroke-opacity=".5" stroke-width="1.4" fill="none"/>
+              <g fill="none" stroke="#9C5560" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round">
+                <path d="M455 60 C 450 120 460 180 445 240"/>
+                <path d="M455 100 C 440 108 432 124 436 140 C 452 134 458 118 455 100 Z"/>
+                <path d="M452 170 C 468 176 476 192 470 208 C 456 200 450 186 452 170 Z"/>
+              </g>
+            </svg>
+          </div>
+          <figcaption><strong>The basin bay</strong><span>slow shampoos, warm towels</span></figcaption>
+        </figure>
+
+        <figure class="space-item reveal">
+          <div class="plate plate--oval space-plate">
+            <svg viewBox="0 0 420 420" role="img" aria-label="Illustration of the quiet corner: a low armchair beside a potted plant, framed in an oval.">
+              <defs>
+                <radialGradient id="cornerWash" cx=".4" cy=".35" r=".9">
+                  <stop offset="0" stop-color="#F7EAE4"/><stop offset="1" stop-color="#E6CCC3"/>
+                </radialGradient>
+              </defs>
+              <rect width="420" height="420" fill="url(#cornerWash)"/>
+              <g fill="none" stroke="#9C5560" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round">
+                <path d="M120 300 V 230 Q 120 205 145 205 H 215 Q 240 205 240 230 V 300"/>
+                <path d="M108 300 H 252"/>
+                <path d="M128 300 V 320 M232 300 V 320"/>
+                <path d="M132 240 H 228" stroke-opacity=".35"/>
+              </g>
+              <g fill="none" stroke="#9C5560" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round">
+                <path d="M310 320 h 40 l -8 -50 h -24 Z"/>
+                <path d="M330 270 C 326 230 300 216 284 220 C 292 246 312 260 330 270 Z"/>
+                <path d="M330 270 C 336 232 360 218 376 224 C 366 248 348 262 330 270 Z"/>
+                <path d="M330 270 C 330 244 330 226 330 210"/>
+              </g>
+            </svg>
+          </div>
+          <figcaption><strong>The quiet corner</strong><span>for waiting, or not leaving yet</span></figcaption>
+        </figure>
+
+        <figure class="space-item reveal" style="--d:.12s">
+          <div class="plate space-plate">
+            <svg viewBox="0 0 560 380" role="img" aria-label="Illustration of the tea bar: a teapot and two cups on a shelf, with steam rising.">
+              <defs>
+                <linearGradient id="teaWash" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#F6E8E2"/><stop offset="1" stop-color="#EBD5CD"/>
+                </linearGradient>
+              </defs>
+              <rect width="560" height="380" fill="url(#teaWash)"/>
+              <path d="M100 280 H 460" stroke="#9C5560" stroke-opacity=".45" stroke-width="1.5"/>
+              <g fill="#F9F0EB" stroke="#9C5560" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round">
+                <path d="M230 280 C 214 260 212 232 232 218 H 298 C 318 232 316 260 300 280 Z"/>
+                <path d="M298 224 C 318 222 330 234 326 248 C 322 258 310 260 302 256"/>
+                <path d="M252 218 V 204 Q 265 196 278 204 V 218"/>
+                <path d="M150 280 V 252 Q 150 244 158 244 H 190 Q 198 244 198 252 V 280 Z"/>
+                <path d="M370 280 V 252 Q 370 244 378 244 H 410 Q 418 244 418 252 V 280 Z"/>
+              </g>
+              <g fill="none" stroke="#B76E79" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round">
+                <path d="M262 190 C 256 178 266 170 260 158"/>
+                <path d="M282 186 C 276 174 286 166 280 154"/>
+              </g>
+            </svg>
+          </div>
+          <figcaption><strong>The tea bar</strong><span>rooibos, verbena, and gossip</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================== TEAM ============================ -->
+  <section class="section team" id="team" aria-labelledby="team-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <span class="eyebrow">Unhurried hands</span>
+        <h2 id="team-title">The house</h2>
+        <p>Four of us, on purpose. Small enough that whoever greets you already knows how you take your tea.</p>
+      </header>
+
+      <div class="team-grid">
+        <div class="member reveal">
+          <div class="member-plate">
+            <svg viewBox="0 0 240 300" role="img" aria-label="Stylised blush-toned portrait silhouette of Odile.">
+              <rect width="240" height="300" fill="#EFDBD3"/>
+              <circle cx="120" cy="118" r="52" fill="#E0BBB1"/>
+              <path d="M40 300 C 50 230 90 208 120 208 C 150 208 190 230 200 300 Z" fill="#D8ADA3"/>
+              <path d="M74 118 C 70 78 96 52 120 52 C 144 52 170 78 166 118 C 166 148 190 160 190 160 L 50 160 C 50 160 74 148 74 118 Z" fill="#B76E79" opacity=".55"/>
+            </svg>
+          </div>
+          <h3>Odile Ferrant</h3>
+          <p class="role">Founder &middot; Colour</p>
+          <p class="bio">Twenty years of colour; still mixes every formula herself.</p>
+        </div>
+
+        <div class="member reveal" style="--d:.1s">
+          <div class="member-plate">
+            <svg viewBox="0 0 240 300" role="img" aria-label="Stylised blush-toned portrait silhouette of Noor.">
+              <rect width="240" height="300" fill="#F4E6E0"/>
+              <circle cx="120" cy="120" r="50" fill="#DDB4AA"/>
+              <path d="M42 300 C 54 232 92 210 120 210 C 148 210 186 232 198 300 Z" fill="#CFA096"/>
+              <path d="M120 46 C 88 46 68 76 72 112 C 60 130 62 150 72 160 L 90 148 C 82 120 92 92 120 92 C 148 92 158 120 150 148 L 168 160 C 178 150 180 130 168 112 C 172 76 152 46 120 46 Z" fill="#9C5560" opacity=".5"/>
+            </svg>
+          </div>
+          <h3>Noor Hassani</h3>
+          <p class="role">Skin therapist</p>
+          <p class="bio">Believes most skin needs less, done more carefully.</p>
+        </div>
+
+        <div class="member reveal" style="--d:.2s">
+          <div class="member-plate">
+            <svg viewBox="0 0 240 300" role="img" aria-label="Stylised blush-toned portrait silhouette of Camille.">
+              <rect width="240" height="300" fill="#EFDBD3"/>
+              <circle cx="120" cy="116" r="52" fill="#E3BFB5"/>
+              <path d="M44 300 C 56 234 94 212 120 212 C 146 212 184 234 196 300 Z" fill="#D8ADA3"/>
+              <path d="M120 48 C 92 48 74 72 76 104 C 76 150 66 178 58 196 L 84 188 C 92 164 94 132 96 116 C 104 96 136 96 144 116 C 146 132 148 164 156 188 L 182 196 C 174 178 164 150 164 104 C 166 72 148 48 120 48 Z" fill="#B76E79" opacity=".5"/>
+            </svg>
+          </div>
+          <h3>Camille Bex</h3>
+          <p class="role">Hair &middot; Cutting</p>
+          <p class="bio">Cuts for the second day, the bike ride, the rain.</p>
+        </div>
+
+        <div class="member reveal" style="--d:.3s">
+          <div class="member-plate">
+            <svg viewBox="0 0 240 300" role="img" aria-label="Stylised blush-toned portrait silhouette of Iris.">
+              <rect width="240" height="300" fill="#F4E6E0"/>
+              <circle cx="120" cy="120" r="50" fill="#DDB4AA"/>
+              <path d="M46 300 C 58 234 94 212 120 212 C 146 212 182 234 194 300 Z" fill="#CFA096"/>
+              <path d="M120 50 C 94 50 78 72 80 102 C 80 118 76 128 70 136 C 84 142 100 138 106 128 C 112 116 128 116 134 128 C 140 138 156 142 170 136 C 164 128 160 118 160 102 C 162 72 146 50 120 50 Z" fill="#9C5560" opacity=".5"/>
+              <circle cx="120" cy="196" r="6" fill="#B76E79" opacity=".7"/>
+            </svg>
+          </div>
+          <h3>Iris Lume</h3>
+          <p class="role">Nails &middot; Rituals</p>
+          <p class="bio">The steadiest hands in the building. Ask for the warm stones.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= TESTIMONIALS ======================= -->
+  <section class="section" id="voices" aria-labelledby="voices-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <span class="eyebrow">Kind words</span>
+        <h2 id="voices-title">What guests say</h2>
+      </header>
+
+      <div class="voices-grid">
+        <figure class="voice reveal">
+          <blockquote>
+            <p>I booked a blow-dry and accidentally found the calmest ninety minutes of my month.</p>
+          </blockquote>
+          <figcaption><b>Marta V.</b> &middot; Silk Repair</figcaption>
+        </figure>
+
+        <figure class="voice reveal" style="--d:.12s">
+          <blockquote>
+            <p>No one has ever looked at my hair in daylight and told me the honest truth before. I&rsquo;m never going anywhere else.</p>
+          </blockquote>
+          <figcaption><b>Elif K.</b> &middot; Lived-in balayage</figcaption>
+        </figure>
+
+        <figure class="voice reveal" style="--d:.24s">
+          <blockquote>
+            <p>They wrote my gift card by hand and drew a little magnolia on it. My mother cried, then booked The Long Afternoon.</p>
+          </blockquote>
+          <figcaption><b>Ana-Maria D.</b> &middot; Gift card</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BOOKING SECTION ====================== -->
+  <section class="section book" id="book" aria-labelledby="book-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <span class="eyebrow">Reserve</span>
+        <h2 id="book-title">Book your visit</h2>
+        <p>Leave your details and a preferred treatment &mdash; we confirm every request personally, usually within the hour.</p>
+      </header>
+
+      <div class="book-grid">
+        <form class="book-card reveal" id="book-form" novalidate>
+          <h3>Request an appointment</h3>
+          <p>Or call us &mdash; a person always answers.</p>
+
+          <div class="field">
+            <label for="bf-name">Your name</label>
+            <input type="text" id="bf-name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="bf-contact">Email or phone</label>
+            <input type="text" id="bf-contact" name="contact" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="bf-service">Treatment</label>
+            <select id="bf-service" name="service">
+              <option>A consultation first, please</option>
+              <option>Hair — cut, colour or gloss</option>
+              <option>Skin — facials &amp; light therapy</option>
+              <option>Body — rituals &amp; massage</option>
+              <option>Hands &amp; feet</option>
+              <option>Signature — The Quiet Hour</option>
+              <option>Signature — Silk Repair</option>
+              <option>Signature — The Long Afternoon</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bf-when">Preferred day &amp; time</label>
+            <input type="text" id="bf-when" name="when" placeholder="e.g. Thursday, late morning">
+          </div>
+
+          <button class="btn btn-rose" type="submit">Send the request</button>
+          <p class="book-confirm" id="book-confirm" role="status" hidden></p>
+        </form>
+
+        <div class="book-info">
+          <div class="hours reveal" style="--d:.1s">
+            <h3>
+              <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M9 4.5V9l3 2.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+              Hours
+            </h3>
+            <ul class="hours-list">
+              <li><span class="day">Monday</span><span class="price-leader"></span><span class="time">closed</span></li>
+              <li><span class="day">Tuesday &ndash; Friday</span><span class="price-leader"></span><span class="time">9.00 &ndash; 19.00</span></li>
+              <li><span class="day">Saturday</span><span class="price-leader"></span><span class="time">9.00 &ndash; 17.00</span></li>
+              <li><span class="day">Sunday</span><span class="price-leader"></span><span class="time">10.00 &ndash; 14.00</span></li>
+            </ul>
+            <p class="hours-note">Slow Sundays: scalp rituals and tea only. No dryers, no hurry.</p>
+          </div>
+
+          <div class="find reveal" style="--d:.2s">
+            <h3>
+              <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1.5A5.5 5.5 0 0 1 14.5 7c0 4-5.5 9.5-5.5 9.5S3.5 11 3.5 7A5.5 5.5 0 0 1 9 1.5Z" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="9" cy="7" r="2" fill="currentColor"/></svg>
+              Find us
+            </h3>
+            <address>
+              14 Willow Lane, St. Anne&rsquo;s Quarter<br>
+              <a href="tel:+02079460921">020 7946 0921</a><br>
+              <a href="mailto:hello@aurelle-atelier.example">hello@aurelle-atelier.example</a>
+            </address>
+            <div class="plate map-plate">
+              <svg viewBox="0 0 420 260" role="img" aria-label="Illustrated map: Aurelle sits on Willow Lane, marked with a rose dot, two streets from the old bindery bridge.">
+                <rect width="420" height="260" fill="#F6E8E2"/>
+                <g stroke="#D8ADA3" stroke-width="8" stroke-linecap="round" fill="none" opacity=".7">
+                  <path d="M-10 190 C 90 170 160 200 250 180 C 320 165 380 175 430 160"/>
+                  <path d="M120 -10 C 110 70 130 160 118 270"/>
+                  <path d="M270 -10 C 285 80 260 170 278 270"/>
+                </g>
+                <g stroke="#E8CFC7" stroke-width="4" fill="none">
+                  <path d="M-10 90 H 430"/><path d="M40 -10 V 270"/><path d="M360 -10 V 270"/>
+                </g>
+                <text x="150" y="215" font-family="Jost, sans-serif" font-size="13" letter-spacing="2" fill="#75605A">WILLOW LANE</text>
+                <circle cx="196" cy="185" r="18" fill="#B76E79" opacity=".25"/>
+                <circle cx="196" cy="185" r="7" fill="#9C5560"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- =========================== FOOTER =========================== -->
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-col footer-brand">
+      <h3>Aurelle</h3>
+      <p>Beauty, at a gentler pace. An atelier for hair, skin and quiet hours.</p>
+    </div>
+    <nav class="footer-col" aria-label="Footer">
+      <h3>Visit</h3>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#rituals">Signature rituals</a></li>
+        <li><a href="#space">The space</a></li>
+        <li><a href="#book">Book a visit</a></li>
+      </ul>
+    </nav>
+    <div class="footer-col">
+      <h3>Elsewhere</h3>
+      <ul>
+        <li><a href="#top">Instagram</a></li>
+        <li><a href="#top">Pinterest</a></li>
+        <li><a href="#top">Journal</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>The fine print</h3>
+      <p>Please arrive unhurried. Cancellations are free up to 24 hours before; after that we&rsquo;ll simply ask you to be kind next time.</p>
+    </div>
+  </div>
+
+  <div class="footer-mark" aria-hidden="true">Aurelle</div>
+
+  <div class="wrap footer-legal">
+    <span>&copy; <span id="year">2026</span> Aurelle Beauty Atelier &mdash; a fictional demonstration brand.</span>
+    <span>14 Willow Lane, St. Anne&rsquo;s Quarter</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  document.documentElement.classList.add('js');
+  var motionOK = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+
+  /* ------- header: solid once scrolled ------- */
+  var header = document.querySelector('.site-header');
+  function onScroll(){ header.classList.toggle('scrolled', window.scrollY > 24); }
+  window.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+
+  /* ------- hero line reveal on load ------- */
+  var heroCopy = document.querySelector('.hero-copy');
+  if (heroCopy) {
+    if (motionOK) { window.setTimeout(function(){ heroCopy.classList.add('in'); }, 120); }
+    else { heroCopy.classList.add('in'); }
+  }
+
+  /* ------- scroll reveals (no-op under reduced motion: CSS never hides) ------- */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if ('IntersectionObserver' in window && motionOK) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: .15, rootMargin: '0px 0px -5% 0px' });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ------- mobile menu ------- */
+  var toggle = document.querySelector('.nav-toggle');
+  var menu = document.getElementById('mobile-menu');
+  function setMenu(open){
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menu.classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  toggle.addEventListener('click', function(){
+    setMenu(toggle.getAttribute('aria-expanded') !== 'true');
+  });
+  menu.addEventListener('click', function(e){
+    if (e.target.closest('a')) setMenu(false);
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); toggle.focus(); }
+  });
+
+  /* ------- price-list tabs (roving tabindex + arrow keys) ------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  function selectTab(tab, focus){
+    tabs.forEach(function(t){
+      var selected = t === tab;
+      t.setAttribute('aria-selected', String(selected));
+      t.tabIndex = selected ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !selected;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function(tab, i){
+    tab.addEventListener('click', function(){ selectTab(tab, false); });
+    tab.addEventListener('keydown', function(e){
+      var next = null;
+      if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+      else if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+      else if (e.key === 'Home') next = tabs[0];
+      else if (e.key === 'End') next = tabs[tabs.length - 1];
+      if (next) { e.preventDefault(); selectTab(next, true); }
+    });
+  });
+
+  /* ------- booking form: friendly inline confirmation ------- */
+  var form = document.getElementById('book-form');
+  var confirmBox = document.getElementById('book-confirm');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('bf-name').value.trim();
+    var contact = document.getElementById('bf-contact').value.trim();
+    if (!name || !contact) {
+      confirmBox.hidden = false;
+      confirmBox.textContent = 'A name and a way to reach you, please — then the kettle goes on.';
+      return;
+    }
+    confirmBox.hidden = false;
+    confirmBox.textContent = 'Thank you, ' + name + ' — we’ll confirm your visit personally, usually within the hour.';
+    form.querySelector('button[type="submit"]').disabled = true;
+  });
+
+  /* ------- footer year ------- */
+  document.getElementById('year').textContent = String(new Date().getFullYear());
+})();
+</script>
+
+</body>
+</html>

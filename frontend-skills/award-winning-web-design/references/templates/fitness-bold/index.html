@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>IRONMOUTH — Strength & Conditioning</title>
+<meta name="description" content="IRONMOUTH is a strength & conditioning studio. Group classes, private coaching, and a training floor built to make you harder to kill. Claim your first session free." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    /* ---- Palette: near-black + ONE electric accent ---- */
+    --ink:#0b0b0d;          /* near-black canvas */
+    --ink-2:#111114;        /* raised panel */
+    --ink-3:#17171b;        /* card / row */
+    --line:rgba(255,255,255,.10);
+    --line-2:rgba(255,255,255,.06);
+    --paper:#f4f4ee;        /* off-white text / inverted plates */
+    --smoke:#b6b6bf;        /* dim text */
+    --faint:#6a6a76;        /* faintest text */
+    --volt:#d8ff33;         /* the one electric accent */
+    --volt-deep:#b7e300;    /* pressed / shade */
+
+    /* wide-gamut punch where the display supports it */
+    --volt-lit: color-mix(in oklch, var(--volt) 92%, white);
+
+    --step--1: clamp(.72rem,.68rem + .16vw,.8rem);
+    --step-0:  clamp(.95rem,.9rem + .26vw,1.06rem);
+    --step-1:  clamp(1.12rem,1rem + .5vw,1.4rem);
+    --step-2:  clamp(1.5rem,1.2rem + 1.4vw,2.4rem);
+    --step-3:  clamp(2.2rem,1.4rem + 3.4vw,4rem);
+    --step-4:  clamp(3rem,1.6rem + 6vw,6.5rem);
+    --step-hero: clamp(3.8rem,.4rem + 17vw,14rem);
+
+    --maxw:1280px;
+    --gutter:clamp(1.1rem,3vw,2.4rem);
+    --ease:cubic-bezier(.22,1,.36,1);
+    --diag:5vw;             /* diagonal section-break depth */
+  }
+  @media (color-gamut: p3){
+    :root{ --volt:oklch(.93 .21 118); }
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+  body{
+    margin:0; background:var(--ink); color:var(--paper);
+    font-family:"Archivo",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    font-size:var(--step-0); line-height:1.55; font-weight:500;
+    overflow-x:hidden; -webkit-font-smoothing:antialiased;
+  }
+  /* grain — kills banding, adds physical texture */
+  body::after{
+    content:""; position:fixed; inset:0; z-index:60; pointer-events:none; opacity:.05; mix-blend-mode:overlay;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  h1,h2,h3{ margin:0; font-family:"Anton",system-ui,Impact,"Arial Narrow",sans-serif; font-weight:400; line-height:.86; letter-spacing:.005em; text-transform:uppercase; }
+  p{ margin:0; }
+  img,svg{ display:block; max-width:100%; }
+  ul{ margin:0; padding:0; list-style:none; }
+  ::selection{ background:var(--volt); color:var(--ink); }
+
+  .mono{ font-family:"JetBrains Mono",ui-monospace,Consolas,monospace; }
+  .wrap{ width:min(100% - 2*var(--gutter), var(--maxw)); margin-inline:auto; position:relative; }
+
+  /* condensed display gets negative tracking at scale */
+  .huge{ font-size:var(--step-hero); letter-spacing:-.01em; }
+  .volt{ color:var(--volt); }
+  .stroke{ color:transparent; -webkit-text-stroke:1.5px var(--paper); }
+  .stroke.v{ -webkit-text-stroke-color:var(--volt); }
+
+  .kicker{
+    font-family:"JetBrains Mono",monospace; font-size:var(--step--1);
+    letter-spacing:.32em; text-transform:uppercase; color:var(--volt);
+    display:inline-flex; align-items:center; gap:.6rem;
+  }
+  .kicker::before{ content:""; width:1.6rem; height:2px; background:var(--volt); }
+
+  /* ---------- Buttons: hard, rectangular, no radius ---------- */
+  .btn{
+    position:relative; display:inline-flex; align-items:center; gap:.7rem;
+    font-family:"Archivo",sans-serif; font-weight:900; letter-spacing:.06em; text-transform:uppercase;
+    font-size:var(--step--1); padding:1.05rem 1.9rem; border:0; cursor:pointer;
+    color:var(--ink); background:var(--volt); border-radius:0;
+    transition:transform .14s var(--ease), box-shadow .14s var(--ease), background .18s;
+    box-shadow:6px 6px 0 rgba(216,255,51,.14);
+  }
+  .btn:hover{ transform:translate(-2px,-2px); box-shadow:8px 8px 0 rgba(216,255,51,.28); background:var(--volt-lit); }
+  .btn:active{ transform:translate(3px,3px); box-shadow:0 0 0 rgba(0,0,0,0); }
+  .btn .arw{ transition:transform .18s var(--ease); }
+  .btn:hover .arw{ transform:translateX(4px); }
+  .btn--ghost{
+    background:transparent; color:var(--paper); border:2px solid var(--line); box-shadow:none;
+  }
+  .btn--ghost:hover{ color:var(--volt); border-color:var(--volt); background:transparent; box-shadow:none; transform:translate(-2px,-2px); }
+
+  a:focus-visible,button:focus-visible,.class-card:focus-visible,summary:focus-visible,input:focus-visible{
+    outline:3px solid var(--volt); outline-offset:3px;
+  }
+
+  .skip{ position:absolute; left:-999px; top:0; z-index:200; background:var(--volt); color:var(--ink); padding:.7rem 1rem; font-weight:900; }
+  .skip:focus{ left:12px; top:12px; }
+
+  /* ---------- Diagonal section-break helper ---------- */
+  .diag-top{ clip-path:polygon(0 var(--diag),100% 0,100% 100%,0 100%); }
+  .diag-both{ clip-path:polygon(0 var(--diag),100% 0,100% calc(100% - var(--diag)),0 100%); }
+
+  /* ---------- Preloader ---------- */
+  #pre{ position:fixed; inset:0; z-index:120; background:var(--ink); display:grid; place-items:center; transition:opacity .55s ease,visibility .55s; }
+  #pre.done{ opacity:0; visibility:hidden; }
+  .pre-box{ text-align:center; width:min(88vw,460px); padding:0 1rem; }
+  .pre-word{ font-family:"Anton"; font-size:clamp(2.4rem,10vw,5rem); line-height:.9; letter-spacing:.02em; }
+  .pre-word b{ color:var(--volt); font-weight:400; }
+  .pre-bar{ height:4px; margin:1.4rem 0 .7rem; background:rgba(255,255,255,.09); overflow:hidden; }
+  .pre-bar i{ display:block; height:100%; width:0; background:var(--volt); }
+  .pre-num{ font-family:"JetBrains Mono"; color:var(--smoke); font-size:var(--step--1); letter-spacing:.36em; }
+
+  /* ---------- Header ---------- */
+  header.nav{
+    position:fixed; top:0; left:0; right:0; z-index:90;
+    transition:transform .4s var(--ease), background .35s, backdrop-filter .35s, border-color .35s;
+    border-bottom:1px solid transparent;
+  }
+  header.nav.stuck{ background:rgba(11,11,13,.86); backdrop-filter:blur(12px); border-color:var(--line); }
+  header.nav.hide{ transform:translateY(-100%); }
+  .nav-in{ display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1.05rem 0; }
+  .brand{ display:inline-flex; align-items:center; gap:.65rem; font-family:"Anton"; font-size:1.35rem; letter-spacing:.04em; text-transform:uppercase; }
+  .brand .mk{ width:26px; height:26px; }
+  .nav-links{ display:flex; align-items:center; gap:1.9rem; }
+  .nav-links a{ font-size:var(--step--1); font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--smoke); transition:color .18s; }
+  .nav-links a:hover{ color:var(--paper); }
+  .nav-cta{ display:flex; align-items:center; gap:1rem; }
+  .nav-clock{ font-family:"JetBrains Mono"; font-size:var(--step--1); color:var(--faint); letter-spacing:.12em; }
+  .nav-clock b{ color:var(--volt); font-weight:500; }
+  .burger{ display:none; width:46px; height:42px; background:transparent; border:2px solid var(--line); cursor:pointer; padding:0; position:relative; }
+  .burger span{ position:absolute; left:9px; right:9px; height:2px; background:var(--paper); transition:transform .25s var(--ease), opacity .2s; }
+  .burger span:nth-child(1){ top:14px; } .burger span:nth-child(2){ top:20px; } .burger span:nth-child(3){ top:26px; }
+  body.menu-open .burger span:nth-child(1){ transform:translateY(6px) rotate(45deg); }
+  body.menu-open .burger span:nth-child(2){ opacity:0; }
+  body.menu-open .burger span:nth-child(3){ transform:translateY(-6px) rotate(-45deg); }
+
+  /* mobile overlay menu */
+  #mobile{ position:fixed; inset:0; z-index:85; background:var(--ink); padding:6rem var(--gutter) 2rem; display:flex; flex-direction:column; justify-content:center; gap:.2rem;
+    transform:translateY(-100%); transition:transform .45s var(--ease); visibility:hidden; }
+  body.menu-open #mobile{ transform:none; visibility:visible; }
+  #mobile a{ font-family:"Anton"; font-size:clamp(2.4rem,12vw,4.5rem); text-transform:uppercase; line-height:1.02; color:var(--paper); border-bottom:1px solid var(--line-2); padding:.35rem 0; }
+  #mobile a .idx{ font-family:"JetBrains Mono"; font-size:.8rem; color:var(--volt); vertical-align:top; margin-right:.6rem; }
+  #mobile a:hover{ color:var(--volt); }
+
+  /* ---------- Marquee ---------- */
+  .marquee{ background:var(--volt); color:var(--ink); overflow:hidden; border-block:2px solid var(--ink); }
+  .marquee-in{ display:flex; gap:2.4rem; width:max-content; padding:.7rem 0; animation:mq 26s linear infinite; }
+  .marquee-in span{ font-family:"Anton"; font-size:1.25rem; letter-spacing:.05em; text-transform:uppercase; display:inline-flex; align-items:center; gap:2.4rem; white-space:nowrap; }
+  .marquee-in span::after{ content:"//"; color:rgba(11,11,13,.4); }
+  @keyframes mq{ to{ transform:translateX(-50%); } }
+
+  /* ---------- HERO ---------- */
+  .hero{ position:relative; min-height:100svh; display:flex; flex-direction:column; justify-content:flex-end; padding-top:clamp(6rem,12vh,9rem); padding-bottom:clamp(1.5rem,3vh,3rem); overflow:hidden; }
+  .hero-bg{ position:absolute; inset:0; z-index:0; pointer-events:none; }
+  .hero-bg .glow{ position:absolute; width:60vmax; height:60vmax; border-radius:50%; filter:blur(90px); opacity:.14; background:var(--volt); top:-22%; right:-14%; }
+  .hero-bg .diagline{ position:absolute; inset:0; opacity:.5; }
+  .hero-grid{ display:grid; grid-template-columns:1.35fr .65fr; gap:clamp(1.2rem,3vw,3rem); align-items:end; position:relative; z-index:2; }
+  .hero h1{ margin:0; }
+  .hero h1 .line{ display:block; overflow:hidden; }
+  .hero h1 .line > span{ display:block; will-change:transform; }
+  .hero-sub{ display:flex; flex-direction:column; gap:1.5rem; padding-bottom:.5rem; }
+  .hero-sub p{ color:var(--smoke); font-size:var(--step-1); max-width:34ch; }
+  .hero-cta{ display:flex; flex-wrap:wrap; gap:.9rem; align-items:center; }
+  .hero-meta{ margin-top:clamp(1.5rem,4vh,3rem); display:flex; flex-wrap:wrap; gap:clamp(1rem,4vw,3.4rem); border-top:1px solid var(--line); padding-top:1.3rem; position:relative; z-index:2; }
+  .hero-meta .m .n{ font-family:"Anton"; font-size:clamp(1.8rem,4vw,2.8rem); line-height:1; color:var(--paper); }
+  .hero-meta .m .n b{ color:var(--volt); font-weight:400; }
+  .hero-meta .m .l{ font-family:"JetBrains Mono"; font-size:var(--step--1); letter-spacing:.16em; text-transform:uppercase; color:var(--faint); margin-top:.35rem; }
+
+  /* next-class teaser chip */
+  .nextclass{ background:var(--ink-3); border:1px solid var(--line); padding:1.1rem 1.2rem; }
+  .nextclass .top{ display:flex; align-items:center; justify-content:space-between; gap:.5rem; font-family:"JetBrains Mono"; font-size:var(--step--1); letter-spacing:.18em; text-transform:uppercase; color:var(--faint); }
+  .nextclass .dot{ width:9px; height:9px; border-radius:50%; background:var(--volt); box-shadow:0 0 0 0 rgba(216,255,51,.6); animation:ping 1.8s var(--ease) infinite; }
+  @keyframes ping{ 70%{ box-shadow:0 0 0 10px rgba(216,255,51,0); } 100%{ box-shadow:0 0 0 0 rgba(216,255,51,0); } }
+  .nextclass .name{ font-family:"Anton"; font-size:clamp(1.6rem,4vw,2.1rem); margin:.5rem 0 .1rem; text-transform:uppercase; }
+  .nextclass .when{ color:var(--smoke); font-size:var(--step-0); }
+  .nextclass ul{ margin-top:.9rem; display:grid; gap:.4rem; }
+  .nextclass li{ display:flex; justify-content:space-between; font-family:"JetBrains Mono"; font-size:var(--step--1); color:var(--smoke); border-top:1px dashed var(--line); padding-top:.4rem; }
+  .nextclass li b{ color:var(--volt); font-weight:500; }
+
+  /* ---------- Section frame ---------- */
+  section{ position:relative; }
+  .band{ padding:clamp(4rem,9vh,7.5rem) 0; }
+  .band.dark{ background:var(--ink-2); }
+  .sec-head{ display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:1rem; margin-bottom:clamp(2rem,5vh,3.6rem); }
+  .sec-head h2{ font-size:var(--step-4); }
+  .sec-head .idx{ font-family:"JetBrains Mono"; font-size:var(--step--1); letter-spacing:.2em; color:var(--faint); text-transform:uppercase; }
+  .sec-head p{ color:var(--smoke); max-width:40ch; }
+
+  /* ---------- Programs grid ---------- */
+  .prog-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+  .class-card{ background:var(--ink); padding:1.6rem 1.4rem 1.5rem; min-height:280px; display:flex; flex-direction:column; position:relative; overflow:hidden; cursor:pointer; transition:background .22s; text-align:left; color:inherit; border:0; font:inherit; }
+  .class-card::before{ content:""; position:absolute; left:0; bottom:0; width:100%; height:0; background:var(--volt); z-index:0; transition:height .28s var(--ease); }
+  .class-card:hover{ background:var(--ink-3); }
+  .class-card:hover::before{ height:4px; }
+  .class-card .cnum{ font-family:"JetBrains Mono"; font-size:var(--step--1); color:var(--faint); letter-spacing:.14em; }
+  .class-card .ico{ width:44px; height:44px; margin:1rem 0 auto; color:var(--volt); transition:transform .3s var(--ease); }
+  .class-card:hover .ico{ transform:translateY(-4px) rotate(-6deg); }
+  .class-card h3{ font-size:clamp(1.6rem,2.4vw,2.05rem); margin-bottom:.4rem; position:relative; z-index:1; }
+  .class-card p{ color:var(--smoke); font-size:var(--step--1); position:relative; z-index:1; }
+  .class-card .tag{ margin-top:1rem; font-family:"JetBrains Mono"; font-size:var(--step--1); letter-spacing:.14em; text-transform:uppercase; color:var(--volt); position:relative; z-index:1; }
+
+  /* ---------- Trainers ---------- */
+  .coach-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(1rem,2vw,1.6rem); }
+  .coach{ background:var(--ink-3); border:1px solid var(--line); position:relative; overflow:hidden; }
+  .coach .por{ aspect-ratio:4/5; position:relative; overflow:hidden; background:var(--ink-2); }
+  .coach .por svg{ width:100%; height:100%; }
+  .coach .por .band-name{ position:absolute; left:0; right:0; bottom:0; background:var(--volt); color:var(--ink); font-family:"Anton"; font-size:clamp(1.3rem,2.4vw,1.7rem); text-transform:uppercase; padding:.35rem .9rem; transform:translateY(101%); transition:transform .32s var(--ease); }
+  .coach:hover .por .band-name{ transform:none; }
+  .coach .info{ padding:1.1rem 1.1rem 1.3rem; }
+  .coach .info h3{ font-size:1.5rem; }
+  .coach .info .role{ font-family:"JetBrains Mono"; font-size:var(--step--1); letter-spacing:.14em; text-transform:uppercase; color:var(--volt); margin-top:.25rem; }
+  .coach .info p{ color:var(--smoke); font-size:var(--step--1); margin-top:.7rem; }
+  .coach .info .specs{ display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.9rem; }
+  .coach .info .specs span{ font-family:"JetBrains Mono"; font-size:.66rem; letter-spacing:.1em; text-transform:uppercase; color:var(--smoke); border:1px solid var(--line); padding:.25rem .5rem; }
+
+  /* ---------- Schedule table ---------- */
+  .sched-tabs{ display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1.6rem; }
+  .sched-tab{ font-family:"JetBrains Mono"; font-size:var(--step--1); letter-spacing:.14em; text-transform:uppercase; color:var(--smoke); background:transparent; border:1px solid var(--line); padding:.6rem 1rem; cursor:pointer; transition:.18s; }
+  .sched-tab[aria-selected="true"]{ background:var(--volt); color:var(--ink); border-color:var(--volt); font-weight:700; }
+  .sched-tab:hover{ color:var(--paper); }
+  .sched-tab[aria-selected="true"]:hover{ color:var(--ink); }
+  .sched-wrap{ overflow-x:auto; border:1px solid var(--line); }
+  table.sched{ width:100%; border-collapse:collapse; min-width:560px; }
+  table.sched th,table.sched td{ text-align:left; padding:.95rem 1.1rem; border-bottom:1px solid var(--line-2); }
+  table.sched thead th{ font-family:"JetBrains Mono"; font-size:var(--step--1); letter-spacing:.16em; text-transform:uppercase; color:var(--faint); font-weight:500; background:var(--ink-3); }
+  table.sched tbody tr{ transition:background .16s; }
+  table.sched tbody tr:hover{ background:var(--ink-3); }
+  table.sched .time{ font-family:"JetBrains Mono"; color:var(--volt); white-space:nowrap; }
+  table.sched .cls{ font-family:"Anton"; font-size:1.25rem; text-transform:uppercase; letter-spacing:.02em; }
+  table.sched .coachn{ color:var(--smoke); }
+  table.sched .spots{ font-family:"JetBrains Mono"; font-size:var(--step--1); }
+  table.sched .spots.low{ color:var(--volt); }
+  table.sched .spots.full{ color:var(--faint); text-decoration:line-through; }
+  .sched-panel[hidden]{ display:none; }
+
+  /* ---------- Stats / transformation ---------- */
+  .stats-band{ background:var(--volt); color:var(--ink); }
+  .stats-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(1rem,3vw,2rem); }
+  .stat .n{ font-family:"Anton"; font-size:clamp(3rem,8vw,6rem); line-height:.9; letter-spacing:-.01em; }
+  .stat .l{ font-family:"JetBrains Mono"; font-size:var(--step--1); letter-spacing:.14em; text-transform:uppercase; margin-top:.4rem; color:rgba(11,11,13,.72); }
+  .quotes{ display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(1rem,2vw,1.6rem); margin-top:clamp(2.4rem,5vh,3.6rem); }
+  .quote{ background:rgba(11,11,13,.06); border:1px solid rgba(11,11,13,.16); padding:1.4rem 1.3rem 1.5rem; }
+  .quote .stars{ color:var(--ink); letter-spacing:.1em; font-size:.9rem; }
+  .quote blockquote{ margin:.7rem 0 0; font-size:var(--step-1); font-weight:700; line-height:1.3; }
+  .quote .who{ margin-top:1rem; display:flex; align-items:center; gap:.7rem; }
+  .quote .av{ width:40px; height:40px; border-radius:50%; background:var(--ink); color:var(--volt); font-family:"Anton"; display:grid; place-items:center; font-size:1.1rem; }
+  .quote .who .nm{ font-weight:800; font-size:var(--step-0); }
+  .quote .who .rs{ font-family:"JetBrains Mono"; font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:rgba(11,11,13,.6); }
+
+  /* ---------- Pricing ---------- */
+  .price-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(1rem,2vw,1.4rem); align-items:stretch; }
+  .tier{ background:var(--ink-3); border:1px solid var(--line); padding:1.8rem 1.6rem 1.9rem; display:flex; flex-direction:column; position:relative; }
+  .tier.feat{ background:var(--volt); color:var(--ink); border-color:var(--volt); }
+  .tier .badge{ position:absolute; top:0; right:0; background:var(--ink); color:var(--volt); font-family:"JetBrains Mono"; font-size:.66rem; letter-spacing:.18em; text-transform:uppercase; padding:.4rem .7rem; }
+  .tier .pname{ font-family:"Anton"; font-size:clamp(1.7rem,3vw,2.2rem); text-transform:uppercase; }
+  .tier .desc{ font-size:var(--step--1); color:var(--smoke); margin-top:.3rem; }
+  .tier.feat .desc{ color:rgba(11,11,13,.72); }
+  .tier .amt{ font-family:"Anton"; font-size:clamp(2.8rem,6vw,4rem); line-height:.9; margin:1.2rem 0 .1rem; letter-spacing:-.01em; }
+  .tier .amt sup{ font-size:.4em; vertical-align:top; }
+  .tier .amt .per{ font-family:"Archivo"; font-size:.9rem; font-weight:600; color:var(--smoke); letter-spacing:.02em; }
+  .tier.feat .amt .per{ color:rgba(11,11,13,.7); }
+  .tier ul.feat-list{ margin:1.3rem 0 1.6rem; display:grid; gap:.6rem; }
+  .tier ul.feat-list li{ display:flex; gap:.6rem; align-items:flex-start; font-size:var(--step-0); color:var(--smoke); }
+  .tier.feat ul.feat-list li{ color:rgba(11,11,13,.85); }
+  .tier ul.feat-list li svg{ width:16px; height:16px; flex:none; margin-top:.28rem; color:var(--volt); }
+  .tier.feat ul.feat-list li svg{ color:var(--ink); }
+  .tier .btn{ margin-top:auto; width:100%; justify-content:center; }
+  .tier .btn--dark{ background:var(--ink); color:var(--volt); box-shadow:none; }
+  .tier .btn--dark:hover{ background:#000; color:var(--volt-lit); }
+
+  /* ---------- Join footer ---------- */
+  .join{ position:relative; padding:clamp(4.5rem,11vh,9rem) 0; overflow:hidden; background:var(--ink-2); }
+  .join .glow{ position:absolute; width:70vmax; height:70vmax; border-radius:50%; filter:blur(100px); opacity:.12; background:var(--volt); left:50%; top:120%; transform:translate(-50%,-50%); pointer-events:none; }
+  .join-in{ position:relative; z-index:2; text-align:center; }
+  .join h2{ font-size:var(--step-hero); line-height:.84; }
+  .join p{ color:var(--smoke); font-size:var(--step-1); max-width:44ch; margin:1.4rem auto 2rem; }
+  .join form{ display:flex; gap:.6rem; max-width:520px; margin:0 auto; flex-wrap:wrap; }
+  .join input{ flex:1 1 240px; background:var(--ink-3); border:2px solid var(--line); color:var(--paper); padding:1rem 1.1rem; font:inherit; font-weight:600; }
+  .join input::placeholder{ color:var(--faint); }
+  .join input:focus{ border-color:var(--volt); outline:none; }
+  .join .btn{ flex:0 0 auto; }
+  .join .note{ font-family:"JetBrains Mono"; font-size:var(--step--1); color:var(--faint); margin-top:1.2rem; letter-spacing:.08em; }
+  .join .note[data-ok="1"]{ color:var(--volt); }
+
+  /* ---------- Footer ---------- */
+  footer.foot{ background:var(--ink); border-top:1px solid var(--line); padding:clamp(3rem,7vh,5rem) 0 2rem; }
+  .foot-word{ font-family:"Anton"; font-size:clamp(4rem,20vw,15rem); line-height:.8; letter-spacing:.01em; color:transparent; -webkit-text-stroke:1.5px var(--line); text-transform:uppercase; margin-bottom:2rem; overflow:hidden; }
+  .foot-cols{ display:grid; grid-template-columns:1.4fr repeat(3,1fr); gap:1.6rem; padding-bottom:2.4rem; border-bottom:1px solid var(--line); }
+  .foot-cols h4{ font-family:"JetBrains Mono"; font-size:var(--step--1); letter-spacing:.18em; text-transform:uppercase; color:var(--faint); margin:0 0 1rem; font-weight:500; }
+  .foot-cols a{ display:block; color:var(--smoke); padding:.28rem 0; font-size:var(--step-0); transition:color .16s; }
+  .foot-cols a:hover{ color:var(--volt); }
+  .foot-cols .blurb{ color:var(--smoke); font-size:var(--step-0); max-width:32ch; }
+  .foot-cols .brand{ margin-bottom:1rem; }
+  .foot-bot{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:.8rem; padding-top:1.4rem; font-family:"JetBrains Mono"; font-size:var(--step--1); color:var(--faint); letter-spacing:.08em; }
+
+  /* ---------- Scroll reveal ---------- */
+  .reveal{ opacity:0; transform:translateY(26px); transition:opacity .7s var(--ease), transform .7s var(--ease); }
+  .reveal.in{ opacity:1; transform:none; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:960px){
+    :root{ --diag:4vw; }
+    .nav-links,.nav-clock{ display:none; }
+    .burger{ display:block; }
+    .hero-grid{ grid-template-columns:1fr; }
+    .prog-grid{ grid-template-columns:repeat(2,1fr); }
+    .coach-grid{ grid-template-columns:repeat(2,1fr); }
+    .stats-grid{ grid-template-columns:repeat(2,1fr); }
+    .quotes{ grid-template-columns:1fr; }
+    .price-grid{ grid-template-columns:1fr; }
+    .foot-cols{ grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width:560px){
+    :root{ --diag:6vw; }
+    .prog-grid{ grid-template-columns:1fr; }
+    .coach-grid{ grid-template-columns:1fr; }
+    .stats-grid{ grid-template-columns:1fr 1fr; }
+    .nav-cta .btn{ display:none; }
+    .foot-cols{ grid-template-columns:1fr; }
+    .hero-meta .m .n{ font-size:1.7rem; }
+  }
+
+  /* ---------- Reduced motion: universal reset + real fallbacks ---------- */
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{
+      animation-duration:.001ms !important; animation-iteration-count:1 !important;
+      transition-duration:.001ms !important; scroll-behavior:auto !important;
+    }
+    .marquee-in{ animation:none; transform:none; }
+    .nextclass .dot{ animation:none; }
+    .reveal{ opacity:1; transform:none; }
+    .hero h1 .line > span{ transform:none !important; }
+    #pre{ display:none; }               /* no preloader gate for reduced-motion */
+  }
+  @media (prefers-contrast: more){
+    :root{ --smoke:#dcdce2; --faint:#b8b8c0; --line:rgba(255,255,255,.28); }
+    body::after{ opacity:0; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ---------------- Preloader ---------------- -->
+<div id="pre" aria-hidden="true">
+  <div class="pre-box">
+    <div class="pre-word">IRON<b>MOUTH</b></div>
+    <div class="pre-bar"><i id="preBar"></i></div>
+    <div class="pre-num"><span id="preNum">00</span> — LOADING THE FLOOR</div>
+  </div>
+</div>
+
+<!-- ---------------- Header ---------------- -->
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="IRONMOUTH home">
+      <svg class="mk" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M4 6h6l6 20 6-20h6l-9 26h-6L4 6Z" fill="var(--volt)"/>
+      </svg>
+      IRONMOUTH
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#programs">Programs</a>
+      <a href="#coaches">Coaches</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#pricing">Membership</a>
+    </nav>
+    <div class="nav-cta">
+      <span class="nav-clock" id="navClock" aria-hidden="true">FLOOR <b>OPEN</b></span>
+      <a class="btn" href="#join">Join Free <span class="arw" aria-hidden="true">→</span></a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- mobile overlay -->
+<div id="mobile" aria-hidden="true">
+  <a href="#programs"><span class="idx">01</span>Programs</a>
+  <a href="#coaches"><span class="idx">02</span>Coaches</a>
+  <a href="#schedule"><span class="idx">03</span>Schedule</a>
+  <a href="#pricing"><span class="idx">04</span>Membership</a>
+  <a href="#join"><span class="idx">05</span>Join Free</a>
+</div>
+
+<span id="top"></span>
+<main id="main">
+
+  <!-- ---------------- HERO ---------------- -->
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="glow"></div>
+      <svg class="diagline" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <g stroke="rgba(255,255,255,.05)" stroke-width="1">
+          <line x1="-100" y1="900" x2="900" y2="-100"/>
+          <line x1="200" y1="900" x2="1200" y2="-100"/>
+          <line x1="500" y1="900" x2="1500" y2="-100"/>
+          <line x1="800" y1="900" x2="1800" y2="-100"/>
+        </g>
+      </svg>
+    </div>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker" style="margin-bottom:1.4rem;">Strength &amp; Conditioning · Est. 2016</span>
+        <h1 id="hero-h" class="huge">
+          <span class="line"><span>Show up</span></span>
+          <span class="line"><span>get <em style="font-style:normal;" class="volt">brutal</em>.</span></span>
+          <span class="line"><span class="stroke v">Leave hard</span></span>
+          <span class="line"><span>to kill.</span></span>
+        </h1>
+      </div>
+      <div class="hero-sub">
+        <p>A no-mirrors, no-excuses training floor in East Harbor. Barbells, sleds, and coaches who actually count your reps.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#join">Claim first session free <span class="arw" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="#schedule">See class times</a>
+        </div>
+        <!-- class-times teaser lives in the hero's right column -->
+        <div class="nextclass" aria-label="Next class on the floor">
+          <div class="top"><span>Next on the floor</span><span style="display:inline-flex; align-items:center; gap:.5rem;"><span class="dot" aria-hidden="true"></span> <span id="ncStatus">Doors in 22 min</span></span></div>
+          <div class="name" id="ncName">Barbell Club</div>
+          <div class="when" id="ncWhen">Today · 17:30 – 18:30 · Coach Reyes</div>
+          <ul>
+            <li><span>Then · 18:45</span> <b>Conditioning HIIT</b></li>
+            <li><span>Then · 19:30</span> <b>Open Gym</b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="wrap hero-meta" aria-label="Studio highlights">
+      <div class="m"><div class="n"><b>14</b>K</div><div class="l">Sessions coached / yr</div></div>
+      <div class="m"><div class="n"><b>9</b></div><div class="l">Programs on the floor</div></div>
+      <div class="m"><div class="n"><b>05</b>:30</div><div class="l">First class, every day</div></div>
+      <div class="m"><div class="n"><b>4.9</b>★</div><div class="l">Avg member rating</div></div>
+    </div>
+  </section>
+
+  <!-- ---------------- Marquee ---------------- -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-in">
+      <span>Squat</span><span>Press</span><span>Pull</span><span>Carry</span><span>Sprint</span><span>Recover</span><span>Repeat</span>
+      <span>Squat</span><span>Press</span><span>Pull</span><span>Carry</span><span>Sprint</span><span>Recover</span><span>Repeat</span>
+    </div>
+  </div>
+
+  <!-- ---------------- Programs ---------------- -->
+  <section class="band" id="programs" aria-labelledby="prog-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="idx">01 / Programs</span>
+          <h2 id="prog-h">Pick your <span class="volt">poison</span></h2>
+        </div>
+        <p>Nine class formats, one philosophy: get strong, move fast, don't get hurt. Every session is coach-led and scaled to you.</p>
+      </div>
+      <div class="prog-grid reveal">
+        <button class="class-card" type="button">
+          <span class="cnum">01</span>
+          <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 24h6M36 24h6M12 16v16M36 16v16M16 24h16"/>
+          </svg>
+          <h3>Barbell Club</h3>
+          <p>Squat, bench, deadlift. Linear progression, hard numbers, spotters that care.</p>
+          <span class="tag">Strength · 60 min</span>
+        </button>
+        <button class="class-card" type="button">
+          <span class="cnum">02</span>
+          <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M24 6l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1 5-12Z"/>
+          </svg>
+          <h3>Conditioning HIIT</h3>
+          <p>Bikes, rowers, and burpees you'll hate. 45 minutes of pure engine work.</p>
+          <span class="tag">Cardio · 45 min</span>
+        </button>
+        <button class="class-card" type="button">
+          <span class="cnum">03</span>
+          <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M24 8v8M24 32v8M8 24h8M32 24h8"/><circle cx="24" cy="24" r="8"/>
+          </svg>
+          <h3>Mobility &amp; Reset</h3>
+          <p>The unsexy work that keeps you in the game. Breath, stretch, roll, restore.</p>
+          <span class="tag">Recovery · 40 min</span>
+        </button>
+        <button class="class-card" type="button">
+          <span class="cnum">04</span>
+          <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 34l10-20 8 14 4-8 6 14"/><path d="M8 40h32"/>
+          </svg>
+          <h3>Hybrid Athlete</h3>
+          <p>Run fast, lift heavy, same session. Built for HYROX and race-day beasts.</p>
+          <span class="tag">Mixed · 60 min</span>
+        </button>
+        <button class="class-card" type="button">
+          <span class="cnum">05</span>
+          <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="10" y="20" width="28" height="16" rx="1"/><path d="M18 20v-4a6 6 0 0 1 12 0v4"/>
+          </svg>
+          <h3>Powerlift Prep</h3>
+          <p>Peaking blocks, opener strategy, comp handling. Total is the only metric.</p>
+          <span class="tag">Sport · 75 min</span>
+        </button>
+        <button class="class-card" type="button">
+          <span class="cnum">06</span>
+          <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M24 6a10 10 0 0 1 0 20 8 8 0 0 0 0 16"/><path d="M24 6a10 10 0 0 0 0 20 8 8 0 0 1 0 16"/>
+          </svg>
+          <h3>Kettlebell Flow</h3>
+          <p>Swings, cleans, snatches, get-ups. Grip that lasts, cardio that sneaks up.</p>
+          <span class="tag">Skill · 50 min</span>
+        </button>
+        <button class="class-card" type="button">
+          <span class="cnum">07</span>
+          <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 30l8-8 8 6 8-12 12 10"/><circle cx="14" cy="22" r="2"/>
+          </svg>
+          <h3>Sprint &amp; Sled</h3>
+          <p>Turf, sleds, and short rest. Ten minutes will feel like a full round.</p>
+          <span class="tag">Power · 35 min</span>
+        </button>
+        <button class="class-card" type="button">
+          <span class="cnum">08</span>
+          <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M24 42s-14-8-14-20a7 7 0 0 1 14-3 7 7 0 0 1 14 3c0 12-14 20-14 20Z"/>
+          </svg>
+          <h3>Open Gym</h3>
+          <p>Your programming, our floor, a coach on call. Come train on your own terms.</p>
+          <span class="tag">Free · 90 min</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- Coaches ---------------- -->
+  <section class="band dark diag-top" id="coaches" aria-labelledby="coach-h" style="margin-top:calc(var(--diag) * -1);">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="idx">02 / Coaches</span>
+          <h2 id="coach-h">The people <span class="volt">counting</span></h2>
+        </div>
+        <p>Certified, competitive, and relentlessly in your corner. Hover a coach to see what they'll break you on.</p>
+      </div>
+      <div class="coach-grid reveal">
+        <!-- Coach 1 -->
+        <article class="coach">
+          <div class="por">
+            <svg viewBox="0 0 320 400" role="img" aria-label="Illustrated portrait of Coach Mara Reyes">
+              <rect width="320" height="400" fill="#17171b"/>
+              <circle cx="160" cy="150" r="200" fill="rgba(216,255,51,.06)"/>
+              <circle cx="160" cy="150" r="70" fill="#0b0b0d"/>
+              <path d="M108 150a52 52 0 0 1 104 0v18c0 30-24 52-52 52s-52-22-52-52Z" fill="#d8ff33"/>
+              <path d="M108 150c0-30 22-56 52-56s52 26 52 56c-14-10-30-14-52-14s-38 4-52 14Z" fill="#0b0b0d"/>
+              <path d="M70 400c0-58 40-96 90-96s90 38 90 96Z" fill="#d8ff33"/>
+              <path d="M118 322l42 30 42-30v78h-84Z" fill="#0b0b0d"/>
+            </svg>
+            <div class="band-name">Barbell + Powerlift</div>
+          </div>
+          <div class="info">
+            <h3>Mara Reyes</h3>
+            <div class="role">Head Coach · Strength</div>
+            <p>Ex-national powerlifter. She'll add 40kg to your total and pretend it was nothing.</p>
+            <div class="specs"><span>USAPL</span><span>CSCS</span><span>12 yrs</span></div>
+          </div>
+        </article>
+        <!-- Coach 2 -->
+        <article class="coach">
+          <div class="por">
+            <svg viewBox="0 0 320 400" role="img" aria-label="Illustrated portrait of Coach Devon Cole">
+              <rect width="320" height="400" fill="#17171b"/>
+              <circle cx="160" cy="150" r="200" fill="rgba(216,255,51,.06)"/>
+              <circle cx="160" cy="150" r="70" fill="#0b0b0d"/>
+              <path d="M108 150a52 52 0 0 1 104 0v18c0 30-24 52-52 52s-52-22-52-52Z" fill="#d8ff33"/>
+              <path d="M106 138c10-26 30-44 54-44s44 18 54 44c-16-6-34-8-54-8s-38 2-54 8Z" fill="#0b0b0d"/>
+              <rect x="120" y="196" width="80" height="14" rx="7" fill="#0b0b0d"/>
+              <path d="M70 400c0-58 40-96 90-96s90 38 90 96Z" fill="#d8ff33"/>
+              <path d="M118 322l42 30 42-30v78h-84Z" fill="#0b0b0d"/>
+            </svg>
+            <div class="band-name">Conditioning + Hybrid</div>
+          </div>
+          <div class="info">
+            <h3>Devon Cole</h3>
+            <div class="role">Coach · Conditioning</div>
+            <p>Two-time HYROX finisher. Runs the engine room and never lets your heart rate settle.</p>
+            <div class="specs"><span>L2 CF</span><span>HYROX</span><span>8 yrs</span></div>
+          </div>
+        </article>
+        <!-- Coach 3 -->
+        <article class="coach">
+          <div class="por">
+            <svg viewBox="0 0 320 400" role="img" aria-label="Illustrated portrait of Coach Ines Vetrov">
+              <rect width="320" height="400" fill="#17171b"/>
+              <circle cx="160" cy="150" r="200" fill="rgba(216,255,51,.06)"/>
+              <circle cx="160" cy="150" r="70" fill="#0b0b0d"/>
+              <path d="M108 150a52 52 0 0 1 104 0v18c0 30-24 52-52 52s-52-22-52-52Z" fill="#d8ff33"/>
+              <path d="M100 160c0-42 26-70 60-70s60 28 60 70c0 8-4 14-8 18l-4-40c-12 8-30 12-48 12s-36-4-48-12l-4 40c-4-4-8-10-8-18Z" fill="#0b0b0d"/>
+              <path d="M70 400c0-58 40-96 90-96s90 38 90 96Z" fill="#d8ff33"/>
+              <path d="M118 322l42 30 42-30v78h-84Z" fill="#0b0b0d"/>
+            </svg>
+            <div class="band-name">Mobility + Kettlebell</div>
+          </div>
+          <div class="info">
+            <h3>Ines Vetrov</h3>
+            <div class="role">Coach · Movement</div>
+            <p>Physio-turned-coach. Fixes the shoulder you've been ignoring, then makes you swing a bell.</p>
+            <div class="specs"><span>DPT</span><span>SFG</span><span>10 yrs</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- Schedule ---------------- -->
+  <section class="band" id="schedule" aria-labelledby="sched-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="idx">03 / Schedule</span>
+          <h2 id="sched-h">This week on <span class="volt">the floor</span></h2>
+        </div>
+        <p>Book any class from the app or drop in. Spots update live — the green ones are running low.</p>
+      </div>
+
+      <div class="reveal">
+        <div class="sched-tabs" role="tablist" aria-label="Choose a day">
+          <button class="sched-tab" role="tab" id="tab-mon" aria-controls="panel-mon" aria-selected="true">Mon</button>
+          <button class="sched-tab" role="tab" id="tab-wed" aria-controls="panel-wed" aria-selected="false" tabindex="-1">Wed</button>
+          <button class="sched-tab" role="tab" id="tab-fri" aria-controls="panel-fri" aria-selected="false" tabindex="-1">Fri</button>
+          <button class="sched-tab" role="tab" id="tab-sat" aria-controls="panel-sat" aria-selected="false" tabindex="-1">Sat</button>
+        </div>
+
+        <!-- MON -->
+        <div class="sched-panel" id="panel-mon" role="tabpanel" aria-labelledby="tab-mon">
+          <div class="sched-wrap">
+            <table class="sched">
+              <thead><tr><th scope="col">Time</th><th scope="col">Class</th><th scope="col">Coach</th><th scope="col">Spots</th></tr></thead>
+              <tbody>
+                <tr><td class="time">05:30</td><td class="cls">Barbell Club</td><td class="coachn">Reyes</td><td class="spots low">3 left</td></tr>
+                <tr><td class="time">06:30</td><td class="cls">Conditioning HIIT</td><td class="coachn">Cole</td><td class="spots">Open</td></tr>
+                <tr><td class="time">12:00</td><td class="cls">Sprint &amp; Sled</td><td class="coachn">Cole</td><td class="spots">Open</td></tr>
+                <tr><td class="time">17:30</td><td class="cls">Barbell Club</td><td class="coachn">Reyes</td><td class="spots low">2 left</td></tr>
+                <tr><td class="time">18:45</td><td class="cls">Mobility &amp; Reset</td><td class="coachn">Vetrov</td><td class="spots">Open</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- WED -->
+        <div class="sched-panel" id="panel-wed" role="tabpanel" aria-labelledby="tab-wed" hidden>
+          <div class="sched-wrap">
+            <table class="sched">
+              <thead><tr><th scope="col">Time</th><th scope="col">Class</th><th scope="col">Coach</th><th scope="col">Spots</th></tr></thead>
+              <tbody>
+                <tr><td class="time">05:30</td><td class="cls">Hybrid Athlete</td><td class="coachn">Cole</td><td class="spots">Open</td></tr>
+                <tr><td class="time">06:30</td><td class="cls">Kettlebell Flow</td><td class="coachn">Vetrov</td><td class="spots low">4 left</td></tr>
+                <tr><td class="time">12:00</td><td class="cls">Open Gym</td><td class="coachn">On call</td><td class="spots">Open</td></tr>
+                <tr><td class="time">17:30</td><td class="cls">Powerlift Prep</td><td class="coachn">Reyes</td><td class="spots full">Full</td></tr>
+                <tr><td class="time">19:30</td><td class="cls">Conditioning HIIT</td><td class="coachn">Cole</td><td class="spots low">1 left</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- FRI -->
+        <div class="sched-panel" id="panel-fri" role="tabpanel" aria-labelledby="tab-fri" hidden>
+          <div class="sched-wrap">
+            <table class="sched">
+              <thead><tr><th scope="col">Time</th><th scope="col">Class</th><th scope="col">Coach</th><th scope="col">Spots</th></tr></thead>
+              <tbody>
+                <tr><td class="time">05:30</td><td class="cls">Barbell Club</td><td class="coachn">Reyes</td><td class="spots">Open</td></tr>
+                <tr><td class="time">06:30</td><td class="cls">Sprint &amp; Sled</td><td class="coachn">Cole</td><td class="spots low">5 left</td></tr>
+                <tr><td class="time">12:00</td><td class="cls">Mobility &amp; Reset</td><td class="coachn">Vetrov</td><td class="spots">Open</td></tr>
+                <tr><td class="time">17:30</td><td class="cls">Conditioning HIIT</td><td class="coachn">Cole</td><td class="spots low">2 left</td></tr>
+                <tr><td class="time">18:45</td><td class="cls">Kettlebell Flow</td><td class="coachn">Vetrov</td><td class="spots">Open</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SAT -->
+        <div class="sched-panel" id="panel-sat" role="tabpanel" aria-labelledby="tab-sat" hidden>
+          <div class="sched-wrap">
+            <table class="sched">
+              <thead><tr><th scope="col">Time</th><th scope="col">Class</th><th scope="col">Coach</th><th scope="col">Spots</th></tr></thead>
+              <tbody>
+                <tr><td class="time">08:00</td><td class="cls">Hybrid Athlete</td><td class="coachn">Cole</td><td class="spots full">Full</td></tr>
+                <tr><td class="time">09:30</td><td class="cls">Barbell Club</td><td class="coachn">Reyes</td><td class="spots low">3 left</td></tr>
+                <tr><td class="time">11:00</td><td class="cls">Community WOD</td><td class="coachn">All coaches</td><td class="spots">Open</td></tr>
+                <tr><td class="time">12:30</td><td class="cls">Open Gym</td><td class="coachn">On call</td><td class="spots">Open</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- Stats + Testimonials ---------------- -->
+  <section class="band stats-band diag-both" aria-labelledby="stats-h" style="margin-block:calc(var(--diag) * -1);">
+    <div class="wrap" style="padding-block:var(--diag);">
+      <div class="sec-head reveal" style="margin-bottom:2.4rem;">
+        <div>
+          <span class="idx" style="color:rgba(11,11,13,.6);">04 / Results</span>
+          <h2 id="stats-h" style="color:var(--ink);">Numbers don't <span style="-webkit-text-stroke:1.5px var(--ink); color:transparent;">flinch</span></h2>
+        </div>
+      </div>
+      <div class="stats-grid reveal">
+        <div class="stat"><div class="n" data-count="1200" data-suffix="+">0</div><div class="l">Members trained</div></div>
+        <div class="stat"><div class="n" data-count="38" data-suffix="M">0</div><div class="l">Total kg lifted / wk</div></div>
+        <div class="stat"><div class="n" data-count="92" data-suffix="%">0</div><div class="l">Stick past 6 months</div></div>
+        <div class="stat"><div class="n" data-count="7" data-suffix="">0</div><div class="l">Comp podiums / yr</div></div>
+      </div>
+
+      <div class="quotes reveal">
+        <figure class="quote">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>"Deadlift went from 100 to 180kg in a year. No gimmicks — just Reyes yelling numbers at me."</blockquote>
+          <figcaption class="who"><span class="av" aria-hidden="true">J</span><span><span class="nm">Jordan M.</span><br><span class="rs">Member · 2 yrs</span></span></figcaption>
+        </figure>
+        <figure class="quote">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>"First gym I've stuck with. The 5:30 crew feels like a team, not a room of strangers on phones."</blockquote>
+          <figcaption class="who"><span class="av" aria-hidden="true">P</span><span><span class="nm">Priya K.</span><br><span class="rs">Member · 14 mo</span></span></figcaption>
+        </figure>
+        <figure class="quote">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>"Finished my first HYROX because Devon programmed every ugly interval. Worth every early alarm."</blockquote>
+          <figcaption class="who"><span class="av" aria-hidden="true">T</span><span><span class="nm">Theo R.</span><br><span class="rs">Member · 8 mo</span></span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- Pricing ---------------- -->
+  <section class="band" id="pricing" aria-labelledby="price-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="idx">05 / Membership</span>
+          <h2 id="price-h">No lock-in. <span class="volt">No fluff.</span></h2>
+        </div>
+        <p>Month-to-month, cancel any time. First session is always free — walk the floor before you commit a cent.</p>
+      </div>
+      <div class="price-grid reveal">
+        <!-- Tier 1 -->
+        <div class="tier">
+          <div class="pname">Drop-In</div>
+          <div class="desc">For travelers and the commitment-shy.</div>
+          <div class="amt">$<span>22</span> <span class="per">/ class</span></div>
+          <ul class="feat-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg> Any single class</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg> Full floor + equipment</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg> Coach-led, always</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg> No membership required</li>
+          </ul>
+          <a class="btn btn--ghost" href="#join">Book a class</a>
+        </div>
+        <!-- Tier 2 (featured) -->
+        <div class="tier feat">
+          <div class="badge">Most Chosen</div>
+          <div class="pname">Unlimited</div>
+          <div class="desc">Every class, every day, all yours.</div>
+          <div class="amt">$<span>149</span> <span class="per">/ month</span></div>
+          <ul class="feat-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg> Unlimited group classes</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg> Open Gym access, 6am–10pm</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg> Free InBody scan / month</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg> App programming + tracking</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg> Bring-a-friend Saturdays</li>
+          </ul>
+          <a class="btn btn--dark" href="#join">Start free session</a>
+        </div>
+        <!-- Tier 3 -->
+        <div class="tier">
+          <div class="pname">Private</div>
+          <div class="desc">1-on-1 coaching, built around you.</div>
+          <div class="amt">$<span>320</span> <span class="per">/ month</span></div>
+          <ul class="feat-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg> 4 private sessions / month</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg> Everything in Unlimited</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg> Custom periodized plan</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg> Nutrition check-ins</li>
+          </ul>
+          <a class="btn btn--ghost" href="#join">Apply for a slot</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- Join footer ---------------- -->
+  <section class="join" id="join" aria-labelledby="join-h">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="wrap join-in">
+      <span class="kicker" style="justify-content:center; margin-bottom:1.4rem;">Your first session is on us</span>
+      <h2 id="join-h">Stop <span class="volt">scrolling</span>.<br>Start lifting.</h2>
+      <p>Drop your email and we'll book your free intro session — no card, no catch. Just show up ready to work.</p>
+      <form id="joinForm" novalidate>
+        <label for="joinEmail" class="skip">Email address</label>
+        <input id="joinEmail" type="email" name="email" placeholder="you@email.com" autocomplete="email" required />
+        <button class="btn" type="submit">Claim it <span class="arw" aria-hidden="true">→</span></button>
+      </form>
+      <p class="note" id="joinNote" role="status" aria-live="polite">East Harbor · 214 Dockside Ave · Open 05:00–22:00</p>
+    </div>
+  </section>
+</main>
+
+<!-- ---------------- Footer ---------------- -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-word" aria-hidden="true">IRONMOUTH</div>
+    <div class="foot-cols">
+      <div>
+        <a class="brand" href="#top" aria-label="IRONMOUTH home" style="margin-bottom:1rem;">
+          <svg class="mk" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4 6h6l6 20 6-20h6l-9 26h-6L4 6Z" fill="var(--volt)"/></svg>
+          IRONMOUTH
+        </a>
+        <p class="blurb">A strength &amp; conditioning studio in East Harbor. No mirrors, no ego, no excuses — just heavy things and good coaching.</p>
+      </div>
+      <div>
+        <h4>Train</h4>
+        <a href="#programs">Programs</a>
+        <a href="#schedule">Class schedule</a>
+        <a href="#pricing">Membership</a>
+        <a href="#coaches">Meet the coaches</a>
+      </div>
+      <div>
+        <h4>Studio</h4>
+        <a href="#join">Free first session</a>
+        <a href="#pricing">Private coaching</a>
+        <a href="#">Corporate rates</a>
+        <a href="#">Gift a membership</a>
+      </div>
+      <div>
+        <h4>Find us</h4>
+        <a href="#">214 Dockside Ave</a>
+        <a href="#">East Harbor, EH4 2LN</a>
+        <a href="tel:+15550142200">+1 555 014 2200</a>
+        <a href="mailto:floor@ironmouth.gym">floor@ironmouth.gym</a>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2016–2026 IRONMOUTH S&amp;C. Built to make you harder to kill.</span>
+      <span>INSTAGRAM · YOUTUBE · STRAVA CLUB</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Preloader ---------- */
+  var pre = document.getElementById("pre");
+  function finishPre(){ if(pre){ pre.classList.add("done"); setTimeout(function(){ if(pre&&pre.parentNode) pre.parentNode.removeChild(pre); },700); } }
+  if(reduce || !pre){
+    finishPre();
+    document.querySelectorAll(".hero h1 .line > span").forEach(function(s){ s.style.transform="none"; });
+  } else {
+    var bar = document.getElementById("preBar"), num = document.getElementById("preNum");
+    var p = 0;
+    var t = setInterval(function(){
+      p += Math.random()*16 + 6; if(p>=100){ p=100; clearInterval(t); }
+      if(bar) bar.style.width = p + "%";
+      if(num) num.textContent = ("0"+Math.floor(p)).slice(-2);
+      if(p>=100){ setTimeout(runHero, 180); setTimeout(finishPre, 480); }
+    }, 130);
+    // safety: never trap the page if the timer is throttled in a bg tab
+    setTimeout(function(){ if(pre && !pre.classList.contains("done")){ finishPre(); runHero(); } }, 4000);
+  }
+
+  /* ---------- Hero line reveal ---------- */
+  function runHero(){
+    if(reduce) return;
+    var lines = document.querySelectorAll(".hero h1 .line > span");
+    lines.forEach(function(s,i){
+      s.style.transform = "translateY(110%)";
+      s.style.transition = "transform .8s cubic-bezier(.22,1,.36,1)";
+      // force reflow so the transition applies from the start state
+      void s.offsetWidth;
+      setTimeout(function(){ s.style.transform = "translateY(0)"; }, 80 + i*90);
+    });
+  }
+
+  /* ---------- Sticky header: shrink + hide-on-scroll-down ---------- */
+  var nav = document.getElementById("nav"), lastY = window.pageYOffset, ticking = false;
+  function onScroll(){
+    var y = window.pageYOffset;
+    nav.classList.toggle("stuck", y > 40);
+    if(y > lastY && y > 420 && !document.body.classList.contains("menu-open")) nav.classList.add("hide");
+    else nav.classList.remove("hide");
+    lastY = y; ticking = false;
+  }
+  window.addEventListener("scroll", function(){ if(!ticking){ requestAnimationFrame(onScroll); ticking = true; } }, {passive:true});
+
+  /* ---------- Mobile menu ---------- */
+  var burger = document.getElementById("burger"), mobile = document.getElementById("mobile");
+  function setMenu(open){
+    document.body.classList.toggle("menu-open", open);
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    mobile.setAttribute("aria-hidden", open ? "false" : "true");
+    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+  burger.addEventListener("click", function(){ setMenu(!document.body.classList.contains("menu-open")); });
+  mobile.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ setMenu(false); }); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape" && document.body.classList.contains("menu-open")) setMenu(false); });
+
+  /* ---------- Live "floor status" clock ---------- */
+  var clock = document.getElementById("navClock");
+  function refreshStatus(){
+    var now = new Date(), h = now.getHours();
+    var open = h >= 5 && h < 22;
+    if(clock) clock.innerHTML = "FLOOR <b>" + (open ? "OPEN" : "RESTING") + "</b>";
+  }
+  refreshStatus();
+  setInterval(refreshStatus, 60000);
+
+  /* ---------- Schedule tabs (ARIA, keyboard-navigable) ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.sched-tab'));
+  function selectTab(tab){
+    tabs.forEach(function(t){
+      var sel = t === tab;
+      t.setAttribute("aria-selected", sel ? "true" : "false");
+      t.tabIndex = sel ? 0 : -1;
+      var panel = document.getElementById(t.getAttribute("aria-controls"));
+      if(panel) panel.hidden = !sel;
+    });
+  }
+  tabs.forEach(function(tab, i){
+    tab.addEventListener("click", function(){ selectTab(tab); });
+    tab.addEventListener("keydown", function(e){
+      var idx = null;
+      if(e.key === "ArrowRight" || e.key === "ArrowDown") idx = (i+1) % tabs.length;
+      else if(e.key === "ArrowLeft" || e.key === "ArrowUp") idx = (i-1+tabs.length) % tabs.length;
+      else if(e.key === "Home") idx = 0;
+      else if(e.key === "End") idx = tabs.length-1;
+      if(idx !== null){ e.preventDefault(); tabs[idx].focus(); selectTab(tabs[idx]); }
+    });
+  });
+
+  /* ---------- Scroll reveals ---------- */
+  var reveals = document.querySelectorAll(".reveal");
+  if(reduce || !("IntersectionObserver" in window)){
+    reveals.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { rootMargin:"0px 0px -12% 0px", threshold:0.12 });
+    reveals.forEach(function(el){ io.observe(el); });
+  }
+
+  /* ---------- Count-up stats ---------- */
+  var counters = document.querySelectorAll(".stat .n[data-count]");
+  function animateCount(el){
+    var target = parseFloat(el.getAttribute("data-count")), suffix = el.getAttribute("data-suffix") || "";
+    if(reduce){ el.textContent = format(target) + suffix; return; }
+    var start = performance.now(), dur = 1400;
+    function tick(now){
+      var t = Math.min((now - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = format(Math.round(target * eased)) + suffix;
+      if(t < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  function format(n){ return n >= 1000 ? (n/1000).toFixed(n % 1000 === 0 ? 0 : 1) + "k" : String(n); }
+  if("IntersectionObserver" in window){
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ animateCount(en.target); cio.unobserve(en.target); } });
+    }, { threshold:0.4 });
+    counters.forEach(function(c){ cio.observe(c); });
+  } else {
+    counters.forEach(function(c){ c.textContent = format(parseFloat(c.getAttribute("data-count"))) + (c.getAttribute("data-suffix")||""); });
+  }
+
+  /* ---------- Join form (demo, no backend) ---------- */
+  var form = document.getElementById("joinForm"), note = document.getElementById("joinNote"), input = document.getElementById("joinEmail");
+  if(form){
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      var val = (input.value || "").trim();
+      var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+      if(!ok){
+        note.textContent = "Enter a valid email — we only need one.";
+        note.removeAttribute("data-ok"); input.focus();
+        return;
+      }
+      note.textContent = "You're in. Check your inbox — your free session is booked. 💪";
+      note.setAttribute("data-ok","1");
+      form.reset();
+    });
+  }
+})();
+</script>
+</body>
+</html>

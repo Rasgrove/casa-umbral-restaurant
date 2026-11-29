@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en" data-page="changelog.html">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Changelog — Delivery Queue v2 documentation</title>
+<meta name="description" content="Demo template: release notes grouped by who must act — breaking, action required, behind a flag, fixed. Fictional demo brand, invented releases and dates throughout.">
+<meta name="robots" content="noindex">
+<link rel="alternate" type="text/markdown" href="changelog.md" title="Markdown twin of this page">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('dq-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F6F7F4'/%3E%3Cpath d='M5 7h22M5 12h22M5 17h14' stroke='%2315181A' stroke-width='1.7'/%3E%3Crect x='5' y='21' width='16' height='6' rx='1' fill='none' stroke='%231C5566' stroke-width='1.7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   DELIVERY QUEUE — v2 DOCUMENTATION SHELL · changelog.html
+
+   SELF-CONTAINED: all CSS and JS inline, no build step, no CDN JS, and
+   NO asset shared with index.html or guide-delivery-and-retries.html.
+   The chrome below is a deliberate duplicate of the other two files.
+
+   Page-specific law: releases are grouped by WHO MUST ACT, not by date.
+   Version and date are metadata inside an entry, never the heading of a
+   section. Exactly ONE release carries a drawing; everything else is
+   typography only — that difference IS the hierarchy, so do not give a
+   patch release a plate to make the page look busier.
+   ===================================================================== */
+
+:root{
+  color-scheme: light dark;
+  --paper:#F6F7F4; --paper-2:#ECEEE8; --plate:#EAEDE7;
+  --ink:#15181A; --ink-2:#454B4E; --ink-3:#5F686B;
+  --rule:#DFE2DD; --rule-2:#C4C9C2;
+  --accent:#1C5566; --accent-2:#16414F; --accent-soft:#E2EAEC;
+  --add:#256B45; --chg:#7A550C; --rem:#8C2F2F;
+  /* RESERVED AND UNCONSUMED: no filled button exists here — `grep -c
+     "var(--fill)" *.html` returns 1 per file, whose only hit is this comment —
+     documenting an absence with a grep creates the match. Kept as a measured couple (16.59:1
+     light / 14.87:1 dark) for an adapter who adds one. Delete if not. */
+  --fill:#15181A; --fill-ink:#F6F7F4;
+  --serif:"IBM Plex Serif",Georgia,"Times New Roman",serif;
+  --sans:"IBM Plex Sans",system-ui,"Segoe UI",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Consolas,monospace;
+  --measure:68ch; --side:19rem; --rail:15rem; --headerh:3.5rem;
+  --gutter:clamp(1rem,3vw,2.75rem);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#131719; --paper-2:#1A1F22; --plate:#1E2427;
+    --ink:#E7EAE6; --ink-2:#B2BAB9; --ink-3:#8E9799;
+    --rule:#2B3134; --rule-2:#3C4347;
+    --accent:#82C6D6; --accent-2:#A5DAE6; --accent-soft:#1E2E33;
+    --add:#74C994; --chg:#DDB463; --rem:#EE9C95;
+    --fill:#E7EAE6; --fill-ink:#131719;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#131719; --paper-2:#1A1F22; --plate:#1E2427;
+  --ink:#E7EAE6; --ink-2:#B2BAB9; --ink-3:#8E9799;
+  --rule:#2B3134; --rule-2:#3C4347;
+  --accent:#82C6D6; --accent-2:#A5DAE6; --accent-soft:#1E2E33;
+  --add:#74C994; --chg:#DDB463; --rem:#EE9C95;
+  --fill:#E7EAE6; --fill-ink:#131719; color-scheme: dark;
+}
+:root[data-theme="light"]{
+  --paper:#F6F7F4; --paper-2:#ECEEE8; --plate:#EAEDE7;
+  --ink:#15181A; --ink-2:#454B4E; --ink-3:#5F686B;
+  --rule:#DFE2DD; --rule-2:#C4C9C2;
+  --accent:#1C5566; --accent-2:#16414F; --accent-soft:#E2EAEC;
+  --add:#256B45; --chg:#7A550C; --rem:#8C2F2F;
+  --fill:#15181A; --fill-ink:#F6F7F4; color-scheme: light;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: no-preference){ html{scroll-behavior:smooth} }
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:1.68;font-synthesis-weight:none}
+h1,h2,h3,h4{font-family:var(--sans);font-weight:600;line-height:1.22;margin:0;text-wrap:balance}
+p,li{text-wrap:pretty}
+a{color:var(--accent)}
+a:hover{color:var(--accent-2)}
+code,kbd,samp,pre{font-family:var(--mono)}
+img,svg{max-width:100%}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:1px}
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;
+    overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+
+.skips{position:absolute;top:0;left:0;z-index:80}
+.skips a{position:absolute;left:.5rem;top:-100vh;background:var(--paper);color:var(--ink);
+  border:1px solid var(--ink-3);font-family:var(--sans);font-size:.86rem;padding:.6rem .9rem;
+  text-decoration:none}
+.skips a:focus-visible{top:.5rem}
+.skips a:nth-child(2):focus-visible{top:3.1rem}
+.skips a:nth-child(3):focus-visible{top:5.7rem}
+
+.top{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:.75rem;
+  height:var(--headerh);padding:0 var(--gutter);background:var(--paper);
+  border-bottom:1px solid var(--rule-2);font-family:var(--sans)}
+.mark{display:flex;align-items:center;gap:.55rem;text-decoration:none;color:var(--ink);
+  font-weight:600;font-size:.98rem;letter-spacing:-.01em;white-space:nowrap}
+.mark svg{display:block}
+.mark .m-sub{font-family:var(--mono);font-size:.72rem;color:var(--ink-3);font-weight:400;
+  letter-spacing:.08em}
+.top .spacer{flex:1}
+.verpick{position:relative;font-size:.8rem}
+.verpick>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.4rem;
+  font-family:var(--mono);padding:.42rem .6rem;min-height:2.2rem;border:1px solid var(--ink-3);
+  color:var(--ink);background:transparent}
+.verpick>summary::-webkit-details-marker{display:none}
+.verpick>summary::after{content:"";width:.45rem;height:.45rem;border-right:1.5px solid var(--ink-2);
+  border-bottom:1.5px solid var(--ink-2);transform:translateY(-2px) rotate(45deg)}
+.verpick[open]>summary::after{transform:translateY(1px) rotate(225deg)}
+.vermenu{position:absolute;right:0;top:calc(100% + .35rem);min-width:14rem;background:var(--paper);
+  border:1px solid var(--ink-3);padding:.35rem;z-index:70}
+.vermenu ul{list-style:none;margin:0;padding:0}
+.vermenu a{display:block;padding:.5rem .6rem;text-decoration:none;color:var(--ink);
+  font-family:var(--sans);font-size:.85rem}
+.vermenu a:hover{background:var(--paper-2)}
+.vermenu a[aria-current="true"]{background:var(--accent-soft);color:var(--accent)}
+.vermenu .vnote{display:block;font-family:var(--mono);font-size:.68rem;color:var(--ink-3);
+  padding:.35rem .6rem .5rem}
+.searchbtn{display:flex;align-items:center;gap:.5rem;text-decoration:none;font-family:var(--sans);
+  font-size:.83rem;color:var(--ink-2);border:1px solid var(--rule-2);padding:.42rem .6rem;
+  min-height:2.2rem;background:transparent}
+.searchbtn:hover{border-color:var(--ink-3);color:var(--ink)}
+kbd{font-size:.72rem;border:1px solid var(--ink-3);color:var(--ink-2);padding:.05rem .34rem;
+  line-height:1.5;background:var(--paper-2)}
+.iconbtn{font-family:var(--sans);font-size:.8rem;color:var(--ink-2);background:transparent;
+  border:1px solid var(--rule-2);min-height:2.2rem;padding:.42rem .6rem;cursor:pointer}
+.iconbtn:hover{border-color:var(--ink-3);color:var(--ink)}
+html:not(.js) .themebtn{display:none}
+/* JS-only control: restored ONLY by `html.js .navtoggle` below 900px. */
+.navtoggle{display:none}
+
+.shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr) var(--rail);gap:0;
+  max-width:96rem;margin:0 auto}
+
+.side{grid-column:1;border-right:1px solid var(--rule-2);position:sticky;top:var(--headerh);
+  align-self:start;height:calc(100dvh - var(--headerh));overflow-y:auto;overscroll-behavior:contain;
+  padding:1.4rem 1rem 3rem var(--gutter);font-family:var(--sans);font-size:.88rem}
+.side h2{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:500;margin:0 0 .8rem}
+.side ul{list-style:none;margin:0;padding:0}
+.side li{margin:0}
+.side a{display:block;padding:.32rem 0 .32rem .75rem;text-decoration:none;color:var(--ink-2);
+  border-left:2px solid var(--rule);line-height:1.4}
+.side a:hover{color:var(--ink);border-left-color:var(--ink-3);background:var(--paper-2)}
+.side a[aria-current="page"]{color:var(--accent);font-weight:600;border-left:2px solid var(--accent);
+  background:var(--accent-soft)}
+.side a[aria-current="page"]::before{content:"\25B8";margin-left:-.62rem;margin-right:.22rem;font-size:.8em}
+.grp{margin:.15rem 0 .15rem}
+.grp>button{display:flex;align-items:center;gap:.45rem;width:100%;background:transparent;border:0;
+  border-left:2px solid transparent;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;
+  padding:.42rem .25rem .42rem .75rem;text-align:left;min-height:2.1rem}
+.grp>button:hover{background:var(--paper-2)}
+.grp>button .tw{width:.5rem;height:.5rem;border-right:1.5px solid var(--ink-2);
+  border-bottom:1.5px solid var(--ink-2);transform:rotate(-45deg);flex:none;transition:transform .16s ease}
+.grp>button[aria-expanded="true"] .tw{transform:rotate(45deg)}
+.grp>ul{padding-left:.75rem;border-left:1px solid var(--rule)}
+.grp>ul>li>a{padding-left:.7rem}
+.side .foldnote{font-family:var(--mono);font-size:.68rem;color:var(--ink-3);margin:1.4rem 0 0;line-height:1.5}
+
+.col{grid-column:2;min-width:0;padding:2.2rem var(--gutter) 4rem}
+.crumb{font-family:var(--mono);font-size:.74rem;color:var(--ink-3);margin:0 0 1.4rem}
+.crumb ol{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0}
+.crumb li::after{content:"/";margin-left:.4rem;color:var(--rule-2)}
+.crumb li:last-child::after{content:""}
+.crumb a{color:var(--ink-3)}
+.crumb a:hover{color:var(--accent)}
+.crumb [aria-current="page"]{color:var(--ink-2)}
+
+main{display:block}
+h1{font-size:clamp(1.85rem,1.3rem + 2vw,2.45rem);letter-spacing:-.02em;margin:0 0 .4rem}
+.pagemeta{font-family:var(--mono);font-size:.75rem;color:var(--ink-3);margin:0 0 1.9rem}
+.lede{font-size:1.1rem;line-height:1.6;color:var(--ink-2);max-width:var(--measure);margin:0 0 2.2rem}
+
+.prose{counter-reset:sec}
+.prose>section{max-width:var(--measure);margin:0 0 3rem;scroll-margin-top:calc(var(--headerh) + 1rem)}
+.prose>section>h2{counter-increment:sec;font-size:1.32rem;letter-spacing:-.012em;
+  margin:2.6rem 0 .9rem;padding-top:1.4rem;border-top:1px solid var(--rule);position:relative}
+.prose>section:first-of-type>h2{margin-top:0}
+.prose>section>h2::before{content:counter(sec,decimal-leading-zero);font-family:var(--mono);
+  font-size:.72rem;color:var(--ink-3);font-weight:400;position:absolute;left:-3.2rem;top:1.75rem;
+  letter-spacing:.06em}
+.prose h3{font-size:1.03rem;margin:0 0 .4rem}
+.prose p{margin:0 0 1.15rem;max-width:var(--measure)}
+.prose ul,.prose ol{margin:0 0 1.3rem;padding-left:1.35rem;max-width:var(--measure)}
+.prose li{margin:0 0 .45rem}
+.prose strong{font-weight:600}
+.prose p code,.prose li code,.prose dd code,.prose td code{font-size:.86em;background:var(--plate);
+  border:1px solid var(--rule);padding:.06em .3em;word-break:break-word}
+
+.plate{margin:0 0 1.5rem;border:1px solid var(--rule-2);background:var(--plate);max-width:var(--measure)}
+.plate>figcaption{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;font-family:var(--mono);
+  font-size:.72rem;color:var(--ink-3);padding:.5rem .75rem;border-bottom:1px solid var(--rule-2);
+  background:var(--paper-2)}
+.plate>figcaption .lang{letter-spacing:.1em;text-transform:uppercase}
+.plate>figcaption .grow{flex:1}
+/* No .copy rules here: this page ships no copy button (`grep -c
+   'class="copy"' changelog.html` = 1, and that one hit is this line — see
+   the --fill note above for the same trap). The three rules that styled one
+   were deleted rather than carried as dead chrome — an html:not(.js)
+   gate for a control that does not exist would be a false claim. */
+.plate pre{margin:0;padding:.9rem .75rem;overflow-x:auto;font-size:.83rem;line-height:1.62;color:var(--ink)}
+.plate pre .c{color:var(--ink-3)}
+.plate pre .s{color:var(--add)}
+.plate pre .k{color:var(--accent)}
+
+.call{border:1px solid var(--rule-2);border-left:3px solid var(--ink-3);background:var(--paper-2);
+  padding:.9rem 1rem;margin:0 0 1.6rem;max-width:var(--measure)}
+.call>p{margin:0 0 .7rem;font-size:.96rem}
+.call>p:last-child{margin:0}
+.call .label{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.13em;
+  text-transform:uppercase;margin:0 0 .45rem;color:var(--ink-2)}
+.call--note{border-left-color:var(--accent)}
+.call--note .label{color:var(--accent)}
+
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule-2);
+  border:1px solid var(--rule-2);max-width:var(--measure);margin:3rem 0 1.6rem;font-family:var(--sans)}
+.pager a{display:block;padding:.85rem 1rem;background:var(--paper);text-decoration:none;color:var(--ink)}
+.pager a:hover{background:var(--paper-2)}
+.pager .dir{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--ink-3)}
+.pager .ttl{display:block;font-size:.95rem;font-weight:500;color:var(--accent);margin-top:.3rem}
+.pager .next{text-align:right;grid-column:2}
+.pager .prev{grid-column:1}
+
+.pagefoot{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;align-items:baseline;max-width:var(--measure);
+  font-family:var(--mono);font-size:.75rem;color:var(--ink-3);border-top:1px solid var(--rule);
+  padding-top:1rem}
+
+.rail{grid-column:3;position:sticky;top:var(--headerh);align-self:start;
+  max-height:calc(100dvh - var(--headerh));overflow-y:auto;
+  padding:2.4rem var(--gutter) 2rem 1.1rem;font-family:var(--sans);font-size:.83rem;
+  border-left:1px solid var(--rule)}
+.rail h2{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:500;margin:0 0 .7rem}
+.rail ul{list-style:none;margin:0;padding:0}
+.rail a{display:block;padding:.26rem 0 .26rem .7rem;border-left:2px solid var(--rule);
+  text-decoration:none;color:var(--ink-2);line-height:1.4}
+.rail a:hover{color:var(--ink);border-left-color:var(--ink-3)}
+.rail .lvl3 a{padding-left:1.5rem;font-size:.94em}
+.rail a[aria-current="location"]{color:var(--accent);border-left-color:var(--accent);font-weight:600}
+.rail a[aria-current="location"]::after{content:"\2190";margin-left:.4rem;font-size:.9em}
+
+.sitefoot{border-top:1px solid var(--rule-2);background:var(--paper-2);
+  padding:2rem var(--gutter) 2.6rem;font-family:var(--sans);font-size:.85rem;color:var(--ink-2)}
+.sitefoot .in{max-width:96rem;margin:0 auto;display:grid;gap:1.6rem;
+  grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.sitefoot h2{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:500;margin:0 0 .6rem}
+.sitefoot ul{list-style:none;margin:0;padding:0}
+.sitefoot li{margin:0 0 .35rem}
+.sitefoot .demo{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:1.2rem;font-size:.8rem;
+  color:var(--ink-3);line-height:1.6;max-width:70ch}
+
+/* --- PAGE-SPECIFIC: release entries --------------------------------- */
+.rel{
+  border-top:1px solid var(--rule); padding:1.3rem 0 .4rem; max-width:var(--measure);
+}
+.rel:first-of-type{border-top:0}
+.relhead{display:flex;align-items:baseline;gap:.7rem;flex-wrap:wrap;margin:0 0 .55rem}
+.relmeta{font-family:var(--mono);font-size:.74rem;color:var(--ink-3);letter-spacing:.02em;
+  font-variant-numeric:tabular-nums}
+.perma{
+  font-family:var(--mono);font-size:.78rem;text-decoration:none;color:var(--ink-3);
+  border:1px solid var(--rule-2);padding:.15rem .42rem;line-height:1.5;
+}
+.perma:hover{color:var(--accent);border-color:var(--accent)}
+.rel p{margin:0 0 .9rem;font-size:.99rem}
+.rel ul{margin:0 0 1rem}
+
+/* the three status hues: DATA only, and never the sole carrier — every
+   chip spells its own word, so the page reads in greyscale and in print */
+.chip{
+  display:inline-block;font-family:var(--mono);font-size:.68rem;letter-spacing:.11em;
+  text-transform:uppercase;border:1px solid currentColor;padding:.1rem .4rem;line-height:1.55;
+  margin:0 .3rem .3rem 0;
+}
+.chip--add{color:var(--add)}
+.chip--chg{color:var(--chg)}
+.chip--rem{color:var(--rem)}
+
+.migrate{
+  border-left:3px solid var(--rem); background:var(--paper-2); border:1px solid var(--rule-2);
+  border-left:3px solid var(--rem); padding:.8rem .95rem; margin:0 0 1rem;
+}
+.migrate .label{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--rem);margin:0 0 .4rem}
+.migrate p{margin:0 0 .6rem;font-size:.95rem}
+.migrate p:last-child{margin:0}
+.migrate ol{margin:0;padding-left:1.2rem;font-size:.95rem}
+
+/* the single drawing on the page: only the highlighted release gets one */
+.tl{display:block;width:100%;height:auto}
+.tl .ax{stroke:var(--ink-3);stroke-width:1.4;fill:none}
+.tl .tick{stroke:var(--ink-2);stroke-width:1.4}
+.tl .dot{fill:var(--accent)}
+.tl .band{fill:var(--accent-soft)}
+.tl text{font-family:var(--mono);font-size:15px;fill:var(--ink-3)}
+.tl .lab{fill:var(--ink-2)}
+
+.copystatus{font-family:var(--mono);font-size:.74rem;color:var(--ink-3);min-height:1.2em;margin:.2rem 0 1.4rem}
+
+@media (max-width:1180px){ :root{--side:16.5rem;--rail:13rem} }
+@media (max-width:1024px){
+  .shell{grid-template-columns:var(--side) minmax(0,1fr)}
+  .col{grid-column:2}
+  .rail{grid-column:1/-1;position:static;max-height:none;border-left:0;
+    border-top:1px solid var(--rule-2);padding:1.4rem var(--gutter) 2rem;margin:0 0 1rem}
+  .rail ul{columns:2;column-gap:2rem}
+}
+@media (max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .col{grid-column:1}
+  /* Gated on html.js — with JS OFF the toggle is never painted, so there
+     is no dead button beside a sidebar that is already fully visible. */
+  html.js .navtoggle{display:inline-flex;align-items:center;gap:.45rem}
+  .side{position:static;height:auto;overflow:visible;border-right:0;
+    border-bottom:1px solid var(--rule-2);padding:1.2rem var(--gutter)}
+  html.js .side{position:fixed;inset:var(--headerh) auto 0 0;width:min(20rem,86vw);height:auto;
+    overflow-y:auto;z-index:65;background:var(--paper);border-right:1px solid var(--rule-2);
+    border-bottom:0;padding:1.2rem 1rem 3rem var(--gutter)}
+  html.js .scrim{position:fixed;inset:var(--headerh) 0 0 0;background:rgba(10,14,16,.42);z-index:64}
+  .rail ul{columns:1}
+  .verpick .vlabel{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap} /* label kept for the accessible name, not removed */
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .searchbtn .stext{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap} /* ditto: the control keeps the word "Search" */
+  .pager{grid-template-columns:1fr}
+  .pager .next,.pager .prev{grid-column:1;text-align:left}
+  .prose>section>h2::before{position:static;display:block;margin-bottom:.3rem}
+}
+@media (max-width:420px){ .mark .m-sub{display:none} }
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  /* the disclosure twisty: the caret still ROTATES to its open state,
+     it just stops tweening — the state is never carried by the motion */
+  .grp>button .tw{transition:none}
+}
+@media (forced-colors: active){
+  .side a[aria-current="page"],.rail a[aria-current="location"]{outline:2px solid CanvasText;outline-offset:-2px}
+  /* (0,2,1) above out-specifies the global :focus-visible (0,1,0); this
+     (0,3,1) rule, declared after it, keeps focus visible on those two. */
+  .side a[aria-current="page"]:focus-visible,
+  .rail a[aria-current="location"]:focus-visible{outline:3px solid Highlight;outline-offset:2px}
+  .plate,.call,.pager,.migrate,.chip,.perma{border-color:CanvasText}
+  kbd{border-color:CanvasText}
+}
+</style>
+</head>
+<body>
+
+<div class="skips">
+  <a href="#main">Skip to main content</a>
+  <a href="#docs-nav">Skip to docs navigation</a>
+  <a href="#onthispage">Skip to on this page</a>
+</div>
+
+<header class="top">
+  <a class="mark" href="index.html">
+    <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
+      <rect x="3" y="5" width="26" height="4" fill="currentColor"/>
+      <rect x="3" y="12" width="26" height="4" fill="currentColor" opacity=".55"/>
+      <rect x="3" y="19" width="16" height="4" fill="currentColor" opacity=".3"/>
+      <rect x="3" y="26" width="9" height="3" fill="none" stroke="currentColor" stroke-width="2"/>
+    </svg>
+    Delivery&nbsp;Queue <span class="m-sub">DOCS</span>
+  </a>
+
+  <button class="iconbtn navtoggle" type="button" aria-expanded="false" aria-controls="docs-nav">
+    <span aria-hidden="true">&#9776;</span> Docs menu
+  </button>
+
+  <span class="spacer"></span>
+
+  <details class="verpick">
+    <summary><span class="vlabel">Version</span> v2</summary>
+    <div class="vermenu">
+      <nav aria-label="Documentation versions">
+        <ul>
+          <li><a href="https://docs.example.com/v3/changelog">v3 &mdash; current</a></li>
+          <li><a href="changelog.html" aria-current="true">v2 &mdash; you are here</a></li>
+          <li><a href="https://docs.example.com/v1/">v1 &mdash; archived</a></li>
+        </ul>
+      </nav>
+      <span class="vnote">v2 receives security fixes until 2027-06-02.</span>
+    </div>
+  </details>
+
+  <a class="searchbtn" href="index.html#search-dialog">
+    <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+      <circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M10.5 10.5 L14 14" stroke="currentColor" stroke-width="1.6"/>
+    </svg>
+    <span class="stext">Search</span> <kbd>/</kbd>
+  </a>
+
+  <button class="iconbtn themebtn" type="button" aria-pressed="false">Dark</button>
+</header>
+
+<div class="shell">
+
+  <nav class="side" id="docs-nav" aria-label="Docs">
+    <h2>Delivery Queue v2</h2>
+    <ul>
+      <li><a href="index.html">Introduction and quickstart</a></li>
+
+      <li class="grp">
+        <button type="button" aria-expanded="true" aria-controls="grp-guides">
+          <span class="tw" aria-hidden="true"></span> Guides
+        </button>
+        <ul id="grp-guides">
+          <li><a href="guide-delivery-and-retries.html">Delivery and retries</a></li>
+          <li><a href="https://docs.example.com/v2/guides/signing">Signing and verifying payloads</a></li>
+          <li><a href="https://docs.example.com/v2/guides/idempotency">Idempotency and replays</a></li>
+          <li><a href="https://docs.example.com/v2/guides/filtering">Filtering by event type</a></li>
+        </ul>
+      </li>
+
+      <li class="grp">
+        <button type="button" aria-expanded="true" aria-controls="grp-reference">
+          <span class="tw" aria-hidden="true"></span> Reference
+        </button>
+        <ul id="grp-reference">
+          <li><a href="https://docs.example.com/v2/reference/endpoints">Endpoints</a></li>
+          <li><a href="https://docs.example.com/v2/reference/event-types">Event types</a></li>
+          <li><a href="https://docs.example.com/v2/reference/delivery-object">Delivery object</a></li>
+          <li><a href="https://docs.example.com/v2/reference/attempt-object">Attempt object</a></li>
+          <li><a href="https://docs.example.com/v2/reference/errors">Error codes</a></li>
+          <li><a href="https://docs.example.com/v2/reference/rate-limits">Rate limits</a></li>
+        </ul>
+      </li>
+
+      <li class="grp">
+        <button type="button" aria-expanded="true" aria-controls="grp-operations">
+          <span class="tw" aria-hidden="true"></span> Operations
+        </button>
+        <ul id="grp-operations">
+          <li><a href="https://docs.example.com/v2/operations/monitoring">Monitoring deliveries</a></li>
+          <li><a href="https://docs.example.com/v2/operations/alerting">Alerting on failure rate</a></li>
+          <li><a href="https://docs.example.com/v2/operations/dead-letter">Dead-letter handling</a></li>
+        </ul>
+      </li>
+
+      <li><a href="changelog.html" aria-current="page">Changelog <span class="vh">(current page)</span></a></li>
+    </ul>
+    <p class="foldnote">Three pages are real files in this folder. Every other link goes to the reserved <code>example.com</code> domain and is a placeholder.</p>
+  </nav>
+
+  <script>
+  (function(){
+    var n=document.getElementById('docs-nav'); if(!n) return;
+    var groups=n.querySelectorAll('.grp>button');
+    for(var i=0;i<groups.length;i++){
+      var btn=groups[i], panel=document.getElementById(btn.getAttribute('aria-controls'));
+      if(!panel) continue;
+      var hasCurrent=!!panel.querySelector('a[aria-current="page"]');
+      btn.setAttribute('aria-expanded', hasCurrent?'true':'false');
+      panel.hidden=!hasCurrent;
+    }
+    try{
+      var v=sessionStorage.getItem('dq-nav-scroll');
+      if(v) n.scrollTop=parseInt(v,10)||0;
+    }catch(e){}
+    var t;
+    n.addEventListener('scroll',function(){
+      clearTimeout(t);
+      t=setTimeout(function(){ try{sessionStorage.setItem('dq-nav-scroll',String(n.scrollTop));}catch(e){} },120);
+    },{passive:true});
+  })();
+  </script>
+
+  <div class="col">
+    <main id="main">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="index.html">Delivery Queue v2</a></li>
+          <li><span aria-current="page">Changelog</span></li>
+        </ol>
+      </nav>
+
+      <h1>Changelog</h1>
+      <p class="pagemeta">Version v2 &middot; release notes &middot; nine releases listed</p>
+
+      <p class="lede">Grouped by what it costs you, not by date. Read the first two sections if you
+      are upgrading in a hurry; the last two are here so you can confirm a bug you hit is already
+      fixed.</p>
+
+      <p class="copystatus" role="status"></p>
+
+      <div class="prose">
+
+        <section id="how" aria-labelledby="h-how">
+          <h2 id="h-how">How this page is organised</h2>
+          <p>Version numbers and dates are metadata inside each entry, not the headings. The heading
+          you are scanning for is the <em>obligation</em>:</p>
+          <ul>
+            <li><strong>Breaking</strong> &mdash; your code stops working unless you change it. Every
+            entry here carries a migration note.</li>
+            <li><strong>Action required</strong> &mdash; no code change, but somebody has to do
+            something (a firewall rule, a certificate, a setting) before a stated date.</li>
+            <li><strong>Behind a flag</strong> &mdash; new behaviour that is off until you turn it
+            on. Safe to ignore today.</li>
+            <li><strong>Fixed</strong> &mdash; nothing to do. Listed so you can tell &ldquo;we fixed
+            it&rdquo; from &ldquo;you are still hitting it&rdquo;.</li>
+          </ul>
+          <p>Every entry has a permalink, so a support reply can point at one fix rather than at this
+          page. The three coloured chips (<span class="chip chip--add">Added</span>
+          <span class="chip chip--chg">Changed</span> <span class="chip chip--rem">Removed</span>)
+          repeat their meaning in words &mdash; the colour is a second signal, never the only one.</p>
+        </section>
+
+        <section id="highlight" aria-labelledby="h-highlight">
+          <h2 id="h-highlight">Release in focus</h2>
+          <p>One release is highlighted at a time, and it is the only entry on this page with a
+          drawing. Patch releases get typography and nothing else; that difference is the hierarchy.</p>
+          <p><strong>This is not the newest release.</strong> The newest is
+          <a href="#rel-2-8-3">2.8.3</a> (<time datetime="2026-07-21">21 July 2026</time>), a patch
+          under <a href="#action">Action required</a>. The one in focus is 2.8.0 &mdash; older, and
+          still the release that changes the most for the most readers. When a newer release earns
+          the focus, move the drawing to it; do not relabel this section by date.</p>
+
+          <article class="rel" id="rel-2-8-0">
+            <div class="relhead">
+              <h3>Retry schedule is set per endpoint</h3>
+              <span class="relmeta">2.8.0 &middot; <time datetime="2026-05-19">19 May 2026</time></span>
+              <a class="perma" href="#rel-2-8-0" data-perma="2.8.0"><span aria-hidden="true">#</span><span class="vh">Link to release 2.8.0</span></a>
+            </div>
+            <p><span class="chip chip--chg">Changed</span><span class="chip chip--rem">Removed</span></p>
+            <p>Each endpoint now chooses its own retry behaviour with <code>retry_policy</code>
+            (<code>standard</code>, <code>aggressive</code>, <code>none</code>). The account-wide
+            <code>retry_preset</code> setting is removed. Endpoints that were on the old default keep
+            an identical schedule under <code>standard</code>, so most integrations see no change in
+            timing &mdash; only in where the setting lives.</p>
+
+            <figure class="plate">
+              <figcaption>
+                <span class="lang">Figure</span>
+                <span class="grow">the <code>standard</code> schedule, not drawn to scale</span>
+              </figcaption>
+              <svg class="tl" viewBox="0 0 640 168" role="img"
+                   aria-label="A timeline of seven attempts. The first is immediate; the following six are spaced at 30 seconds, 2 minutes, 10 minutes, 1 hour, 6 hours and 24 hours after the attempt before them. A band marks the whole window as 31 hours 12 minutes 30 seconds.">
+                <rect class="band" x="40" y="34" width="530" height="18"/>
+                <line class="ax" x1="40" y1="104" x2="600" y2="104"/>
+                <line class="tick" x1="40"  y1="96" x2="40"  y2="112"/>
+                <line class="tick" x1="110" y1="96" x2="110" y2="112"/>
+                <line class="tick" x1="175" y1="96" x2="175" y2="112"/>
+                <line class="tick" x1="245" y1="96" x2="245" y2="112"/>
+                <line class="tick" x1="330" y1="96" x2="330" y2="112"/>
+                <line class="tick" x1="430" y1="96" x2="430" y2="112"/>
+                <line class="tick" x1="570" y1="96" x2="570" y2="112"/>
+                <circle class="dot" cx="40"  cy="104" r="4.5"/>
+                <circle class="dot" cx="110" cy="104" r="4.5"/>
+                <circle class="dot" cx="175" cy="104" r="4.5"/>
+                <circle class="dot" cx="245" cy="104" r="4.5"/>
+                <circle class="dot" cx="330" cy="104" r="4.5"/>
+                <circle class="dot" cx="430" cy="104" r="4.5"/>
+                <circle class="dot" cx="570" cy="104" r="4.5"/>
+                <text class="lab" x="40"  y="82" text-anchor="middle">1</text>
+                <text class="lab" x="110" y="82" text-anchor="middle">2</text>
+                <text class="lab" x="175" y="82" text-anchor="middle">3</text>
+                <text class="lab" x="245" y="82" text-anchor="middle">4</text>
+                <text class="lab" x="330" y="82" text-anchor="middle">5</text>
+                <text class="lab" x="430" y="82" text-anchor="middle">6</text>
+                <text class="lab" x="570" y="82" text-anchor="middle">7</text>
+                <text x="40"  y="132" text-anchor="start">0s</text>
+                <text x="110" y="132" text-anchor="middle">30s</text>
+                <text x="175" y="132" text-anchor="middle">2m</text>
+                <text x="245" y="132" text-anchor="middle">10m</text>
+                <text x="330" y="132" text-anchor="middle">1h</text>
+                <text x="430" y="132" text-anchor="middle">6h</text>
+                <text x="570" y="132" text-anchor="end">24h</text>
+                <text x="40"  y="26">WINDOW 31h 12m 30s &mdash; 7 attempts, 6 retries</text>
+                <text x="40"  y="158">WAIT AFTER THE PREVIOUS ATTEMPT</text>
+              </svg>
+            </figure>
+
+            <div class="migrate">
+              <span class="label">Migration</span>
+              <ol>
+                <li>Read your current account setting from
+                <code>GET /v2/account/settings</code> and note the preset name.</li>
+                <li>Set <code>retry_policy</code> on every endpoint:
+                <code>PATCH /v2/endpoints/&lt;id&gt;</code>. Endpoints left unset behave as
+                <code>standard</code>.</li>
+                <li>Delete the <code>retry_preset</code> field from your provisioning code. It is
+                ignored on write and absent on read; nothing errors, which is why this one is easy to
+                miss.</li>
+              </ol>
+              <p>Full schedule:
+              <a href="guide-delivery-and-retries.html#schedule">Delivery and retries, section 02</a>.</p>
+            </div>
+            <p class="relmeta">Shipped <time datetime="2026-05-19">19 May 2026</time>, twenty-one days
+            after 2.7.2 (<time datetime="2026-04-28">28 April 2026</time>) &mdash;
+            <time datetime="P21D">21 days</time>.</p>
+          </article>
+        </section>
+
+        <section id="breaking" aria-labelledby="h-breaking">
+          <h2 id="h-breaking">Breaking &mdash; you must change code</h2>
+          <p>Also breaking, and listed above because it is the current highlight:
+          <a href="#rel-2-8-0">2.8.0, retry schedule is set per endpoint</a>.</p>
+
+          <article class="rel" id="rel-2-6-0">
+            <div class="relhead">
+              <h3>Signature scheme v2; the v1 scheme is gone</h3>
+              <span class="relmeta">2.6.0 &middot; <time datetime="2026-02-10">10 February 2026</time></span>
+              <a class="perma" href="#rel-2-6-0" data-perma="2.6.0"><span aria-hidden="true">#</span><span class="vh">Link to release 2.6.0</span></a>
+            </div>
+            <p><span class="chip chip--add">Added</span><span class="chip chip--rem">Removed</span></p>
+            <p>Requests now carry <code>DQ-Timestamp</code> and a <code>DQ-Signature</code> of the
+            form <code>v2,&lt;base64&gt;</code>, computed over
+            <code>&lt;timestamp&gt;.&lt;raw body&gt;</code>. The old hex signature over the body alone,
+            sent as <code>X-DQ-Signature</code>, is no longer sent at all &mdash; it had no timestamp,
+            so a captured request stayed valid forever.</p>
+            <div class="migrate">
+              <span class="label">Migration</span>
+              <ol>
+                <li>Accept both header names for one deploy, then delete the
+                <code>X-DQ-Signature</code> branch.</li>
+                <li>Compare with a constant-time function, never <code>==</code>.</li>
+                <li>Reject anything whose timestamp is more than 300&nbsp;s from now &mdash; without
+                that check the new scheme is no safer than the old one.</li>
+              </ol>
+              <p>Working code in both languages:
+              <a href="guide-delivery-and-retries.html#signatures">Verifying the signature</a>.</p>
+            </div>
+          </article>
+        </section>
+
+        <section id="action" aria-labelledby="h-action">
+          <h2 id="h-action">Action required &mdash; no code change</h2>
+          <p>Nothing to deploy, but each of these has a date on it.</p>
+
+          <article class="rel" id="rel-2-8-3">
+            <div class="relhead">
+              <h3>TLS 1.2 is the minimum for your endpoint</h3>
+              <span class="relmeta">2.8.3 &middot; <time datetime="2026-07-21">21 July 2026</time></span>
+              <a class="perma" href="#rel-2-8-3" data-perma="2.8.3"><span aria-hidden="true">#</span><span class="vh">Link to release 2.8.3</span></a>
+            </div>
+            <p><span class="chip chip--chg">Changed</span></p>
+            <p>From <time datetime="2026-09-01">1 September 2026</time> our workers will not negotiate
+            TLS 1.0 or 1.1 to your endpoint. Until then, an endpoint that only offers those is warned
+            in the attempt log with <code>tls_deprecated</code>; afterwards the attempt simply fails
+            and is retried on the normal schedule.</p>
+            <p>Check yours in the endpoint detail view, or with any TLS client. If your endpoint is
+            behind a managed load balancer this is usually one policy setting.</p>
+          </article>
+
+          <article class="rel" id="rel-2-7-0">
+            <div class="relhead">
+              <h3>Two more source addresses</h3>
+              <span class="relmeta">2.7.0 &middot; <time datetime="2026-03-24">24 March 2026</time></span>
+              <a class="perma" href="#rel-2-7-0" data-perma="2.7.0"><span aria-hidden="true">#</span><span class="vh">Link to release 2.7.0</span></a>
+            </div>
+            <p><span class="chip chip--add">Added</span></p>
+            <p>Deliveries now leave from six source addresses instead of four. If you allow-list us at
+            a firewall, add the two new ones before
+            <time datetime="2026-08-31">31 August 2026</time>; the current list is published at
+            <a href="https://docs.example.com/v2/reference/endpoints">Endpoints reference</a> and as a
+            JSON file that changes rarely and is versioned.</p>
+            <p>An allow-list is a weak control on its own. The signature is the real check, and it
+            does not care which address the request came from.</p>
+          </article>
+        </section>
+
+        <section id="flagged" aria-labelledby="h-flagged">
+          <h2 id="h-flagged">Behind a flag &mdash; opt in when you are ready</h2>
+          <p>Off by default. Turning one on is a settings change, and both can be turned back off.</p>
+
+          <article class="rel" id="rel-2-8-2">
+            <div class="relhead">
+              <h3>Parallel delivery per endpoint</h3>
+              <span class="relmeta">2.8.2 &middot; <time datetime="2026-06-30">30 June 2026</time></span>
+              <a class="perma" href="#rel-2-8-2" data-perma="2.8.2"><span aria-hidden="true">#</span><span class="vh">Link to release 2.8.2</span></a>
+            </div>
+            <p><span class="chip chip--add">Added</span></p>
+            <p>With <code>parallel_delivery</code> on, an endpoint receives up to four deliveries at
+            once instead of one at a time. It empties a backlog far faster and it removes the last
+            ordering guarantee you had: events for the same object can arrive out of order. Turn it on
+            only if your handler already keys on the event id and tolerates that.</p>
+          </article>
+
+          <article class="rel" id="rel-2-7-1">
+            <div class="relhead">
+              <h3>Idempotency key echoed back</h3>
+              <span class="relmeta">2.7.1 &middot; <time datetime="2026-04-07">7 April 2026</time></span>
+              <a class="perma" href="#rel-2-7-1" data-perma="2.7.1"><span aria-hidden="true">#</span><span class="vh">Link to release 2.7.1</span></a>
+            </div>
+            <p><span class="chip chip--add">Added</span></p>
+            <p>With <code>echo_idempotency_key</code> on, any <code>Idempotency-Key</code> you set when
+            creating the event is sent on to your endpoint as <code>DQ-Idempotency-Key</code>, which
+            saves a lookup in handlers that already deduplicate on your own key rather than ours.</p>
+          </article>
+        </section>
+
+        <section id="fixed" aria-labelledby="h-fixed">
+          <h2 id="h-fixed">Fixed &mdash; nothing to do</h2>
+          <p>Deployed for every account on the date shown. If you still see one of these, it is a new
+          bug and we would like the delivery id.</p>
+
+          <article class="rel" id="rel-2-8-1">
+            <div class="relhead">
+              <h3>Attempt list dropped its last page</h3>
+              <span class="relmeta">2.8.1 &middot; <time datetime="2026-06-08">8 June 2026</time></span>
+              <a class="perma" href="#rel-2-8-1" data-perma="2.8.1"><span aria-hidden="true">#</span><span class="vh">Link to release 2.8.1</span></a>
+            </div>
+            <p><span class="chip chip--chg">Changed</span></p>
+            <p><code>GET /v2/deliveries/&lt;id&gt;/attempts</code> returned a cursor for a page that was
+            then reported empty when the total was an exact multiple of the page size, so the last
+            attempt &mdash; the interesting one &mdash; could be missing from a paginated read.</p>
+          </article>
+
+          <article class="rel" id="rel-2-7-2">
+            <div class="relhead">
+              <h3>Dead-letter export timestamps were local</h3>
+              <span class="relmeta">2.7.2 &middot; <time datetime="2026-04-28">28 April 2026</time></span>
+              <a class="perma" href="#rel-2-7-2" data-perma="2.7.2"><span aria-hidden="true">#</span><span class="vh">Link to release 2.7.2</span></a>
+            </div>
+            <p><span class="chip chip--chg">Changed</span></p>
+            <p>The CSV export wrote attempt times in the account&rsquo;s display timezone while the
+            API returned UTC, so the two disagreed by the offset. The export is UTC with an explicit
+            <code>Z</code>, matching the API.</p>
+          </article>
+
+          <article class="rel" id="rel-2-6-1">
+            <div class="relhead">
+              <h3>A 307 redirect counted as delivered</h3>
+              <span class="relmeta">2.6.1 &middot; <time datetime="2026-02-24">24 February 2026</time></span>
+              <a class="perma" href="#rel-2-6-1" data-perma="2.6.1"><span aria-hidden="true">#</span><span class="vh">Link to release 2.6.1</span></a>
+            </div>
+            <p><span class="chip chip--chg">Changed</span></p>
+            <p>A <code>307</code> was recorded as a success while the body never reached the final
+            URL. Redirects are failures and are retried; the reasoning is in
+            <a href="guide-delivery-and-retries.html#success">What counts as a successful
+            delivery</a>.</p>
+          </article>
+        </section>
+
+        <section id="older" aria-labelledby="h-older">
+          <h2 id="h-older">Older releases</h2>
+          <p>This page lists the v2 line from 2.6.0 onwards. Earlier v2 releases are in the
+          <a href="https://docs.example.com/v2/changelog/archive">v2 archive</a>, and the v1 line has
+          its own changelog under <a href="https://docs.example.com/v1/">v1</a>.</p>
+          <div class="call call--note">
+            <p><span class="label">Note</span>v3 became the current version on
+            <time datetime="2026-06-02">2 June 2026</time>. The v2 line receives security fixes until
+            <time datetime="2027-06-02">2 June 2027</time> &mdash; twelve months from that date &mdash;
+            and the three releases on this page dated after it are maintenance, not new features.</p>
+          </div>
+        </section>
+
+      </div><!-- /.prose -->
+    </main>
+
+    <nav class="pager" aria-label="Docs pages">
+      <!-- Last page in the reading order: there is no next link, and the
+           pager is NOT looped back round to the introduction. -->
+      <a class="prev" rel="prev" href="https://docs.example.com/v2/operations/dead-letter">
+        <span class="dir">Previous</span>
+        <span class="ttl">Dead-letter handling</span>
+      </a>
+    </nav>
+
+    <footer class="pagefoot">
+      <a href="https://code.example.com/delivery-queue/docs/edit/main/v2/changelog.md">Edit this page</a>
+      <span>Last updated <time datetime="2026-07-21">21 July 2026</time></span>
+    </footer>
+  </div><!-- /.col -->
+
+  <nav class="rail" id="onthispage" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul>
+      <li><a href="#how">How this page is organised</a></li>
+      <li><a href="#highlight">Release in focus</a></li>
+      <li class="lvl3"><a href="#rel-2-8-0">2.8.0 &middot; retry schedule per endpoint</a></li>
+      <li><a href="#breaking">Breaking</a></li>
+      <li class="lvl3"><a href="#rel-2-6-0">2.6.0 &middot; signature scheme v2</a></li>
+      <li><a href="#action">Action required</a></li>
+      <li class="lvl3"><a href="#rel-2-8-3">2.8.3 &middot; TLS 1.2 minimum</a></li>
+      <li class="lvl3"><a href="#rel-2-7-0">2.7.0 &middot; two more source addresses</a></li>
+      <li><a href="#flagged">Behind a flag</a></li>
+      <li class="lvl3"><a href="#rel-2-8-2">2.8.2 &middot; parallel delivery</a></li>
+      <li class="lvl3"><a href="#rel-2-7-1">2.7.1 &middot; idempotency key echo</a></li>
+      <li><a href="#fixed">Fixed</a></li>
+      <li class="lvl3"><a href="#rel-2-8-1">2.8.1 &middot; attempt list pagination</a></li>
+      <li class="lvl3"><a href="#rel-2-7-2">2.7.2 &middot; export timestamps</a></li>
+      <li class="lvl3"><a href="#rel-2-6-1">2.6.1 &middot; 307 redirects</a></li>
+      <li><a href="#older">Older releases</a></li>
+    </ul>
+  </nav>
+
+</div><!-- /.shell -->
+
+<footer class="sitefoot">
+  <div class="in">
+    <div>
+      <h2>Documentation</h2>
+      <ul>
+        <li><a href="index.html">Introduction and quickstart</a></li>
+        <li><a href="guide-delivery-and-retries.html">Delivery and retries</a></li>
+        <li><a href="changelog.html">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Versions</h2>
+      <ul>
+        <li><a href="https://docs.example.com/v3/changelog">v3 &mdash; current</a></li>
+        <li>v2 &mdash; you are reading this</li>
+        <li><a href="https://docs.example.com/v1/">v1 &mdash; archived</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Support</h2>
+      <ul>
+        <li><a href="mailto:docs@example.com">docs@example.com</a></li>
+        <li><a href="https://status.example.com/">Status and incident history</a></li>
+        <li><a href="https://docs.example.com/v3/">Read the v3 documentation</a></li>
+      </ul>
+    </div>
+    <p class="demo"><strong>Fictional demo page.</strong> &ldquo;Delivery Queue&rdquo; is an invented
+    brand used to make this template concrete, and the name is deliberately a plain description of
+    the service rather than a coined mark. Every release, version number, date, deadline, header
+    name, endpoint and bug on these three pages is invented. No company, certification, audit,
+    award, uptime figure, customer or press mention is asserted anywhere. All hosts are on the
+    reserved <code>example.com</code> domain.</p>
+  </div>
+</footer>
+
+<!-- THE SINGLE SOURCE OF TRUTH. The sidebar, breadcrumb and pager above
+     are hand-written HTML derived from this object; the script below only
+     DIFFS them against it. Edit this first when you add or move a page,
+     then the sidebar, the pager, and llms.txt. -->
+<script type="application/json" id="nav-tree">
+{
+  "version": "v2",
+  "title": "Delivery Queue v2 documentation",
+  "items": [
+    {"t":"Introduction and quickstart","h":"index.html"},
+    {"t":"Guides","g":[
+      {"t":"Delivery and retries","h":"guide-delivery-and-retries.html"},
+      {"t":"Signing and verifying payloads","h":"https://docs.example.com/v2/guides/signing"},
+      {"t":"Idempotency and replays","h":"https://docs.example.com/v2/guides/idempotency"},
+      {"t":"Filtering by event type","h":"https://docs.example.com/v2/guides/filtering"}
+    ]},
+    {"t":"Reference","g":[
+      {"t":"Endpoints","h":"https://docs.example.com/v2/reference/endpoints"},
+      {"t":"Event types","h":"https://docs.example.com/v2/reference/event-types"},
+      {"t":"Delivery object","h":"https://docs.example.com/v2/reference/delivery-object"},
+      {"t":"Attempt object","h":"https://docs.example.com/v2/reference/attempt-object"},
+      {"t":"Error codes","h":"https://docs.example.com/v2/reference/errors"},
+      {"t":"Rate limits","h":"https://docs.example.com/v2/reference/rate-limits"}
+    ]},
+    {"t":"Operations","g":[
+      {"t":"Monitoring deliveries","h":"https://docs.example.com/v2/operations/monitoring"},
+      {"t":"Alerting on failure rate","h":"https://docs.example.com/v2/operations/alerting"},
+      {"t":"Dead-letter handling","h":"https://docs.example.com/v2/operations/dead-letter"}
+    ]},
+    {"t":"Changelog","h":"changelog.html"}
+  ]
+}
+</script>
+
+<script>
+/* =====================================================================
+   Page behaviour. Everything below is an UPGRADE: with this script
+   removed the page still renders every release, every permalink (they
+   are real fragment links), and the pager.
+   ===================================================================== */
+(function(){
+  'use strict';
+  var root=document.documentElement;
+
+  /* --- theme toggle ------------------------------------------------- */
+  var themeBtn=document.querySelector('.themebtn');
+  function currentTheme(){
+    var set=root.getAttribute('data-theme');
+    if(set) return set;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  }
+  function paintThemeBtn(){
+    var dark=currentTheme()==='dark';
+    themeBtn.textContent=dark?'Light':'Dark';
+    themeBtn.setAttribute('aria-pressed',String(dark));
+    themeBtn.setAttribute('aria-label',dark?'Switch to the light theme':'Switch to the dark theme');
+  }
+  if(themeBtn){
+    paintThemeBtn();
+    themeBtn.addEventListener('click',function(){
+      var next=currentTheme()==='dark'?'light':'dark';
+      root.setAttribute('data-theme',next);
+      try{localStorage.setItem('dq-theme',next);}catch(e){}
+      paintThemeBtn();
+    });
+  }
+
+  /* --- sidebar disclosure groups (NOT role="tree") ------------------ */
+  Array.prototype.forEach.call(document.querySelectorAll('.grp>button'),function(btn){
+    btn.addEventListener('click',function(){
+      var panel=document.getElementById(btn.getAttribute('aria-controls'));
+      if(!panel) return;
+      var open=btn.getAttribute('aria-expanded')==='true';
+      btn.setAttribute('aria-expanded',String(!open));
+      panel.hidden=open;
+    });
+  });
+
+  /* --- mobile off-canvas sidebar ------------------------------------ */
+  var side=document.getElementById('docs-nav');
+  var toggle=document.querySelector('.navtoggle');
+  var mq=window.matchMedia('(max-width: 900px)');
+  var scrim=null, lastFocus=null;
+
+  function closeSide(returnFocus){
+    if(!side) return;
+    side.hidden=true; side.setAttribute('inert','');
+    if(toggle) toggle.setAttribute('aria-expanded','false');
+    if(scrim){scrim.remove();scrim=null;}
+    document.body.style.removeProperty('overflow');
+    if(returnFocus&&lastFocus&&lastFocus.focus) lastFocus.focus();
+  }
+  function openSide(){
+    if(!side) return;
+    lastFocus=document.activeElement;
+    side.hidden=false; side.removeAttribute('inert');
+    if(toggle) toggle.setAttribute('aria-expanded','true');
+    scrim=document.createElement('div');
+    scrim.className='scrim';
+    scrim.addEventListener('click',function(){closeSide(true);});
+    document.body.appendChild(scrim);
+    document.body.style.overflow='hidden';
+    var first=side.querySelector('a,button');
+    if(first) first.focus();
+  }
+  function syncSide(){
+    if(!side) return;
+    if(mq.matches){ closeSide(false); }
+    else { side.hidden=false; side.removeAttribute('inert');
+           if(scrim){scrim.remove();scrim=null;}
+           document.body.style.removeProperty('overflow');
+           if(toggle) toggle.setAttribute('aria-expanded','false'); }
+  }
+  if(toggle){
+    toggle.addEventListener('click',function(){
+      if(toggle.getAttribute('aria-expanded')==='true') closeSide(true); else openSide();
+    });
+  }
+  var navSkip=document.querySelector('.skips a[href="#docs-nav"]');
+  if(navSkip) navSkip.addEventListener('click',function(e){
+    if(mq.matches&&side&&side.hidden){ e.preventDefault(); openSide(); }
+  });
+  if(mq.addEventListener) mq.addEventListener('change',syncSide); else mq.addListener(syncSide);
+  syncSide();
+
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){
+      if(mq.matches&&toggle&&toggle.getAttribute('aria-expanded')==='true'){ closeSide(true); }
+      var vp=document.querySelector('.verpick[open]');
+      if(vp){ vp.removeAttribute('open'); vp.querySelector('summary').focus(); }
+    }
+    if(e.key==='Tab'&&mq.matches&&toggle&&toggle.getAttribute('aria-expanded')==='true'){
+      var f=side.querySelectorAll('a[href],button:not([disabled])');
+      if(!f.length) return;
+      var first=f[0], last=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey&&document.activeElement===last){ e.preventDefault(); first.focus(); }
+    }
+    if(e.key==='/'&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||document.body).tagName)){
+      var sb=document.querySelector('.searchbtn');
+      if(sb){ e.preventDefault(); window.location.href=sb.getAttribute('href'); }
+    }
+  });
+  document.addEventListener('click',function(e){
+    var vp=document.querySelector('.verpick[open]');
+    if(vp&&!vp.contains(e.target)) vp.removeAttribute('open');
+  });
+
+  /* --- permalinks: real links first, clipboard as the upgrade -------- */
+  var status=document.querySelector('.copystatus');
+  Array.prototype.forEach.call(document.querySelectorAll('.perma'),function(a){
+    a.title='Copy link to this release';
+    a.addEventListener('click',function(){
+      /* the default is NOT prevented: the hash still changes, so the
+         link works identically with the clipboard call refused */
+      var url=location.href.split('#')[0]+a.getAttribute('href');
+      var name=a.getAttribute('data-perma');
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){
+          if(status) status.textContent='Link to release '+name+' copied to the clipboard.';
+        },function(){
+          if(status) status.textContent='Link to release '+name+' is in the address bar; copy it from there.';
+        });
+      } else if(status){
+        status.textContent='Link to release '+name+' is in the address bar; copy it from there.';
+      }
+    });
+  });
+
+  /* --- on-this-page scrollspy --------------------------------------- */
+  var railLinks=document.querySelectorAll('.rail a[href^="#"]');
+  if(railLinks.length&&'IntersectionObserver' in window){
+    var byId={}, targets=[];
+    Array.prototype.forEach.call(railLinks,function(a){
+      var el=document.getElementById(a.getAttribute('href').slice(1));
+      if(el){ byId[el.id]=a; targets.push(el); }
+    });
+    var visible=new Set();
+    function paint(){
+      var best=null;
+      targets.forEach(function(el){ if(visible.has(el.id)&&!best) best=el.id; });
+      Array.prototype.forEach.call(railLinks,function(a){a.removeAttribute('aria-current');});
+      /* aria-current="location", NOT "page" — the page link is the one in
+         the sidebar, and only one element may claim "page". */
+      if(best&&byId[best]) byId[best].setAttribute('aria-current','location');
+    }
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting) visible.add(en.target.id); else visible.delete(en.target.id);
+      });
+      paint();
+    },{rootMargin:'-72px 0px -65% 0px',threshold:0});
+    targets.forEach(function(el){io.observe(el);});
+  }
+
+  /* --- nav-tree consistency check (development aid) ------------------
+     The sidebar, breadcrumb and pager are REAL HTML — this does not
+     build them. It only diffs them against the single inline nav object
+     and warns in the console when they drift apart. It checks four
+     things and nothing else; the Markdown twins and llms.txt are NOT
+     read from here (that would be a network request, and deleting them
+     must change nothing). ------------------------------------------- */
+  var el=document.getElementById('nav-tree');
+  if(el){
+    var tree, problems=[];
+    try{ tree=JSON.parse(el.textContent); }catch(err){ problems.push('nav-tree JSON did not parse: '+err.message); }
+    if(tree){
+      var order=[];
+      (function walk(items){
+        items.forEach(function(it){ if(it.g) walk(it.g); else order.push(it); });
+      })(tree.items);
+
+      var dom=document.querySelectorAll('#docs-nav a');
+      if(dom.length!==order.length){
+        problems.push('sidebar has '+dom.length+' links, nav-tree has '+order.length);
+      } else {
+        for(var i=0;i<order.length;i++){
+          if(dom[i].getAttribute('href')!==order[i].h)
+            problems.push('sidebar link '+(i+1)+' href "'+dom[i].getAttribute('href')+'" != tree "'+order[i].h+'"');
+          if(dom[i].textContent.replace(/\s*\(current page\)\s*/,'').trim()!==order[i].t)
+            problems.push('sidebar link '+(i+1)+' text "'+dom[i].textContent.trim()+'" != tree "'+order[i].t+'"');
+        }
+      }
+
+      var cur=document.querySelectorAll('#docs-nav a[aria-current="page"]');
+      var self=root.getAttribute('data-page');
+      if(cur.length!==1) problems.push('expected 1 aria-current="page" in the sidebar, found '+cur.length);
+      else if(cur[0].getAttribute('href')!==self)
+        problems.push('aria-current is on "'+cur[0].getAttribute('href')+'" but data-page is "'+self+'"');
+
+      var idx=-1;
+      for(var j=0;j<order.length;j++){ if(order[j].h===self) idx=j; }
+      if(idx<0) problems.push('this page ('+self+') is not in the nav-tree');
+      else{
+        [['prev',idx-1],['next',idx+1]].forEach(function(pair){
+          var rel=pair[0], n=pair[1], want=(n>=0&&n<order.length)?order[n]:null;
+          var a=document.querySelector('.pager a[rel="'+rel+'"]');
+          if(!want&&a) problems.push('pager has a '+rel+' link but this page is at the end of the reading order');
+          if(want&&!a) problems.push('pager is missing its '+rel+' link ("'+want.t+'")');
+          if(want&&a){
+            if(a.getAttribute('href')!==want.h)
+              problems.push('pager '+rel+' href "'+a.getAttribute('href')+'" != tree "'+want.h+'"');
+            var ttl=a.querySelector('.ttl');
+            if(ttl&&ttl.textContent.trim()!==want.t)
+              problems.push('pager '+rel+' title "'+ttl.textContent.trim()+'" != tree "'+want.t+'"');
+          }
+        });
+      }
+
+      var crumbs=document.querySelectorAll('.crumb a');
+      Array.prototype.forEach.call(crumbs,function(a){
+        var h=a.getAttribute('href');
+        if(h&&h.indexOf('#')!==0&&!order.some(function(o){return o.h===h;}))
+          problems.push('breadcrumb link "'+h+'" is not in the nav-tree');
+      });
+    }
+    if(problems.length){
+      console.warn('[nav-tree] '+problems.length+' problem(s) on '+root.getAttribute('data-page'));
+      problems.forEach(function(p){console.warn('  - '+p);});
+    } else {
+      console.info('[nav-tree] OK — sidebar, aria-current, pager and breadcrumb agree with the tree on '+root.getAttribute('data-page'));
+    }
+  }
+})();
+</script>
+
+</body>
+</html>

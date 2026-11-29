@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>CULT SAUCE — small-batch hot sauce for the devout</title>
+<meta name="description" content="Fermented in tiny batches. Bottled by hand. Worshipped by heretics. Shop the heat." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --ink:#0a0a0a;
+  --paper:#f3ecdd;
+  --paper-2:#e8dfca;
+  --fire:#ff4d00;
+  --blue:#2b3fff;
+  --yellow:#ffcf00;
+  --mint:#00e39a;
+  --white:#ffffff;
+  --shadow:#0a0a0a;
+
+  --edge:3px;                 /* border weight */
+  --pop:8px;                  /* hard shadow offset */
+  --radius:0px;
+  --ease:cubic-bezier(.2,.9,.25,1);
+  --snap:cubic-bezier(.34,1.56,.64,1);
+  --container:min(1240px, 92vw);
+
+  --step--1: clamp(.82rem,.78rem + .2vw,.95rem);
+  --step-0:  clamp(1rem,.95rem + .3vw,1.15rem);
+  --step-1:  clamp(1.3rem,1.1rem + 1vw,1.6rem);
+  --step-3:  clamp(2.2rem,1.6rem + 3vw,3.4rem);
+  --display: clamp(3.4rem,2rem + 10vw,10.5rem);
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; }
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  font-size:var(--step-0); line-height:1.5; overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{ font-family:"Archivo Black", Impact, system-ui, sans-serif; font-weight:400; line-height:.92; letter-spacing:-.02em; margin:0; text-transform:uppercase; }
+a{ color:inherit; }
+img,svg{ display:block; max-width:100%; }
+button{ font:inherit; cursor:pointer; }
+
+:focus-visible{ outline:3px solid var(--blue); outline-offset:3px; }
+.skip{ position:absolute; left:-9999px; top:0; background:var(--ink); color:var(--paper); padding:.6em 1em; z-index:200; }
+.skip:focus{ left:8px; top:8px; }
+
+.wrap{ width:var(--container); margin-inline:auto; }
+.eyebrow{ font-size:var(--step--1); letter-spacing:.22em; text-transform:uppercase; font-weight:700; }
+
+/* ============ BUTTONS ============ */
+.btn{
+  --bg:var(--ink); --fg:var(--paper);
+  display:inline-flex; align-items:center; gap:.6em;
+  background:var(--bg); color:var(--fg);
+  border:var(--edge) solid var(--ink); padding:.85em 1.4em;
+  font-weight:700; text-transform:uppercase; letter-spacing:.04em; text-decoration:none;
+  box-shadow:var(--pop) var(--pop) 0 var(--shadow);
+  transition:transform .12s var(--ease), box-shadow .12s var(--ease), background .2s;
+  will-change:transform;
+}
+.btn:hover,.btn:focus-visible{ transform:translate(var(--pop),var(--pop)); box-shadow:0 0 0 var(--shadow); }
+.btn--fire{ --bg:var(--fire); --fg:var(--ink); }
+.btn--blue{ --bg:var(--blue); --fg:var(--white); }
+.btn--yellow{ --bg:var(--yellow); --fg:var(--ink); }
+.btn--ghost{ --bg:transparent; --fg:var(--ink); box-shadow:none; }
+.btn--ghost:hover{ transform:none; background:var(--ink); color:var(--paper); }
+
+/* ============ CUSTOM CURSOR ============ */
+.cursor{ position:fixed; top:0; left:0; z-index:150; pointer-events:none; mix-blend-mode:difference;
+  width:36px; height:36px; border:3px solid #fff; border-radius:50%;
+  transform:translate(-50%,-50%); transition:width .18s var(--snap), height .18s var(--snap), background .18s; }
+.cursor.big{ width:76px; height:76px; background:#fff; }
+.cursor-dot{ position:fixed; top:0; left:0; z-index:151; pointer-events:none; width:7px; height:7px; background:var(--fire); border-radius:50%; transform:translate(-50%,-50%); }
+@media (hover:none), (pointer:coarse){ .cursor,.cursor-dot{ display:none; } }
+
+/* ============ PRELOADER ============ */
+.loader{ position:fixed; inset:0; z-index:300; background:var(--ink); color:var(--paper);
+  display:grid; place-content:center; text-align:center; gap:1rem; }
+.loader__word{ font-family:"Archivo Black"; text-transform:uppercase; font-size:clamp(2.5rem,10vw,7rem); line-height:.9; color:var(--fire); }
+.loader__bar{ height:14px; width:min(70vw,420px); border:3px solid var(--paper); }
+.loader__fill{ height:100%; width:0%; background:var(--fire); }
+.loader__num{ font-weight:700; letter-spacing:.3em; }
+.loader.done{ transform:translateY(-100%); transition:transform .7s var(--ease); }
+
+/* ============ MARQUEE ============ */
+.marquee{ background:var(--ink); color:var(--paper); border-block:var(--edge) solid var(--ink); overflow:hidden; }
+.marquee__track{ display:inline-flex; gap:2.5rem; padding:.6rem 0; white-space:nowrap;
+  animation:scrollx 22s linear infinite; font-weight:700; text-transform:uppercase; letter-spacing:.08em; }
+.marquee__track span{ display:inline-flex; align-items:center; gap:2.5rem; }
+.marquee__track b{ color:var(--fire); }
+@keyframes scrollx{ to{ transform:translateX(-50%); } }
+.marquee--fire{ background:var(--fire); color:var(--ink); border-color:var(--ink); }
+.marquee--fire .marquee__track b{ color:var(--blue); }
+
+/* ============ HEADER ============ */
+.header{ position:sticky; top:0; z-index:120; background:var(--paper);
+  border-bottom:var(--edge) solid transparent; transition:border-color .2s, padding .2s; }
+.header.scrolled{ border-bottom-color:var(--ink); }
+.header__in{ display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.9rem 0; }
+.logo{ font-family:"Archivo Black"; font-size:clamp(1.3rem,2.4vw,1.7rem); text-transform:uppercase; text-decoration:none; letter-spacing:-.03em; display:inline-flex; align-items:center; gap:.5rem; }
+.logo .dot{ width:.7em; height:.7em; background:var(--fire); border:2px solid var(--ink); border-radius:50%; display:inline-block; }
+.nav{ display:flex; gap:1.6rem; align-items:center; }
+.nav a{ text-decoration:none; font-weight:700; text-transform:uppercase; font-size:var(--step--1); letter-spacing:.05em; position:relative; }
+.nav a::after{ content:""; position:absolute; left:0; bottom:-4px; height:3px; width:0; background:var(--fire); transition:width .25s var(--ease); }
+.nav a:hover::after{ width:100%; }
+.cart{ position:relative; border:var(--edge) solid var(--ink); background:var(--yellow); color:var(--ink);
+  padding:.55em .9em; font-weight:700; text-transform:uppercase; display:inline-flex; gap:.5em; align-items:center;
+  box-shadow:4px 4px 0 var(--shadow); transition:transform .12s, box-shadow .12s; }
+.cart:hover{ transform:translate(4px,4px); box-shadow:0 0 0 var(--shadow); }
+.cart__count{ background:var(--ink); color:var(--paper); border-radius:50%; min-width:1.5em; height:1.5em; display:grid; place-content:center; font-size:.8em; }
+.cart__count.bump{ animation:bump .35s var(--snap); }
+@keyframes bump{ 0%{transform:scale(1)} 40%{transform:scale(1.5) rotate(-8deg)} 100%{transform:scale(1)} }
+.burger{ display:none; border:var(--edge) solid var(--ink); background:var(--paper); width:44px; height:44px; }
+.burger span{ display:block; height:3px; background:var(--ink); margin:4px auto; width:22px; }
+
+/* ============ HERO ============ */
+.hero{ position:relative; min-height:92svh; display:grid; align-items:center; padding-block:3rem 2rem; overflow:hidden; }
+.hero__grid{ display:grid; grid-template-columns:1.15fr .85fr; gap:2rem; align-items:center; }
+.hero__title{ font-size:var(--display); }
+.hero__title .ln{ display:block; overflow:hidden; }
+.hero__title .ln > span{ display:block; transform:translateY(105%); }
+.is-loaded .hero__title .ln > span{ transform:translateY(0); transition:transform .9s var(--ease); }
+.is-loaded .hero__title .ln:nth-child(2) > span{ transition-delay:.08s; }
+.is-loaded .hero__title .ln:nth-child(3) > span{ transition-delay:.16s; }
+.hero__title em{ font-style:normal; color:var(--fire); -webkit-text-stroke:2px var(--ink); }
+.hero__sub{ margin-top:1.4rem; max-width:44ch; font-size:var(--step-1); font-weight:500; }
+.hero__cta{ margin-top:2rem; display:flex; gap:1rem; flex-wrap:wrap; }
+.hero__meta{ margin-top:2.2rem; display:flex; gap:1.4rem; flex-wrap:wrap; font-size:var(--step--1); text-transform:uppercase; font-weight:700; letter-spacing:.05em; }
+.hero__meta span{ display:inline-flex; align-items:center; gap:.5em; }
+.hero__meta .tick{ width:.9em; height:.9em; background:var(--mint); border:2px solid var(--ink); }
+
+.hero__stage{ position:relative; display:grid; place-items:center; }
+.hero__blob{ position:absolute; inset:-6% -6% auto auto; width:120%; aspect-ratio:1; background:
+  radial-gradient(closest-side, var(--fire), transparent 70%); filter:blur(2px); opacity:.9; z-index:-1;
+  animation:float 8s var(--ease) infinite alternate; }
+@keyframes float{ to{ transform:translate(-3%, -4%) rotate(8deg) scale(1.05); } }
+.bottle-hero{ width:min(340px, 74%); filter:drop-shadow(var(--pop) var(--pop) 0 var(--shadow)); animation:bob 5s var(--ease) infinite alternate; }
+@keyframes bob{ to{ transform:translateY(-14px) rotate(-2deg); } }
+
+.sticker{ position:absolute; font-family:"Archivo Black"; text-transform:uppercase; text-align:center;
+  border:var(--edge) solid var(--ink); box-shadow:5px 5px 0 var(--shadow); padding:.7em 1em; line-height:1; z-index:3; }
+.sticker--scov{ top:4%; left:-4%; background:var(--yellow); rotate:-9deg; }
+.sticker--scov b{ display:block; font-size:1.7em; color:var(--fire); -webkit-text-stroke:1.5px var(--ink); }
+.sticker--new{ bottom:6%; right:-2%; background:var(--blue); color:var(--white); rotate:8deg; border-radius:50%;
+  width:8.5em; height:8.5em; display:grid; place-content:center; }
+
+/* ============ SECTION SCAFFOLD ============ */
+.section{ padding-block:clamp(4rem,10vw,8rem); position:relative; }
+.section--ink{ background:var(--ink); color:var(--paper); }
+.section--blue{ background:var(--blue); color:var(--white); }
+.section__head{ display:flex; justify-content:space-between; align-items:flex-end; gap:1.5rem; flex-wrap:wrap; margin-bottom:2.5rem; }
+.section__title{ font-size:var(--step-3); }
+.section__lead{ max-width:42ch; font-size:var(--step-1); }
+
+/* reveal */
+.reveal{ opacity:0; transform:translateY(40px); }
+.reveal.is-in{ opacity:1; transform:none; transition:opacity .7s var(--ease), transform .7s var(--ease); }
+.reveal[data-d="1"].is-in{ transition-delay:.08s; }
+.reveal[data-d="2"].is-in{ transition-delay:.16s; }
+.reveal[data-d="3"].is-in{ transition-delay:.24s; }
+
+/* ============ HEAT INDEX STRIP ============ */
+.heatstrip{ display:grid; grid-template-columns:repeat(4,1fr); gap:0; border:var(--edge) solid var(--paper); }
+.heatcell{ padding:1.6rem; border-right:var(--edge) solid var(--paper); }
+.heatcell:last-child{ border-right:0; }
+.heatcell h3{ font-size:var(--step-1); }
+.heatcell .scov{ font-size:var(--step--1); letter-spacing:.15em; opacity:.7; text-transform:uppercase; }
+.meter{ height:16px; margin-top:1rem; background:rgba(255,255,255,.12); border:2px solid var(--paper); }
+.meter i{ display:block; height:100%; width:0; background:var(--fire); transition:width 1s var(--ease); }
+
+/* ============ PROCESS (sticky) ============ */
+.process{ display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:start; }
+.process__media{ position:sticky; top:14vh; aspect-ratio:4/5; border:var(--edge) solid var(--ink);
+  background:var(--yellow); display:grid; place-items:center; box-shadow:var(--pop) var(--pop) 0 var(--shadow); overflow:hidden; }
+.process__num{ font-family:"Archivo Black"; font-size:clamp(6rem,22vw,16rem); color:var(--ink); transition:opacity .4s; }
+.process__steps{ display:grid; gap:2rem; }
+.step{ border:var(--edge) solid var(--ink); background:var(--paper); padding:2rem; min-height:60vh; display:flex; flex-direction:column; justify-content:center; }
+.step h3{ font-size:var(--step-3); }
+.step p{ font-size:var(--step-1); max-width:36ch; }
+.step .idx{ font-weight:700; letter-spacing:.3em; text-transform:uppercase; color:var(--fire); margin-bottom:1rem; }
+
+/* ============ SHOP GRID (bento) ============ */
+.shop{ display:grid; grid-template-columns:repeat(6,1fr); gap:1.2rem; }
+.card{ border:var(--edge) solid var(--ink); background:var(--white); display:flex; flex-direction:column;
+  box-shadow:var(--pop) var(--pop) 0 var(--shadow); transition:transform .15s var(--ease), box-shadow .15s var(--ease); position:relative; }
+.card:hover{ transform:translate(var(--pop),var(--pop)); box-shadow:0 0 0 var(--shadow); }
+.card--wide{ grid-column:span 3; } .card--reg{ grid-column:span 2; } .card--tall{ grid-column:span 2; }
+.card__media{ position:relative; overflow:hidden; display:grid; place-items:center; padding:2rem; min-height:230px; }
+.card__media .bottle{ width:min(150px,60%); transition:transform .4s var(--snap); }
+.card:hover .card__media .bottle{ transform:rotate(-4deg) scale(1.06); }
+.card__tag{ position:absolute; top:.8rem; left:.8rem; background:var(--ink); color:var(--paper); font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; padding:.35em .7em; }
+.card__body{ border-top:var(--edge) solid var(--ink); padding:1.2rem 1.3rem 1.4rem; display:flex; flex-direction:column; gap:.5rem; margin-top:auto; }
+.card__name{ font-size:var(--step-1); }
+.card__row{ display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+.card__price{ font-weight:700; font-size:var(--step-1); }
+.heatdots{ display:inline-flex; gap:3px; }
+.heatdots i{ width:12px; height:12px; border:2px solid var(--ink); border-radius:50%; background:transparent; }
+.heatdots i.on{ background:var(--fire); }
+.card__add{ margin-top:.4rem; width:100%; justify-content:center; }
+
+/* ============ QUOTES ============ */
+.quotes{ display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem; }
+.quote{ border:var(--edge) solid var(--paper); padding:1.8rem; background:transparent; }
+.quote:nth-child(1){ rotate:-1.5deg; } .quote:nth-child(3){ rotate:1.5deg; }
+.quote p{ font-size:var(--step-1); font-weight:500; }
+.quote cite{ display:block; margin-top:1rem; font-style:normal; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--fire); font-size:var(--step--1); }
+.quote .stars{ color:var(--yellow); letter-spacing:.15em; }
+
+/* ============ BUNDLE CTA ============ */
+.bundle{ border:var(--edge) solid var(--ink); background:var(--fire); color:var(--ink);
+  box-shadow:var(--pop) var(--pop) 0 var(--shadow); padding:clamp(2rem,5vw,4rem); display:grid;
+  grid-template-columns:1.2fr .8fr; gap:2rem; align-items:center; }
+.bundle h2{ font-size:var(--step-3); }
+.bundle .price{ font-family:"Archivo Black"; font-size:clamp(3rem,9vw,6rem); line-height:.9; }
+.bundle .price s{ font-family:"Space Grotesk"; font-weight:700; font-size:.32em; opacity:.6; }
+
+/* ============ NEWSLETTER / FOOTER ============ */
+.foot{ background:var(--ink); color:var(--paper); padding-block:clamp(3rem,7vw,6rem) 2rem; }
+.foot__huge{ font-size:var(--display); line-height:.85; color:var(--paper); }
+.foot__huge em{ font-style:normal; color:var(--fire); -webkit-text-stroke:2px var(--paper); }
+.signup{ display:flex; gap:0; max-width:520px; margin-top:2rem; border:var(--edge) solid var(--paper); }
+.signup input{ flex:1; min-width:0; border:0; background:transparent; color:var(--paper); padding:1em 1.1em; font:inherit; }
+.signup input::placeholder{ color:rgba(243,236,221,.55); }
+.signup button{ border:0; border-left:var(--edge) solid var(--paper); background:var(--fire); color:var(--ink); padding:0 1.4em; font-weight:700; text-transform:uppercase; }
+.foot__grid{ display:grid; grid-template-columns:2fr 1fr 1fr; gap:2rem; margin-top:4rem; border-top:var(--edge) solid rgba(243,236,221,.25); padding-top:2rem; }
+.foot__grid h4{ font-size:var(--step--1); letter-spacing:.15em; text-transform:uppercase; margin:0 0 1rem; opacity:.6; }
+.foot__grid a{ display:block; text-decoration:none; padding:.25rem 0; }
+.foot__grid a:hover{ color:var(--fire); }
+.foot__legal{ margin-top:3rem; display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; font-size:var(--step--1); opacity:.6; }
+
+/* ============ TOAST ============ */
+.toast{ position:fixed; left:50%; bottom:2rem; transform:translate(-50%, 200%); z-index:160;
+  background:var(--ink); color:var(--paper); border:var(--edge) solid var(--fire); padding:.9em 1.3em;
+  font-weight:700; text-transform:uppercase; letter-spacing:.04em; box-shadow:6px 6px 0 var(--fire);
+  transition:transform .4s var(--snap); }
+.toast.show{ transform:translate(-50%,0); }
+
+/* ============ MOBILE MENU ============ */
+.mobilemenu{ position:fixed; inset:0; z-index:130; background:var(--fire); color:var(--ink);
+  display:grid; place-content:center; gap:1rem; text-align:center; transform:translateY(-100%);
+  transition:transform .45s var(--ease); }
+.mobilemenu.open{ transform:none; }
+.mobilemenu a{ font-family:"Archivo Black"; text-transform:uppercase; font-size:clamp(2rem,10vw,3.5rem); text-decoration:none; }
+.mobilemenu .close{ position:absolute; top:1rem; right:1rem; border:var(--edge) solid var(--ink); background:var(--paper); width:48px; height:48px; font-weight:700; }
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:900px){
+  .hero__grid{ grid-template-columns:1fr; }
+  .hero__stage{ order:-1; margin-bottom:1rem; }
+  .process{ grid-template-columns:1fr; } .process__media{ position:relative; top:auto; aspect-ratio:16/10; }
+  .step{ min-height:auto; }
+  .heatstrip{ grid-template-columns:repeat(2,1fr); }
+  .heatcell:nth-child(2){ border-right:0; }
+  .shop{ grid-template-columns:repeat(2,1fr); }
+  .card--wide,.card--reg,.card--tall{ grid-column:span 1; }
+  .quotes{ grid-template-columns:1fr; }
+  .bundle{ grid-template-columns:1fr; }
+  .foot__grid{ grid-template-columns:1fr 1fr; }
+  .nav{ display:none; } .burger{ display:block; }
+}
+@media (max-width:520px){
+  .shop{ grid-template-columns:1fr; }
+  .foot__grid{ grid-template-columns:1fr; }
+  .section__head{ flex-direction:column; align-items:flex-start; }
+}
+
+/* ============ REDUCED MOTION ============ */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important;
+    transition-duration:.001ms !important; scroll-behavior:auto !important; }
+  .reveal{ opacity:1 !important; transform:none !important; }
+  .hero__title .ln > span{ transform:none !important; }
+  .cursor,.cursor-dot{ display:none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- PRELOADER -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__word">CULT&nbsp;SAUCE</div>
+  <div class="loader__bar"><div class="loader__fill" id="loaderFill"></div></div>
+  <div class="loader__num" id="loaderNum">00</div>
+</div>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+<!-- MOBILE MENU -->
+<nav class="mobilemenu" id="mobilemenu" aria-label="Mobile">
+  <button class="close" id="menuClose" aria-label="Close menu">✕</button>
+  <a href="#shop" data-mlink>Shop</a>
+  <a href="#process" data-mlink>How it's made</a>
+  <a href="#cult" data-mlink>The cult</a>
+  <a href="#bundle" data-mlink>Bundle</a>
+</nav>
+
+<!-- HEADER -->
+<header class="header" id="header">
+  <div class="wrap header__in">
+    <a href="#" class="logo" data-cursor>CULT<span class="dot"></span>SAUCE</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#shop" data-cursor>Shop</a>
+      <a href="#process" data-cursor>How it's made</a>
+      <a href="#cult" data-cursor>The cult</a>
+      <a href="#bundle" data-cursor>Bundle</a>
+    </nav>
+    <div style="display:flex; gap:.6rem; align-items:center;">
+      <button class="cart" id="cartBtn" data-cursor aria-label="Cart">
+        Cart <span class="cart__count" id="cartCount">0</span>
+      </button>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee marquee--fire" aria-hidden="true">
+  <div class="marquee__track">
+    <span><b>★</b> FERMENTED SLOW <b>★</b> BOTTLED BY HAND <b>★</b> FREE SHIPPING OVER $40 <b>★</b> NO GUM, NO FILLERS <b>★</b> SMALL BATCH ONLY <b>★</b> CONVERT A FRIEND <b>★</b> </span>
+    <span><b>★</b> FERMENTED SLOW <b>★</b> BOTTLED BY HAND <b>★</b> FREE SHIPPING OVER $40 <b>★</b> NO GUM, NO FILLERS <b>★</b> SMALL BATCH ONLY <b>★</b> CONVERT A FRIEND <b>★</b> </span>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow" style="color:var(--fire)">Small-batch · Fermented · Cult-approved</p>
+      <h1 class="hero__title">
+        <span class="ln"><span>Sauce</span></span>
+        <span class="ln"><span>for the</span></span>
+        <span class="ln"><span><em>devout.</em></span></span>
+      </h1>
+      <p class="hero__sub">Six chillies, three weeks of fermentation, zero apologies. Bottled by hand in batches of 200 — then it's gone until the next moon.</p>
+      <div class="hero__cta">
+        <a href="#shop" class="btn btn--fire" data-cursor>Shop the heat →</a>
+        <a href="#process" class="btn btn--ghost" data-cursor>How it's made</a>
+      </div>
+      <div class="hero__meta">
+        <span><i class="tick"></i> 4.9★ from 2,400 heretics</span>
+        <span><i class="tick"></i> Vegan &amp; gluten-free</span>
+        <span><i class="tick"></i> Ships in 48h</span>
+      </div>
+    </div>
+
+    <div class="hero__stage">
+      <div class="hero__blob" aria-hidden="true"></div>
+      <div class="sticker sticker--scov" aria-hidden="true">Heat<b>44K</b>SHU</div>
+      <div class="sticker sticker--new" aria-hidden="true">Batch<br>№ 07<br>live</div>
+      <!-- HERO BOTTLE -->
+      <svg class="bottle-hero" viewBox="0 0 200 380" role="img" aria-label="A bottle of Cult Sauce hot sauce">
+        <rect x="78" y="6" width="44" height="26" fill="var(--ink)"/>
+        <rect x="84" y="30" width="32" height="20" fill="#161616"/>
+        <path d="M70 52 h60 c6 22 18 30 18 66 v210 c0 18 -12 30 -30 30 h-36 c-18 0 -30 -12 -30 -30 v-210 c0 -36 12 -44 18 -66 Z" fill="var(--fire)" stroke="var(--ink)" stroke-width="5"/>
+        <rect x="60" y="150" width="80" height="150" fill="var(--paper)" stroke="var(--ink)" stroke-width="5"/>
+        <text x="100" y="188" text-anchor="middle" font-family="Archivo Black" font-size="20" fill="var(--ink)">CULT</text>
+        <text x="100" y="212" text-anchor="middle" font-family="Archivo Black" font-size="20" fill="var(--fire)" stroke="var(--ink)" stroke-width="1">SAUCE</text>
+        <text x="100" y="238" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="10" fill="var(--ink)" letter-spacing="2">ORIGINAL SIN</text>
+        <g fill="var(--fire)" stroke="var(--ink)" stroke-width="2">
+          <circle cx="76" cy="270" r="6"/><circle cx="92" cy="270" r="6"/><circle cx="108" cy="270" r="6"/><circle cx="124" cy="270" r="6"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- HEAT INDEX -->
+<section class="section section--ink" id="heat">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <h2 class="section__title">The heat index</h2>
+      <p class="section__lead">From "pleasant tingle" to "call your priest." Every batch is measured, never guessed.</p>
+    </div>
+    <div class="heatstrip reveal" data-d="1">
+      <div class="heatcell">
+        <div class="scov">2,500 SHU</div>
+        <h3>Gateway</h3>
+        <div class="meter"><i data-w="22%"></i></div>
+      </div>
+      <div class="heatcell">
+        <div class="scov">18,000 SHU</div>
+        <h3>Believer</h3>
+        <div class="meter"><i data-w="48%"></i></div>
+      </div>
+      <div class="heatcell">
+        <div class="scov">44,000 SHU</div>
+        <h3>Devout</h3>
+        <div class="meter"><i data-w="72%"></i></div>
+      </div>
+      <div class="heatcell">
+        <div class="scov">120,000 SHU</div>
+        <h3>Martyr</h3>
+        <div class="meter"><i data-w="96%"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS (sticky scroll) -->
+<section class="section" id="process">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <h2 class="section__title">Three weeks.<br>Zero shortcuts.</h2>
+      <p class="section__lead">We ferment like it's 1899 and bottle like it's a limited pressing. Because it is.</p>
+    </div>
+    <div class="process">
+      <div class="process__media" aria-hidden="true">
+        <div class="process__num" id="procNum">01</div>
+      </div>
+      <div class="process__steps">
+        <article class="step" data-step="01">
+          <div class="idx">Step 01 — Grow</div>
+          <h3>Single-farm chillies</h3>
+          <p>We buy the whole harvest from one grower in Oaxaca. Ugly ones included — they taste the same.</p>
+        </article>
+        <article class="step" data-step="02">
+          <div class="idx">Step 02 — Ferment</div>
+          <h3>21 days in oak</h3>
+          <p>Wild fermentation in salt brine. No vinegar shortcut, no stabilisers. Time does the work.</p>
+        </article>
+        <article class="step" data-step="03">
+          <div class="idx">Step 03 — Bottle</div>
+          <h3>200 by hand</h3>
+          <p>Blended, bottled, and wax-dipped by two people in a very small room. Then we start again.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOP -->
+<section class="section section--blue" id="shop">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <h2 class="section__title">Choose your sin</h2>
+      <p class="section__lead">Four sauces. One inevitable addiction. Tap a bottle to add it to the collection plate.</p>
+    </div>
+    <div class="shop">
+      <!-- product 1 -->
+      <article class="card card--wide reveal" data-cursor>
+        <div class="card__media" style="background:#fff2e8">
+          <span class="card__tag">Bestseller</span>
+          <svg class="bottle" viewBox="0 0 120 260" role="img" aria-label="Original Sin hot sauce bottle">
+            <rect x="46" y="4" width="28" height="16" fill="#0a0a0a"/>
+            <path d="M40 30 h40 c4 14 12 20 12 42 v150 c0 12 -8 20 -20 20 h-24 c-12 0 -20 -8 -20 -20 v-150 c0 -22 8 -28 12 -42Z" fill="#ff4d00" stroke="#0a0a0a" stroke-width="4"/>
+            <rect x="34" y="108" width="52" height="96" fill="#f3ecdd" stroke="#0a0a0a" stroke-width="4"/>
+            <text x="60" y="150" text-anchor="middle" font-family="Archivo Black" font-size="14" fill="#0a0a0a">ORIGINAL</text>
+            <text x="60" y="170" text-anchor="middle" font-family="Archivo Black" font-size="14" fill="#ff4d00" stroke="#0a0a0a" stroke-width=".7">SIN</text>
+          </svg>
+        </div>
+        <div class="card__body">
+          <div class="card__row"><span class="card__name">Original Sin</span><span class="heatdots"><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+          <p style="margin:.1rem 0 0; opacity:.8">Smoky, balanced, dangerously pourable. The one you'll re-buy.</p>
+          <div class="card__row"><span class="card__price">$14</span><span style="font-size:.8rem; text-transform:uppercase; letter-spacing:.1em; opacity:.6">150ml · 18k SHU</span></div>
+          <button class="btn btn--fire card__add" data-add data-name="Original Sin" data-cursor>Add to cart</button>
+        </div>
+      </article>
+
+      <!-- product 2 -->
+      <article class="card card--reg reveal" data-d="1" data-cursor>
+        <div class="card__media" style="background:#fffbe6">
+          <svg class="bottle" viewBox="0 0 120 260" role="img" aria-label="Golden Heresy hot sauce bottle">
+            <rect x="46" y="4" width="28" height="16" fill="#0a0a0a"/>
+            <path d="M40 30 h40 c4 14 12 20 12 42 v150 c0 12 -8 20 -20 20 h-24 c-12 0 -20 -8 -20 -20 v-150 c0 -22 8 -28 12 -42Z" fill="#ffcf00" stroke="#0a0a0a" stroke-width="4"/>
+            <rect x="34" y="108" width="52" height="96" fill="#0a0a0a"/>
+            <text x="60" y="150" text-anchor="middle" font-family="Archivo Black" font-size="12" fill="#ffcf00">GOLDEN</text>
+            <text x="60" y="168" text-anchor="middle" font-family="Archivo Black" font-size="12" fill="#fff">HERESY</text>
+          </svg>
+        </div>
+        <div class="card__body">
+          <div class="card__row"><span class="card__name">Golden Heresy</span><span class="heatdots"><i class="on"></i><i></i><i></i><i></i></span></div>
+          <div class="card__row"><span class="card__price">$14</span><span style="font-size:.8rem;opacity:.6;text-transform:uppercase">Mango · habanero</span></div>
+          <button class="btn btn--yellow card__add" data-add data-name="Golden Heresy" data-cursor>Add to cart</button>
+        </div>
+      </article>
+
+      <!-- product 3 -->
+      <article class="card card--tall reveal" data-d="2" data-cursor>
+        <div class="card__media" style="background:#e9ecff; min-height:300px">
+          <span class="card__tag" style="background:var(--fire);color:var(--ink)">Limited</span>
+          <svg class="bottle" viewBox="0 0 120 260" role="img" aria-label="Midnight Martyr hot sauce bottle">
+            <rect x="46" y="4" width="28" height="16" fill="#0a0a0a"/>
+            <path d="M40 30 h40 c4 14 12 20 12 42 v150 c0 12 -8 20 -20 20 h-24 c-12 0 -20 -8 -20 -20 v-150 c0 -22 8 -28 12 -42Z" fill="#0a0a0a" stroke="#0a0a0a" stroke-width="4"/>
+            <rect x="34" y="108" width="52" height="96" fill="#2b3fff" stroke="#0a0a0a" stroke-width="4"/>
+            <text x="60" y="150" text-anchor="middle" font-family="Archivo Black" font-size="13" fill="#fff">MID</text>
+            <text x="60" y="168" text-anchor="middle" font-family="Archivo Black" font-size="13" fill="#00e39a">NIGHT</text>
+            <text x="60" y="188" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="9" fill="#fff">MARTYR</text>
+          </svg>
+        </div>
+        <div class="card__body">
+          <div class="card__row"><span class="card__name">Midnight Martyr</span><span class="heatdots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+          <div class="card__row"><span class="card__price">$18</span><span style="font-size:.8rem;opacity:.6;text-transform:uppercase">120k SHU</span></div>
+          <button class="btn btn--blue card__add" data-add data-name="Midnight Martyr" data-cursor>Add to cart</button>
+        </div>
+      </article>
+
+      <!-- product 4 -->
+      <article class="card card--reg reveal" data-d="1" data-cursor>
+        <div class="card__media" style="background:#e6fff6">
+          <svg class="bottle" viewBox="0 0 120 260" role="img" aria-label="Green Sermon hot sauce bottle">
+            <rect x="46" y="4" width="28" height="16" fill="#0a0a0a"/>
+            <path d="M40 30 h40 c4 14 12 20 12 42 v150 c0 12 -8 20 -20 20 h-24 c-12 0 -20 -8 -20 -20 v-150 c0 -22 8 -28 12 -42Z" fill="#00e39a" stroke="#0a0a0a" stroke-width="4"/>
+            <rect x="34" y="108" width="52" height="96" fill="#f3ecdd" stroke="#0a0a0a" stroke-width="4"/>
+            <text x="60" y="150" text-anchor="middle" font-family="Archivo Black" font-size="13" fill="#0a0a0a">GREEN</text>
+            <text x="60" y="170" text-anchor="middle" font-family="Archivo Black" font-size="12" fill="#0a0a0a">SERMON</text>
+          </svg>
+        </div>
+        <div class="card__body">
+          <div class="card__row"><span class="card__name">Green Sermon</span><span class="heatdots"><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+          <div class="card__row"><span class="card__price">$14</span><span style="font-size:.8rem;opacity:.6;text-transform:uppercase">Jalapeño · lime</span></div>
+          <button class="btn btn--fire card__add" data-add data-name="Green Sermon" data-cursor>Add to cart</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTES -->
+<section class="section section--ink" id="cult">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <h2 class="section__title">Testimonies<br>from the flock</h2>
+      <p class="section__lead">2,400 five-star reviews. A worrying number mention crying.</p>
+    </div>
+    <div class="quotes">
+      <blockquote class="quote reveal"><div class="stars">★★★★★</div><p>"I put Original Sin on eggs, on pizza, and once, regrettably, on ice cream. No regrets, actually."</p><cite>— Dana R., convert since batch 02</cite></blockquote>
+      <blockquote class="quote reveal" data-d="1"><div class="stars">★★★★★</div><p>"Midnight Martyr made me see a white light and then text my ex. 10/10."</p><cite>— Marcus T., martyr</cite></blockquote>
+      <blockquote class="quote reveal" data-d="2"><div class="stars">★★★★★</div><p>"Bought one. Now I run a small unofficial resale operation in my office. Send help. Send more."</p><cite>— Priya N., dealer</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- BUNDLE -->
+<section class="section" id="bundle">
+  <div class="wrap">
+    <div class="bundle reveal">
+      <div>
+        <p class="eyebrow">Save 20% · free shipping</p>
+        <h2 style="margin:.6rem 0 1rem">The whole<br>congregation</h2>
+        <p style="font-size:var(--step-1); max-width:38ch; margin:0 0 1.6rem">All four sauces, one wax-sealed box. The fastest way to lose control of your spice cabinet.</p>
+        <button class="btn btn--blue" data-add data-name="The Congregation (4-pack)" data-cursor>Add the box — $48</button>
+      </div>
+      <div style="text-align:right">
+        <div class="price">$48<br><s>$60</s></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--fire)">Join the order</p>
+    <h2 class="foot__huge">Get <em>burned</em><br>weekly.</h2>
+    <form class="signup" id="signup">
+      <input type="email" placeholder="you@heretic.com" aria-label="Email address" required />
+      <button type="submit">Convert me</button>
+    </form>
+    <div class="foot__grid">
+      <div>
+        <a href="#" class="logo" style="color:var(--paper)">CULT<span class="dot"></span>SAUCE</a>
+        <p style="max-width:34ch; opacity:.7; margin-top:1rem">Small-batch hot sauce, fermented slow and bottled by hand. Batch № 07 is live.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <a href="#shop">All sauces</a><a href="#bundle">The Congregation</a><a href="#">Gift card</a><a href="#">Merch</a>
+      </div>
+      <div>
+        <h4>Order</h4>
+        <a href="#process">How it's made</a><a href="#cult">Reviews</a><a href="#">Shipping</a><a href="#">Contact</a>
+      </div>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 Cult Sauce Co. Bottled somewhere warm.</span>
+      <span>Demo build — Neo-Brutalist Pop · frontend-design library</span>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var finePointer = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+
+  /* ---------- PRELOADER ---------- */
+  var loader = document.getElementById("loader");
+  var fill = document.getElementById("loaderFill");
+  var num = document.getElementById("loaderNum");
+  function finishLoad(){
+    document.body.classList.add("is-loaded");
+    if(loader){ loader.classList.add("done"); setTimeout(function(){ loader.style.display="none"; }, 800); }
+  }
+  if(reduce){ if(fill) fill.style.width="100%"; if(num) num.textContent="100"; setTimeout(finishLoad, 250); }
+  else {
+    var p = 0;
+    var iv = setInterval(function(){
+      p += Math.random()*16 + 6; if(p>=100){ p=100; clearInterval(iv); setTimeout(finishLoad, 260); }
+      if(fill) fill.style.width = p + "%";
+      if(num) num.textContent = ("0" + Math.floor(p)).slice(-2);
+    }, 90);
+    setTimeout(function(){ clearInterval(iv); finishLoad(); }, 3000); // safety net
+  }
+
+  /* ---------- CUSTOM CURSOR ---------- */
+  if(finePointer && !reduce){
+    var cur = document.getElementById("cursor"), dot = document.getElementById("cursorDot");
+    var mx=innerWidth/2, my=innerHeight/2, cx=mx, cy=my;
+    addEventListener("mousemove", function(e){ mx=e.clientX; my=e.clientY; dot.style.transform="translate("+mx+"px,"+my+"px) translate(-50%,-50%)"; });
+    (function raf(){
+      cx += (mx-cx)*0.18; cy += (my-cy)*0.18;
+      cur.style.transform = "translate("+cx+"px,"+cy+"px) translate(-50%,-50%)";
+      requestAnimationFrame(raf);
+    })();
+    document.querySelectorAll("[data-cursor], a, button").forEach(function(el){
+      el.addEventListener("mouseenter", function(){ cur.classList.add("big"); });
+      el.addEventListener("mouseleave", function(){ cur.classList.remove("big"); });
+    });
+  }
+
+  /* ---------- HEADER SCROLL STATE ---------- */
+  var header = document.getElementById("header");
+  addEventListener("scroll", function(){ header.classList.toggle("scrolled", scrollY > 24); }, {passive:true});
+
+  /* ---------- REVEAL ON SCROLL ---------- */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        en.target.classList.add("is-in");
+        // animate any heat meters inside
+        en.target.querySelectorAll(".meter i").forEach(function(bar){ bar.style.width = bar.getAttribute("data-w"); });
+        io.unobserve(en.target);
+      }
+    });
+  }, {threshold:0.18, rootMargin:"0px 0px -8% 0px"});
+  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  // safety: also fire meters if strip visible without reveal wrap
+  document.querySelectorAll(".meter i").forEach(function(bar){ /* handled above */ });
+
+  /* ---------- PROCESS STICKY NUMBER ---------- */
+  var procNum = document.getElementById("procNum");
+  var steps = document.querySelectorAll(".step");
+  if(procNum && steps.length){
+    var so = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ procNum.style.opacity="0"; setTimeout(function(){ procNum.textContent = en.target.getAttribute("data-step"); procNum.style.opacity="1"; }, 180); }
+      });
+    }, {threshold:0.55});
+    steps.forEach(function(s){ so.observe(s); });
+  }
+
+  /* ---------- CART ---------- */
+  var count = 0;
+  var cartCount = document.getElementById("cartCount");
+  var toast = document.getElementById("toast");
+  var toastTimer;
+  function addToCart(name){
+    count++; cartCount.textContent = count;
+    cartCount.classList.remove("bump"); void cartCount.offsetWidth; cartCount.classList.add("bump");
+    toast.textContent = "Added — " + name + " ✓";
+    toast.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2200);
+  }
+  document.querySelectorAll("[data-add]").forEach(function(btn){
+    btn.addEventListener("click", function(){ addToCart(btn.getAttribute("data-name") || "Sauce"); });
+  });
+  document.getElementById("cartBtn").addEventListener("click", function(){
+    toast.textContent = count ? (count + " in the collection plate 🔥") : "Cart's empty — go sin.";
+    toast.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2200);
+  });
+
+  /* ---------- MOBILE MENU ---------- */
+  var burger = document.getElementById("burger");
+  var menu = document.getElementById("mobilemenu");
+  var menuClose = document.getElementById("menuClose");
+  function openMenu(){ menu.classList.add("open"); burger.setAttribute("aria-expanded","true"); menu.querySelector("a").focus(); }
+  function closeMenu(){ menu.classList.remove("open"); burger.setAttribute("aria-expanded","false"); burger.focus(); }
+  burger.addEventListener("click", openMenu);
+  menuClose.addEventListener("click", closeMenu);
+  menu.querySelectorAll("[data-mlink]").forEach(function(a){ a.addEventListener("click", closeMenu); });
+  addEventListener("keydown", function(e){ if(e.key==="Escape" && menu.classList.contains("open")) closeMenu(); });
+
+  /* ---------- NEWSLETTER (demo) ---------- */
+  document.getElementById("signup").addEventListener("submit", function(e){
+    e.preventDefault();
+    toast.textContent = "You're in. Check your inbox, heretic.";
+    toast.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(function(){ toast.classList.remove("show"); }, 2600);
+    this.reset();
+  });
+
+  /* ---------- SMOOTH ANCHOR (native, respects reduced-motion) ---------- */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener("click", function(e){
+      var id = a.getAttribute("href"); if(id.length<2) return;
+      var t = document.querySelector(id); if(!t) return;
+      e.preventDefault(); t.scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"start"});
+    });
+  });
+})();
+</script>
+</body>
+</html>

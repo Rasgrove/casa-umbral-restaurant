@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en" data-page="guide-delivery-and-retries.html">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delivery and retries — Delivery Queue v2 documentation</title>
+<meta name="description" content="Demo template: the long-read page of a three-page developer-documentation shell — retry schedule, signature verification, endpoint parameters. Fictional demo brand, invented figures throughout.">
+<meta name="robots" content="noindex">
+<!-- This page is a superseded version. It canonicalises to its v3 equivalent. -->
+<link rel="canonical" href="https://docs.example.com/v3/guides/delivery-and-retries">
+<link rel="alternate" type="text/markdown" href="guide-delivery-and-retries.md" title="Markdown twin of this page">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('dq-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F6F7F4'/%3E%3Cpath d='M5 7h22M5 12h22M5 17h14' stroke='%2315181A' stroke-width='1.7'/%3E%3Crect x='5' y='21' width='16' height='6' rx='1' fill='none' stroke='%231C5566' stroke-width='1.7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   DELIVERY QUEUE — v2 DOCUMENTATION SHELL · guide-delivery-and-retries
+
+   SELF-CONTAINED: all CSS and JS inline, no build step, no CDN JS, and
+   NO asset shared with index.html or changelog.html. The chrome below is
+   a deliberate byte-level duplicate of the other two files — that is the
+   convention, not an oversight. Its only additions are the stale-version
+   banner and the on-this-page scrollspy state.
+
+   Direction: "Reading-first technical manual" — a HOUSE direction, NOT
+   one of the 24 in ../../aesthetic-directions.md.
+   ===================================================================== */
+
+:root{
+  color-scheme: light dark;
+  --paper:#F6F7F4; --paper-2:#ECEEE8; --plate:#EAEDE7;
+  --ink:#15181A; --ink-2:#454B4E; --ink-3:#5F686B;
+  --rule:#DFE2DD; --rule-2:#C4C9C2;
+  --accent:#1C5566; --accent-2:#16414F; --accent-soft:#E2EAEC;
+  --add:#256B45; --chg:#7A550C; --rem:#8C2F2F;
+  /* RESERVED AND UNCONSUMED: no filled button exists here — `grep -c
+     "var(--fill)" *.html` returns 1 per file, whose only hit is this comment —
+     documenting an absence with a grep creates the match. Kept as a measured couple (16.59:1
+     light / 14.87:1 dark) for an adapter who adds one. Delete if not. */
+  --fill:#15181A; --fill-ink:#F6F7F4;
+  --serif:"IBM Plex Serif",Georgia,"Times New Roman",serif;
+  --sans:"IBM Plex Sans",system-ui,"Segoe UI",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Consolas,monospace;
+  --measure:68ch; --side:19rem; --rail:15rem; --headerh:3.5rem;
+  --gutter:clamp(1rem,3vw,2.75rem);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#131719; --paper-2:#1A1F22; --plate:#1E2427;
+    --ink:#E7EAE6; --ink-2:#B2BAB9; --ink-3:#8E9799;
+    --rule:#2B3134; --rule-2:#3C4347;
+    --accent:#82C6D6; --accent-2:#A5DAE6; --accent-soft:#1E2E33;
+    --add:#74C994; --chg:#DDB463; --rem:#EE9C95;
+    --fill:#E7EAE6; --fill-ink:#131719;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#131719; --paper-2:#1A1F22; --plate:#1E2427;
+  --ink:#E7EAE6; --ink-2:#B2BAB9; --ink-3:#8E9799;
+  --rule:#2B3134; --rule-2:#3C4347;
+  --accent:#82C6D6; --accent-2:#A5DAE6; --accent-soft:#1E2E33;
+  --add:#74C994; --chg:#DDB463; --rem:#EE9C95;
+  --fill:#E7EAE6; --fill-ink:#131719; color-scheme: dark;
+}
+:root[data-theme="light"]{
+  --paper:#F6F7F4; --paper-2:#ECEEE8; --plate:#EAEDE7;
+  --ink:#15181A; --ink-2:#454B4E; --ink-3:#5F686B;
+  --rule:#DFE2DD; --rule-2:#C4C9C2;
+  --accent:#1C5566; --accent-2:#16414F; --accent-soft:#E2EAEC;
+  --add:#256B45; --chg:#7A550C; --rem:#8C2F2F;
+  --fill:#15181A; --fill-ink:#F6F7F4; color-scheme: light;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: no-preference){ html{scroll-behavior:smooth} }
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:1.68;font-synthesis-weight:none}
+h1,h2,h3,h4{font-family:var(--sans);font-weight:600;line-height:1.22;margin:0;text-wrap:balance}
+p,li{text-wrap:pretty}
+a{color:var(--accent)}
+a:hover{color:var(--accent-2)}
+code,kbd,samp,pre{font-family:var(--mono)}
+img,svg{max-width:100%}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:1px}
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;
+    overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+
+.skips{position:absolute;top:0;left:0;z-index:80}
+.skips a{position:absolute;left:.5rem;top:-100vh;background:var(--paper);color:var(--ink);
+  border:1px solid var(--ink-3);font-family:var(--sans);font-size:.86rem;padding:.6rem .9rem;
+  text-decoration:none}
+.skips a:focus-visible{top:.5rem}
+.skips a:nth-child(2):focus-visible{top:3.1rem}
+.skips a:nth-child(3):focus-visible{top:5.7rem}
+
+.top{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:.75rem;
+  height:var(--headerh);padding:0 var(--gutter);background:var(--paper);
+  border-bottom:1px solid var(--rule-2);font-family:var(--sans)}
+.mark{display:flex;align-items:center;gap:.55rem;text-decoration:none;color:var(--ink);
+  font-weight:600;font-size:.98rem;letter-spacing:-.01em;white-space:nowrap}
+.mark svg{display:block}
+.mark .m-sub{font-family:var(--mono);font-size:.72rem;color:var(--ink-3);font-weight:400;
+  letter-spacing:.08em}
+.top .spacer{flex:1}
+.verpick{position:relative;font-size:.8rem}
+.verpick>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.4rem;
+  font-family:var(--mono);padding:.42rem .6rem;min-height:2.2rem;border:1px solid var(--ink-3);
+  color:var(--ink);background:transparent}
+.verpick>summary::-webkit-details-marker{display:none}
+.verpick>summary::after{content:"";width:.45rem;height:.45rem;border-right:1.5px solid var(--ink-2);
+  border-bottom:1.5px solid var(--ink-2);transform:translateY(-2px) rotate(45deg)}
+.verpick[open]>summary::after{transform:translateY(1px) rotate(225deg)}
+.vermenu{position:absolute;right:0;top:calc(100% + .35rem);min-width:14rem;background:var(--paper);
+  border:1px solid var(--ink-3);padding:.35rem;z-index:70}
+.vermenu ul{list-style:none;margin:0;padding:0}
+.vermenu a{display:block;padding:.5rem .6rem;text-decoration:none;color:var(--ink);
+  font-family:var(--sans);font-size:.85rem}
+.vermenu a:hover{background:var(--paper-2)}
+.vermenu a[aria-current="true"]{background:var(--accent-soft);color:var(--accent)}
+.vermenu .vnote{display:block;font-family:var(--mono);font-size:.68rem;color:var(--ink-3);
+  padding:.35rem .6rem .5rem}
+.searchbtn{display:flex;align-items:center;gap:.5rem;text-decoration:none;font-family:var(--sans);
+  font-size:.83rem;color:var(--ink-2);border:1px solid var(--rule-2);padding:.42rem .6rem;
+  min-height:2.2rem;background:transparent}
+.searchbtn:hover{border-color:var(--ink-3);color:var(--ink)}
+kbd{font-size:.72rem;border:1px solid var(--ink-3);color:var(--ink-2);padding:.05rem .34rem;
+  line-height:1.5;background:var(--paper-2)}
+.iconbtn{font-family:var(--sans);font-size:.8rem;color:var(--ink-2);background:transparent;
+  border:1px solid var(--rule-2);min-height:2.2rem;padding:.42rem .6rem;cursor:pointer}
+.iconbtn:hover{border-color:var(--ink-3);color:var(--ink)}
+html:not(.js) .themebtn{display:none}
+/* JS-only control: restored ONLY by `html.js .navtoggle` below 900px. */
+.navtoggle{display:none}
+
+.shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr) var(--rail);gap:0;
+  max-width:96rem;margin:0 auto}
+
+.side{grid-column:1;border-right:1px solid var(--rule-2);position:sticky;top:var(--headerh);
+  align-self:start;height:calc(100dvh - var(--headerh));overflow-y:auto;overscroll-behavior:contain;
+  padding:1.4rem 1rem 3rem var(--gutter);font-family:var(--sans);font-size:.88rem}
+.side h2{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:500;margin:0 0 .8rem}
+.side ul{list-style:none;margin:0;padding:0}
+.side li{margin:0}
+.side a{display:block;padding:.32rem 0 .32rem .75rem;text-decoration:none;color:var(--ink-2);
+  border-left:2px solid var(--rule);line-height:1.4}
+.side a:hover{color:var(--ink);border-left-color:var(--ink-3);background:var(--paper-2)}
+.side a[aria-current="page"]{color:var(--accent);font-weight:600;border-left:2px solid var(--accent);
+  background:var(--accent-soft)}
+.side a[aria-current="page"]::before{content:"\25B8";margin-left:-.62rem;margin-right:.22rem;font-size:.8em}
+.grp{margin:.15rem 0 .15rem}
+.grp>button{display:flex;align-items:center;gap:.45rem;width:100%;background:transparent;border:0;
+  border-left:2px solid transparent;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;
+  padding:.42rem .25rem .42rem .75rem;text-align:left;min-height:2.1rem}
+.grp>button:hover{background:var(--paper-2)}
+.grp>button .tw{width:.5rem;height:.5rem;border-right:1.5px solid var(--ink-2);
+  border-bottom:1.5px solid var(--ink-2);transform:rotate(-45deg);flex:none;transition:transform .16s ease}
+.grp>button[aria-expanded="true"] .tw{transform:rotate(45deg)}
+.grp>ul{padding-left:.75rem;border-left:1px solid var(--rule)}
+.grp>ul>li>a{padding-left:.7rem}
+.side .foldnote{font-family:var(--mono);font-size:.68rem;color:var(--ink-3);margin:1.4rem 0 0;line-height:1.5}
+
+.col{grid-column:2;min-width:0;padding:2.2rem var(--gutter) 4rem}
+.crumb{font-family:var(--mono);font-size:.74rem;color:var(--ink-3);margin:0 0 1.4rem}
+.crumb ol{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0}
+.crumb li::after{content:"/";margin-left:.4rem;color:var(--rule-2)}
+.crumb li:last-child::after{content:""}
+.crumb a{color:var(--ink-3)}
+.crumb a:hover{color:var(--accent)}
+.crumb [aria-current="page"]{color:var(--ink-2)}
+
+main{display:block}
+h1{font-size:clamp(1.85rem,1.3rem + 2vw,2.45rem);letter-spacing:-.02em;margin:0 0 .4rem}
+.pagemeta{font-family:var(--mono);font-size:.75rem;color:var(--ink-3);margin:0 0 1.9rem}
+.lede{font-size:1.1rem;line-height:1.6;color:var(--ink-2);max-width:var(--measure);margin:0 0 2.2rem}
+
+.prose{counter-reset:sec}
+.prose>section{max-width:var(--measure);margin:0 0 3rem;scroll-margin-top:calc(var(--headerh) + 1rem)}
+.prose>section>h2{counter-increment:sec;font-size:1.32rem;letter-spacing:-.012em;
+  margin:2.6rem 0 .9rem;padding-top:1.4rem;border-top:1px solid var(--rule);position:relative}
+.prose>section:first-of-type>h2{margin-top:0}
+.prose>section>h2::before{content:counter(sec,decimal-leading-zero);font-family:var(--mono);
+  font-size:.72rem;color:var(--ink-3);font-weight:400;position:absolute;left:-3.2rem;top:1.75rem;
+  letter-spacing:.06em}
+.prose h3{font-size:1.03rem;margin:2rem 0 .6rem;scroll-margin-top:calc(var(--headerh) + 1rem)}
+.prose p{margin:0 0 1.15rem;max-width:var(--measure)}
+.prose ul,.prose ol{margin:0 0 1.3rem;padding-left:1.35rem;max-width:var(--measure)}
+.prose li{margin:0 0 .45rem}
+.prose strong{font-weight:600}
+.prose :is(h2,h3) code{font-size:.9em}
+.prose p code,.prose li code,.prose dd code,.prose td code{font-size:.86em;background:var(--plate);
+  border:1px solid var(--rule);padding:.06em .3em;word-break:break-word}
+
+.plate{margin:0 0 1.5rem;border:1px solid var(--rule-2);background:var(--plate);max-width:var(--measure)}
+.plate>figcaption{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;font-family:var(--mono);
+  font-size:.72rem;color:var(--ink-3);padding:.5rem .75rem;border-bottom:1px solid var(--rule-2);
+  background:var(--paper-2)}
+.plate>figcaption .lang{letter-spacing:.1em;text-transform:uppercase}
+.plate>figcaption .grow{flex:1}
+.copy{font-family:var(--sans);font-size:.72rem;color:var(--ink-2);cursor:pointer;background:transparent;
+  border:1px solid var(--ink-3);padding:.25rem .5rem;min-height:1.9rem}
+.copy:hover{color:var(--ink)}
+html:not(.js) .copy{display:none}
+.plate pre{margin:0;padding:.9rem .75rem;overflow-x:auto;font-size:.83rem;line-height:1.62;color:var(--ink)}
+.plate pre .c{color:var(--ink-3)}
+.plate pre .s{color:var(--add)}
+.plate pre .k{color:var(--accent)}
+
+.tablewrap{overflow-x:auto;max-width:var(--measure);margin:0 0 1.6rem}
+table{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:.85rem}
+caption{font-family:var(--mono);font-size:.72rem;color:var(--ink-3);text-align:left;
+  padding:0 0 .55rem;letter-spacing:.02em}
+th,td{text-align:left;padding:.5rem .7rem;border-bottom:1px solid var(--rule);vertical-align:top;
+  font-variant-numeric:tabular-nums}
+thead th{background:var(--paper-2);border-bottom:1px solid var(--rule-2);font-weight:600}
+tbody th{font-weight:600}
+td.num,th.num{text-align:right}
+
+.params{margin:0 0 1.7rem;max-width:var(--measure)}
+.params dt{font-family:var(--mono);font-size:.86rem;color:var(--ink);font-weight:500;
+  margin:1.1rem 0 .3rem;padding-top:.9rem;border-top:1px solid var(--rule)}
+.params dt:first-child{border-top:0;padding-top:0;margin-top:0}
+.params .type{font-size:.74rem;color:var(--ink-3);margin-left:.5rem;letter-spacing:.04em}
+.params dd{margin:0;font-size:.96rem;color:var(--ink-2)}
+
+.call{border:1px solid var(--rule-2);border-left:3px solid var(--ink-3);background:var(--paper-2);
+  padding:.9rem 1rem;margin:0 0 1.6rem;max-width:var(--measure)}
+.call>p{margin:0 0 .7rem;font-size:.96rem}
+.call>p:last-child{margin:0}
+.call .label{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.13em;
+  text-transform:uppercase;margin:0 0 .45rem;color:var(--ink-2)}
+.call--note{border-left-color:var(--accent)}
+.call--note .label{color:var(--accent)}
+.call--warn{border-left-color:var(--chg)}
+.call--warn .label{color:var(--chg)}
+.call--break{border-left-color:var(--rem)}
+.call--break .label{color:var(--rem)}
+
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule-2);
+  border:1px solid var(--rule-2);max-width:var(--measure);margin:3rem 0 1.6rem;font-family:var(--sans)}
+.pager a{display:block;padding:.85rem 1rem;background:var(--paper);text-decoration:none;color:var(--ink)}
+.pager a:hover{background:var(--paper-2)}
+.pager .dir{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--ink-3)}
+.pager .ttl{display:block;font-size:.95rem;font-weight:500;color:var(--accent);margin-top:.3rem}
+.pager .next{text-align:right;grid-column:2}
+.pager .prev{grid-column:1}
+
+.pagefoot{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;align-items:baseline;max-width:var(--measure);
+  font-family:var(--mono);font-size:.75rem;color:var(--ink-3);border-top:1px solid var(--rule);
+  padding-top:1rem}
+
+.rail{grid-column:3;position:sticky;top:var(--headerh);align-self:start;
+  max-height:calc(100dvh - var(--headerh));overflow-y:auto;
+  padding:2.4rem var(--gutter) 2rem 1.1rem;font-family:var(--sans);font-size:.83rem;
+  border-left:1px solid var(--rule)}
+.rail h2{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:500;margin:0 0 .7rem}
+.rail ul{list-style:none;margin:0;padding:0}
+.rail a{display:block;padding:.26rem 0 .26rem .7rem;border-left:2px solid var(--rule);
+  text-decoration:none;color:var(--ink-2);line-height:1.4}
+.rail a:hover{color:var(--ink);border-left-color:var(--ink-3)}
+.rail .lvl3 a{padding-left:1.5rem;font-size:.94em}
+.rail a[aria-current="location"]{color:var(--accent);border-left-color:var(--accent);font-weight:600}
+.rail a[aria-current="location"]::after{content:"\2190";margin-left:.4rem;font-size:.9em}
+
+.sitefoot{border-top:1px solid var(--rule-2);background:var(--paper-2);
+  padding:2rem var(--gutter) 2.6rem;font-family:var(--sans);font-size:.85rem;color:var(--ink-2)}
+.sitefoot .in{max-width:96rem;margin:0 auto;display:grid;gap:1.6rem;
+  grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.sitefoot h2{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:500;margin:0 0 .6rem}
+.sitefoot ul{list-style:none;margin:0;padding:0}
+.sitefoot li{margin:0 0 .35rem}
+.sitefoot .demo{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:1.2rem;font-size:.8rem;
+  color:var(--ink-3);line-height:1.6;max-width:70ch}
+
+/* --- PAGE-SPECIFIC: the stale-version banner ------------------------- */
+.stale{
+  display:flex;gap:1.2rem;align-items:flex-start;flex-wrap:wrap;
+  border:1px solid var(--rule-2);border-left:3px solid var(--chg);
+  background:var(--paper-2);padding:1rem 1.1rem;margin:0 0 2rem;max-width:var(--measure);
+}
+.stale .txt{flex:1 1 22ch;min-width:0}
+.stale p{margin:0 0 .5rem;font-size:.96rem}
+.stale p:last-child{margin:0}
+.stale .label{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--chg);margin:0 0 .45rem}
+/* the rubber-stamp revision mark: static, drawn in the accent ink */
+.stamp{
+  flex:0 0 auto;align-self:center;transform:rotate(-4deg);
+  border:2px solid var(--accent);outline:1px solid var(--accent);outline-offset:2px;
+  color:var(--accent);font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;
+  line-height:1.35;text-align:center;padding:.45rem .7rem;
+}
+.stamp b{display:block;font-size:.86rem;letter-spacing:.2em;font-weight:500}
+
+@media (max-width:1180px){ :root{--side:16.5rem;--rail:13rem} }
+@media (max-width:1024px){
+  .shell{grid-template-columns:var(--side) minmax(0,1fr)}
+  .col{grid-column:2}
+  .rail{grid-column:1/-1;position:static;max-height:none;border-left:0;
+    border-top:1px solid var(--rule-2);padding:1.4rem var(--gutter) 2rem;margin:0 0 1rem}
+  .rail ul{columns:2;column-gap:2rem}
+}
+@media (max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .col{grid-column:1}
+  /* Gated on html.js — with JS OFF the toggle is never painted, so there
+     is no dead button beside a sidebar that is already fully visible. */
+  html.js .navtoggle{display:inline-flex;align-items:center;gap:.45rem}
+  .side{position:static;height:auto;overflow:visible;border-right:0;
+    border-bottom:1px solid var(--rule-2);padding:1.2rem var(--gutter)}
+  html.js .side{position:fixed;inset:var(--headerh) auto 0 0;width:min(20rem,86vw);height:auto;
+    overflow-y:auto;z-index:65;background:var(--paper);border-right:1px solid var(--rule-2);
+    border-bottom:0;padding:1.2rem 1rem 3rem var(--gutter)}
+  html.js .scrim{position:fixed;inset:var(--headerh) 0 0 0;background:rgba(10,14,16,.42);z-index:64}
+  .rail ul{columns:1}
+  .verpick .vlabel{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap} /* label kept for the accessible name, not removed */
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .searchbtn .stext{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap} /* ditto: the control keeps the word "Search" */
+  .pager{grid-template-columns:1fr}
+  .pager .next,.pager .prev{grid-column:1;text-align:left}
+  .prose>section>h2::before{position:static;display:block;margin-bottom:.3rem}
+  .stamp{align-self:flex-start}
+}
+@media (max-width:420px){ .mark .m-sub{display:none} }
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  /* the disclosure twisty: the caret still ROTATES to its open state,
+     it just stops tweening — the state is never carried by the motion */
+  .grp>button .tw{transition:none}
+}
+@media (forced-colors: active){
+  .side a[aria-current="page"],.rail a[aria-current="location"]{outline:2px solid CanvasText;outline-offset:-2px}
+  /* (0,2,1) above out-specifies the global :focus-visible (0,1,0); this
+     (0,3,1) rule, declared after it, keeps focus visible on those two. */
+  .side a[aria-current="page"]:focus-visible,
+  .rail a[aria-current="location"]:focus-visible{outline:3px solid Highlight;outline-offset:2px}
+  .plate,.call,.pager,.stale,.stamp{border-color:CanvasText}
+  kbd{border-color:CanvasText}
+}
+</style>
+</head>
+<body>
+
+<div class="skips">
+  <a href="#main">Skip to main content</a>
+  <a href="#docs-nav">Skip to docs navigation</a>
+  <a href="#onthispage">Skip to on this page</a>
+</div>
+
+<header class="top">
+  <a class="mark" href="index.html">
+    <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
+      <rect x="3" y="5" width="26" height="4" fill="currentColor"/>
+      <rect x="3" y="12" width="26" height="4" fill="currentColor" opacity=".55"/>
+      <rect x="3" y="19" width="16" height="4" fill="currentColor" opacity=".3"/>
+      <rect x="3" y="26" width="9" height="3" fill="none" stroke="currentColor" stroke-width="2"/>
+    </svg>
+    Delivery&nbsp;Queue <span class="m-sub">DOCS</span>
+  </a>
+
+  <button class="iconbtn navtoggle" type="button" aria-expanded="false" aria-controls="docs-nav">
+    <span aria-hidden="true">&#9776;</span> Docs menu
+  </button>
+
+  <span class="spacer"></span>
+
+  <details class="verpick">
+    <summary><span class="vlabel">Version</span> v2</summary>
+    <div class="vermenu">
+      <nav aria-label="Documentation versions">
+        <ul>
+          <li><a href="https://docs.example.com/v3/guides/delivery-and-retries">v3 &mdash; current</a></li>
+          <li><a href="guide-delivery-and-retries.html" aria-current="true">v2 &mdash; you are here</a></li>
+          <li><a href="https://docs.example.com/v1/">v1 &mdash; archived</a></li>
+        </ul>
+      </nav>
+      <span class="vnote">v2 receives security fixes until 2027-06-02.</span>
+    </div>
+  </details>
+
+  <a class="searchbtn" href="index.html#search-dialog">
+    <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+      <circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M10.5 10.5 L14 14" stroke="currentColor" stroke-width="1.6"/>
+    </svg>
+    <span class="stext">Search</span> <kbd>/</kbd>
+  </a>
+
+  <button class="iconbtn themebtn" type="button" aria-pressed="false">Dark</button>
+</header>
+
+<div class="shell">
+
+  <nav class="side" id="docs-nav" aria-label="Docs">
+    <h2>Delivery Queue v2</h2>
+    <ul>
+      <li><a href="index.html">Introduction and quickstart</a></li>
+
+      <li class="grp">
+        <button type="button" aria-expanded="true" aria-controls="grp-guides">
+          <span class="tw" aria-hidden="true"></span> Guides
+        </button>
+        <ul id="grp-guides">
+          <li><a href="guide-delivery-and-retries.html" aria-current="page">Delivery and retries <span class="vh">(current page)</span></a></li>
+          <li><a href="https://docs.example.com/v2/guides/signing">Signing and verifying payloads</a></li>
+          <li><a href="https://docs.example.com/v2/guides/idempotency">Idempotency and replays</a></li>
+          <li><a href="https://docs.example.com/v2/guides/filtering">Filtering by event type</a></li>
+        </ul>
+      </li>
+
+      <li class="grp">
+        <button type="button" aria-expanded="true" aria-controls="grp-reference">
+          <span class="tw" aria-hidden="true"></span> Reference
+        </button>
+        <ul id="grp-reference">
+          <li><a href="https://docs.example.com/v2/reference/endpoints">Endpoints</a></li>
+          <li><a href="https://docs.example.com/v2/reference/event-types">Event types</a></li>
+          <li><a href="https://docs.example.com/v2/reference/delivery-object">Delivery object</a></li>
+          <li><a href="https://docs.example.com/v2/reference/attempt-object">Attempt object</a></li>
+          <li><a href="https://docs.example.com/v2/reference/errors">Error codes</a></li>
+          <li><a href="https://docs.example.com/v2/reference/rate-limits">Rate limits</a></li>
+        </ul>
+      </li>
+
+      <li class="grp">
+        <button type="button" aria-expanded="true" aria-controls="grp-operations">
+          <span class="tw" aria-hidden="true"></span> Operations
+        </button>
+        <ul id="grp-operations">
+          <li><a href="https://docs.example.com/v2/operations/monitoring">Monitoring deliveries</a></li>
+          <li><a href="https://docs.example.com/v2/operations/alerting">Alerting on failure rate</a></li>
+          <li><a href="https://docs.example.com/v2/operations/dead-letter">Dead-letter handling</a></li>
+        </ul>
+      </li>
+
+      <li><a href="changelog.html">Changelog</a></li>
+    </ul>
+    <p class="foldnote">Three pages are real files in this folder. Every other link goes to the reserved <code>example.com</code> domain and is a placeholder.</p>
+  </nav>
+
+  <script>
+  (function(){
+    var n=document.getElementById('docs-nav'); if(!n) return;
+    var groups=n.querySelectorAll('.grp>button');
+    for(var i=0;i<groups.length;i++){
+      var btn=groups[i], panel=document.getElementById(btn.getAttribute('aria-controls'));
+      if(!panel) continue;
+      var hasCurrent=!!panel.querySelector('a[aria-current="page"]');
+      btn.setAttribute('aria-expanded', hasCurrent?'true':'false');
+      panel.hidden=!hasCurrent;
+    }
+    try{
+      var v=sessionStorage.getItem('dq-nav-scroll');
+      if(v) n.scrollTop=parseInt(v,10)||0;
+    }catch(e){}
+    var t;
+    n.addEventListener('scroll',function(){
+      clearTimeout(t);
+      t=setTimeout(function(){ try{sessionStorage.setItem('dq-nav-scroll',String(n.scrollTop));}catch(e){} },120);
+    },{passive:true});
+  })();
+  </script>
+
+  <div class="col">
+    <main id="main">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="index.html">Delivery Queue v2</a></li>
+          <li>Guides</li>
+          <li><span aria-current="page">Delivery and retries</span></li>
+        </ol>
+      </nav>
+
+      <aside class="stale" aria-labelledby="stale-h">
+        <div class="txt">
+          <span class="label" id="stale-h">Superseded version</span>
+          <p>You are reading v2. The current version is v3.</p>
+          <p><a href="https://docs.example.com/v3/guides/delivery-and-retries">Read this same page in
+          v3</a> &mdash; the retry schedule changed there, so do not copy figures from this page into a
+          v3 integration.</p>
+        </div>
+        <p class="stamp"><b>SUPERSEDED</b>v3 IS CURRENT<br>SINCE 2026-06-02</p>
+      </aside>
+
+      <h1>Delivery and retries</h1>
+      <p class="pagemeta">Version v2 &middot; guide &middot; reading time about 11 minutes</p>
+
+      <p class="lede">A delivery is one event addressed to one endpoint. This page is the whole
+      contract: when we try, how long we wait between tries, what we count as success, how you prove
+      the request came from us, and what happens to an event nobody accepted.</p>
+
+      <div class="prose">
+
+        <section id="lifecycle" aria-labelledby="h-lifecycle">
+          <h2 id="h-lifecycle">How one delivery moves</h2>
+          <p>Your backend creates an event. We fan it out into one <em>delivery</em> per subscribed
+          endpoint, and each delivery is retried on its own schedule &mdash; a slow endpoint never
+          holds up a fast one.</p>
+          <ol>
+            <li><strong>Queued.</strong> The delivery exists and has never been attempted. It carries
+            the event body exactly as you sent it; we do not re-serialise your JSON.</li>
+            <li><strong>Attempting.</strong> A worker performs an HTTP <code>POST</code> with the
+            signature headers described below.</li>
+            <li><strong>Delivered</strong> or <strong>failed.</strong> The attempt is recorded either
+            way, with the response status, the first 2&nbsp;KB of the response body, and the
+            round-trip time.</li>
+            <li><strong>Exhausted.</strong> All seven attempts failed. The delivery stops and moves
+            to the dead-letter store described in section 06.</li>
+          </ol>
+          <p>Delivery is <strong>at-least-once</strong>. A response we never read &mdash; a timeout, a
+          reset connection, a proxy that swallows the reply &mdash; is a failure from our side even if
+          your handler finished the work, so your handler has to tolerate seeing the same delivery
+          id twice.</p>
+        </section>
+
+        <section id="schedule" aria-labelledby="h-schedule">
+          <h2 id="h-schedule">The retry schedule</h2>
+          <p>The <code>standard</code> policy makes <strong>seven attempts</strong>: the first one,
+          then six retries. The second column is the wait after the previous attempt; the third is
+          the sum of every wait above it, so you can read off how long an outage has to last before
+          an event is lost.</p>
+
+          <div class="tablewrap">
+            <table>
+              <caption>Retry schedule for <code>retry_policy: "standard"</code> (demo figures)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Attempt</th>
+                  <th scope="col">Wait after the previous attempt</th>
+                  <th scope="col">Elapsed since the first attempt</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">1</th><td>&mdash; (immediate)</td><td>0 s</td></tr>
+                <tr><th scope="row">2</th><td>30 s</td><td>30 s</td></tr>
+                <tr><th scope="row">3</th><td>2 min</td><td>2 min 30 s</td></tr>
+                <tr><th scope="row">4</th><td>10 min</td><td>12 min 30 s</td></tr>
+                <tr><th scope="row">5</th><td>1 h</td><td>1 h 12 min 30 s</td></tr>
+                <tr><th scope="row">6</th><td>6 h</td><td>7 h 12 min 30 s</td></tr>
+                <tr><th scope="row">7</th><td>24 h</td><td>31 h 12 min 30 s</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>The six waits add up to
+          <time datetime="PT31H12M30S">31 h 12 min 30 s</time>: an endpoint that is down for a working
+          day and a night still receives everything, and an endpoint that is down for two days does
+          not. There is no eighth attempt and the schedule never restarts on its own &mdash; a replay
+          is something you ask for.</p>
+
+          <div class="call call--note">
+            <p><span class="label">Note</span>Each wait carries up to &plusmn;10&nbsp;% of jitter, so
+            the elapsed column is the schedule rather than a promise about wall-clock time. Two
+            endpoints that failed in the same second are not retried in the same second.</p>
+          </div>
+
+          <p>The <code>aggressive</code> policy keeps the same seven attempts but caps every wait at
+          10&nbsp;min, which compresses the window to well under two hours; <code>none</code> makes
+          the single first attempt and then exhausts. Both are set per endpoint with the
+          <code>retry_policy</code> parameter in section 05.</p>
+        </section>
+
+        <section id="success" aria-labelledby="h-success">
+          <h2 id="h-success">What counts as a successful delivery</h2>
+          <p>Any <code>2xx</code> status is success. Everything else is a failure and is retried,
+          with two rules worth knowing before you debug a duplicate.</p>
+          <ul>
+            <li><strong>Redirects are not followed.</strong> A <code>301</code>, <code>302</code> or
+            <code>307</code> is recorded as a failed attempt. Change the endpoint URL instead; a
+            redirect that drops the request body is the most common cause of a &ldquo;we never got
+            it&rdquo; ticket.</li>
+            <li><strong>The timeout is yours to set.</strong> <code>timeout_ms</code> defaults to
+            5&nbsp;000 and is measured from the first byte sent to the last byte of the response
+            headers. A slow body does not save an attempt.</li>
+            <li><strong>Respond first, work later.</strong> Acknowledge with <code>200</code> as soon
+            as the payload is persisted and do the real work off the request. A handler that finishes
+            a 9-second job before replying will be retried at 5&nbsp;000&nbsp;ms while it is still
+            working, which is exactly how a duplicate is created.</li>
+          </ul>
+
+          <div class="call call--warn">
+            <p><span class="label">Warning</span>Returning <code>410 Gone</code> does <em>not</em>
+            unsubscribe the endpoint in v2 &mdash; it is an ordinary failure and the delivery is
+            retried to the end of the schedule. Disable the endpoint through the API, or set
+            <code>disable_after</code>.</p>
+          </div>
+        </section>
+
+        <section id="signatures" aria-labelledby="h-signatures">
+          <h2 id="h-signatures">Verifying the signature</h2>
+          <p>Every request carries two headers: <code>DQ-Timestamp</code>, the Unix seconds at which
+          we signed, and <code>DQ-Signature</code>, the string <code>v2,</code> followed by the
+          base64 HMAC-SHA-256 of <code>&lt;timestamp&gt;.&lt;raw body&gt;</code> keyed with your
+          endpoint secret.</p>
+          <p>Verify against the <strong>raw request body</strong>, before any JSON parsing. A body
+          that has been decoded and re-encoded is a different byte string and will not match, which
+          is the second most common cause of a &ldquo;your signatures are broken&rdquo; ticket.</p>
+
+          <h3 id="verify-node">Node.js</h3>
+          <figure class="plate">
+            <figcaption>
+              <span class="lang">JavaScript</span>
+              <span class="grow">verify.js</span>
+              <button class="copy" type="button" data-copy="code-node">Copy</button>
+            </figcaption>
+<pre id="code-node"><code><span class="k">const</span> crypto = require(<span class="s">'node:crypto'</span>);
+
+<span class="c">// Reject anything signed more than five minutes ago.</span>
+<span class="k">const</span> TOLERANCE_SECONDS = 300;
+
+<span class="k">function</span> verify(rawBody, headers, secret) {
+  <span class="k">const</span> ts  = headers[<span class="s">'dq-timestamp'</span>];
+  <span class="k">const</span> sig = headers[<span class="s">'dq-signature'</span>];
+  <span class="k">if</span> (!ts || !sig || !sig.startsWith(<span class="s">'v2,'</span>)) <span class="k">return</span> <span class="k">false</span>;
+
+  <span class="k">const</span> age = Math.abs(Date.now() / 1000 - Number(ts));
+  <span class="k">if</span> (!Number.isFinite(age) || age &gt; TOLERANCE_SECONDS) <span class="k">return</span> <span class="k">false</span>;
+
+  <span class="k">const</span> expected = crypto
+    .createHmac(<span class="s">'sha256'</span>, secret)
+    .update(ts + <span class="s">'.'</span>)
+    .update(rawBody)              <span class="c">// a Buffer, not a parsed object</span>
+    .digest(<span class="s">'base64'</span>);
+
+  <span class="k">const</span> a = Buffer.from(expected);
+  <span class="k">const</span> b = Buffer.from(sig.slice(3));
+  <span class="k">return</span> a.length === b.length &amp;&amp; crypto.timingSafeEqual(a, b);
+}</code></pre>
+          </figure>
+
+          <h3 id="verify-python">Python</h3>
+          <figure class="plate">
+            <figcaption>
+              <span class="lang">Python</span>
+              <span class="grow">verify.py</span>
+              <button class="copy" type="button" data-copy="code-py">Copy</button>
+            </figcaption>
+<pre id="code-py"><code><span class="k">import</span> base64, hashlib, hmac, time
+
+TOLERANCE_SECONDS = 300
+
+<span class="k">def</span> verify(raw_body: bytes, headers, secret: str) -&gt; bool:
+    ts  = headers.get(<span class="s">"DQ-Timestamp"</span>)
+    sig = headers.get(<span class="s">"DQ-Signature"</span>, <span class="s">""</span>)
+    <span class="k">if</span> <span class="k">not</span> ts <span class="k">or</span> <span class="k">not</span> sig.startswith(<span class="s">"v2,"</span>):
+        <span class="k">return</span> <span class="k">False</span>
+    <span class="k">if</span> abs(time.time() - int(ts)) &gt; TOLERANCE_SECONDS:
+        <span class="k">return</span> <span class="k">False</span>
+
+    signed = ts.encode() + <span class="s">b"."</span> + raw_body
+    digest = hmac.new(secret.encode(), signed, hashlib.sha256).digest()
+    expected = base64.b64encode(digest).decode()
+
+    <span class="c"># constant-time compare, never ==</span>
+    <span class="k">return</span> hmac.compare_digest(expected, sig[3:])</code></pre>
+          </figure>
+
+          <div class="call call--break">
+            <p><span class="label">Breaking change</span>The <code>v1,</code> signature scheme
+            (hex-encoded, body only, no timestamp) was removed in 2.6.0 and is never sent. A handler
+            that still accepts it will accept a replayed request forever. See
+            <a href="changelog.html#rel-2-6-0">2.6.0 in the changelog</a> for the migration.</p>
+          </div>
+        </section>
+
+        <section id="params" aria-labelledby="h-params">
+          <h2 id="h-params">Endpoint parameters</h2>
+          <p>The fields on an endpoint that change delivery behaviour. Everything else about the
+          endpoint object is in the
+          <a href="https://docs.example.com/v2/reference/endpoints">Endpoints reference</a>.</p>
+          <dl class="params">
+            <dt>url <span class="type">string &middot; required</span></dt>
+            <dd>The absolute <code>https://</code> URL we post to. Plain HTTP is rejected at creation
+            time, and the host must resolve to a public address.</dd>
+
+            <dt>events <span class="type">array of strings &middot; required</span></dt>
+            <dd>Event types this endpoint subscribes to, for example
+            <code>["invoice.paid"]</code>. An empty array is rejected; use
+            <code>["*"]</code> if you really want everything, and expect the volume.</dd>
+
+            <dt>retry_policy <span class="type">string &middot; default <code>"standard"</code></span></dt>
+            <dd>One of <code>standard</code>, <code>aggressive</code> or <code>none</code>. Changing
+            it affects deliveries created afterwards; deliveries already in flight keep the schedule
+            they started on.</dd>
+
+            <dt>timeout_ms <span class="type">integer &middot; 1000&ndash;15000 &middot; default 5000</span></dt>
+            <dd>How long one attempt may take before we abandon it and count it as failed.</dd>
+
+            <dt>disable_after <span class="type">integer &middot; default 0</span></dt>
+            <dd>Consecutive exhausted deliveries after which the endpoint is disabled and we email
+            the account&rsquo;s technical contact. <code>0</code> means never disable. A disabled
+            endpoint stops receiving new deliveries; nothing already queued is deleted.</dd>
+
+            <dt>secret <span class="type">string &middot; read-once</span></dt>
+            <dd>Returned once at creation and on rotation, never readable again. Rotating issues a
+            second live secret and both are accepted for one hour, so you can deploy the new one
+            without dropping traffic.</dd>
+          </dl>
+        </section>
+
+        <section id="deadletter" aria-labelledby="h-deadletter">
+          <h2 id="h-deadletter">When the schedule runs out</h2>
+          <p>After the seventh failed attempt the delivery becomes <code>exhausted</code> and is
+          copied to the dead-letter store, where it is kept for 30 days with its full payload, its
+          headers, and every attempt&rsquo;s response. Nothing is deleted silently before that.</p>
+          <p>Two things to wire up before you need them:</p>
+          <ul>
+            <li>An alert on the exhausted count, not on the failure count. Individual failures are
+            normal and self-healing; an exhausted delivery is data you have lost until someone acts.</li>
+            <li>A replay path. <code>POST /v2/deliveries/&lt;id&gt;/replay</code> re-enqueues one
+            delivery at attempt&nbsp;1 with a fresh signature and the original body, and the replay
+            carries the same delivery id &mdash; so an idempotent handler treats it as the duplicate
+            it is.</li>
+          </ul>
+          <div class="call call--note">
+            <p><span class="label">Note</span>Replaying a window of deliveries in bulk is an
+            Operations job rather than a code change; the filters and the rate ceiling are in
+            <a href="https://docs.example.com/v2/operations/dead-letter">Dead-letter handling</a>.</p>
+          </div>
+        </section>
+
+      </div><!-- /.prose -->
+    </main>
+
+    <nav class="pager" aria-label="Docs pages">
+      <a class="prev" rel="prev" href="index.html">
+        <span class="dir">Previous</span>
+        <span class="ttl">Introduction and quickstart</span>
+      </a>
+      <a class="next" rel="next" href="https://docs.example.com/v2/guides/signing">
+        <span class="dir">Next</span>
+        <span class="ttl">Signing and verifying payloads</span>
+      </a>
+    </nav>
+
+    <footer class="pagefoot">
+      <a href="https://code.example.com/delivery-queue/docs/edit/main/v2/guides/delivery-and-retries.md">Edit this page</a>
+      <span>Last updated <time datetime="2026-07-14">14 July 2026</time></span>
+    </footer>
+  </div><!-- /.col -->
+
+  <nav class="rail" id="onthispage" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul>
+      <li><a href="#lifecycle">How one delivery moves</a></li>
+      <li><a href="#schedule">The retry schedule</a></li>
+      <li><a href="#success">What counts as a successful delivery</a></li>
+      <li><a href="#signatures">Verifying the signature</a></li>
+      <li class="lvl3"><a href="#verify-node">Node.js</a></li>
+      <li class="lvl3"><a href="#verify-python">Python</a></li>
+      <li><a href="#params">Endpoint parameters</a></li>
+      <li><a href="#deadletter">When the schedule runs out</a></li>
+    </ul>
+  </nav>
+
+</div><!-- /.shell -->
+
+<footer class="sitefoot">
+  <div class="in">
+    <div>
+      <h2>Documentation</h2>
+      <ul>
+        <li><a href="index.html">Introduction and quickstart</a></li>
+        <li><a href="guide-delivery-and-retries.html">Delivery and retries</a></li>
+        <li><a href="changelog.html">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Versions</h2>
+      <ul>
+        <li><a href="https://docs.example.com/v3/guides/delivery-and-retries">v3 &mdash; current</a></li>
+        <li>v2 &mdash; you are reading this</li>
+        <li><a href="https://docs.example.com/v1/">v1 &mdash; archived</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Support</h2>
+      <ul>
+        <li><a href="mailto:docs@example.com">docs@example.com</a></li>
+        <li><a href="https://status.example.com/">Status and incident history</a></li>
+        <li><a href="https://docs.example.com/v3/">Read the v3 documentation</a></li>
+      </ul>
+    </div>
+    <p class="demo"><strong>Fictional demo page.</strong> &ldquo;Delivery Queue&rdquo; is an invented
+    brand used to make this template concrete, and the name is deliberately a plain description of
+    the service rather than a coined mark. Every endpoint, header name, key, secret, id, version
+    number, date and retry figure on these three pages is invented, including the whole schedule in
+    section 02. No company, certification, audit, award, uptime figure, customer or press mention is
+    asserted anywhere. All hosts are on the reserved <code>example.com</code> domain.</p>
+  </div>
+</footer>
+
+<!-- THE SINGLE SOURCE OF TRUTH. The sidebar, breadcrumb and pager above
+     are hand-written HTML derived from this object; the script below only
+     DIFFS them against it. Edit this first when you add or move a page,
+     then the sidebar, the pager, and llms.txt. -->
+<script type="application/json" id="nav-tree">
+{
+  "version": "v2",
+  "title": "Delivery Queue v2 documentation",
+  "items": [
+    {"t":"Introduction and quickstart","h":"index.html"},
+    {"t":"Guides","g":[
+      {"t":"Delivery and retries","h":"guide-delivery-and-retries.html"},
+      {"t":"Signing and verifying payloads","h":"https://docs.example.com/v2/guides/signing"},
+      {"t":"Idempotency and replays","h":"https://docs.example.com/v2/guides/idempotency"},
+      {"t":"Filtering by event type","h":"https://docs.example.com/v2/guides/filtering"}
+    ]},
+    {"t":"Reference","g":[
+      {"t":"Endpoints","h":"https://docs.example.com/v2/reference/endpoints"},
+      {"t":"Event types","h":"https://docs.example.com/v2/reference/event-types"},
+      {"t":"Delivery object","h":"https://docs.example.com/v2/reference/delivery-object"},
+      {"t":"Attempt object","h":"https://docs.example.com/v2/reference/attempt-object"},
+      {"t":"Error codes","h":"https://docs.example.com/v2/reference/errors"},
+      {"t":"Rate limits","h":"https://docs.example.com/v2/reference/rate-limits"}
+    ]},
+    {"t":"Operations","g":[
+      {"t":"Monitoring deliveries","h":"https://docs.example.com/v2/operations/monitoring"},
+      {"t":"Alerting on failure rate","h":"https://docs.example.com/v2/operations/alerting"},
+      {"t":"Dead-letter handling","h":"https://docs.example.com/v2/operations/dead-letter"}
+    ]},
+    {"t":"Changelog","h":"changelog.html"}
+  ]
+}
+</script>
+
+<script>
+/* =====================================================================
+   Page behaviour. Everything below is an UPGRADE: with this script
+   removed the page still renders every link, every code block, the
+   whole guide, and the pager.
+   ===================================================================== */
+(function(){
+  'use strict';
+  var root=document.documentElement;
+
+  /* --- theme toggle ------------------------------------------------- */
+  var themeBtn=document.querySelector('.themebtn');
+  function currentTheme(){
+    var set=root.getAttribute('data-theme');
+    if(set) return set;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  }
+  function paintThemeBtn(){
+    var dark=currentTheme()==='dark';
+    themeBtn.textContent=dark?'Light':'Dark';
+    themeBtn.setAttribute('aria-pressed',String(dark));
+    themeBtn.setAttribute('aria-label',dark?'Switch to the light theme':'Switch to the dark theme');
+  }
+  if(themeBtn){
+    paintThemeBtn();
+    themeBtn.addEventListener('click',function(){
+      var next=currentTheme()==='dark'?'light':'dark';
+      root.setAttribute('data-theme',next);
+      try{localStorage.setItem('dq-theme',next);}catch(e){}
+      paintThemeBtn();
+    });
+  }
+
+  /* --- sidebar disclosure groups (NOT role="tree") ------------------ */
+  Array.prototype.forEach.call(document.querySelectorAll('.grp>button'),function(btn){
+    btn.addEventListener('click',function(){
+      var panel=document.getElementById(btn.getAttribute('aria-controls'));
+      if(!panel) return;
+      var open=btn.getAttribute('aria-expanded')==='true';
+      btn.setAttribute('aria-expanded',String(!open));
+      panel.hidden=open;
+    });
+  });
+
+  /* --- mobile off-canvas sidebar ------------------------------------ */
+  var side=document.getElementById('docs-nav');
+  var toggle=document.querySelector('.navtoggle');
+  var mq=window.matchMedia('(max-width: 900px)');
+  var scrim=null, lastFocus=null;
+
+  function closeSide(returnFocus){
+    if(!side) return;
+    side.hidden=true; side.setAttribute('inert','');
+    if(toggle) toggle.setAttribute('aria-expanded','false');
+    if(scrim){scrim.remove();scrim=null;}
+    document.body.style.removeProperty('overflow');
+    if(returnFocus&&lastFocus&&lastFocus.focus) lastFocus.focus();
+  }
+  function openSide(){
+    if(!side) return;
+    lastFocus=document.activeElement;
+    side.hidden=false; side.removeAttribute('inert');
+    if(toggle) toggle.setAttribute('aria-expanded','true');
+    scrim=document.createElement('div');
+    scrim.className='scrim';
+    scrim.addEventListener('click',function(){closeSide(true);});
+    document.body.appendChild(scrim);
+    document.body.style.overflow='hidden';
+    var first=side.querySelector('a,button');
+    if(first) first.focus();
+  }
+  function syncSide(){
+    if(!side) return;
+    if(mq.matches){ closeSide(false); }
+    else { side.hidden=false; side.removeAttribute('inert');
+           if(scrim){scrim.remove();scrim=null;}
+           document.body.style.removeProperty('overflow');
+           if(toggle) toggle.setAttribute('aria-expanded','false'); }
+  }
+  if(toggle){
+    toggle.addEventListener('click',function(){
+      if(toggle.getAttribute('aria-expanded')==='true') closeSide(true); else openSide();
+    });
+  }
+  /* A "Skip to docs navigation" link must not land on a collapsed panel:
+     below 900px it opens the off-canvas sidebar instead of jumping. */
+  var navSkip=document.querySelector('.skips a[href="#docs-nav"]');
+  if(navSkip) navSkip.addEventListener('click',function(e){
+    if(mq.matches&&side&&side.hidden){ e.preventDefault(); openSide(); }
+  });
+  if(mq.addEventListener) mq.addEventListener('change',syncSide); else mq.addListener(syncSide);
+  syncSide();
+
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){
+      if(mq.matches&&toggle&&toggle.getAttribute('aria-expanded')==='true'){ closeSide(true); }
+      var vp=document.querySelector('.verpick[open]');
+      if(vp){ vp.removeAttribute('open'); vp.querySelector('summary').focus(); }
+    }
+    if(e.key==='Tab'&&mq.matches&&toggle&&toggle.getAttribute('aria-expanded')==='true'){
+      var f=side.querySelectorAll('a[href],button:not([disabled])');
+      if(!f.length) return;
+      var first=f[0], last=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey&&document.activeElement===last){ e.preventDefault(); first.focus(); }
+    }
+    /* "/" is the documented shortcut; search lives on the home page, so
+       the key follows the same link the header control does. */
+    if(e.key==='/'&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||document.body).tagName)){
+      var sb=document.querySelector('.searchbtn');
+      if(sb){ e.preventDefault(); window.location.href=sb.getAttribute('href'); }
+    }
+  });
+  document.addEventListener('click',function(e){
+    var vp=document.querySelector('.verpick[open]');
+    if(vp&&!vp.contains(e.target)) vp.removeAttribute('open');
+  });
+
+  /* --- copy buttons ------------------------------------------------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.copy'),function(btn){
+    btn.addEventListener('click',function(){
+      var pre=document.getElementById(btn.getAttribute('data-copy'));
+      if(!pre) return;
+      var text=pre.textContent, done=function(ok){
+        btn.textContent=ok?'Copied':'Press Ctrl+C';
+        setTimeout(function(){btn.textContent='Copy';},1600);
+      };
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(false);});
+      } else {
+        var sel=window.getSelection(), rng=document.createRange();
+        rng.selectNodeContents(pre); sel.removeAllRanges(); sel.addRange(rng); done(false);
+      }
+    });
+  });
+
+  /* --- on-this-page scrollspy --------------------------------------- */
+  var railLinks=document.querySelectorAll('.rail a[href^="#"]');
+  if(railLinks.length&&'IntersectionObserver' in window){
+    var byId={}, targets=[];
+    Array.prototype.forEach.call(railLinks,function(a){
+      var el=document.getElementById(a.getAttribute('href').slice(1));
+      if(el){ byId[el.id]=a; targets.push(el); }
+    });
+    var visible=new Set();
+    function paint(){
+      var best=null;
+      targets.forEach(function(el){ if(visible.has(el.id)&&!best) best=el.id; });
+      Array.prototype.forEach.call(railLinks,function(a){a.removeAttribute('aria-current');});
+      /* aria-current="location", NOT "page" — the page link is the one in
+         the sidebar, and only one element may claim "page". */
+      if(best&&byId[best]) byId[best].setAttribute('aria-current','location');
+    }
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting) visible.add(en.target.id); else visible.delete(en.target.id);
+      });
+      paint();
+    },{rootMargin:'-72px 0px -65% 0px',threshold:0});
+    targets.forEach(function(el){io.observe(el);});
+  }
+
+  /* --- nav-tree consistency check (development aid) ------------------
+     The sidebar, breadcrumb and pager are REAL HTML — this does not
+     build them. It only diffs them against the single inline nav object
+     and warns in the console when they drift apart. It checks four
+     things and nothing else; the Markdown twins and llms.txt are NOT
+     read from here (that would be a network request, and deleting them
+     must change nothing). ------------------------------------------- */
+  var el=document.getElementById('nav-tree');
+  if(el){
+    var tree, problems=[];
+    try{ tree=JSON.parse(el.textContent); }catch(err){ problems.push('nav-tree JSON did not parse: '+err.message); }
+    if(tree){
+      var order=[];
+      (function walk(items){
+        items.forEach(function(it){ if(it.g) walk(it.g); else order.push(it); });
+      })(tree.items);
+
+      var dom=document.querySelectorAll('#docs-nav a');
+      if(dom.length!==order.length){
+        problems.push('sidebar has '+dom.length+' links, nav-tree has '+order.length);
+      } else {
+        for(var i=0;i<order.length;i++){
+          if(dom[i].getAttribute('href')!==order[i].h)
+            problems.push('sidebar link '+(i+1)+' href "'+dom[i].getAttribute('href')+'" != tree "'+order[i].h+'"');
+          if(dom[i].textContent.replace(/\s*\(current page\)\s*/,'').trim()!==order[i].t)
+            problems.push('sidebar link '+(i+1)+' text "'+dom[i].textContent.trim()+'" != tree "'+order[i].t+'"');
+        }
+      }
+
+      var cur=document.querySelectorAll('#docs-nav a[aria-current="page"]');
+      var self=root.getAttribute('data-page');
+      if(cur.length!==1) problems.push('expected 1 aria-current="page" in the sidebar, found '+cur.length);
+      else if(cur[0].getAttribute('href')!==self)
+        problems.push('aria-current is on "'+cur[0].getAttribute('href')+'" but data-page is "'+self+'"');
+
+      var idx=-1;
+      for(var j=0;j<order.length;j++){ if(order[j].h===self) idx=j; }
+      if(idx<0) problems.push('this page ('+self+') is not in the nav-tree');
+      else{
+        [['prev',idx-1],['next',idx+1]].forEach(function(pair){
+          var rel=pair[0], n=pair[1], want=(n>=0&&n<order.length)?order[n]:null;
+          var a=document.querySelector('.pager a[rel="'+rel+'"]');
+          if(!want&&a) problems.push('pager has a '+rel+' link but this page is at the end of the reading order');
+          if(want&&!a) problems.push('pager is missing its '+rel+' link ("'+want.t+'")');
+          if(want&&a){
+            if(a.getAttribute('href')!==want.h)
+              problems.push('pager '+rel+' href "'+a.getAttribute('href')+'" != tree "'+want.h+'"');
+            var ttl=a.querySelector('.ttl');
+            if(ttl&&ttl.textContent.trim()!==want.t)
+              problems.push('pager '+rel+' title "'+ttl.textContent.trim()+'" != tree "'+want.t+'"');
+          }
+        });
+      }
+
+      var crumbs=document.querySelectorAll('.crumb a');
+      Array.prototype.forEach.call(crumbs,function(a){
+        var h=a.getAttribute('href');
+        if(h&&h.indexOf('#')!==0&&!order.some(function(o){return o.h===h;}))
+          problems.push('breadcrumb link "'+h+'" is not in the nav-tree');
+      });
+    }
+    if(problems.length){
+      console.warn('[nav-tree] '+problems.length+' problem(s) on '+root.getAttribute('data-page'));
+      problems.forEach(function(p){console.warn('  - '+p);});
+    } else {
+      console.info('[nav-tree] OK — sidebar, aria-current, pager and breadcrumb agree with the tree on '+root.getAttribute('data-page'));
+    }
+  }
+})();
+</script>
+
+</body>
+</html>

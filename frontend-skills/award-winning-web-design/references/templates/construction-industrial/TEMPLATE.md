@@ -1,0 +1,27 @@
+# Template — Construction · Industrial Bold
+
+**File:** `index.html` (single self-contained file, zero dependencies — vanilla JS + modern CSS).
+**Vertical:** construction / heavy-civil & industrial contracting (demo: "Grit & Girder", a self-performing heavy-civil and industrial contractor).
+**Aesthetic direction:** Industrial Bold — a fusion built on `../../aesthetic-directions.md` #17 (Brutalist Terminal / Engineering: blueprint dot/line grid, IBM Plex Mono labels, 1px hairline borders, monospace spec tables) with the hard offset-shadow "snap" borrowed from #4 (Neo-Brutalist Pop). Safety-yellow on steel-black, condensed display type, hazard stripes used as thin deliberate dividers — never as wallpaper.
+**Mechanisms stolen:** engineering-drawing credibility from #17 (blueprint sheet, dimension callouts, `DWG NO.` title block, mono spec tables that read like a closeout audit); the single signature move is the yellow offset-shadow button that translates into its own shadow on hover. Deliberately avoids the stock-photo hero + generic "we build trust" default the vertical warns against — every number is presented like an audited production figure.
+
+## What's in it
+Skip link · sticky shrinking header with SVG mark · blueprint-grid kinetic hero (line-reveal `<h1>` with text-stroke words) + annotated tower-crane SVG (dimension callouts, blinking beacon, title block) · animated stat counters (`IntersectionObserver` count-up, final values in markup) · hazard-stripe dividers · capabilities marquee (duplicated track, wraps under reduced-motion) · 6-up services grid with hover corner-brackets · 3 project case studies with alternating illustrated site plates + mono spec `<dl>` tables · blueprint-sheet "how a job moves" 5-step process with connector arrows + rotated "Issued for construction" stamp · safety counters + certification badges · two-column quote section (process timeline + validated form with success state) · oversized-type footer · mobile overlay menu.
+
+## Craft floor (already met)
+`prefers-reduced-motion` reset + per-effect fallbacks (reveals visible by default, counters hold final values in markup, marquee wraps static) · `prefers-contrast: more` overrides (grain off, lines strengthened) · `:focus-visible` rings · single `<h1>` · semantic landmarks + `aria-label`ed nav/regions · `<address>` contact · fully labelled form with `novalidate` + JS `checkValidity` + `role="status"` success + focus move · `svh` hero · `IntersectionObserver` reveals & counters · `vector-effect:non-scaling-stroke` on the crane · descriptive SVG `role="img"` labels · responsive (1020/860/600 breakpoints) · film-grain overlay behind `pointer-events:none`.
+
+## Design tokens
+- **Palette:** `--ink:#0F1216` (steel black) · `--steel:#161B22` · `--steel-2:#1E252E` · `--steel-3:#2A323E` · `--text:#E9ECF0` · `--muted:#9AA5B1` · `--safety:#FFC400` (safety yellow) · `--safety-deep:#E5AF00` · `--blueprint:#0C2D52` (blueprint paper). Lines are alpha-white: `--line:rgba(233,236,240,.10)` / `--line-strong:rgba(233,236,240,.24)`.
+- **Type:** Anton (display/headlines, uppercase, `line-height:.94`) + Barlow Condensed (subheads/buttons/nav) + Barlow (body) + IBM Plex Mono (codes, labels, spec keys) — Google Fonts, with Arial Narrow / Impact / system fallbacks.
+- **Signature CSS:** yellow button `box-shadow:6px 6px 0 rgba(255,196,0,.22)` + `border:2px solid var(--safety)` → hover `transform:translate(3px,3px); box-shadow:2px 2px 0`; blueprint grid via 4-layer `linear-gradient` at `132px/22px` sizes; hazard stripe `repeating-linear-gradient(-45deg, var(--safety) 0 16px, var(--ink) 16px 32px)`; hollow words via `-webkit-text-stroke` with a `@supports not` color fallback.
+
+## How to adapt (swap points)
+1. **Brand:** replace "Grit & Girder" logo SVG/name, hero copy, the license/EMR/ISO strings, phone, email, `44 Foundry Row` address, footer word, and the `GG-CR-01` / `GG-2481` ticket codes.
+2. **Palette:** change the `:root` tokens — keep steel-black + one high-vis accent (safety yellow → equipment orange, hi-vis lime, or a brand hue); the accent must stay legible on dark and be used sparingly (stripes, corners, numbers), never as fill.
+3. **Projects:** each `.project` article is self-contained; duplicate/remove and adjust the `project__tag`, the inline illustrated `<svg>` site plate, the `<h3>`, and the `.spec` `<dl>` (dt/dd pairs; add `class="good"` on the win figures).
+4. **Services / process / stats:** the `.svc-grid` cards, `.steps` gates, and `data-count`/`data-decimals` counters are drop-in — keep the mono `D-0x` / `S-0x` codes and `WK 00–03` ranges as the "engineering paperwork" texture, or retheme them to your discipline.
+5. **Vertical shift:** the shell (header/hero+technical-SVG/marquee/service-grid/case-studies-with-specs/blueprint-process/audited-counters/quote-form/footer) fits any trades or heavy-industry B2B — steel fab, HVAC/mechanical, demolition, marine, mining, logistics build-out. Swap the crane drawing and site plates for the relevant machine/asset, and the spec rows for the metrics that discipline is judged on.
+6. **Keep it un-templated:** the hard-shadow snap + blueprint grid + audited-number framing is the memorable idea. If a logo swap would make it any contractor, change the signature move, the technical SVG subject, or a type/color decision (per the direction's "AI/template tell").
+
+**Do not ship the demo brand** — clone-and-adapt, never paste as-is.

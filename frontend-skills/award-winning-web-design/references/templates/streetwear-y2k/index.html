@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>CHROMEHVN — HYPERGLOSS 01 Drop</title>
+<meta name="description" content="CHROMEHVN drops HYPERGLOSS 01 — a liquid-metal sneaker built for the after-hours. Notify me before the vault opens." />
+<meta name="theme-color" content="#05060a" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+/* ====================== TOKENS ====================== */
+:root{
+  --void:#05060a;          /* black base */
+  --void-2:#0b0d14;        /* raised panel */
+  --void-3:#12141d;        /* card */
+  --ink:#eef1f7;           /* near-white text */
+  --mute:#8a90a6;          /* muted */
+  --line:rgba(190,205,235,.14);
+
+  /* chrome ramp */
+  --chr-hi:#ffffff;
+  --chr-lo:#7a8699;
+  --chr-mid:#b8c0cc;
+  --chr-deep:#4a5266;
+
+  /* one electric accent */
+  --volt:#c6ff2e;          /* electric lime */
+  --volt-deep:#8fce00;
+
+  --edge:1px;
+  --radius:14px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --snap:cubic-bezier(.34,1.56,.64,1);
+  --container:min(1280px, 92vw);
+
+  --step--1: clamp(.78rem,.74rem + .2vw,.9rem);
+  --step-0:  clamp(1rem,.96rem + .25vw,1.12rem);
+  --step-1:  clamp(1.25rem,1.05rem + .9vw,1.6rem);
+  --step-2:  clamp(1.7rem,1.3rem + 1.9vw,2.6rem);
+  --step-3:  clamp(2.4rem,1.7rem + 3.4vw,4rem);
+  --display: clamp(3.6rem,1.6rem + 12vw,12rem);
+  --mega:    clamp(4.4rem,1rem + 18vw,17rem);
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+body{
+  margin:0; background:var(--void); color:var(--ink);
+  font-family:"Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  font-size:var(--step-0); line-height:1.55; overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{ font-family:"Anton", Impact, "Arial Narrow", system-ui, sans-serif; font-weight:400; line-height:.88; letter-spacing:.01em; margin:0; text-transform:uppercase; }
+.mono{ font-family:"Space Mono", ui-monospace, "SFMono-Regular", monospace; }
+a{ color:inherit; text-decoration:none; }
+img,svg{ display:block; max-width:100%; }
+button{ font:inherit; cursor:pointer; color:inherit; background:none; border:0; }
+ul{ margin:0; padding:0; list-style:none; }
+
+:focus-visible{ outline:2px solid var(--volt); outline-offset:3px; border-radius:3px; }
+:focus:not(:focus-visible){ outline:none; }
+
+.skip{ position:absolute; left:-9999px; top:0; z-index:400; background:var(--volt); color:#000; padding:.7em 1.2em; font-weight:700; }
+.skip:focus{ left:8px; top:8px; }
+
+.wrap{ width:var(--container); margin-inline:auto; }
+.eyebrow{ font-size:var(--step--1); letter-spacing:.34em; text-transform:uppercase; font-weight:700; color:var(--mute); }
+.sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+
+/* ====================== CHROME TYPE ====================== */
+/* stacked hard-stop gradient clipped to text + rim highlight */
+.chrome{
+  background:linear-gradient(180deg,
+    #e9eef6 0%, #ffffff 22%,
+    #c3ccdb 40%, #9aa4b6 50%,
+    #6c7688 58%, #aab3c4 72%,
+    #ffffff 88%, #d6dde8 100%);
+  -webkit-background-clip:text; background-clip:text;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(255,255,255,.16);
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.5)) drop-shadow(0 6px 20px rgba(0,0,0,.55));
+  text-shadow:none;
+}
+/* volt-tinted chrome variant for one accent word */
+.chrome--volt{
+  background:linear-gradient(180deg,
+    #f2ffd0 0%, #ffffff 24%,
+    #d5ff6e 42%, #c6ff2e 52%,
+    #8fce00 60%, #d5ff6e 74%,
+    #ffffff 90%, #eaffb0 100%);
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-stroke:1px rgba(198,255,46,.25);
+  filter:drop-shadow(0 0 22px rgba(198,255,46,.35)) drop-shadow(0 4px 14px rgba(0,0,0,.5));
+}
+
+/* ====================== GRAIN (kills banding) ====================== */
+.grain::after{
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:3;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:.05; mix-blend-mode:overlay;
+}
+
+/* ====================== BUTTONS ====================== */
+.btn{
+  --bg:var(--volt); --fg:#0a0d05;
+  display:inline-flex; align-items:center; gap:.6em;
+  background:var(--bg); color:var(--fg);
+  padding:1em 1.6em; border-radius:999px;
+  font-weight:700; text-transform:uppercase; letter-spacing:.06em; font-size:var(--step--1);
+  position:relative; overflow:hidden; isolation:isolate;
+  transition:transform .2s var(--snap), box-shadow .3s var(--ease);
+  box-shadow:0 0 0 1px rgba(255,255,255,.2) inset, 0 10px 30px rgba(198,255,46,.28);
+  will-change:transform;
+}
+/* glossy top highlight sweep */
+.btn::before{
+  content:""; position:absolute; inset:0 0 55% 0; z-index:-1;
+  background:linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,0));
+  border-radius:999px 999px 40% 40%/999px 999px 100% 100%;
+}
+.btn:hover,.btn:focus-visible{ transform:translateY(-2px) scale(1.015); box-shadow:0 0 0 1px rgba(255,255,255,.3) inset, 0 16px 40px rgba(198,255,46,.4); }
+.btn:active{ transform:translateY(0) scale(.99); }
+.btn--chrome{
+  --fg:var(--ink);
+  background:linear-gradient(180deg,#e6ebf3,#aab2c2 46%,#6b7488 52%,#c3cad7);
+  color:#0a0c12; box-shadow:0 0 0 1px rgba(255,255,255,.35) inset, 0 10px 26px rgba(0,0,0,.5);
+}
+.btn--chrome::before{ inset:0 0 60% 0; background:linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,0)); }
+.btn--ghost{
+  background:transparent; color:var(--ink);
+  box-shadow:0 0 0 1px var(--line) inset;
+}
+.btn--ghost::before{ display:none; }
+.btn--ghost:hover{ box-shadow:0 0 0 1px var(--volt) inset; color:var(--volt); }
+
+/* ====================== PRELOADER ====================== */
+.preload{ position:fixed; inset:0; z-index:500; background:var(--void); display:grid; place-items:center; }
+.preload__inner{ text-align:center; }
+.preload__num{ font-family:"Anton",Impact,sans-serif; font-size:clamp(4rem,20vw,12rem); line-height:1; }
+.preload__label{ letter-spacing:.5em; text-transform:uppercase; font-size:var(--step--1); color:var(--mute); margin-top:.6em; }
+.preload__bar{ width:min(320px,60vw); height:2px; background:var(--line); margin:1.4em auto 0; overflow:hidden; }
+.preload__bar i{ display:block; height:100%; width:0; background:var(--volt); }
+body.loaded .preload{ opacity:0; visibility:hidden; transition:opacity .6s var(--ease), visibility 0s .6s; }
+
+/* ====================== HEADER ====================== */
+.hdr{ position:fixed; inset:0 0 auto 0; z-index:120; padding:1.1rem 0;
+  transition:background .3s var(--ease), backdrop-filter .3s, padding .3s var(--ease), border-color .3s; border-bottom:1px solid transparent; }
+.hdr.stuck{ background:rgba(8,9,14,.72); backdrop-filter:blur(14px) saturate(140%); -webkit-backdrop-filter:blur(14px) saturate(140%); padding:.6rem 0; border-color:var(--line); }
+.nav{ display:flex; align-items:center; justify-content:space-between; gap:1.5rem; }
+.brand{ display:inline-flex; align-items:center; gap:.55rem; font-family:"Anton",Impact,sans-serif; font-size:1.35rem; letter-spacing:.06em; text-transform:uppercase; }
+.brand .mark{ width:26px; height:26px; }
+.nav__links{ display:flex; gap:1.6rem; align-items:center; }
+.nav__links a{ font-size:var(--step--1); letter-spacing:.14em; text-transform:uppercase; color:var(--mute); transition:color .2s; }
+.nav__links a:hover{ color:var(--ink); }
+.nav__right{ display:flex; align-items:center; gap:1rem; }
+.cart-btn{ display:inline-flex; align-items:center; gap:.5rem; padding:.55rem .9rem; border-radius:999px; box-shadow:0 0 0 1px var(--line) inset; font-size:var(--step--1); letter-spacing:.1em; text-transform:uppercase; transition:box-shadow .2s, transform .2s; }
+.cart-btn:hover{ box-shadow:0 0 0 1px var(--volt) inset; }
+.cart-count{ display:inline-grid; place-items:center; min-width:1.5em; height:1.5em; padding:0 .35em; border-radius:999px; background:var(--volt); color:#000; font-weight:700; font-family:"Space Mono",monospace; }
+.cart-count.bump{ animation:bump .35s var(--snap); }
+@keyframes bump{ 40%{ transform:scale(1.5); } }
+.burger{ display:none; width:44px; height:44px; border-radius:12px; box-shadow:0 0 0 1px var(--line) inset; place-items:center; }
+.burger span,.burger span::before,.burger span::after{ content:""; display:block; width:20px; height:2px; background:var(--ink); position:relative; transition:transform .25s var(--ease), opacity .2s; }
+.burger span::before{ position:absolute; top:-6px; } .burger span::after{ position:absolute; top:6px; }
+
+/* mobile menu overlay */
+.mobile{ position:fixed; inset:0; z-index:115; background:rgba(5,6,10,.96); backdrop-filter:blur(8px); display:grid; place-content:center; gap:1.2rem; text-align:center; transform:translateY(-100%); transition:transform .45s var(--ease); }
+.mobile.open{ transform:none; }
+.mobile a{ font-family:"Anton",Impact,sans-serif; font-size:clamp(2rem,9vw,3.4rem); text-transform:uppercase; }
+body.menu-open{ overflow:hidden; }
+
+/* ====================== HERO ====================== */
+.hero{ position:relative; min-height:100svh; display:grid; align-items:center; padding:8.5rem 0 3rem; overflow:hidden; }
+.hero__bg{ position:absolute; inset:0; z-index:0; }
+.hero__bg .orb{ position:absolute; border-radius:50%; filter:blur(70px); opacity:.55; mix-blend-mode:screen; will-change:transform; }
+.orb--a{ width:52vmax; height:52vmax; top:-22%; left:-14%; background:radial-gradient(circle at 40% 40%, #2a3550, #05060a 70%); opacity:.9; }
+.orb--b{ width:38vmax; height:38vmax; bottom:-18%; right:-8%; background:radial-gradient(circle at 50% 50%, rgba(198,255,46,.5), transparent 65%); }
+.orb--c{ width:30vmax; height:30vmax; top:24%; left:52%; background:radial-gradient(circle at 50% 50%, rgba(140,160,210,.4), transparent 68%); }
+.hero__grid{ position:absolute; inset:0; z-index:1; opacity:.5;
+  background-image:linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size:64px 64px; mask-image:radial-gradient(ellipse 90% 70% at 50% 45%, #000 40%, transparent 88%); }
+.hero__inner{ position:relative; z-index:4; display:grid; grid-template-columns:1.1fr .9fr; gap:2rem; align-items:center; }
+
+.hero__eyebrow{ display:flex; align-items:center; gap:.8rem; margin-bottom:1.2rem; }
+.hero__eyebrow .dot{ width:8px; height:8px; border-radius:50%; background:var(--volt); box-shadow:0 0 14px var(--volt); animation:pulse 2.4s ease-in-out infinite; }
+@keyframes pulse{ 50%{ opacity:.35; } }
+.hero h1{ font-size:var(--mega); line-height:.8; margin:0; }
+.hero h1 .line{ display:block; overflow:hidden; }
+.hero h1 .line > span{ display:block; transform:translateY(100%); }
+.hero__sub{ max-width:34ch; margin:1.6rem 0 0; color:var(--mute); font-size:var(--step-1); }
+.hero__cta{ display:flex; flex-wrap:wrap; gap:.9rem; margin-top:2rem; align-items:center; }
+
+/* countdown */
+.count{ display:flex; gap:.65rem; margin-top:2.2rem; }
+.count__cell{ position:relative; min-width:78px; padding:.85rem .6rem .7rem; text-align:center; border-radius:12px; background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.01)); box-shadow:0 0 0 1px var(--line) inset, 0 10px 30px rgba(0,0,0,.4); overflow:hidden; }
+.count__cell::before{ content:""; position:absolute; inset:0 0 55% 0; background:linear-gradient(180deg, rgba(255,255,255,.14), transparent); pointer-events:none; }
+.count__n{ font-family:"Anton",Impact,sans-serif; font-size:clamp(1.9rem,5vw,2.9rem); line-height:1; font-variant-numeric:tabular-nums; }
+.count__l{ display:block; margin-top:.4rem; font-size:.62rem; letter-spacing:.24em; text-transform:uppercase; color:var(--mute); }
+
+/* product hero SVG */
+.hero__art{ position:relative; display:grid; place-items:center; }
+.hero__art svg{ width:min(560px,92%); filter:drop-shadow(0 40px 60px rgba(0,0,0,.6)); }
+.hero__art .shoe-wrap{ animation:float 7s ease-in-out infinite; will-change:transform; }
+@keyframes float{ 50%{ transform:translateY(-16px); } }
+.hero__pedestal{ position:absolute; bottom:6%; width:70%; aspect-ratio:3/1; border-radius:50%; background:radial-gradient(ellipse at center, rgba(198,255,46,.28), transparent 70%); filter:blur(10px); }
+
+.marq-scroll{ position:absolute; left:0; right:0; bottom:0; z-index:4; }
+
+/* ====================== MARQUEE ====================== */
+.marquee{ position:relative; overflow:hidden; border-block:1px solid var(--line); background:var(--void-2); padding:.75rem 0; }
+.marquee__track{ display:flex; gap:2.5rem; width:max-content; animation:scrollx 26s linear infinite; will-change:transform; }
+.marquee--rev .marquee__track{ animation-direction:reverse; }
+.marquee:hover .marquee__track{ animation-play-state:paused; }
+.marquee__track span{ font-family:"Anton",Impact,sans-serif; font-size:clamp(1.3rem,3.4vw,2.4rem); text-transform:uppercase; letter-spacing:.02em; display:inline-flex; align-items:center; gap:2.5rem; color:var(--ink); }
+.marquee__track span b{ color:var(--volt); font-family:inherit; }
+@keyframes scrollx{ to{ transform:translateX(-50%); } }
+
+/* ====================== SECTION SHELL ====================== */
+section{ position:relative; }
+.band{ padding:clamp(4rem,9vw,8rem) 0; }
+.head{ display:flex; align-items:flex-end; justify-content:space-between; gap:2rem; margin-bottom:2.6rem; flex-wrap:wrap; }
+.head h2{ font-size:var(--step-3); }
+.head .idx{ font-size:var(--step--1); letter-spacing:.2em; color:var(--mute); }
+
+/* ====================== LOOKBOOK GRID ====================== */
+.look{ display:grid; grid-template-columns:repeat(12,1fr); gap:1.1rem; }
+.look__card{ position:relative; border-radius:var(--radius); overflow:hidden; background:var(--void-3); box-shadow:0 0 0 1px var(--line) inset; min-height:clamp(240px,32vw,420px); isolation:isolate; }
+.look__card:nth-child(1){ grid-column:span 7; }
+.look__card:nth-child(2){ grid-column:span 5; }
+.look__card:nth-child(3){ grid-column:span 5; }
+.look__card:nth-child(4){ grid-column:span 4; }
+.look__card:nth-child(5){ grid-column:span 3; }
+.look__card svg{ position:absolute; inset:0; width:100%; height:100%; }
+.look__card .meta{ position:absolute; inset:auto 0 0 0; z-index:2; padding:1.2rem 1.3rem; display:flex; align-items:flex-end; justify-content:space-between; gap:1rem;
+  background:linear-gradient(0deg, rgba(5,6,10,.85), transparent); }
+.look__card .meta h3{ font-family:"Space Grotesk",sans-serif; font-weight:700; text-transform:none; letter-spacing:0; font-size:var(--step-1); }
+.look__card .meta .px{ font-family:"Space Mono",monospace; color:var(--volt); font-size:var(--step-0); }
+.look__card .tag{ position:absolute; top:1rem; left:1rem; z-index:2; font-family:"Space Mono",monospace; font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; padding:.35em .7em; border-radius:999px; background:rgba(5,6,10,.6); box-shadow:0 0 0 1px var(--line) inset; }
+.look__card .art{ position:absolute; inset:0; transition:transform .6s var(--ease); will-change:transform; }
+.look__card .sheen{ position:absolute; inset:0; z-index:1; opacity:0; background:linear-gradient(115deg, transparent 30%, rgba(255,255,255,.22) 48%, transparent 62%); transform:translateX(-60%); transition:opacity .1s, transform .8s var(--ease); pointer-events:none; }
+.look__card:hover .art,.look__card:focus-within .art{ transform:scale(1.06); }
+.look__card:hover .sheen,.look__card:focus-within .sheen{ opacity:1; transform:translateX(60%); }
+.look__card a.stretch{ position:absolute; inset:0; z-index:3; }
+
+/* ====================== THE DROP DETAILS ====================== */
+.drop{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(2rem,5vw,4.5rem); align-items:center; }
+.drop__art{ position:relative; border-radius:20px; overflow:hidden; background:radial-gradient(120% 120% at 30% 20%, #1a2032, #05060a 70%); box-shadow:0 0 0 1px var(--line) inset; min-height:clamp(320px,42vw,560px); display:grid; place-items:center; }
+.drop__art svg{ width:76%; filter:drop-shadow(0 30px 50px rgba(0,0,0,.6)); }
+.drop h2{ font-size:var(--step-3); margin-bottom:1.2rem; }
+.drop p{ color:var(--mute); max-width:46ch; }
+.spec{ margin-top:2rem; display:grid; gap:0; }
+.spec li{ display:grid; grid-template-columns:auto 1fr auto; gap:1rem; align-items:baseline; padding:1rem 0; border-top:1px solid var(--line); }
+.spec li:last-child{ border-bottom:1px solid var(--line); }
+.spec .k{ font-family:"Space Mono",monospace; color:var(--mute); font-size:var(--step--1); letter-spacing:.06em; }
+.spec .dots{ border-bottom:1px dotted var(--line); transform:translateY(-.35em); }
+.spec .v{ font-weight:700; }
+
+/* ====================== SIZE / AVAILABILITY STRIP ====================== */
+.sizes{ background:var(--void-2); border-block:1px solid var(--line); }
+.sizes__inner{ display:flex; align-items:center; justify-content:space-between; gap:2rem; flex-wrap:wrap; padding:clamp(2.4rem,5vw,4rem) 0; }
+.sizes h2{ font-size:var(--step-2); }
+.sizes p{ color:var(--mute); margin:.6rem 0 0; max-width:34ch; }
+.size-grid{ display:flex; flex-wrap:wrap; gap:.6rem; }
+.size{ position:relative; min-width:62px; padding:.85rem .4rem; text-align:center; border-radius:10px; box-shadow:0 0 0 1px var(--line) inset; font-family:"Space Mono",monospace; font-weight:700; transition:transform .2s var(--snap), box-shadow .2s, color .2s; }
+.size small{ display:block; font-weight:400; font-size:.6rem; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); margin-top:.35em; }
+.size:hover:not([aria-disabled="true"]){ transform:translateY(-3px); box-shadow:0 0 0 1px var(--volt) inset; color:var(--volt); }
+.size[aria-disabled="true"]{ opacity:.4; text-decoration:line-through; cursor:not-allowed; }
+.size[aria-pressed="true"]{ background:var(--volt); color:#000; box-shadow:none; }
+.size[aria-pressed="true"] small{ color:rgba(0,0,0,.6); }
+
+/* ====================== CART CTA ====================== */
+.cta{ position:relative; overflow:hidden; }
+.cta__panel{ position:relative; border-radius:24px; overflow:hidden; padding:clamp(2.6rem,6vw,5rem); text-align:center;
+  background:radial-gradient(120% 140% at 50% 0%, #1a2236, #05060a 72%); box-shadow:0 0 0 1px var(--line) inset; }
+.cta__panel h2{ font-size:var(--display); line-height:.82; }
+.cta__panel p{ color:var(--mute); max-width:44ch; margin:1.4rem auto 0; }
+.cta__row{ display:flex; gap:.9rem; justify-content:center; flex-wrap:wrap; margin-top:2.2rem; }
+.cta__glow{ position:absolute; inset:auto 0 -40% 0; height:80%; background:radial-gradient(ellipse at center, rgba(198,255,46,.28), transparent 68%); filter:blur(30px); pointer-events:none; }
+
+/* toast */
+.toast{ position:fixed; left:50%; bottom:1.4rem; z-index:200; transform:translate(-50%, 160%); background:var(--volt); color:#000; padding:.85rem 1.3rem; border-radius:999px; font-weight:700; letter-spacing:.03em; box-shadow:0 12px 30px rgba(0,0,0,.4); transition:transform .4s var(--snap); display:inline-flex; align-items:center; gap:.6rem; }
+.toast.show{ transform:translate(-50%,0); }
+
+/* ====================== FOOTER ====================== */
+.foot{ border-top:1px solid var(--line); background:var(--void-2); padding:clamp(3rem,6vw,5rem) 0 2rem; }
+.foot__grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1.2fr; gap:2rem; }
+.foot h4{ font-size:var(--step--1); letter-spacing:.2em; text-transform:uppercase; color:var(--mute); margin:0 0 1rem; }
+.foot a{ color:var(--mute); display:block; padding:.28rem 0; transition:color .2s; }
+.foot a:hover{ color:var(--ink); }
+.foot__brand h3{ font-size:clamp(2.4rem,7vw,4.4rem); }
+.newsletter{ display:flex; gap:.5rem; margin-top:1rem; }
+.newsletter input{ flex:1; min-width:0; background:transparent; border:0; box-shadow:0 0 0 1px var(--line) inset; border-radius:999px; padding:.75rem 1.1rem; color:var(--ink); font:inherit; }
+.newsletter input::placeholder{ color:var(--mute); }
+.newsletter input:focus-visible{ box-shadow:0 0 0 1px var(--volt) inset; }
+.newsletter button{ flex:none; }
+.foot__base{ display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-top:3rem; padding-top:1.4rem; border-top:1px solid var(--line); font-size:var(--step--1); color:var(--mute); }
+.foot__mega{ font-family:"Anton",Impact,sans-serif; text-transform:uppercase; line-height:.82; font-size:clamp(3rem,20vw,15rem); text-align:center; margin-top:2rem; opacity:.9; }
+
+/* ====================== CUSTOM CURSOR ====================== */
+.cursor{ position:fixed; top:0; left:0; z-index:300; pointer-events:none; width:14px; height:14px; border-radius:50%;
+  background:var(--volt); mix-blend-mode:difference; transform:translate(-50%,-50%);
+  transition:width .2s var(--snap), height .2s var(--snap), background .2s; }
+.cursor--ring{ width:38px; height:38px; background:transparent; box-shadow:0 0 0 1.5px var(--volt); mix-blend-mode:normal; transition:transform .12s linear, width .2s, height .2s; }
+.cursor.grow{ width:64px; height:64px; }
+.cursor--ring.grow{ width:64px; height:64px; }
+@media (hover:hover) and (pointer:fine){
+  body.cursor-on{ cursor:none; }
+  body.cursor-on a,body.cursor-on button,body.cursor-on .size{ cursor:none; }
+}
+.cursor{ display:none; }
+@media (hover:hover) and (pointer:fine){ .cursor{ display:block; } }
+
+/* ====================== REVEALS ====================== */
+.reveal{ opacity:0; transform:translateY(30px); transition:opacity .8s var(--ease), transform .8s var(--ease); }
+.reveal.in{ opacity:1; transform:none; }
+
+/* ====================== RESPONSIVE ====================== */
+@media (max-width:960px){
+  .hero__inner{ grid-template-columns:1fr; gap:1rem; }
+  .hero__art{ order:-1; }
+  .hero__art svg{ width:min(420px,80%); }
+  .drop{ grid-template-columns:1fr; }
+  .foot__grid{ grid-template-columns:1fr 1fr; }
+  .nav__links{ display:none; }
+  .burger{ display:grid; }
+  .look__card:nth-child(1),.look__card:nth-child(2){ grid-column:span 12; }
+  .look__card:nth-child(3){ grid-column:span 7; }
+  .look__card:nth-child(4){ grid-column:span 5; }
+  .look__card:nth-child(5){ grid-column:span 12; }
+}
+@media (max-width:560px){
+  .count__cell{ min-width:0; flex:1; }
+  .foot__grid{ grid-template-columns:1fr; }
+  .look__card:nth-child(n){ grid-column:span 12; }
+  .cta__row{ flex-direction:column; }
+  .cta__row .btn{ justify-content:center; }
+}
+
+/* ====================== REDUCED MOTION ====================== */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important; }
+  .reveal{ opacity:1 !important; transform:none !important; }
+  .hero h1 .line > span{ transform:none !important; }
+  .cursor{ display:none !important; }
+  .marquee__track{ animation:none !important; }
+}
+/* reduced transparency: solid surfaces */
+@media (prefers-reduced-transparency: reduce){
+  .hdr.stuck{ background:#0a0c12; backdrop-filter:none; -webkit-backdrop-filter:none; }
+  .mobile{ background:#05060a; backdrop-filter:none; }
+}
+@media (prefers-contrast: more){
+  :root{ --mute:#c3c9db; --line:rgba(220,230,250,.4); }
+  .grain::after{ opacity:0; }
+}
+</style>
+</head>
+<body class="grain">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- PRELOADER -->
+<div class="preload" id="preload" aria-hidden="true">
+  <div class="preload__inner">
+    <div class="preload__num mono"><span id="pl-num">0</span></div>
+    <div class="preload__label">Loading the vault</div>
+    <div class="preload__bar"><i id="pl-bar"></i></div>
+  </div>
+</div>
+
+<!-- CUSTOM CURSOR (desktop only) -->
+<div class="cursor cursor--dot" id="cur-dot" aria-hidden="true"></div>
+<div class="cursor cursor--ring" id="cur-ring" aria-hidden="true"></div>
+
+<!-- HEADER -->
+<header class="hdr" id="hdr">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="CHROMEHVN home">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+        <defs>
+          <linearGradient id="mg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#7a8699"/><stop offset="1" stop-color="#dfe4ec"/>
+          </linearGradient>
+        </defs>
+        <path d="M20 2l16 9v18l-16 9-16-9V11z" fill="url(#mg)" stroke="rgba(255,255,255,.4)"/>
+        <path d="M20 10l9 5v10l-9 5-9-5V15z" fill="#05060a"/>
+        <circle cx="20" cy="20" r="3.2" fill="#c6ff2e"/>
+      </svg>
+      CHROMEHVN
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#drop">The Drop</a>
+      <a href="#look">Lookbook</a>
+      <a href="#sizes">Sizes</a>
+      <a href="#notify">Notify</a>
+    </nav>
+    <div class="nav__right">
+      <button class="cart-btn" id="cart-btn" aria-label="Cart, 0 items">
+        Cart <span class="cart-count" id="cart-count">0</span>
+      </button>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="mobile" id="mobile">
+  <a href="#drop" data-close>The Drop</a>
+  <a href="#look" data-close>Lookbook</a>
+  <a href="#sizes" data-close>Sizes</a>
+  <a href="#notify" data-close>Notify</a>
+</div>
+
+<main id="main">
+<span id="top"></span>
+
+<!-- HERO -->
+<section class="hero grain" aria-labelledby="hero-title">
+  <div class="hero__bg" aria-hidden="true">
+    <span class="orb orb--a"></span>
+    <span class="orb orb--b"></span>
+    <span class="orb orb--c"></span>
+  </div>
+  <div class="hero__grid" aria-hidden="true"></div>
+
+  <div class="wrap hero__inner">
+    <div class="hero__copy">
+      <p class="hero__eyebrow eyebrow"><span class="dot" aria-hidden="true"></span> Vault 01 · Members first</p>
+      <h1 id="hero-title">
+        <span class="line"><span class="chrome">Hyper</span></span>
+        <span class="line"><span class="chrome--volt">Gloss</span></span>
+        <span class="line"><span class="chrome">Drop</span></span>
+      </h1>
+      <p class="hero__sub">A liquid-metal runner poured for the after-hours. 300 pairs. One release window. No restock.</p>
+
+      <!-- COUNTDOWN -->
+      <div class="count" id="countdown" role="timer" aria-label="Time remaining until the drop">
+        <div class="count__cell"><span class="count__n mono" data-c="days">00</span><span class="count__l">Days</span></div>
+        <div class="count__cell"><span class="count__n mono" data-c="hours">00</span><span class="count__l">Hrs</span></div>
+        <div class="count__cell"><span class="count__n mono" data-c="mins">00</span><span class="count__l">Min</span></div>
+        <div class="count__cell"><span class="count__n mono" data-c="secs">00</span><span class="count__l">Sec</span></div>
+      </div>
+
+      <div class="hero__cta">
+        <a class="btn btn--data" href="#notify" data-cur="grow">Notify me →</a>
+        <a class="btn btn--ghost" href="#drop" data-cur="grow">See the drop</a>
+      </div>
+    </div>
+
+    <!-- PRODUCT HERO SVG -->
+    <div class="hero__art" aria-hidden="false">
+      <span class="hero__pedestal" aria-hidden="true"></span>
+      <div class="shoe-wrap">
+        <svg viewBox="0 0 640 400" role="img" aria-label="The HYPERGLOSS 01 sneaker rendered in chrome with an electric-lime sole">
+          <defs>
+            <linearGradient id="chromeBody" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffffff"/>
+              <stop offset=".28" stop-color="#d7dde7"/>
+              <stop offset=".5" stop-color="#8790a3"/>
+              <stop offset=".62" stop-color="#5a6274"/>
+              <stop offset=".8" stop-color="#aeb6c6"/>
+              <stop offset="1" stop-color="#e9edf4"/>
+            </linearGradient>
+            <linearGradient id="chromePanel" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#eef2f8"/><stop offset=".5" stop-color="#9aa3b6"/><stop offset="1" stop-color="#c7cedb"/>
+            </linearGradient>
+            <linearGradient id="sole" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#e6ff8f"/><stop offset=".5" stop-color="#c6ff2e"/><stop offset="1" stop-color="#8fce00"/>
+            </linearGradient>
+            <radialGradient id="lace" cx=".5" cy=".3" r=".8">
+              <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#7a8699"/>
+            </radialGradient>
+          </defs>
+          <!-- sole -->
+          <path d="M70 300 q10 40 60 44 l360 0 q60 -2 78 -30 q10 -16 -6 -22 l-470 4 q-24 4 -22 24z" fill="url(#sole)" stroke="#6ea300" stroke-width="2"/>
+          <rect x="92" y="326" width="420" height="7" rx="3.5" fill="rgba(0,0,0,.18)"/>
+          <!-- main body -->
+          <path d="M96 300 q-14 -70 40 -120 q40 -38 120 -44 q40 -3 84 22 q30 18 78 22 q70 6 108 44 q22 22 12 52 q-6 20 -34 24 l-470 4 q-30 -2 -38 -30z" fill="url(#chromeBody)" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/>
+          <!-- toe panel -->
+          <path d="M110 296 q-6 -40 34 -72 q26 -20 60 -24 l14 96 z" fill="url(#chromePanel)" stroke="rgba(0,0,0,.12)"/>
+          <!-- swoosh-style side panel (original mark, not a real brand) -->
+          <path d="M250 268 q80 -46 210 -30 q-90 22 -150 54 q-38 -8 -60 -24z" fill="#05060a" opacity=".82"/>
+          <path d="M258 262 q70 -34 150 -30" fill="none" stroke="#c6ff2e" stroke-width="4" stroke-linecap="round"/>
+          <!-- laces -->
+          <g stroke="url(#lace)" stroke-width="8" stroke-linecap="round">
+            <line x1="212" y1="176" x2="268" y2="196"/>
+            <line x1="208" y1="204" x2="264" y2="222"/>
+            <line x1="206" y1="232" x2="260" y2="248"/>
+          </g>
+          <circle cx="270" cy="150" r="10" fill="url(#chromePanel)" stroke="rgba(0,0,0,.15)"/>
+          <!-- collar / heel highlight -->
+          <path d="M470 210 q46 6 74 40 q16 20 8 44" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="3"/>
+          <!-- brand chip -->
+          <rect x="150" y="286" width="60" height="20" rx="6" fill="#05060a"/>
+          <text x="180" y="300" text-anchor="middle" font-family="Space Mono, monospace" font-size="10" fill="#c6ff2e" letter-spacing="1">HVN·01</text>
+          <!-- specular glints -->
+          <path d="M150 200 q40 -30 90 -30" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="430" cy="250" r="4" fill="#fff" opacity=".9"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- hero-anchored marquee -->
+  <div class="marq-scroll" aria-hidden="true">
+    <div class="marquee">
+      <div class="marquee__track" id="hero-marq">
+        <span>HYPERGLOSS 01 <b>✦</b> 300 PAIRS <b>✦</b> NO RESTOCK <b>✦</b> MEMBERS FIRST <b>✦</b> </span>
+        <span>HYPERGLOSS 01 <b>✦</b> 300 PAIRS <b>✦</b> NO RESTOCK <b>✦</b> MEMBERS FIRST <b>✦</b> </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOOKBOOK GRID -->
+<section class="band wrap" id="look" aria-labelledby="look-title">
+  <div class="head">
+    <div>
+      <p class="eyebrow reveal">Ways to wear it</p>
+      <h2 id="look-title" class="reveal">Lookbook</h2>
+    </div>
+    <span class="idx mono reveal">01 / GALLERY</span>
+  </div>
+
+  <div class="look">
+    <!-- card 1 -->
+    <article class="look__card reveal">
+      <span class="tag mono">Editorial</span>
+      <div class="art">
+        <svg viewBox="0 0 700 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="lb1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b2336"/><stop offset="1" stop-color="#070910"/></linearGradient></defs>
+          <rect width="700" height="460" fill="url(#lb1)"/>
+          <circle cx="480" cy="120" r="150" fill="rgba(198,255,46,.16)"/>
+          <path d="M120 360 q40 -160 220 -170 q120 -6 200 60" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="2"/>
+          <g transform="translate(210 150) rotate(-12)"><path d="M0 120 q-6 -40 36 -70 q60 -34 150 -14 q40 12 90 12 q60 4 70 40 q4 22 -30 26 l-300 2 q-14 -14 -16 -36z" fill="#aab2c2"/><path d="M-4 118 l330 0 q30 24 60 20 l-380 6 z" fill="#c6ff2e"/></g>
+        </svg>
+      </div>
+      <span class="sheen" aria-hidden="true"></span>
+      <div class="meta"><h3>Midnight Run</h3><span class="px mono">$240</span></div>
+      <a class="stretch" href="#drop" aria-label="Midnight Run look — $240"></a>
+    </article>
+    <!-- card 2 -->
+    <article class="look__card reveal">
+      <span class="tag mono">Colorway</span>
+      <div class="art">
+        <svg viewBox="0 0 700 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="lb2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232a3d"/><stop offset="1" stop-color="#0a0c14"/></linearGradient></defs>
+          <rect width="700" height="460" fill="url(#lb2)"/>
+          <rect x="0" y="0" width="700" height="460" fill="url(#lb2)"/>
+          <g opacity=".5"><line x1="0" y1="115" x2="700" y2="115" stroke="rgba(255,255,255,.1)"/><line x1="0" y1="230" x2="700" y2="230" stroke="rgba(255,255,255,.1)"/><line x1="0" y1="345" x2="700" y2="345" stroke="rgba(255,255,255,.1)"/></g>
+          <circle cx="350" cy="230" r="120" fill="rgba(140,160,210,.2)"/>
+          <g transform="translate(190 170)"><path d="M0 100 q0 -46 60 -66 q70 -22 140 4 q40 14 90 20 q40 6 40 34 q0 18 -30 22 l-310 2 q-28 -14 -30 -52z" fill="url(#chromePanel)"/></g>
+        </svg>
+      </div>
+      <span class="sheen" aria-hidden="true"></span>
+      <div class="meta"><h3>Silver Static</h3><span class="px mono">$240</span></div>
+      <a class="stretch" href="#drop" aria-label="Silver Static colorway — $240"></a>
+    </article>
+    <!-- card 3 -->
+    <article class="look__card reveal">
+      <span class="tag mono">Street</span>
+      <div class="art">
+        <svg viewBox="0 0 700 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><radialGradient id="lb3" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#26314a"/><stop offset="1" stop-color="#080a12"/></radialGradient></defs>
+          <rect width="700" height="460" fill="url(#lb3)"/>
+          <path d="M0 300 q180 -120 360 -40 q160 70 340 -10 l0 210 l-700 0z" fill="rgba(198,255,46,.1)"/>
+          <g transform="translate(230 160) rotate(6)"><path d="M0 110 q-4 -44 44 -68 q64 -30 140 -8 q44 14 92 18 q44 4 46 36 q0 18 -32 22 l-296 2 q-30 -18 -34 -60z" fill="#9aa3b6"/><rect x="20" y="120" width="300" height="16" rx="8" fill="#c6ff2e"/></g>
+        </svg>
+      </div>
+      <span class="sheen" aria-hidden="true"></span>
+      <div class="meta"><h3>Volt Curb</h3><span class="px mono">$240</span></div>
+      <a class="stretch" href="#drop" aria-label="Volt Curb look — $240"></a>
+    </article>
+    <!-- card 4 -->
+    <article class="look__card reveal">
+      <span class="tag mono">Detail</span>
+      <div class="art">
+        <svg viewBox="0 0 700 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="lb4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#141a29"/><stop offset="1" stop-color="#05060a"/></linearGradient></defs>
+          <rect width="700" height="460" fill="url(#lb4)"/>
+          <circle cx="350" cy="230" r="170" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1"/>
+          <circle cx="350" cy="230" r="110" fill="none" stroke="rgba(198,255,46,.3)" stroke-width="1"/>
+          <g stroke="url(#lace)" stroke-width="14" stroke-linecap="round"><line x1="250" y1="180" x2="450" y2="230"/><line x1="248" y1="230" x2="452" y2="280"/></g>
+          <circle cx="350" cy="230" r="26" fill="url(#chromePanel)"/>
+        </svg>
+      </div>
+      <span class="sheen" aria-hidden="true"></span>
+      <div class="meta"><h3>Chrome Lace</h3><span class="px mono">$240</span></div>
+      <a class="stretch" href="#drop" aria-label="Chrome Lace detail — $240"></a>
+    </article>
+    <!-- card 5 -->
+    <article class="look__card reveal">
+      <span class="tag mono">Pair</span>
+      <div class="art">
+        <svg viewBox="0 0 700 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="lb5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e263a"/><stop offset="1" stop-color="#080a12"/></linearGradient></defs>
+          <rect width="700" height="460" fill="url(#lb5)"/>
+          <path d="M120 320 q160 -60 460 0" fill="none" stroke="rgba(198,255,46,.35)" stroke-width="3"/>
+          <g transform="translate(180 200)"><path d="M0 60 q0 -30 46 -44 q54 -16 120 2 q30 10 68 12 q30 4 32 26 q0 14 -24 16 l-232 2 q-8 -10 -10 -32z" fill="#aab2c2"/></g>
+        </svg>
+      </div>
+      <span class="sheen" aria-hidden="true"></span>
+      <div class="meta"><h3>Full Set</h3><span class="px mono">$240</span></div>
+      <a class="stretch" href="#drop" aria-label="Full Set pair — $240"></a>
+    </article>
+  </div>
+</section>
+
+<!-- THE DROP DETAILS -->
+<section class="band" id="drop" aria-labelledby="drop-title">
+  <div class="wrap drop">
+    <div class="drop__art reveal grain">
+      <svg viewBox="0 0 500 360" role="img" aria-label="Side profile of the HYPERGLOSS 01 sneaker in chrome on a dark plinth">
+        <ellipse cx="250" cy="320" rx="180" ry="24" fill="rgba(198,255,46,.16)"/>
+        <path d="M60 250 q8 34 50 38 l300 0 q50 -2 66 -26 q8 -14 -6 -18 l-392 4 q-20 4 -18 20z" fill="url(#sole)" stroke="#6ea300" stroke-width="2"/>
+        <path d="M82 250 q-12 -58 34 -100 q34 -32 100 -36 q34 -3 70 18 q26 16 66 18 q58 6 90 38 q18 18 10 44 q-6 16 -28 20 l-392 4 q-26 -2 -30 -24z" fill="url(#chromeBody)" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/>
+        <path d="M210 224 q66 -38 176 -24 q-76 18 -126 44 q-32 -6 -50 -20z" fill="#05060a" opacity=".82"/>
+        <path d="M216 218 q60 -28 126 -24" fill="none" stroke="#c6ff2e" stroke-width="4" stroke-linecap="round"/>
+        <g stroke="url(#lace)" stroke-width="7" stroke-linecap="round"><line x1="178" y1="146" x2="224" y2="162"/><line x1="174" y1="170" x2="220" y2="184"/><line x1="172" y1="194" x2="216" y2="206"/></g>
+        <path d="M126 168 q34 -26 76 -26" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="drop__copy">
+      <p class="eyebrow reveal">The Drop · HYPERGLOSS 01</p>
+      <h2 id="drop-title" class="reveal">Poured, not printed.</h2>
+      <p class="reveal">We tooled a mirror-finish TPU shell over a translucent volt midsole, then hand-finished every pair so no two glints land the same. Built for the walk home when the city goes quiet and the surfaces go loud.</p>
+      <ul class="spec">
+        <li class="reveal"><span class="k">Release</span><span class="dots"></span><span class="v mono">Fri · 20:00 GMT</span></li>
+        <li class="reveal"><span class="k">Edition</span><span class="dots"></span><span class="v mono">300 pairs</span></li>
+        <li class="reveal"><span class="k">Upper</span><span class="dots"></span><span class="v">Mirror TPU shell</span></li>
+        <li class="reveal"><span class="k">Midsole</span><span class="dots"></span><span class="v">Volt translucent foam</span></li>
+        <li class="reveal"><span class="k">Price</span><span class="dots"></span><span class="v mono" style="color:var(--volt)">$240</span></li>
+      </ul>
+      <div class="hero__cta reveal" style="margin-top:2rem">
+        <a class="btn" href="#notify" data-cur="grow">Get notified</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIZE / AVAILABILITY STRIP -->
+<section class="sizes" id="sizes" aria-labelledby="sizes-title">
+  <div class="wrap sizes__inner">
+    <div>
+      <p class="eyebrow reveal">Availability</p>
+      <h2 id="sizes-title" class="reveal">Reserve your size</h2>
+      <p class="reveal">Sizes lock at drop time. Sold-out runs won't restock — set a size now so checkout is one tap.</p>
+    </div>
+    <div class="size-grid reveal" role="group" aria-label="Select a US size">
+      <button class="size" aria-pressed="false">7<small>US</small></button>
+      <button class="size" aria-pressed="false">7.5<small>US</small></button>
+      <button class="size" aria-pressed="false">8<small>US</small></button>
+      <button class="size" aria-disabled="true">8.5<small>Gone</small></button>
+      <button class="size" aria-pressed="false">9<small>US</small></button>
+      <button class="size" aria-pressed="false">9.5<small>US</small></button>
+      <button class="size" aria-pressed="false">10<small>US</small></button>
+      <button class="size" aria-disabled="true">10.5<small>Gone</small></button>
+      <button class="size" aria-pressed="false">11<small>US</small></button>
+      <button class="size" aria-pressed="false">12<small>US</small></button>
+    </div>
+  </div>
+</section>
+
+<!-- LOOKBOOK MARQUEE -->
+<div class="marquee marquee--rev" aria-hidden="true">
+  <div class="marquee__track">
+    <span>MIRROR FINISH <b>/</b> VOLT SOLE <b>/</b> 300 ONLY <b>/</b> AFTER-HOURS <b>/</b> CHROMEHVN <b>/</b> </span>
+    <span>MIRROR FINISH <b>/</b> VOLT SOLE <b>/</b> 300 ONLY <b>/</b> AFTER-HOURS <b>/</b> CHROMEHVN <b>/</b> </span>
+  </div>
+</div>
+
+<!-- CART-STYLE CTA -->
+<section class="band wrap cta" id="notify" aria-labelledby="cta-title">
+  <div class="cta__panel grain reveal">
+    <span class="cta__glow" aria-hidden="true"></span>
+    <p class="eyebrow" style="justify-content:center">Don't miss the window</p>
+    <h2 id="cta-title" class="chrome">Add to vault</h2>
+    <p>Drop your email and lock your size. We'll ping you 15 minutes before the vault opens — then it's first tap, first pair.</p>
+    <form class="cta__row" id="notify-form" novalidate>
+      <label class="sr-only" for="notify-email">Email address</label>
+      <input class="newsletter-input" id="notify-email" type="email" inputmode="email" autocomplete="email" placeholder="you@after-hours.city"
+        style="min-width:min(320px,80vw);background:transparent;box-shadow:0 0 0 1px var(--line) inset;border:0;border-radius:999px;padding:1em 1.4em;color:var(--ink);font:inherit" required />
+      <button class="btn" type="submit" data-cur="grow">Notify me →</button>
+      <button class="btn btn--chrome" type="button" id="reserve-btn" data-cur="grow">Reserve pair · $240</button>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="foot" aria-labelledby="foot-title">
+  <h2 id="foot-title" class="sr-only">Site footer</h2>
+  <div class="wrap">
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <h3 class="chrome">CHROMEHVN</h3>
+        <p style="color:var(--mute);max-width:32ch">Limited-run chrome footwear for the after-hours. Designed in the studio, dropped from the vault.</p>
+        <form class="newsletter" id="foot-form" novalidate>
+          <label class="sr-only" for="foot-email">Email for drop alerts</label>
+          <input id="foot-email" type="email" inputmode="email" autocomplete="email" placeholder="Email for drop alerts" required />
+          <button class="btn" type="submit" aria-label="Subscribe">→</button>
+        </form>
+      </div>
+      <nav aria-label="Shop">
+        <h4>Shop</h4>
+        <a href="#drop">HYPERGLOSS 01</a>
+        <a href="#look">Lookbook</a>
+        <a href="#sizes">Size guide</a>
+        <a href="#notify">Vault access</a>
+      </nav>
+      <nav aria-label="Support">
+        <h4>Support</h4>
+        <a href="#">Shipping</a>
+        <a href="#">Returns</a>
+        <a href="#">Authenticity</a>
+        <a href="#">Contact</a>
+      </nav>
+      <nav aria-label="Social">
+        <h4>Follow</h4>
+        <a href="#">Instagram</a>
+        <a href="#">TikTok</a>
+        <a href="#">Discord</a>
+        <a href="#">Newsletter</a>
+      </nav>
+    </div>
+    <div class="foot__mega chrome" aria-hidden="true">CHROMEHVN</div>
+    <div class="foot__base">
+      <span>© <span id="year"></span> CHROMEHVN Studio · A fictional brand. Not for resale of any real product.</span>
+      <span class="mono">Privacy · Terms · Made after dark</span>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-msg">Added</span></div>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- PRELOADER (real-ish progress: waits on fonts, then reveals) ---------- */
+  var pl = document.getElementById('preload'),
+      plNum = document.getElementById('pl-num'),
+      plBar = document.getElementById('pl-bar');
+  var prog = 0, done = false;
+  function setProg(p){
+    prog = Math.max(prog, p);
+    if(plNum) plNum.textContent = Math.round(prog);
+    if(plBar) plBar.style.width = prog + '%';
+  }
+  function finish(){
+    if(done) return; done = true;
+    setProg(100);
+    setTimeout(function(){
+      document.body.classList.add('loaded');
+      revealHero();
+    }, reduce ? 0 : 260);
+  }
+  // simulate incremental load, gated on real font readiness
+  var tick = setInterval(function(){
+    setProg(Math.min(prog + (6 + Math.random()*10), 92));
+  }, 90);
+  function ready(){
+    clearInterval(tick);
+    finish();
+  }
+  var fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+  Promise.all([fontsReady]).then(function(){ setTimeout(ready, reduce ? 0 : 200); });
+  // hard fallback so we never hang
+  window.addEventListener('load', function(){ setTimeout(ready, 600); });
+  setTimeout(ready, 3500);
+
+  /* ---------- HERO LINE REVEAL ---------- */
+  function revealHero(){
+    var spans = document.querySelectorAll('.hero h1 .line > span');
+    if(reduce){ spans.forEach(function(s){ s.style.transform='none'; }); return; }
+    spans.forEach(function(s, i){
+      s.style.transition = 'transform .9s cubic-bezier(.22,.61,.36,1)';
+      s.style.transitionDelay = (i*0.09) + 's';
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ s.style.transform='translateY(0)'; }); });
+    });
+  }
+
+  /* ---------- STICKY HEADER ---------- */
+  var hdr = document.getElementById('hdr');
+  var onScroll = function(){ hdr.classList.toggle('stuck', window.scrollY > 24); };
+  onScroll(); addEventListener('scroll', onScroll, {passive:true});
+
+  /* ---------- MOBILE MENU ---------- */
+  var burger = document.getElementById('burger'), mobile = document.getElementById('mobile');
+  function toggleMenu(open){
+    var isOpen = open === undefined ? !mobile.classList.contains('open') : open;
+    mobile.classList.toggle('open', isOpen);
+    document.body.classList.toggle('menu-open', isOpen);
+    burger.setAttribute('aria-expanded', String(isOpen));
+    burger.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+  }
+  burger.addEventListener('click', function(){ toggleMenu(); });
+  mobile.querySelectorAll('[data-close]').forEach(function(a){ a.addEventListener('click', function(){ toggleMenu(false); }); });
+  addEventListener('keydown', function(e){ if(e.key === 'Escape') toggleMenu(false); });
+
+  /* ---------- COUNTDOWN ---------- */
+  // target: next Friday 20:00 in the visitor's local time (always in the future)
+  function nextTarget(){
+    var now = new Date();
+    var t = new Date(now);
+    t.setHours(20,0,0,0);
+    var day = t.getDay();               // 0 Sun .. 6 Sat
+    var add = (5 - day + 7) % 7;         // days until Friday (5)
+    t.setDate(t.getDate() + add);
+    if(t.getTime() <= now.getTime()) t.setDate(t.getDate() + 7);
+    return t;
+  }
+  var target = nextTarget();
+  var cells = {
+    days: document.querySelector('[data-c="days"]'),
+    hours: document.querySelector('[data-c="hours"]'),
+    mins: document.querySelector('[data-c="mins"]'),
+    secs: document.querySelector('[data-c="secs"]')
+  };
+  function pad(n){ return (n<10?'0':'') + n; }
+  function updateCount(){
+    var diff = Math.max(0, target.getTime() - Date.now());
+    var s = Math.floor(diff/1000);
+    var d = Math.floor(s/86400); s -= d*86400;
+    var h = Math.floor(s/3600); s -= h*3600;
+    var m = Math.floor(s/60); s -= m*60;
+    if(cells.days) cells.days.textContent = pad(d);
+    if(cells.hours) cells.hours.textContent = pad(h);
+    if(cells.mins) cells.mins.textContent = pad(m);
+    if(cells.secs) cells.secs.textContent = pad(s);
+    if(diff <= 0){ target = nextTarget(); } // roll to the next window
+  }
+  updateCount();
+  setInterval(updateCount, 1000);
+
+  /* ---------- CART ---------- */
+  var cart = 0;
+  var cartBtn = document.getElementById('cart-btn'),
+      cartCount = document.getElementById('cart-count');
+  function addToCart(n){
+    cart += (n||1);
+    cartCount.textContent = cart;
+    cartCount.classList.remove('bump'); void cartCount.offsetWidth; cartCount.classList.add('bump');
+    cartBtn.setAttribute('aria-label', 'Cart, ' + cart + ' item' + (cart===1?'':'s'));
+    showToast('Added to vault · ' + cart + ' pair' + (cart===1?'':'s'));
+  }
+  cartBtn.addEventListener('click', function(){ showToast(cart? ('Vault: ' + cart + ' pair' + (cart===1?'':'s')) : 'Your vault is empty'); });
+
+  /* ---------- TOAST ---------- */
+  var toast = document.getElementById('toast'), toastMsg = document.getElementById('toast-msg'), toastT;
+  function showToast(msg){
+    toastMsg.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastT);
+    toastT = setTimeout(function(){ toast.classList.remove('show'); }, 2600);
+  }
+
+  /* ---------- SIZE SELECT ---------- */
+  var selectedSize = null;
+  document.querySelectorAll('.size').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(btn.getAttribute('aria-disabled') === 'true') return;
+      document.querySelectorAll('.size').forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      selectedSize = btn.childNodes[0].nodeValue.trim();
+      showToast('Size ' + selectedSize + ' locked in');
+    });
+  });
+
+  /* ---------- FORMS ---------- */
+  function handleForm(form){
+    if(!form) return;
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var input = form.querySelector('input[type="email"]');
+      if(input && !input.checkValidity()){ input.focus(); showToast('Enter a valid email'); return; }
+      if(input) input.value = '';
+      showToast('You\'re on the list — watch your inbox');
+    });
+  }
+  handleForm(document.getElementById('notify-form'));
+  handleForm(document.getElementById('foot-form'));
+  var reserve = document.getElementById('reserve-btn');
+  if(reserve) reserve.addEventListener('click', function(){
+    if(!selectedSize){ showToast('Pick a size first ↑'); document.getElementById('sizes').scrollIntoView({behavior: reduce?'auto':'smooth'}); return; }
+    addToCart(1);
+  });
+
+  /* ---------- REVEAL ON SCROLL ---------- */
+  if(reduce || !('IntersectionObserver' in window)){
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.12});
+    document.querySelectorAll('.reveal').forEach(function(el, i){
+      el.style.transitionDelay = (Math.min(i,6)*0.05) + 's';
+      io.observe(el);
+    });
+  }
+
+  /* ---------- CUSTOM CURSOR (desktop, fine pointer, motion-ok) ---------- */
+  if(!reduce && matchMedia('(hover:hover) and (pointer:fine)').matches){
+    var dot = document.getElementById('cur-dot'), ring = document.getElementById('cur-ring');
+    document.body.classList.add('cursor-on');
+    var dx=innerWidth/2, dy=innerHeight/2, rx=dx, ry=dy;
+    addEventListener('pointermove', function(e){ dx=e.clientX; dy=e.clientY; }, {passive:true});
+    function raf(){
+      rx += (dx-rx)*0.18; ry += (dy-ry)*0.18;
+      dot.style.transform = 'translate(' + dx + 'px,' + dy + 'px) translate(-50%,-50%)';
+      ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px) translate(-50%,-50%)';
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+    document.querySelectorAll('a, button, .size, [data-cur="grow"]').forEach(function(el){
+      el.addEventListener('pointerenter', function(){ dot.classList.add('grow'); ring.classList.add('grow'); });
+      el.addEventListener('pointerleave', function(){ dot.classList.remove('grow'); ring.classList.remove('grow'); });
+    });
+    addEventListener('mouseleave', function(){ dot.style.opacity='0'; ring.style.opacity='0'; });
+    addEventListener('mouseenter', function(){ dot.style.opacity='1'; ring.style.opacity='1'; });
+  }
+
+  /* ---------- YEAR ---------- */
+  var y = document.getElementById('year'); if(y) y.textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

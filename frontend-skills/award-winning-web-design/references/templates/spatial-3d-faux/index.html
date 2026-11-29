@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="OBSIDIAN R1 — a machined titanium field recorder. Six microphones, 32-bit float, forty hours of silence. A faux-3D spatial product page.">
+<title>OBSIDIAN R1 — Field Recorder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ============ RESET ============ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+img,svg{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+/* ============ TOKENS ============ */
+:root{
+  --void:#080a0f;         /* deepest base, tinted blue */
+  --ink:#0d1017;          /* panel base */
+  --steel:#141925;        /* raised plane */
+  --steel-2:#1c2333;      /* higher plane */
+  --edge:#2c3548;         /* plane edge / hairline */
+  --mist:#8a95ad;         /* muted text */
+  --chalk:#e8ecf5;        /* primary text */
+  --accent:#4dd9ff;       /* electric cyan — the "power" light */
+  --accent-deep:#1893c4;
+  --brass:#e0a458;        /* warm secondary — machined accent */
+  --ok:#5ef2b0;
+  --grid:rgba(140,160,200,.05);
+
+  --shadow-lo:0 2px 8px rgba(0,0,0,.5);
+  --shadow-hi:0 40px 80px -20px rgba(0,0,0,.85);
+
+  --step--1:clamp(.78rem,.74rem + .18vw,.9rem);
+  --step-0:clamp(.95rem,.9rem + .3vw,1.08rem);
+  --step-1:clamp(1.15rem,1rem + .6vw,1.5rem);
+  --step-2:clamp(1.5rem,1.2rem + 1.4vw,2.4rem);
+  --step-3:clamp(2rem,1.4rem + 3vw,3.6rem);
+  --step-hero:clamp(3rem,1.2rem + 9vw,8.5rem);
+
+  --gutter:clamp(1.15rem,4vw,4rem);
+  --maxw:1240px;
+
+  --font-display:"Space Grotesk",system-ui,"Segoe UI",Arial,sans-serif;
+  --font-mono:"Space Mono",ui-monospace,"Cascadia Mono","Courier New",monospace;
+}
+
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-display);
+  background:var(--void);
+  color:var(--chalk);
+  font-size:var(--step-0);
+  line-height:1.55;
+  letter-spacing:.005em;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* ============ GLOBAL TEXTURE ============ */
+body::before{ /* dot-grid depth field */
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(var(--grid) 1px,transparent 1px);
+  background-size:26px 26px;
+  mask-image:radial-gradient(ellipse 100% 70% at 50% 0%,#000 30%,transparent 80%);
+}
+body::after{ /* film grain */
+  content:"";position:fixed;inset:0;z-index:200;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter)}
+.eyebrow{font-family:var(--font-mono);font-size:var(--step--1);letter-spacing:.28em;text-transform:uppercase;color:var(--accent)}
+.mono{font-family:var(--font-mono)}
+.muted{color:var(--mist)}
+section{position:relative;z-index:1}
+
+/* ============ SKIP LINK ============ */
+.skip{position:absolute;left:.6rem;top:-4rem;z-index:400;background:var(--accent);color:#00141c;padding:.6rem 1rem;border-radius:6px;font-weight:600;transition:top .2s}
+.skip:focus{top:.6rem}
+
+/* ============ HEADER ============ */
+header{position:sticky;top:0;z-index:100;
+  backdrop-filter:blur(14px) saturate(120%);
+  background:linear-gradient(to bottom,rgba(8,10,15,.85),rgba(8,10,15,.4));
+  border-bottom:1px solid rgba(255,255,255,.05);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:700;letter-spacing:.14em;font-size:.95rem}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 12px var(--accent),0 0 4px var(--accent);animation:pulse 3.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.5;transform:scale(.85)}50%{opacity:1;transform:scale(1)}}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-links a{font-size:.9rem;color:var(--mist);transition:color .25s;position:relative}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:1px;background:var(--accent);transition:width .3s}
+.nav-links a:hover{color:var(--chalk)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{padding:.5rem 1.15rem;border:1px solid var(--edge);border-radius:100px;color:var(--chalk);font-size:.85rem;font-weight:500;transition:border-color .25s,background .25s}
+.nav-cta:hover{border-color:var(--accent);background:rgba(77,217,255,.08)}
+.menu-btn{display:none}
+
+/* ============ HERO ============ */
+.hero{min-height:100svh;display:flex;align-items:center;padding-top:4rem;padding-bottom:3rem;position:relative;overflow:hidden}
+.hero-glow{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hero-glow span{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;mix-blend-mode:screen;will-change:transform}
+.hero-glow .g1{width:44vmax;height:44vmax;background:var(--accent-deep);top:-18%;right:-10%}
+.hero-glow .g2{width:34vmax;height:34vmax;background:#3a2a6e;bottom:-20%;left:-8%}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,4vw,4rem);align-items:center;width:100%;position:relative;z-index:2}
+
+.hero-copy{max-width:36ch}
+.hero h1{font-size:var(--step-hero);line-height:.92;font-weight:700;letter-spacing:-.03em;margin:.5rem 0 1.2rem;text-wrap:balance}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln b{display:block;font-weight:700;transform:translateY(105%);animation:rise .9s cubic-bezier(.16,1,.3,1) forwards}
+.hero h1 .ln:nth-child(2) b{animation-delay:.08s}
+.hero h1 .ln:nth-child(3) b{animation-delay:.16s;color:transparent;background:linear-gradient(120deg,var(--accent),var(--brass));-webkit-background-clip:text;background-clip:text}
+@keyframes rise{to{transform:translateY(0)}}
+.hero p.lede{color:var(--mist);font-size:var(--step-1);line-height:1.5;margin-bottom:2rem;text-wrap:pretty;opacity:0;animation:fade .8s ease .4s forwards}
+@keyframes fade{to{opacity:1}}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;opacity:0;animation:fade .8s ease .55s forwards}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 1.6rem;border-radius:100px;font-weight:600;font-size:.95rem;transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s}
+.btn-primary{background:linear-gradient(180deg,var(--accent),var(--accent-deep));color:#00141c;box-shadow:0 8px 24px -6px rgba(77,217,255,.5)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 34px -6px rgba(77,217,255,.65)}
+.btn-ghost{color:var(--chalk);border:1px solid var(--edge)}
+.btn-ghost:hover{border-color:var(--mist);transform:translateY(-2px)}
+.hero-price{margin-top:1.6rem;font-family:var(--font-mono);font-size:var(--step--1);color:var(--mist);letter-spacing:.05em;opacity:0;animation:fade .8s ease .7s forwards}
+.hero-price b{color:var(--chalk);font-size:1.1rem}
+
+/* ---- THE FAUX-3D STAGE ---- */
+.stage{perspective:1400px;perspective-origin:50% 45%;display:flex;justify-content:center;align-items:center;min-height:min(70svh,560px)}
+.device{
+  position:relative;width:clamp(180px,22vw,270px);aspect-ratio:62/100;
+  transform-style:preserve-3d;
+  transform:rotateX(var(--rx,8deg)) rotateY(var(--ry,-16deg));
+  transition:transform .12s ease-out;
+  will-change:transform;
+}
+/* stacked planes — each translated on Z to build real depth */
+.plane{position:absolute;inset:0;border-radius:22px;transform-style:preserve-3d}
+.p-shadow{ /* contact shadow on the ground */
+  inset:auto 0 -8% 0;height:22%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.7),transparent 70%);
+  filter:blur(10px);transform:translateZ(-60px) rotateX(84deg) scale(1.1);
+}
+.p-back{background:linear-gradient(150deg,#10141d,#080a0f);border:1px solid #1c2333;transform:translateZ(-26px)}
+.p-body{ /* main machined chassis */
+  background:linear-gradient(150deg,#232b3d 0%,#141a26 45%,#0d1220 100%);
+  border:1px solid #333d52;transform:translateZ(0);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -30px 50px rgba(0,0,0,.5),var(--shadow-hi);
+}
+.p-body::before{ /* brushed-metal specular sweep */
+  content:"";position:absolute;inset:0;border-radius:22px;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.1) 46%,rgba(255,255,255,.02) 52%,transparent 60%);
+}
+.p-body::after{ /* side bevel */
+  content:"";position:absolute;inset:0;border-radius:22px;
+  box-shadow:inset 6px 0 12px -6px rgba(255,255,255,.15),inset -6px 0 12px -6px rgba(0,0,0,.6);
+}
+/* screen plane, floated above body */
+.p-screen{
+  inset:8% 12% 40% 12%;border-radius:12px;transform:translateZ(14px);
+  background:linear-gradient(160deg,#0a1820,#04252e);
+  border:1px solid #0d3a48;overflow:hidden;
+  box-shadow:0 6px 18px rgba(0,0,0,.6),inset 0 0 30px rgba(77,217,255,.12);
+}
+.p-screen .rd{position:absolute;left:12%;bottom:16%;width:76%;height:26%;display:flex;align-items:flex-end;gap:3px}
+.p-screen .rd i{flex:1;background:linear-gradient(var(--accent),var(--accent-deep));border-radius:1px;opacity:.9;
+  animation:vu 1.4s ease-in-out infinite}
+.p-screen .rd i:nth-child(2n){animation-delay:.2s}
+.p-screen .rd i:nth-child(3n){animation-delay:.45s}
+.p-screen .rd i:nth-child(4n){animation-delay:.7s}
+@keyframes vu{0%,100%{height:22%}50%{height:90%}}
+.p-screen .tstamp{position:absolute;top:9%;left:9%;font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;color:var(--accent)}
+.p-screen .rec{position:absolute;top:9%;right:9%;display:flex;align-items:center;gap:4px;font-family:var(--font-mono);font-size:9px;color:#ff6b6b}
+.p-screen .rec::before{content:"";width:6px;height:6px;border-radius:50%;background:#ff6b6b;box-shadow:0 0 6px #ff6b6b;animation:pulse 1.6s infinite}
+/* control cluster — floated highest */
+.p-controls{inset:64% 16% 8% 16%;transform:translateZ(20px);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:9%;place-items:center}
+.knob{width:74%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 38% 32%,#39445c,#1a212f 60%,#0c1018);
+  border:1px solid #454f68;box-shadow:0 4px 10px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.18)}
+.knob.live{border-color:var(--accent);box-shadow:0 0 14px rgba(77,217,255,.5),inset 0 1px 0 rgba(255,255,255,.2)}
+.knob.live::after{content:"";position:absolute;inset:34%;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.knob{position:relative;display:grid;place-items:center}
+/* six-mic array badge floating just above the top edge */
+.mics{position:absolute;top:3%;left:50%;transform:translate(-50%,0) translateZ(22px);display:flex;gap:5px}
+.mics i{width:6px;height:6px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#4a5670,#0c0f16);box-shadow:inset 0 0 2px #000}
+.glare{position:absolute;inset:0;border-radius:22px;pointer-events:none;transform:translateZ(21px);
+  background:radial-gradient(120px 160px at var(--mx,30%) var(--my,20%),rgba(255,255,255,.16),transparent 60%);
+  opacity:.9;mix-blend-mode:screen}
+.device .label{position:absolute;bottom:26%;left:0;right:0;text-align:center;transform:translateZ(15px);
+  font-family:var(--font-mono);font-size:10px;letter-spacing:.34em;color:var(--mist)}
+.stage-hint{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);font-family:var(--font-mono);font-size:var(--step--1);color:var(--mist);letter-spacing:.1em;opacity:.7}
+
+/* ============ MARQUEE SPEC TICKER ============ */
+.ticker{border-block:1px solid var(--edge);background:var(--ink);overflow:hidden;padding:.85rem 0}
+.ticker-track{display:flex;gap:3rem;width:max-content;animation:scroll 32s linear infinite;font-family:var(--font-mono);font-size:var(--step--1);letter-spacing:.14em;text-transform:uppercase;color:var(--mist)}
+.ticker-track span{display:flex;align-items:center;gap:3rem}
+.ticker-track span::after{content:"◆";color:var(--accent)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.ticker:hover .ticker-track{animation-play-state:paused}
+
+/* ============ SECTION HEADING ============ */
+.sec-head{max-width:60ch;margin-bottom:clamp(2.5rem,5vw,4rem)}
+.sec-head h2{font-size:var(--step-3);font-weight:700;letter-spacing:-.02em;line-height:1.02;margin:.7rem 0;text-wrap:balance}
+.sec-head p{color:var(--mist);font-size:var(--step-1);text-wrap:pretty}
+.pad{padding-block:clamp(4rem,10vw,8rem)}
+
+/* ============ FEATURES — PARALLAX DEPTH LAYERS ============ */
+.features{position:relative}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,5rem);align-items:center;margin-bottom:clamp(4rem,9vw,8rem)}
+.feature:last-child{margin-bottom:0}
+.feature:nth-child(even) .f-visual{order:2}
+.f-copy .num{font-family:var(--font-mono);font-size:var(--step--1);color:var(--brass);letter-spacing:.2em}
+.f-copy h3{font-size:var(--step-2);font-weight:600;letter-spacing:-.02em;margin:.6rem 0 1rem;line-height:1.05}
+.f-copy p{color:var(--mist);text-wrap:pretty;max-width:44ch}
+.f-copy ul{list-style:none;margin-top:1.4rem;display:flex;flex-direction:column;gap:.7rem}
+.f-copy li{display:flex;gap:.7rem;align-items:baseline;font-size:var(--step-0)}
+.f-copy li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none;transform:translateY(3px);box-shadow:0 0 8px var(--accent)}
+
+/* the parallax depth card */
+.depth{position:relative;aspect-ratio:5/4;border-radius:20px;overflow:hidden;
+  background:radial-gradient(120% 100% at 50% 0%,#151b28,#0a0d14);
+  border:1px solid var(--edge);box-shadow:var(--shadow-hi);
+  transform-style:preserve-3d;perspective:900px}
+.depth .layer{position:absolute;inset:0;will-change:transform;transition:transform .2s ease-out}
+.depth .l-grid{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:34px 34px;opacity:.8}
+.depth .l-orb{border-radius:50%;width:55%;aspect-ratio:1;left:24%;top:20%;background:radial-gradient(circle at 40% 35%,var(--accent),var(--accent-deep) 55%,transparent 72%);filter:blur(4px);opacity:.85}
+.depth .l-ring{border:1px solid rgba(77,217,255,.35);border-radius:50%;width:78%;aspect-ratio:1;left:11%;top:8%}
+.depth .l-ring.r2{width:55%;left:22.5%;top:19%;border-color:rgba(224,164,88,.4)}
+.depth .l-chip{width:44%;left:28%;top:30%;aspect-ratio:1.3;border-radius:12px;
+  background:linear-gradient(150deg,#2a3346,#141a26);border:1px solid #3a4560;
+  box-shadow:0 20px 40px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.14);display:grid;place-items:center}
+.depth .l-chip svg{width:52%}
+.depth .l-label{left:8%;bottom:8%;top:auto;font-family:var(--font-mono);font-size:var(--step--1);color:var(--mist);letter-spacing:.16em;width:auto;height:auto}
+
+/* second feature visual — waveform */
+.wave{display:flex;align-items:center;gap:2px;height:60%;position:absolute;inset:20% 8%;top:auto;bottom:20%}
+.wave i{flex:1;background:linear-gradient(var(--accent),transparent);border-radius:2px;opacity:.85}
+
+/* ============ SPECS BAND (mono) ============ */
+.specs{background:var(--ink);border-block:1px solid var(--edge)}
+.spec-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--edge);border:1px solid var(--edge);border-radius:14px;overflow:hidden}
+.spec{background:var(--ink);padding:clamp(1.4rem,3vw,2.2rem);min-height:150px;display:flex;flex-direction:column;justify-content:space-between;transition:background .3s}
+.spec:hover{background:var(--steel)}
+.spec .k{font-family:var(--font-mono);font-size:var(--step--1);letter-spacing:.18em;text-transform:uppercase;color:var(--mist)}
+.spec .v{font-family:var(--font-mono);font-size:clamp(1.6rem,1rem + 2vw,2.6rem);font-weight:700;color:var(--chalk);line-height:1}
+.spec .v em{font-style:normal;font-size:.45em;color:var(--accent);display:block;margin-top:.4rem;letter-spacing:.1em}
+
+/* ============ IN THE BOX ============ */
+.box-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.box-item{background:var(--ink);border:1px solid var(--edge);border-radius:16px;padding:1.6rem;display:flex;flex-direction:column;gap:1rem;transition:transform .3s cubic-bezier(.16,1,.3,1),border-color .3s}
+.box-item:hover{transform:translateY(-6px);border-color:var(--accent)}
+.box-icon{width:64px;height:64px;border-radius:14px;background:linear-gradient(150deg,var(--steel-2),var(--ink));border:1px solid var(--edge);display:grid;place-items:center}
+.box-icon svg{width:34px;height:34px;stroke:var(--accent);fill:none;stroke-width:1.4}
+.box-item h4{font-size:var(--step-1);font-weight:600}
+.box-item .qty{font-family:var(--font-mono);font-size:var(--step--1);color:var(--brass);letter-spacing:.14em}
+.box-item p{color:var(--mist);font-size:var(--step--1)}
+
+/* ============ GALLERY — ANGLED PLATES ============ */
+.gallery{perspective:1600px}
+.plates{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,3vw,2rem)}
+.plate{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;transform-style:preserve-3d;
+  transform:rotateY(var(--r,0deg)) translateZ(0);transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s;
+  border:1px solid var(--edge);box-shadow:var(--shadow-hi);cursor:pointer}
+.plate:nth-child(1){--r:14deg;transform-origin:left center}
+.plate:nth-child(3){--r:-14deg;transform-origin:right center}
+.plate:hover{--r:0deg;box-shadow:0 50px 90px -20px rgba(0,0,0,.9),0 0 40px -10px rgba(77,217,255,.35)}
+.plate .pbg{position:absolute;inset:0;background:radial-gradient(130% 100% at 50% 0%,#171d2b,#080b12)}
+.plate .cap{position:absolute;left:1.1rem;bottom:1.1rem;z-index:3}
+.plate .cap .t{font-family:var(--font-mono);font-size:var(--step--1);letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+.plate .cap .d{font-size:var(--step-0);color:var(--chalk);margin-top:.2rem}
+.plate .idx{position:absolute;top:1rem;right:1.1rem;font-family:var(--font-mono);font-size:var(--step--1);color:var(--mist);z-index:3}
+.plate svg.art{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+
+/* ============ BUY CTA ============ */
+.buy{position:relative;overflow:hidden}
+.buy-inner{background:linear-gradient(150deg,var(--steel),var(--ink));border:1px solid var(--edge);border-radius:28px;
+  padding:clamp(2.5rem,6vw,5rem);text-align:center;position:relative;overflow:hidden}
+.buy-inner::before{content:"";position:absolute;width:60vmax;height:60vmax;top:-30vmax;left:50%;transform:translateX(-50%);
+  background:radial-gradient(circle,rgba(77,217,255,.16),transparent 60%);pointer-events:none}
+.buy-inner h2{font-size:var(--step-3);font-weight:700;letter-spacing:-.02em;margin-bottom:1rem;text-wrap:balance;position:relative}
+.buy-inner p{color:var(--mist);max-width:46ch;margin:0 auto 2rem;font-size:var(--step-1);position:relative}
+.buy-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;position:relative}
+.buy .price-row{margin-top:1.8rem;font-family:var(--font-mono);color:var(--mist);font-size:var(--step--1);letter-spacing:.08em;position:relative}
+.buy .price-row b{color:var(--chalk);font-size:1.15rem}
+
+/* ============ FOOTER ============ */
+footer{border-top:1px solid var(--edge);background:var(--ink);padding-block:clamp(3rem,6vw,5rem) 2rem;position:relative;z-index:1}
+.foot-top{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:2rem;margin-bottom:3rem}
+.foot-brand .brand{font-size:1.3rem;margin-bottom:1rem}
+.foot-brand p{color:var(--mist);font-size:var(--step--1);max-width:34ch}
+.foot-col h5{font-family:var(--font-mono);font-size:var(--step--1);letter-spacing:.16em;text-transform:uppercase;color:var(--mist);margin-bottom:1rem}
+.foot-col a{display:block;color:var(--chalk);font-size:var(--step-0);padding:.28rem 0;transition:color .25s}
+.foot-col a:hover{color:var(--accent)}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;padding-top:1.6rem;border-top:1px solid var(--edge);font-family:var(--font-mono);font-size:var(--step--1);color:var(--mist);letter-spacing:.05em}
+.foot-word{font-size:clamp(3rem,14vw,11rem);font-weight:700;letter-spacing:-.04em;line-height:.8;text-align:center;
+  color:transparent;-webkit-text-stroke:1px var(--edge);margin:2rem 0 1rem;user-select:none;opacity:.55}
+
+/* ============ CUSTOM CURSOR ============ */
+.cursor,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:300;border-radius:50%;will-change:transform;mix-blend-mode:difference}
+.cursor{width:7px;height:7px;background:#fff;margin:-3.5px 0 0 -3.5px}
+.cursor-ring{width:38px;height:38px;border:1px solid rgba(255,255,255,.6);margin:-19px 0 0 -19px;transition:width .25s,height .25s,margin .25s,border-color .25s}
+.cursor-ring.hot{width:58px;height:58px;margin:-29px 0 0 -29px;border-color:var(--accent)}
+@media (hover:hover) and (pointer:fine){body.has-cursor{cursor:none}body.has-cursor a,body.has-cursor button{cursor:none}}
+@media not all and (hover:hover),(pointer:coarse){.cursor,.cursor-ring{display:none!important}}
+
+/* ============ REVEAL ============ */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:900px){
+  .nav-links{position:fixed;inset:66px 0 auto 0;flex-direction:column;background:var(--ink);border-bottom:1px solid var(--edge);
+    padding:1.5rem var(--gutter);gap:1.2rem;transform:translateY(-120%);transition:transform .4s cubic-bezier(.16,1,.3,1);z-index:99}
+  .nav-links.open{transform:translateY(0)}
+  .nav-links a{font-size:1.1rem}
+  .menu-btn{display:flex;flex-direction:column;gap:5px;width:30px;padding:4px 0}
+  .menu-btn span{height:2px;background:var(--chalk);border-radius:2px;transition:transform .3s,opacity .3s}
+  .menu-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu-btn.open span:nth-child(2){opacity:0}
+  .menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .stage{min-height:56svh;order:-1}
+  .feature{grid-template-columns:1fr;gap:2rem}
+  .feature:nth-child(even) .f-visual{order:0}
+  .spec-grid{grid-template-columns:repeat(2,1fr)}
+  .box-grid{grid-template-columns:1fr 1fr}
+  .plates{grid-template-columns:1fr;gap:1.5rem;perspective:none}
+  .plate,.plate:nth-child(1),.plate:nth-child(3){--r:0deg!important;transform:none}
+  .foot-top{grid-template-columns:1fr 1fr}
+}
+@media (max-width:540px){
+  .nav-cta{display:none}
+  .box-grid{grid-template-columns:1fr}
+  .spec-grid{grid-template-columns:1fr}
+  .foot-top{grid-template-columns:1fr}
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .btn{justify-content:center}
+}
+
+/* ============ REDUCED MOTION — universal reset + real fallbacks ============ */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;scroll-behavior:auto!important}
+  html{scroll-behavior:auto}
+  /* flatten the 3D device to a clean, readable static state */
+  .device{transform:rotateX(4deg) rotateY(-10deg)!important}
+  .hero h1 .ln b{transform:none!important}
+  .hero p.lede,.hero-actions,.hero-price{opacity:1!important}
+  .reveal{opacity:1!important;transform:none!important}
+  .glare{opacity:0!important}
+  .cursor,.cursor-ring{display:none!important}
+  .ticker-track{animation:none!important}
+  .depth .layer{transform:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="cursor" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+
+<header>
+  <nav class="wrap nav" aria-label="Primary">
+    <a class="brand" href="#top" aria-label="Obsidian, home"><span class="dot" aria-hidden="true"></span>OBSIDIAN</a>
+    <div class="nav-links" id="navlinks">
+      <a href="#features">Features</a>
+      <a href="#specs">Specs</a>
+      <a href="#box">In the box</a>
+      <a href="#gallery">Gallery</a>
+      <a class="nav-cta" href="#buy">Reserve — $749</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navlinks">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ======= HERO ======= -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero-glow" aria-hidden="true"><span class="g1"></span><span class="g2"></span></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Obsidian R1 · Field Recorder</p>
+      <h1 id="hero-title">
+        <span class="ln"><b>Capture</b></span>
+        <span class="ln"><b>the</b></span>
+        <span class="ln"><b>unrepeatable.</b></span>
+      </h1>
+      <p class="lede">A machined titanium recorder with a six-microphone array and 32-bit float. Point it at the world and never clip again.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#buy">Reserve yours
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#features">Explore the build</a>
+      </div>
+      <p class="hero-price"><b>$749</b> &nbsp;·&nbsp; ships Q3 · free returns for 60 days</p>
+    </div>
+
+    <!-- FAUX-3D DEVICE STAGE -->
+    <div class="stage" aria-hidden="true">
+      <div class="device" id="device">
+        <div class="plane p-shadow"></div>
+        <div class="plane p-back"></div>
+        <div class="plane p-body"></div>
+        <div class="mics"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="plane p-screen">
+          <span class="tstamp">00:41:12</span>
+          <span class="rec">REC</span>
+          <div class="rd"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="plane p-controls">
+          <span class="knob live"></span><span class="knob"></span>
+          <span class="knob"></span><span class="knob"></span>
+        </div>
+        <span class="label">R1 · 32-BIT FLOAT</span>
+        <div class="glare" id="glare"></div>
+      </div>
+      <span class="stage-hint mono" id="stageHint">move to tilt</span>
+    </div>
+  </div>
+</section>
+
+<!-- ======= SPEC TICKER ======= -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="ticker">
+    <span>6-Mic Array<span></span></span><span>32-Bit Float<span></span></span><span>192 kHz<span></span></span><span>Titanium Body<span></span></span><span>40h Battery<span></span></span><span>USB-C Direct<span></span></span><span>124 dB SPL<span></span></span>
+    <span>6-Mic Array<span></span></span><span>32-Bit Float<span></span></span><span>192 kHz<span></span></span><span>Titanium Body<span></span></span><span>40h Battery<span></span></span><span>USB-C Direct<span></span></span><span>124 dB SPL<span></span></span>
+  </div>
+</div>
+
+<!-- ======= FEATURES — PARALLAX DEPTH ======= -->
+<section class="pad features" id="features" aria-labelledby="feat-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Engineered in layers</p>
+      <h2 id="feat-title">Every part sits at its own depth.</h2>
+      <p>The R1 isn't a slab. Machined chambers, an isolated preamp stage, and a floating microphone deck each do one job — and only one.</p>
+    </div>
+
+    <!-- Feature 1 -->
+    <div class="feature">
+      <div class="f-visual reveal">
+        <div class="depth" data-depth aria-hidden="true">
+          <div class="layer l-grid" data-speed="6"></div>
+          <div class="layer l-ring" data-speed="14"></div>
+          <div class="layer l-ring r2" data-speed="22"></div>
+          <div class="layer l-orb" data-speed="34"></div>
+          <div class="layer l-chip" data-speed="46">
+            <svg viewBox="0 0 48 48" fill="none" stroke="#4dd9ff" stroke-width="1.5" aria-hidden="true">
+              <rect x="12" y="12" width="24" height="24" rx="4"/><path d="M18 6v6M24 6v6M30 6v6M18 36v6M24 36v6M30 36v6M6 18h6M6 24h6M6 30h6M36 18h6M36 24h6M36 30h6"/>
+            </svg>
+          </div>
+          <div class="layer l-label">ISOLATED PREAMP · Δ0.9µV</div>
+        </div>
+      </div>
+      <div class="f-copy reveal">
+        <span class="num">01 / PREAMP</span>
+        <h3>A preamp that hears the room, not itself.</h3>
+        <p>Two gain stages float on a suspended board, walled off from the power rail. The noise floor drops below the air you're recording in.</p>
+        <ul>
+          <li>−128 dBV self-noise, measured A-weighted</li>
+          <li>Discrete class-A input, zero shared ground</li>
+          <li>Dual conversion path for true 32-bit float</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Feature 2 -->
+    <div class="feature">
+      <div class="f-visual reveal">
+        <div class="depth" data-depth aria-hidden="true">
+          <div class="layer l-grid" data-speed="6"></div>
+          <div class="layer l-ring" data-speed="16"></div>
+          <div class="wave layer" data-speed="30" id="wave2"></div>
+          <div class="layer l-label">6-CAPSULE ARRAY · 360°</div>
+        </div>
+      </div>
+      <div class="f-copy reveal">
+        <span class="num">02 / ARRAY</span>
+        <h3>Six capsules. One decision at a time.</h3>
+        <p>Steer the pickup pattern after the take. The array captures the full sphere; you choose mono, stereo, or a tight lobe back at the desk.</p>
+        <ul>
+          <li>Omni, cardioid, and shotgun modes on the fly</li>
+          <li>Ambisonic B-format export for spatial mixes</li>
+          <li>Wind-rejection baffles milled into the chassis</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Feature 3 -->
+    <div class="feature">
+      <div class="f-visual reveal">
+        <div class="depth" data-depth aria-hidden="true">
+          <div class="layer l-grid" data-speed="6"></div>
+          <div class="layer l-ring" data-speed="14"></div>
+          <div class="layer l-orb" data-speed="30" style="background:radial-gradient(circle at 40% 35%,#e0a458,#8a5a1e 55%,transparent 72%)"></div>
+          <div class="layer l-chip" data-speed="44">
+            <svg viewBox="0 0 48 48" fill="none" stroke="#e0a458" stroke-width="1.5" aria-hidden="true">
+              <path d="M24 6v10M24 32v10"/><rect x="16" y="16" width="16" height="16" rx="3"/><path d="M20 40a4 4 0 0 0 8 0"/>
+            </svg>
+          </div>
+          <div class="layer l-label">TITANIUM · 118 g</div>
+        </div>
+      </div>
+      <div class="f-copy reveal">
+        <span class="num">03 / BODY</span>
+        <h3>Grade-5 titanium, milled from one billet.</h3>
+        <p>No seams to resonate, no plastic to creak. The whole shell is one piece of aerospace titanium, bead-blasted to a matte that hides fingerprints.</p>
+        <ul>
+          <li>118 grams — lighter than the phone in your pocket</li>
+          <li>IP67 sealed against dust and rain</li>
+          <li>Survives a 2 m drop onto concrete, rated</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= SPECS BAND ======= -->
+<section class="pad specs" id="specs" aria-labelledby="specs-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">The numbers</p>
+      <h2 id="specs-title">Specifications</h2>
+    </div>
+    <div class="spec-grid reveal">
+      <div class="spec"><span class="k">Bit Depth</span><span class="v">32<em>FLOAT</em></span></div>
+      <div class="spec"><span class="k">Sample Rate</span><span class="v">192<em>KHZ</em></span></div>
+      <div class="spec"><span class="k">Microphones</span><span class="v">6<em>CAPSULE ARRAY</em></span></div>
+      <div class="spec"><span class="k">Max SPL</span><span class="v">124<em>DB</em></span></div>
+      <div class="spec"><span class="k">Battery</span><span class="v">40<em>HOURS CONT.</em></span></div>
+      <div class="spec"><span class="k">Storage</span><span class="v">1<em>TB INTERNAL</em></span></div>
+      <div class="spec"><span class="k">Weight</span><span class="v">118<em>GRAMS</em></span></div>
+      <div class="spec"><span class="k">Sealing</span><span class="v">IP67<em>DUST · WATER</em></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= IN THE BOX ======= -->
+<section class="pad" id="box" aria-labelledby="box-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Everything included</p>
+      <h2 id="box-title">In the box.</h2>
+      <p>No accessory upsell. What you need to record on day one, sealed in a foam-cut travel case.</p>
+    </div>
+    <div class="box-grid">
+      <div class="box-item reveal">
+        <div class="box-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="7" r="2"/><path d="M9 13h6"/></svg></div>
+        <span class="qty">× 1</span><h4>Obsidian R1</h4><p>The recorder, in matte titanium with a pre-fitted wrist lanyard.</p>
+      </div>
+      <div class="box-item reveal">
+        <div class="box-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v6l4 2"/></svg></div>
+        <span class="qty">× 1</span><h4>Furred Windshield</h4><p>Deadcat baffle for outdoor takes, snaps over the mic array.</p>
+      </div>
+      <div class="box-item reveal">
+        <div class="box-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="2"/><path d="M7 8V6h10v2M12 16v3"/></svg></div>
+        <span class="qty">× 1</span><h4>USB-C Cable</h4><p>Braided 1.5 m cable for direct-to-desk transfer and charging.</p>
+      </div>
+      <div class="box-item reveal">
+        <div class="box-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l8-4 8 4v10l-8 4-8-4z"/><path d="M12 3v18M4 7l8 4 8-4"/></svg></div>
+        <span class="qty">× 1</span><h4>Travel Case</h4><p>Foam-cut hard shell, rated to the same IP67 as the recorder.</p>
+      </div>
+      <div class="box-item reveal">
+        <div class="box-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="16" height="6" rx="2"/><path d="M8 9V7h8v2M2 11v2M22 11v2"/></svg></div>
+        <span class="qty">× 1</span><h4>Spare Battery</h4><p>Hot-swap cell for a second forty hours without a wall socket.</p>
+      </div>
+      <div class="box-item reveal">
+        <div class="box-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></div>
+        <span class="qty">× 1</span><h4>Field Manual</h4><p>Letterpressed quick-start guide plus lifetime firmware access.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= GALLERY — ANGLED PLATES ======= -->
+<section class="pad gallery" id="gallery" aria-labelledby="gal-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Every angle</p>
+      <h2 id="gal-title">Turn it over.</h2>
+      <p>Hover a plate to bring it square. Each face was designed to be held, not just seen.</p>
+    </div>
+    <div class="plates reveal">
+      <button class="plate" aria-label="Front face view of the Obsidian R1">
+        <div class="pbg"></div>
+        <svg class="art" viewBox="0 0 200 250" aria-hidden="true">
+          <defs><linearGradient id="ga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#232b3d"/><stop offset="1" stop-color="#0d1220"/></linearGradient></defs>
+          <rect x="55" y="30" width="90" height="190" rx="16" fill="url(#ga)" stroke="#3a4560"/>
+          <rect x="68" y="46" width="64" height="70" rx="8" fill="#04252e" stroke="#0d3a48"/>
+          <circle cx="80" cy="150" r="12" fill="#1a212f" stroke="#454f68"/><circle cx="120" cy="150" r="12" fill="#1a212f" stroke="#4dd9ff"/>
+          <circle cx="80" cy="188" r="12" fill="#1a212f" stroke="#454f68"/><circle cx="120" cy="188" r="12" fill="#1a212f" stroke="#454f68"/>
+          <g fill="#4a5670"><circle cx="86" cy="24" r="3"/><circle cx="96" cy="24" r="3"/><circle cx="106" cy="24" r="3"/><circle cx="116" cy="24" r="3"/></g>
+        </svg>
+        <span class="idx">01</span>
+        <span class="cap"><span class="t">Front</span><span class="d">Display &amp; controls</span></span>
+      </button>
+      <button class="plate" aria-label="Microphone array view of the Obsidian R1">
+        <div class="pbg"></div>
+        <svg class="art" viewBox="0 0 200 250" aria-hidden="true">
+          <rect x="55" y="30" width="90" height="190" rx="16" fill="url(#ga)" stroke="#3a4560"/>
+          <circle cx="100" cy="90" r="42" fill="none" stroke="#2c3548"/><circle cx="100" cy="90" r="28" fill="none" stroke="#2c3548"/>
+          <g fill="#4dd9ff"><circle cx="100" cy="55" r="5"/><circle cx="130" cy="73" r="5"/><circle cx="130" cy="107" r="5"/><circle cx="100" cy="125" r="5"/><circle cx="70" cy="107" r="5"/><circle cx="70" cy="73" r="5"/></g>
+          <circle cx="100" cy="90" r="8" fill="#e0a458"/>
+        </svg>
+        <span class="idx">02</span>
+        <span class="cap"><span class="t">Top</span><span class="d">Six-capsule array</span></span>
+      </button>
+      <button class="plate" aria-label="Port and connector view of the Obsidian R1">
+        <div class="pbg"></div>
+        <svg class="art" viewBox="0 0 200 250" aria-hidden="true">
+          <rect x="55" y="30" width="90" height="190" rx="16" fill="url(#ga)" stroke="#3a4560"/>
+          <rect x="80" y="60" width="40" height="14" rx="7" fill="#0d1220" stroke="#4dd9ff"/>
+          <rect x="82" y="100" width="36" height="8" rx="4" fill="#0d1220" stroke="#454f68"/>
+          <rect x="82" y="118" width="36" height="8" rx="4" fill="#0d1220" stroke="#454f68"/>
+          <circle cx="100" cy="170" r="16" fill="none" stroke="#e0a458"/><circle cx="100" cy="170" r="6" fill="#e0a458"/>
+          <text x="100" y="205" text-anchor="middle" fill="#8a95ad" font-family="monospace" font-size="9">USB-C · 3.5mm</text>
+        </svg>
+        <span class="idx">03</span>
+        <span class="cap"><span class="t">Base</span><span class="d">Ports &amp; mount</span></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ======= BUY CTA ======= -->
+<section class="pad buy" id="buy" aria-labelledby="buy-title">
+  <div class="wrap">
+    <div class="buy-inner reveal">
+      <p class="eyebrow" style="justify-content:center">Reserve the first run</p>
+      <h2 id="buy-title">Own the R1.</h2>
+      <p>Limited first production run of 2,000 units, hand-inspected and serial-numbered. Reserve now, pay when it ships.</p>
+      <div class="buy-actions">
+        <a class="btn btn-primary" href="#buy">Reserve for $749
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#specs">Compare specs</a>
+      </div>
+      <p class="price-row"><b>$749</b> &nbsp;·&nbsp; $50 deposit today &nbsp;·&nbsp; ships Q3 &nbsp;·&nbsp; 60-day returns</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="brand"><span class="dot" aria-hidden="true"></span>OBSIDIAN</div>
+        <p>Recording instruments for people who only get one take. Designed and milled in Turin.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Product</h5>
+        <a href="#features">Features</a><a href="#specs">Specifications</a><a href="#box">In the box</a><a href="#buy">Reserve</a>
+      </div>
+      <div class="foot-col">
+        <h5>Support</h5>
+        <a href="#top">Firmware</a><a href="#top">Manual</a><a href="#top">Warranty</a><a href="#top">Contact</a>
+      </div>
+      <div class="foot-col">
+        <h5>Company</h5>
+        <a href="#top">Studio</a><a href="#top">Press</a><a href="#top">Careers</a><a href="#top">Privacy</a>
+      </div>
+    </div>
+    <div class="foot-word" aria-hidden="true">OBSIDIAN</div>
+    <div class="foot-bottom">
+      <span>© 2026 Obsidian Instruments — a fictional brand for demonstration.</span>
+      <span>MADE IN TURIN · R1 / 32F</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+  /* ---- Mobile menu ---- */
+  var menuBtn = document.getElementById('menuBtn');
+  var navlinks = document.getElementById('navlinks');
+  if(menuBtn){
+    menuBtn.addEventListener('click', function(){
+      var open = navlinks.classList.toggle('open');
+      menuBtn.classList.toggle('open', open);
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    navlinks.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){
+        navlinks.classList.remove('open');
+        menuBtn.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded','false');
+      });
+    });
+  }
+
+  /* ---- Reveal on scroll ---- */
+  var reveals = document.querySelectorAll('.reveal');
+  if(reduce || !('IntersectionObserver' in window)){
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.15, rootMargin:'0px 0px -8% 0px'});
+    reveals.forEach(function(el){ io.observe(el); });
+  }
+
+  /* ---- Build randomized bars for waveform + VU ---- */
+  var wave = document.getElementById('wave2');
+  if(wave){
+    for(var i=0;i<44;i++){
+      var b=document.createElement('i');
+      var h=20+Math.abs(Math.sin(i*0.5))*70+Math.random()*10;
+      b.style.height=h+'%';
+      wave.appendChild(b);
+    }
+  }
+
+  /* everything below is motion — skip entirely under reduced-motion */
+  if(reduce) return;
+
+  /* ---- Pointer tilt on the CSS-3D device (capped) ---- */
+  var device = document.getElementById('device');
+  var glare = document.getElementById('glare');
+  var hint = document.getElementById('stageHint');
+  if(device && fine){
+    var stage = device.closest('.stage');
+    var MAXX = 12, MAXY = 18;   /* hard caps on tilt in degrees */
+    var trx = 8, try_ = -16, crx = 8, cry = -16;
+    var raf = null, active = false;
+
+    function onMove(e){
+      var r = stage.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width;   /* 0..1 */
+      var py = (e.clientY - r.top) / r.height;
+      trx = (0.5 - py) * MAXX * 2;   /* invert Y so top tilts back */
+      try_ = (px - 0.5) * MAXY * 2;
+      if(glare){ glare.style.setProperty('--mx', (px*100)+'%'); glare.style.setProperty('--my', (py*100)+'%'); }
+      if(!raf) raf = requestAnimationFrame(loop);
+      if(hint && active===false){ active = true; hint.style.opacity='0'; }
+    }
+    function onLeave(){ trx = 8; try_ = -16; if(!raf) raf = requestAnimationFrame(loop); if(hint){ active=false; hint.style.opacity=''; } }
+    function loop(){
+      crx += (trx - crx) * 0.12;
+      cry += (try_ - cry) * 0.12;
+      device.style.setProperty('--rx', crx.toFixed(2)+'deg');
+      device.style.setProperty('--ry', cry.toFixed(2)+'deg');
+      if(Math.abs(trx-crx) > 0.05 || Math.abs(try_-cry) > 0.05){ raf = requestAnimationFrame(loop); }
+      else { raf = null; }
+    }
+    stage.addEventListener('pointermove', onMove);
+    stage.addEventListener('pointerleave', onLeave);
+  }
+
+  /* ---- Scroll parallax on feature depth layers ---- */
+  var depths = document.querySelectorAll('[data-depth]');
+  if(depths.length){
+    var ticking = false;
+    function parallax(){
+      var vh = window.innerHeight;
+      depths.forEach(function(card){
+        var r = card.getBoundingClientRect();
+        if(r.bottom < -100 || r.top > vh+100) return;
+        var center = r.top + r.height/2;
+        var prog = (center - vh/2) / vh;   /* -~1..1 */
+        card.querySelectorAll('.layer').forEach(function(l){
+          var sp = parseFloat(l.getAttribute('data-speed')||'0');
+          l.style.transform = 'translate3d(0,'+(prog*sp).toFixed(1)+'px,0)';
+        });
+      });
+      ticking = false;
+    }
+    window.addEventListener('scroll', function(){
+      if(!ticking){ requestAnimationFrame(parallax); ticking = true; }
+    }, {passive:true});
+    parallax();
+  }
+
+  /* ---- Custom cursor (desktop, fine pointer only) ---- */
+  if(fine){
+    var dot = document.querySelector('.cursor');
+    var ring = document.querySelector('.cursor-ring');
+    if(dot && ring){
+      document.body.classList.add('has-cursor');
+      var mx=innerWidth/2, my=innerHeight/2, rx=mx, ry=my;
+      addEventListener('pointermove', function(e){
+        mx=e.clientX; my=e.clientY;
+        dot.style.transform='translate('+mx+'px,'+my+'px)';
+      });
+      (function ring_loop(){ rx+=(mx-rx)*0.18; ry+=(my-ry)*0.18;
+        ring.style.transform='translate('+rx+'px,'+ry+'px)'; requestAnimationFrame(ring_loop); })();
+      document.querySelectorAll('a,button,.plate,.spec,.box-item').forEach(function(el){
+        el.addEventListener('pointerenter', function(){ ring.classList.add('hot'); });
+        el.addEventListener('pointerleave', function(){ ring.classList.remove('hot'); });
+      });
+    }
+  }
+})();
+</script>
+</body>
+</html>

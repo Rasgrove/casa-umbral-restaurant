@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field Service Engineer &mdash; Carrowmore Calibration Instruments</title>
+<meta name="description" content="Demo template: a single job posting page. One data-valid-through date drives the visible closing line, the countdown, the automatic archived rendering and the JSON-LD validThrough. Fictional demo brand, invented figures throughout.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f0f3f3'/%3E%3Cpath d='M4 22h24' stroke='%231a1f20' stroke-width='1.6'/%3E%3Cpath d='M7 22v-6M12 22v-9M17 22v-6M22 22v-9M27 22v-6' stroke='%236d7777' stroke-width='1.4'/%3E%3Cpath d='M12 22V7' stroke='%2312564f' stroke-width='2.6'/%3E%3C/svg%3E">
+
+<!-- ==================================================================
+     NO-JS GATE. Same house pattern as index.html, and here it guards
+     exactly ONE thing: the countdown chip, which is empty in the markup
+     and only ever filled by JS. Nothing else on this page depends on
+     the class. With JavaScript off this page renders as an ordinary,
+     complete, open job posting with its closing date printed in full —
+     which is the correct state until that date passes.
+     READ THE HONESTY NOTE above the archived block before you rely on
+     the client-side expiry for anything a crawler will see.
+     ================================================================== -->
+<script>document.documentElement.className += ' js';</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;500;600;700&amp;family=Overpass+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+/* ==================================================================
+   CARROWMORE CALIBRATION INSTRUMENTS · ROLE DETAIL
+   ------------------------------------------------------------------
+   SELF-CONTAINED PER FILE. Every token, rule and script below is
+   duplicated from index.html on purpose — the two files share NOTHING,
+   so either one opens straight from the filesystem on its own. If you
+   factor this into a shared stylesheet you have broken the contract
+   this template is filed under.
+
+   Direction: "INSTRUMENT PANEL" — see the header comment in index.html
+   for the full colour law. Short form: neutrals + ONE anodised teal
+   signal (links, focus, primary CTA) + ONE additional measured hue
+   (--caution) that appears only on "closing soon" and always with the
+   word beside it.
+   MOTION BUDGET: zero @keyframes and zero `animation` declarations in
+   this file, and exactly ONE `transition` declaration (on .btn).
+   ================================================================== */
+
+:root{
+  --paper:#f0f3f3;      /* oklch(.962 .0035 190) */
+  --paper-2:#e4e8e8;    /* oklch(.928 .0050 190) */
+  --plate:#f9fcfb;      /* oklch(.988 .0025 190) */
+
+  --ink:#1a1f20;        /* 14.93:1 paper · 13.49:1 paper-2 · 16.14:1 plate */
+  --ink-2:#555d5d;      /*  6.05:1 paper ·  5.47:1 paper-2 ·  6.54:1 plate */
+  --ink-3:#566060;      /*  5.81:1 paper ·  5.25:1 paper-2 ·  6.28:1 plate */
+  --rule:#d5dad9;       /* decorative hairline — 1.27:1, never a control border */
+  --rule-2:#b0b7b6;     /* structural hairline — 1.83:1, never a control border */
+
+  --signal:#12564f;     /* 7.62 paper · 6.89 paper-2 · 8.24 plate. paper ON it 7.62 */
+  --signal-deep:#04413c;/* CTA hover — paper on it 10.30:1 */
+
+  --caution:#81305e;    /* 7.47 paper · 5.78 on its own tint */
+  --caution-tint:#ded4db;
+
+  --font-sans:'Overpass','Helvetica Neue',Arial,system-ui,sans-serif;
+  --font-mono:'Overpass Mono',ui-monospace,'SF Mono',Consolas,'Liberation Mono',monospace;
+
+  --step--2:clamp(.70rem,.67rem + .10vw,.77rem);
+  --step--1:clamp(.83rem,.80rem + .13vw,.91rem);
+  --step-0:clamp(.97rem,.93rem + .18vw,1.06rem);
+  --step-1:clamp(1.08rem,1.01rem + .30vw,1.26rem);
+  --step-2:clamp(1.20rem,1.08rem + .54vw,1.58rem);
+  --step-3:clamp(1.44rem,1.24rem + .90vw,2.05rem);
+  --step-4:clamp(1.85rem,1.42rem + 1.90vw,2.95rem);
+
+  --pad:clamp(1rem,3.6vw,3rem);
+  --maxw:1180px;
+}
+
+*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+html{ -webkit-text-size-adjust:100%; }
+@media (prefers-reduced-motion: no-preference){ html{ scroll-behavior:smooth; } }
+
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:var(--font-sans); font-size:var(--step-0);
+  line-height:1.72;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+svg{ display:block; max-width:100%; height:auto; }
+
+.mono,.num,table,th,td,time,dd,.badge{
+  font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1;
+}
+.mono{ font-family:var(--font-mono); }
+
+h1,h2,h3{ font-weight:600; line-height:1.2; letter-spacing:-.015em; text-wrap:balance; }
+h1{ font-size:var(--step-4); letter-spacing:-.026em; line-height:1.1; }
+h2{ font-size:var(--step-3); }
+h3{ font-size:var(--step-1); letter-spacing:-.008em; }
+p{ text-wrap:pretty; max-width:72ch; }
+p + p{ margin-top:.9rem; }
+/* the .example addresses are long and have few break opportunities;
+   without this they are the one thing that overflows at 375px. */
+p,li,dd,td,th{ overflow-wrap:break-word; }
+ul,ol{ padding-left:1.2rem; max-width:74ch; }
+li + li{ margin-top:.45rem; }
+
+a{ color:var(--signal); text-underline-offset:.2em; text-decoration-thickness:1px; }
+a:hover{ text-decoration-thickness:2px; }
+::selection{ background:var(--rule); }
+
+/* ONE focus ring: 2px --signal at 2px offset.
+   Grounds it can land on, and the ring's ratio against each:
+     --paper 7.62:1 · --paper-2 6.89:1 · --plate 8.24:1 ·
+     --caution-tint 5.89:1.
+   The 2px offset keeps it OFF the two filled surfaces that can take
+   focus — .btn (--signal fill, where the ring would be 1:1) and .skip
+   (--ink fill, 1.96:1); on both it lands on whichever of the three
+   grounds the control stands on instead. No band on this page inverts
+   its ground, so that is the complete list. */
+:focus-visible{ outline:2px solid var(--signal); outline-offset:2px; }
+
+.skip{ position:absolute; left:-9999px; top:0; z-index:200; background:var(--ink); color:var(--paper); padding:.7rem 1rem; font-weight:600; text-decoration:none; }
+.skip:focus{ left:.5rem; top:.5rem; }   /* the ONLY thing that restores it */
+
+/* The archived block is held closed by the `hidden` ATTRIBUTE, whose
+   display:none comes from the UA sheet at the lowest possible weight.
+   One author `display` on .archived would out-specify it and reveal the
+   block on a page that is still open. This restates it as an author
+   rule so that cannot happen by accident. */
+[hidden]{ display:none !important; }
+
+/* NO visually-hidden utility ships here. A `.vh` class was declared in an
+   earlier draft and carried by nothing; a hiding utility with no consumer
+   is an invitation to hide content with it later. Every label on this page
+   is visible text or an aria-label. Re-add one only when the element that
+   needs it exists. */
+
+.wrap{ width:100%; max-width:var(--maxw); margin-inline:auto; padding-inline:var(--pad); }
+.sec{ padding-block:clamp(1.8rem,4vw,3rem); border-top:1px solid var(--rule-2); }
+.sec--tint{ background:var(--paper-2); }
+
+.folio{
+  display:flex; flex-wrap:wrap; gap:.3rem 1rem; align-items:baseline;
+  font-family:var(--font-mono); font-size:var(--step--2); letter-spacing:.09em;
+  text-transform:uppercase; color:var(--ink-3); margin-bottom:.9rem;
+}
+.folio .n{ color:var(--ink); font-weight:600; }
+.lede{ max-width:66ch; color:var(--ink-2); font-size:var(--step-1); margin-top:.7rem; }
+.note{ font-size:var(--step--1); color:var(--ink-2); max-width:76ch; }
+.sample{
+  font-family:var(--font-mono); font-size:var(--step--2); letter-spacing:.06em;
+  text-transform:uppercase; color:var(--ink-3); border:1px solid var(--rule-2);
+  padding:.1em .45em; white-space:nowrap;
+}
+
+/* ------------------------------------------------------- header ---- */
+.hdr{ position:sticky; top:0; z-index:60; background:var(--paper); border-bottom:1px solid var(--rule-2); }
+.hdr__in{ display:flex; flex-wrap:wrap; gap:.4rem 1.4rem; align-items:center; justify-content:space-between; padding-block:.6rem; }
+.mark{ display:flex; align-items:center; gap:.55rem; font-weight:600; letter-spacing:-.02em; text-decoration:none; color:var(--ink); }
+.mark svg{ width:26px; height:26px; flex:none; }
+.mark span{ font-size:var(--step--1); }
+.nav{ display:flex; flex-wrap:wrap; gap:.2rem 1.15rem; font-size:var(--step--1); }
+.nav a{ text-decoration:none; color:var(--ink-2); padding-block:.45rem; }
+.nav a:hover{ color:var(--ink); text-decoration:underline; }
+.nav a[aria-current="page"]{ color:var(--ink); font-weight:600; box-shadow:inset 0 -2px 0 var(--signal); }
+
+/* --------------------------------------------------- breadcrumb ---- */
+.crumb{ border-bottom:1px solid var(--rule); background:var(--paper); }
+.crumb ol{ display:flex; flex-wrap:wrap; align-items:center; gap:.3rem .55rem; list-style:none; padding:.7rem 0; margin:0; font-size:var(--step--1); color:var(--ink-2); }
+.crumb li{ margin:0; }
+.crumb li + li::before{ content:"/"; margin-right:.55rem; color:var(--ink-3); }
+.crumb [aria-current="page"]{ color:var(--ink); }
+
+/* ------------------------------------------------------ posting ---- */
+.head{ padding-block:clamp(1.8rem,4.4vw,3.4rem) clamp(1.2rem,2.6vw,2rem); }
+.head h1{ max-width:22ch; }
+.back{ display:inline-block; margin-top:1.5rem; font-size:var(--step--1); }
+
+/* the meta rail — the panel's reading strip */
+.rail{ display:grid; gap:0; grid-template-columns:repeat(5,minmax(0,1fr)); margin-top:1.6rem; border-top:1px solid var(--ink); }
+.rail > div{ padding:.75rem 1rem .85rem 0; border-bottom:1px solid var(--rule); }
+.rail dt{ font-family:var(--font-mono); font-size:var(--step--2); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-3); }
+.rail dd{ margin-top:.2rem; font-size:var(--step--1); line-height:1.5; }
+@media (max-width:960px){ .rail{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (max-width:560px){ .rail{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+/* the countdown chip: EMPTY in the markup, written only by JS.
+   Nothing is hidden here — an element with no text has nothing to
+   restore, and the closing date itself is printed as a <time> in the
+   cell directly above it, with JS on or off. */
+.closes-in{ display:inline-block; margin-top:.3rem; font-family:var(--font-mono); font-size:var(--step--2); letter-spacing:.05em; text-transform:uppercase; }
+.closes-in:empty{ display:none; }
+.closes-in[data-tone="soon"]{ color:var(--caution); background:var(--caution-tint); border:1px solid var(--caution); padding:.14em .5em; }
+.closes-in[data-tone="open"]{ color:var(--ink-3); }
+
+/* pay — a <dl>, on the page, not buried in markup */
+.pay{ border:2px solid var(--ink); background:var(--plate); padding:clamp(1rem,2.6vw,1.5rem); margin-top:1.5rem; max-width:64ch; }
+.pay h2{ font-size:var(--step-1); }
+.pay dl{ display:grid; gap:.55rem 1.4rem; grid-template-columns:minmax(0,18ch) minmax(0,1fr); margin-top:.9rem; }
+.pay dt{ font-family:var(--font-mono); font-size:var(--step--2); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-3); }
+.pay dd{ font-size:var(--step--1); }
+.pay .figure{ font-size:var(--step-2); font-weight:600; letter-spacing:-.02em; }
+@media (max-width:520px){ .pay dl{ grid-template-columns:1fr; gap:.1rem; } .pay dd{ margin-bottom:.6rem; } }
+
+/* requirements split */
+.split{ display:grid; gap:1.6rem 2.4rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); margin-top:1.4rem; }
+.split > div{ border-top:1px solid var(--ink); padding-top:.75rem; }
+.split h3 .qual{ display:block; font-family:var(--font-mono); font-size:var(--step--2); font-weight:400; letter-spacing:.07em; text-transform:uppercase; color:var(--ink-3); }
+
+/* interview stages */
+.stages{ list-style:none; padding:0; margin-top:1.4rem; border-top:1px solid var(--ink); max-width:none; }
+.stages li{ margin:0; display:grid; gap:.15rem 1.2rem; grid-template-columns:3ch minmax(0,1fr) minmax(0,15ch); padding:.85rem 0; border-bottom:1px solid var(--rule); }
+.stages .n{ font-family:var(--font-mono); font-weight:600; color:var(--ink-3); }
+.stages .who{ grid-column:2; font-size:var(--step--1); color:var(--ink-2); }
+.stages .len{ grid-column:3; grid-row:1; font-family:var(--font-mono); font-size:var(--step--1); color:var(--ink); text-align:right; }
+@media (max-width:600px){
+  .stages li{ grid-template-columns:3ch minmax(0,1fr); }
+  .stages .len{ grid-column:2; grid-row:auto; text-align:left; }
+}
+.sums{ display:flex; flex-wrap:wrap; gap:.5rem 2.2rem; margin-top:1.1rem; font-family:var(--font-mono); font-size:var(--step--1); }
+.sums b{ color:var(--ink); }
+
+/* benefits */
+.cols{ display:grid; gap:1.4rem 2.2rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr)); margin-top:1.4rem; }
+.cols h3{ padding-top:.7rem; border-top:1px solid var(--ink); }
+.cols p{ margin-top:.35rem; font-size:var(--step--1); color:var(--ink-2); }
+
+/* apply */
+.btn{
+  display:inline-block; font-weight:600; font-size:var(--step-0);
+  min-height:44px; padding:.72rem 1.4rem;
+  background:var(--signal); color:var(--paper); text-decoration:none;
+  border:1px solid var(--signal);
+  transition:background-color .18s linear, border-color .18s linear;
+}
+.btn:hover{ background:var(--signal-deep); border-color:var(--signal-deep); text-decoration:underline; text-decoration-thickness:2px; }
+.panel{ border:1px solid var(--rule-2); background:var(--plate); padding:clamp(1rem,2.6vw,1.6rem); margin-top:1.3rem; max-width:78ch; }
+.panel h3{ margin-bottom:.5rem; }
+.contact-dl{ display:grid; gap:.55rem 1.4rem; grid-template-columns:minmax(0,16ch) minmax(0,1fr); margin-top:1rem; }
+.contact-dl dt{ font-family:var(--font-mono); font-size:var(--step--2); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-3); }
+.contact-dl dd{ font-size:var(--step--1); }
+@media (max-width:520px){ .contact-dl{ grid-template-columns:1fr; gap:.15rem; } .contact-dl dd{ margin-bottom:.5rem; } }
+
+/* the archived rendering */
+.archived{ border:1px dashed var(--ink-3); background:var(--paper-2); padding:clamp(1rem,2.6vw,1.6rem); margin-top:1.3rem; max-width:78ch; }
+.archived h3{ margin-bottom:.5rem; }
+
+/* the three state badges: WORD + SHAPE, then colour */
+.badge{
+  display:inline-flex; align-items:center; gap:.45rem;
+  font-family:var(--font-mono); font-size:var(--step--2); font-weight:600;
+  letter-spacing:.07em; text-transform:uppercase;
+  padding:.28em .6em; border:1px solid currentColor; white-space:nowrap;
+}
+.badge svg{ width:.72em; height:.72em; flex:none; }
+.badge--open{ color:var(--ink); background:var(--paper-2); }          /* 13.49:1 */
+.badge--soon{ color:var(--caution); background:var(--caution-tint); } /*  5.78:1 */
+.badge--closed{ color:var(--ink-3); background:var(--paper); border-style:dashed; } /* 5.81:1 */
+
+/* footer */
+.ftr{ border-top:1px solid var(--ink); background:var(--paper-2); padding-block:clamp(1.8rem,3.6vw,2.8rem); font-size:var(--step--1); }
+.ftr__grid{ display:grid; gap:1.2rem 2.2rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); }
+.ftr h2{ font-size:var(--step--2); font-family:var(--font-mono); letter-spacing:.09em; text-transform:uppercase; color:var(--ink-3); font-weight:600; }
+.ftr ul{ list-style:none; padding:0; margin-top:.5rem; }
+.ftr .demo{ border:1px solid var(--ink-3); padding:.95rem 1rem; max-width:88ch; margin-top:1.6rem; color:var(--ink-2); }
+.ftr .demo strong{ color:var(--ink); }
+
+/* ================================================================== */
+@media (prefers-reduced-motion: reduce){
+  /* ZERO @keyframes in this file. The only motion is the colour
+     transition on .btn; collapsing its duration leaves the hover state
+     intact and instant, which is the per-effect fallback. Nothing on
+     this page animates into view, so there is no entrance state to
+     force visible and nothing to substitute. */
+  *,*::before,*::after{ transition-duration:.001ms !important; }
+  html{ scroll-behavior:auto; }
+}
+@media (prefers-contrast: more){
+  :root{ --rule:#a8afae; --rule-2:#8b9291; --ink-3:#404949; --ink-2:#3b4343; }
+}
+@media (forced-colors: active){
+  .badge{ border:1px solid CanvasText; background:Canvas; color:CanvasText; forced-color-adjust:none; }
+  .badge--soon{ border-width:2px; }
+  .badge--closed{ border-style:dashed; }
+  .closes-in[data-tone="soon"]{ border:2px solid CanvasText; background:Canvas; color:CanvasText; }
+  .btn{ border:1px solid ButtonText; }
+  .nav a[aria-current="page"]{ box-shadow:inset 0 -2px 0 CanvasText; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a class="mark" href="index.html">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path d="M4 22h24" stroke="#1a1f20" stroke-width="1.6" fill="none"/>
+        <path d="M7 22v-6M12 22v-9M17 22v-6M22 22v-9M27 22v-6" stroke="#566060" stroke-width="1.4" fill="none"/>
+        <path d="M12 22V7" stroke="#12564f" stroke-width="2.6" fill="none"/>
+      </svg>
+      <span>Carrowmore Calibration Instruments</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html">Instruments</a>
+      <a href="index.html">Calibration services</a>
+      <a href="index.html#roles" aria-current="page">Careers</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- The inner page self-locates. Its parent is index.html, the careers
+     index; the crumb, the header mark, the back-link at the end of the
+     masthead and the two links in the archived block all point at it. -->
+<nav class="crumb" aria-label="Breadcrumb">
+  <div class="wrap">
+    <ol>
+      <li><a href="index.html">Carrowmore Calibration Instruments</a></li>
+      <li><a href="index.html#roles">Careers</a></li>
+      <li><span aria-current="page">Field Service Engineer</span></li>
+    </ol>
+  </div>
+</nav>
+
+<main id="main">
+
+  <!-- data-valid-through is THE date. Three consumers read it:
+       (1) the countdown chip in the rail below,
+       (2) the archived swap at the end of this file,
+       (3) the JSON-LD validThrough, which the drift check compares
+           against this attribute at load and warns about in the
+           console if the two ever disagree.
+       The visible "12 September 2026" in the rail is the fourth
+       appearance and is the human-readable form of the same day. -->
+  <article class="posting" id="posting" data-valid-through="2026-09-12" data-posted="2026-07-13">
+
+    <section class="wrap head" aria-labelledby="h-role">
+      <p class="folio"><span class="n">Ref FSE-2026-04</span> <span>Field service &middot; Cork</span> <span class="sample">fictional demo</span></p>
+
+      <!-- The <h1> is the job title and NOTHING else — no location, no
+           salary, no reference code. That is Google's rule for the
+           JSON-LD `title` ("Don't include job codes, addresses, dates,
+           salaries, or company names"), and the visible heading must
+           not diverge from the field that restates it. Everything the
+           heading is missing is in the rail immediately below. -->
+      <h1 id="h-role">Field Service Engineer</h1>
+
+      <p class="lede">You keep other people&rsquo;s measurements honest. Deadweight testers, height masters and dimensional benches, on customer sites across Ireland and the UK, three days a week.</p>
+
+      <dl class="rail">
+        <div>
+          <dt>Location</dt>
+          <dd>Cork, Ireland &middot; Hybrid<br>Customer sites 3 days a week</dd>
+        </div>
+        <div>
+          <dt>Employment type</dt>
+          <dd>Full-time, permanent<br>37-hour week</dd>
+        </div>
+        <div>
+          <dt>Posted</dt>
+          <dd><time datetime="2026-07-13">13 July 2026</time></dd>
+        </div>
+        <div>
+          <dt>Applications close</dt>
+          <dd>
+            <time datetime="2026-09-12">12 September 2026</time><br>
+            <span class="closes-in" data-closes-in></span>
+          </dd>
+        </div>
+        <div>
+          <dt>Status</dt>
+          <dd data-state-badge>
+            <span class="badge badge--open">
+              <svg viewBox="0 0 8 8" aria-hidden="true" focusable="false"><circle cx="4" cy="4" r="3.4" fill="currentColor"/></svg>
+              Open
+            </span>
+          </dd>
+        </div>
+      </dl>
+
+      <!-- PAY RANGE ON THE PAGE. Not a tooltip, not a modal, not a line
+           that only exists inside the JSON-LD. EU member states had to
+           transpose Directive (EU) 2023/970 by 7 June 2026, which
+           requires an initial pay level or range to be given up front —
+           and independently of the law, a range you have to ask for is
+           a range you are hiding. -->
+      <div class="pay">
+        <h2 id="h-pay">Pay</h2>
+        <dl aria-labelledby="h-pay">
+          <dt>Base salary</dt>
+          <dd class="figure num">&euro;48,000 &ndash; &euro;58,000 <span style="font-size:var(--step--1);font-weight:400">per year, gross</span></dd>
+          <dt>Where in it</dt>
+          <dd>The lower half is the range for an engineer coming from general instrument service. The upper half assumes you have worked to a documented uncertainty budget in an accredited laboratory. We say which half we are offering before the second stage, not after the fourth.</dd>
+          <dt>On-call</dt>
+          <dd class="num">&euro;180 per week when you are on the rota, which is one week in five. Callouts are paid at time and a half on top.</dd>
+          <dt>Vehicle</dt>
+          <dd>A company van, fuel card and a full instrument kit. Not an allowance you have to administer, and not a taxable benefit you have to reclaim.</dd>
+          <dt>Reviewed</dt>
+          <dd>Every 12 months, against a published band. There is no negotiation premium for asking loudly.</dd>
+        </dl>
+      </div>
+
+      <p class="back"><a href="index.html#roles">&larr; All open roles</a></p>
+    </section>
+
+    <!-- ================================================ about ====== -->
+    <section class="sec" aria-labelledby="h-about">
+      <div class="wrap">
+        <p class="folio"><span class="n">01</span> <span>About the role</span></p>
+        <h2 id="h-about">What this job actually is</h2>
+        <p>We build calibration instruments, and somebody has to go and make them work in the room they end up in &mdash; a temperature-controlled metrology lab one week, the corner of a machine shop with a forklift going past the door the next. That is this job.</p>
+        <p>You will be the person a customer&rsquo;s quality manager rings when a bench that has read true for six years starts drifting. Roughly 60% of the work is planned: scheduled verification visits, installations, and the on-site training that goes with a new instrument. The other 40% is diagnosis, which is the part the job is actually paid for.</p>
+        <p>You would join a service team of nine, reporting to the Service Manager in Cork. Two of the nine are based in Cluj-Napoca and cover Central Europe; you would cover Ireland and the UK, with roughly six trips a year outside that.</p>
+      </div>
+    </section>
+
+    <!-- ================================================ duties ===== -->
+    <section class="sec sec--tint" aria-labelledby="h-do">
+      <div class="wrap">
+        <p class="folio"><span class="n">02</span> <span>Responsibilities</span></p>
+        <h2 id="h-do">What you would do</h2>
+        <ul>
+          <li>Install, verify and hand over dimensional and pressure calibration instruments on customer sites, and sign the verification record that goes with each one.</li>
+          <li>Diagnose drift and out-of-tolerance readings on site &mdash; mechanical, environmental or procedural &mdash; and say plainly which of the three it is, including when the answer is the customer&rsquo;s procedure rather than our instrument.</li>
+          <li>Run scheduled verification visits against a published interval, and keep the schedule honest when a customer wants to push a visit out.</li>
+          <li>Train customer staff to operate and check the instrument themselves, in sessions of two to four hours, so they stop needing you for the routine part.</li>
+          <li>Write the service report the same day. It is the document the customer&rsquo;s own auditor reads, so it has to stand on its own without you in the room.</li>
+          <li>Feed recurring faults back to the design team in Cork with the evidence attached, and see the change through rather than filing it.</li>
+          <li>Carry the on-call phone one week in five, and hand over what is open to whoever takes it next.</li>
+          <li>Keep your own kit calibrated and its records current. Nobody chases you for this.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================================================ needs ====== -->
+    <section class="sec" aria-labelledby="h-need">
+      <div class="wrap">
+        <p class="folio"><span class="n">03</span> <span>Requirements</span></p>
+        <h2 id="h-need">What we need, and what would help</h2>
+        <p class="lede">Two lists, kept apart on purpose. If you meet the first list and none of the second, apply &mdash; the second list is how we choose between people, not how we exclude them.</p>
+
+        <div class="split">
+          <div>
+            <h3 id="h-must">Must have <span class="qual">all five &middot; we mean these</span></h3>
+            <ul aria-labelledby="h-must">
+              <li>Three years or more servicing measuring, testing or process instrumentation in the field &mdash; not exclusively on a bench.</li>
+              <li>A working grasp of measurement uncertainty: you can explain to a customer why a reading is inside tolerance and their own check says otherwise.</li>
+              <li>A full driving licence valid in Ireland, and no objection to being away overnight roughly four nights a month.</li>
+              <li>Enough written English to produce a service report an external auditor will accept without a rewrite.</li>
+              <li>The right to work in Ireland, or an eligibility we can sponsor &mdash; we hold a general employment permit and will pay the fee.</li>
+            </ul>
+          </div>
+          <div>
+            <h3 id="h-nice">Nice to have <span class="qual">none of these is required</span></h3>
+            <ul aria-labelledby="h-nice">
+              <li>Experience inside a laboratory operating to ISO/IEC 17025, from either side of the audit.</li>
+              <li>Pressure or force calibration specifically, rather than dimensional only.</li>
+              <li>A second language used at work &mdash; Romanian, German, French or Polish are the ones our customers use most.</li>
+              <li>Any hands-on electronics or firmware experience; our benches have been logging to software since 2011 and the fault is sometimes in the log.</li>
+              <li>A trade or apprenticeship background in toolmaking, fitting or instrument making.</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="note" style="margin-top:1.4rem">We do not require a degree for this role and do not filter on one. We do not use automated CV scoring.</p>
+      </div>
+    </section>
+
+    <!-- ================================================ process ==== -->
+    <section class="sec sec--tint" aria-labelledby="h-proc">
+      <div class="wrap">
+        <p class="folio"><span class="n">04</span> <span>Interview process</span></p>
+        <h2 id="h-proc">Four stages, and who is in the room</h2>
+        <p class="lede">The same four stages as every other role on the careers index. Nothing here is a surprise stage added late.</p>
+
+        <ol class="stages">
+          <li>
+            <span class="n">01</span>
+            <span><strong>Application review.</strong> A person reads it against the must-have list above, not a keyword filter.</span>
+            <span class="len">within 5 working days</span>
+            <span class="who">Dervla Hourigan, Service Manager</span>
+          </li>
+          <li>
+            <span class="n">02</span>
+            <span><strong>Introductory call.</strong> What the territory really looks like, what you want next, and the pay range &mdash; including which half of it we are talking about.</span>
+            <span class="len"><time datetime="PT30M">30 minutes</time></span>
+            <span class="who">Ciar&aacute;n Mulqueen, Talent Lead &middot; phone or video</span>
+          </li>
+          <li>
+            <span class="n">03</span>
+            <span><strong>Technical conversation.</strong> Three real jobs out of our own service log, including one we got wrong. No whiteboard puzzle, no take-home task, nothing unpaid.</span>
+            <span class="len"><time datetime="PT1H30M">90 minutes</time></span>
+            <span class="who">Dervla Hourigan and a senior field engineer</span>
+          </li>
+          <li>
+            <span class="n">04</span>
+            <span><strong>Site visit.</strong> The Cork workshop and the calibration lab, then half an hour with two of the team without a manager present.</span>
+            <span class="len"><time datetime="PT3H">3 hours</time></span>
+            <span class="who">The service team &middot; travel and an overnight reimbursed</span>
+          </li>
+        </ol>
+
+        <p class="sums">
+          <span>Time in the room: <b>30 + 90 + 180 = 300 minutes</b> (5 hours)</span>
+          <span>Turnarounds we commit to: <b>5 + 3 = 8 working days</b></span>
+        </p>
+        <p class="note" style="margin-top:.9rem">The decision follows stage 04 within <strong>3 working days</strong>, in writing, with a reason. The rest of the calendar is scheduling around your availability, so allow three to four weeks end to end.</p>
+      </div>
+    </section>
+
+    <!-- ================================================ benefits === -->
+    <section class="sec" aria-labelledby="h-ben">
+      <div class="wrap">
+        <p class="folio"><span class="n">05</span> <span>Benefits</span> <span class="sample">demo terms</span></p>
+        <h2 id="h-ben">What the job comes with</h2>
+        <p class="lede">The same terms as every role on the careers index, written as amounts rather than adjectives.</p>
+        <div class="cols">
+          <div><h3>26 days&rsquo; leave</h3><p>Plus public holidays. The workshop closes between Christmas and New Year and it does not come out of your allowance.</p></div>
+          <div><h3>Pension at 7%</h3><p>Employer contribution of 7% of salary from day one. No matching requirement, no vesting period.</p></div>
+          <div><h3>&euro;1,200 a year for training</h3><p>Yours, not the team&rsquo;s. Metrology courses and instrument-maker certifications come out of a separate budget.</p></div>
+          <div><h3>Travel time counts</h3><p>Field roles bank travel over 60 minutes each way as time off in lieu. Overnights are booked and paid by us, never reclaimed.</p></div>
+          <div><h3>Sick pay from day one</h3><p>Full pay for the first 12 weeks in any rolling year, with no qualifying period.</p></div>
+          <div><h3>Paid parental leave</h3><p>26 weeks at full pay for the primary carer, 8 weeks at full pay for the second parent, identical at both sites.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================ apply ====== -->
+    <section class="sec sec--tint" id="apply-section" aria-labelledby="h-apply">
+      <div class="wrap">
+        <p class="folio"><span class="n">06</span> <span>Apply</span></p>
+        <h2 id="h-apply">Applications close <time datetime="2026-09-12">12 September 2026</time></h2>
+        <p class="lede">That is the last day we accept an application, not the last day we read one. Everything received by then gets a reply from a person.</p>
+
+        <!-- THE APPLY CONTROL. When the date passes the script REMOVES
+             this element from the document — it is not disabled, not
+             greyed out, not left as a dead link into a closed process. -->
+        <p id="apply-control" style="margin-top:1.4rem">
+          <a class="btn" href="apply-field-service-engineer.html">Apply for this role</a>
+        </p>
+
+        <div class="panel">
+          <h3>If the form does not work for you</h3>
+          <p class="note">An email is a complete application and goes into the same queue, read by the same person. You do not need an account and there is no video introduction.</p>
+          <dl class="contact-dl">
+            <dt>Email</dt><dd><a href="mailto:jobs@carrowmore-instruments.example?subject=Field%20Service%20Engineer%20(FSE-2026-04)">jobs@carrowmore-instruments.example</a> &mdash; subject line: Field Service Engineer (FSE-2026-04)</dd>
+            <dt>Phone</dt><dd class="num">+353 21 000 0000, and we will take the application over the phone if that is easier</dd>
+            <dt>Post</dt><dd>Recruitment, Carrowmore Calibration Instruments, Unit 4 Marina Commercial Park, Cork, Ireland</dd>
+            <dt>Adjustments</dt><dd><a href="index.html#h-adj">What we do as standard</a>, or write to <a href="mailto:adjustments@carrowmore-instruments.example">adjustments@carrowmore-instruments.example</a> &mdash; Sorcha Devane, People Operations, who is on no interview panel here. Ciar&aacute;n Mulqueen runs stage 02 in section 04 above, so adjustments do not go to him.</dd>
+          </dl>
+        </div>
+
+        <!-- ============================================================
+             THE ARCHIVED RENDERING.
+             `hidden` in the markup; the ONLY thing that removes the
+             attribute is the expiry script at the end of this file,
+             once data-valid-through is in the past. With JS off this
+             block never appears — and it never needs to, because with
+             JS off the page is simply the posting as authored, with its
+             closing date printed in three places.
+
+             HONESTY NOTE, and read it before you rely on this:
+             a client-side swap is a courtesy to a HUMAN reader. It is
+             NOT how you expire a posting for a search engine. Google
+             names exactly three ways to expire a job (a `validThrough`
+             in the past, a 404/410, or removing the JSON-LD block) and
+             states that "Failure to take timely action on expired jobs
+             may result in a manual action". That sentence is quoted
+             verbatim. NO SITE-WIDE PENALTY IS CLAIMED ANYWHERE IN THIS
+             FILE, because neither Google page states one; what the two
+             pages do say about the scope of that action is quoted in
+             full in the comment above the JSON-LD at the end of this
+             file, and TEMPLATE.md repeats it with the page names. The
+             mechanism that actually
+             satisfies the requirement here is the STATIC `validThrough`
+             below, which goes into the past on its own with no code
+             running at all.
+             ============================================================ -->
+        <div class="archived" id="archived" hidden>
+          <h3>This role is closed</h3>
+          <p class="note">Applications for Field Service Engineer closed on <time datetime="2026-09-12">12 September 2026</time> and are no longer being accepted. Nothing sent after that date will be read, so we have removed the apply control rather than leave it working.</p>
+          <p class="note" style="margin-top:.8rem"><a href="index.html#roles">See all open roles</a> &middot; <a href="mailto:jobs@carrowmore-instruments.example?subject=Similar%20role%20to%20FSE-2026-04">Ask to hear about the next one like this</a></p>
+        </div>
+      </div>
+    </section>
+
+  </article>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__grid">
+      <div>
+        <h2>This posting</h2>
+        <ul>
+          <li>Ref FSE-2026-04</li>
+          <li>Posted <time datetime="2026-07-13">13 July 2026</time></li>
+          <li>Closes <time datetime="2026-09-12">12 September 2026</time></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Careers</h2>
+        <ul>
+          <li><a href="index.html#roles">All open roles</a></li>
+          <li><a href="index.html#h-hire">How we hire</a></li>
+          <li><a href="index.html#h-adj">Adjustments</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:jobs@carrowmore-instruments.example">jobs@carrowmore-instruments.example</a></li>
+          <li><a href="mailto:adjustments@carrowmore-instruments.example">adjustments@carrowmore-instruments.example</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Sites</h2>
+        <ul>
+          <li>Cork, Ireland</li>
+          <li>Cluj-Napoca, Romania</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="demo">
+      <strong>Fictional demo page.</strong> &ldquo;Carrowmore Calibration Instruments&rdquo; is an invented company, chosen as a deliberately weak descriptive mark and web-checked against the metrology and calibration trade before use. The role, the salary, the on-call rate, the benefits, the dates, the reference code, the address and every named person are invented. <strong>No registration, accreditation, certification, award, press mention or client is asserted anywhere</strong> &mdash; ISO/IEC 17025 is named only as prior experience a candidate might have, never as something this company holds. All addresses are on the reserved <code>.example</code> top-level domain and the telephone number is a zero-filled placeholder, not a working number. The apply link points at <code>apply-field-service-engineer.html</code>, a filename a real build would create; it will 404 in this folder.
+    </p>
+  </div>
+</footer>
+
+<!-- ==================================================================
+     THE JOB POSTING, AS STRUCTURED DATA.
+     Every field below is a lossless restatement of text rendered above
+     it — there is no claim here that a reader of the page cannot see.
+       title             = the <h1>, job title only
+       datePosted        = the "Posted" cell, and data-posted
+       validThrough      = the "Applications close" cell, and
+                           data-valid-through on <article class=posting>
+       baseSalary        = the Pay <dl> — currency + value + unitText,
+                           all three required
+       employmentType    = the "Employment type" cell
+       jobLocation       = the "Location" cell + the postal address in
+                           the apply section
+       description       = sections 01, 02 and 03, plus the interview
+                           process (04) and the pay figures, restated as
+                           HTML. RESTATED, NOT VERBATIM — the diff, in
+                           full: em dashes become hyphens; "Nobody
+                           chases you for this." is dropped from the
+                           last responsibility bullet; section 03's lede
+                           and closing note are reworded; and one
+                           sentence is ADDED to the third paragraph —
+                           "Full-time, permanent, 37-hour week, hybrid,
+                           with customer sites three days a week." —
+                           every fact of which is in the meta rail at
+                           the top of this page. Nothing in it is a
+                           claim a reader of the page cannot see.
+                           This is the field Google actually reads, so
+                           it MUST repeat the responsibilities and the
+                           requirements; a one-line summary here is the
+                           standard mistake.
+       identifier        = the "Ref FSE-2026-04" folio
+       jobBenefits       = section 05
+
+     THIS ROLE IS HYBRID, so it carries a real jobLocation and NOTHING
+     ELSE. A fully-remote role — the Technical Documentation Writer on
+     the index is the one — needs BOTH of the following, and one
+     without the other is the standard mistake:
+       "jobLocationType": "TELECOMMUTE",
+       "applicantLocationRequirements": [
+         {"@type":"Country","name":"IE"},
+         {"@type":"Country","name":"RO"},
+         {"@type":"Country","name":"NL"}
+       ]
+     Google's requirement: applicantLocationRequirements specifies where
+     employees may be located for work-from-home jobs, and "At least one
+     country is required."
+
+     EXPIRY. When 2026-09-12 is in the past this block is already a
+     correctly expired posting, with no script involved: a validThrough
+     in the past is the first of Google's three permitted ways to expire
+     a job. The other two are a 404/410 on this URL, or deleting this
+     <script> block. Pick one and actually do it — Google's page "Job
+     posting (JobPosting) structured data for Job Search", under the
+     heading "Remove a job posting", states verbatim: "Failure to take
+     timely action on expired jobs may result in a manual action."
+
+     WHAT THAT ACTION IS — the two sources' own words, and nothing
+     beyond them:
+       · the same JobPosting page: "If we find content that violates
+         these policies, we'll respond appropriately, which may include
+         taking manual action and removing the job posting(s) from the
+         job search experience on Google."
+       · Google's "General structured data guidelines" (sd-policies):
+         "A structured data manual action means that a page loses
+         eligibility for appearance as a rich result; it doesn't affect
+         how the page ranks in Google web search."
+     NEITHER PAGE STATES A SITE-WIDE CONSEQUENCE. Do not write one into
+     a clone of this file, and read Google's current Manual Actions
+     report documentation before you put any scope claim in front of a
+     client. The reason to build the lifecycle is that the posting is
+     wrong and a candidate acts on it. Do not assert a scope in EITHER
+     direction: Google's Manual Actions report documentation says the
+     affected set "can be a subset of your site, or the entire site",
+     so "page-scoped" is as unsupported as "site-wide". Say what the
+     sources say, or say nothing about scope.
+     ================================================================== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "JobPosting",
+  "title": "Field Service Engineer",
+  "identifier": {
+    "@type": "PropertyValue",
+    "name": "Carrowmore Calibration Instruments",
+    "value": "FSE-2026-04"
+  },
+  "datePosted": "2026-07-13",
+  "validThrough": "2026-09-12",
+  "employmentType": "FULL_TIME",
+  "hiringOrganization": {
+    "@type": "Organization",
+    "name": "Carrowmore Calibration Instruments",
+    "sameAs": "https://www.carrowmore-instruments.example/"
+  },
+  "jobLocation": {
+    "@type": "Place",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Unit 4, Marina Commercial Park",
+      "addressLocality": "Cork",
+      "addressRegion": "County Cork",
+      "postalCode": "T12 XX00",
+      "addressCountry": "IE"
+    }
+  },
+  "baseSalary": {
+    "@type": "MonetaryAmount",
+    "currency": "EUR",
+    "value": {
+      "@type": "QuantitativeValue",
+      "minValue": 48000,
+      "maxValue": 58000,
+      "unitText": "YEAR"
+    }
+  },
+  "jobBenefits": "26 days' annual leave plus public holidays; employer pension contribution of 7% of salary from day one with no matching requirement; EUR 1,200 per person per year for training; travel over 60 minutes each way banked as time off in lieu; full sick pay for the first 12 weeks in any rolling year with no qualifying period; 26 weeks' paid parental leave at full pay for the primary carer and 8 weeks for the second parent.",
+  "description": "<p>We build calibration instruments, and somebody has to go and make them work in the room they end up in - a temperature-controlled metrology lab one week, the corner of a machine shop with a forklift going past the door the next. That is this job.</p><p>You will be the person a customer's quality manager rings when a bench that has read true for six years starts drifting. Roughly 60% of the work is planned: scheduled verification visits, installations, and the on-site training that goes with a new instrument. The other 40% is diagnosis, which is the part the job is actually paid for.</p><p>You would join a service team of nine, reporting to the Service Manager in Cork. Two of the nine are based in Cluj-Napoca and cover Central Europe; you would cover Ireland and the UK, with roughly six trips a year outside that. Full-time, permanent, 37-hour week, hybrid, with customer sites three days a week.</p><h3>Responsibilities</h3><ul><li>Install, verify and hand over dimensional and pressure calibration instruments on customer sites, and sign the verification record that goes with each one.</li><li>Diagnose drift and out-of-tolerance readings on site - mechanical, environmental or procedural - and say plainly which of the three it is, including when the answer is the customer's procedure rather than our instrument.</li><li>Run scheduled verification visits against a published interval, and keep the schedule honest when a customer wants to push a visit out.</li><li>Train customer staff to operate and check the instrument themselves, in sessions of two to four hours, so they stop needing you for the routine part.</li><li>Write the service report the same day. It is the document the customer's own auditor reads, so it has to stand on its own without you in the room.</li><li>Feed recurring faults back to the design team in Cork with the evidence attached, and see the change through rather than filing it.</li><li>Carry the on-call phone one week in five, and hand over what is open to whoever takes it next.</li><li>Keep your own kit calibrated and its records current.</li></ul><h3>Requirements - must have, all five</h3><ul><li>Three years or more servicing measuring, testing or process instrumentation in the field, not exclusively on a bench.</li><li>A working grasp of measurement uncertainty: you can explain to a customer why a reading is inside tolerance and their own check says otherwise.</li><li>A full driving licence valid in Ireland, and no objection to being away overnight roughly four nights a month.</li><li>Enough written English to produce a service report an external auditor will accept without a rewrite.</li><li>The right to work in Ireland, or an eligibility we can sponsor - we hold a general employment permit and will pay the fee.</li></ul><h3>Requirements - nice to have, none of these is required</h3><ul><li>Experience inside a laboratory operating to ISO/IEC 17025, from either side of the audit.</li><li>Pressure or force calibration specifically, rather than dimensional only.</li><li>A second language used at work - Romanian, German, French or Polish are the ones our customers use most.</li><li>Any hands-on electronics or firmware experience; our benches have been logging to software since 2011 and the fault is sometimes in the log.</li><li>A trade or apprenticeship background in toolmaking, fitting or instrument making.</li></ul><p>No degree is required for this role and we do not filter on one. We do not use automated CV scoring. Education requirement: none. Experience requirement: three years in field instrument service.</p><h3>Interview process</h3><ol><li>Application review, within 5 working days, read by the Service Manager.</li><li>Introductory call, 30 minutes, with the Talent Lead.</li><li>Technical conversation, 90 minutes, with the Service Manager and a senior field engineer.</li><li>Site visit, 3 hours, with the service team; travel and an overnight reimbursed.</li></ol><p>A decision follows stage four within 3 working days, in writing, with a reason. There is no unpaid work at any stage.</p><p>Pay: EUR 48,000 to EUR 58,000 per year gross, plus EUR 180 per week when on the on-call rota (one week in five) and callouts at time and a half. A company van, fuel card and instrument kit are provided.</p>"
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ================================================================
+     PART A · THE ONE DATE — the pure functions.
+     ----------------------------------------------------------------
+     THE THREE FUNCTIONS BELOW — from the `/* Returns a whole-day
+     number` comment down to the END OF PART A marker, 35 lines — are
+     byte-identical to the same block in index.html (md5
+     0d6e6bac18c90b1dbddfd9f4591d0bef; re-derive, do not trust this
+     line). Only this header prose differs. Duplicated rather than
+     shared, because every file in this folder must open on its own.
+     `data-valid-through` on <article class="posting"> is the LAST DAY
+     an application is accepted, inclusive.
+     ================================================================ */
+
+  /* Returns a whole-day number (days since the Unix epoch, UTC), or
+     null if the string is not a well-formed calendar date. null is a
+     REFUSAL, not a zero: every caller below leaves the authored markup
+     untouched when it sees one, because a posting whose date cannot be
+     read must not be silently declared open OR closed. */
+  function isoToDayNumber(iso){
+    if(typeof iso !== "string") return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+    if(!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    var t = Date.UTC(y, mo - 1, d);
+    var back = new Date(t);
+    /* round-trip check: rejects 2026-02-31, 2026-13-01, 2026-00-10 */
+    if(back.getUTCFullYear() !== y || back.getUTCMonth() !== mo - 1 || back.getUTCDate() !== d) return null;
+    return Math.floor(t / 86400000);
+  }
+
+  /* The reader's own local calendar day, as the same whole-day number.
+     Built from the local Y/M/D so the comparison is date-to-date and
+     never shifts by a timezone offset or a DST boundary. */
+  function todayDayNumber(now){
+    return Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+  }
+
+  /* {state:"open"|"soon"|"closed", days:<whole days remaining>} or null.
+     days === 0  → the closing date is today, still open, state "soon".
+     days  <  0  → past the closing date, state "closed". */
+  function postingState(validThrough, now, soonDays){
+    var vt = isoToDayNumber(validThrough);
+    if(vt === null) return null;
+    var days = vt - todayDayNumber(now);
+    var state = days < 0 ? "closed" : (days <= soonDays ? "soon" : "open");
+    return { state: state, days: days };
+  }
+  /* ================= END OF PART A · pure functions ================ */
+
+  /* The countdown wording, derived from `days` and nothing else.
+     It is never derived from the date this file was authored on. */
+  function countdownText(days){
+    if(days < 0)  return "";
+    if(days === 0) return "closes today";
+    if(days === 1) return "closes tomorrow";
+    return "closes in " + days + " days";
+  }
+
+  var SOON_DAYS = 14;
+
+  var BADGE = {
+    open:   { cls:"badge badge--open",   word:"Open",
+              glyph:'<circle cx="4" cy="4" r="3.4" fill="currentColor"/>' },
+    soon:   { cls:"badge badge--soon",   word:"Closing soon",
+              glyph:'<circle cx="4" cy="4" r="2.9" fill="none" stroke="currentColor" stroke-width="1.4"/>' },
+    closed: { cls:"badge badge--closed", word:"Closed",
+              glyph:'<path d="M1 4h6" stroke="currentColor" stroke-width="1.4" fill="none"/>' }
+  };
+
+  function renderBadge(holder, state){
+    var b = BADGE[state];
+    holder.innerHTML =
+      '<span class="' + b.cls + '">' +
+        '<svg viewBox="0 0 8 8" aria-hidden="true" focusable="false">' + b.glyph + '</svg> ' +
+        b.word +
+      '</span>';
+  }
+
+  var posting = document.getElementById("posting");
+  if(!posting) return;
+
+  var vt = posting.getAttribute("data-valid-through");
+  var st = postingState(vt, new Date(), SOON_DAYS);
+
+  /* CONSUMER 3 · the drift check. The JSON-LD is static, and static
+     data rots when someone edits the attribute and forgets the block.
+     This compares the two dates that must agree and warns in the
+     console if they do not. It NEVER edits the JSON-LD — a script that
+     silently repaired it would hide the bug from the person who has to
+     fix it, and a crawler that does not run JS would still see the
+     stale value. */
+  (function driftCheck(){
+    var block = document.querySelector('script[type="application/ld+json"]');
+    if(!block) return;
+    var data;
+    try { data = JSON.parse(block.textContent); }
+    catch(e){ if(window.console) console.warn("JobPosting JSON-LD did not parse:", e); return; }
+    var pairs = [
+      ["validThrough", data.validThrough, vt],
+      ["datePosted",   data.datePosted,   posting.getAttribute("data-posted")]
+    ];
+    for(var i = 0; i < pairs.length; i++){
+      if(pairs[i][1] !== pairs[i][2] && window.console){
+        console.warn("JobPosting drift: JSON-LD " + pairs[i][0] + " is " + pairs[i][1] +
+                     " but the page says " + pairs[i][2] + ". Fix the JSON-LD.");
+      }
+    }
+  })();
+
+  if(st === null){
+    /* Unparseable date. Leave every authored state exactly as it is —
+       an open posting stays open, and the console says why nothing
+       happened. This is a refusal, not a failure to a default. */
+    if(window.console) console.warn("data-valid-through is not a well-formed date:", vt);
+    return;
+  }
+
+  /* CONSUMER 1 · the visible countdown, beside the printed date. */
+  var chip = document.querySelector("[data-closes-in]");
+  if(chip){
+    var text = countdownText(st.days);
+    chip.textContent = text;
+    if(text) chip.setAttribute("data-tone", st.state === "soon" ? "soon" : "open");
+  }
+
+  /* the status badge, from the same one date as the index's badges */
+  var holder = document.querySelector("[data-state-badge]");
+  if(holder) renderBadge(holder, st.state);
+
+  /* CONSUMER 2 · the archived rendering. The apply control is REMOVED,
+     not disabled — a dead button is worse than no button. */
+  if(st.state === "closed"){
+    var ctl = document.getElementById("apply-control");
+    if(ctl && ctl.parentNode) ctl.parentNode.removeChild(ctl);
+    var arch = document.getElementById("archived");
+    if(arch) arch.hidden = false;
+    var h = document.getElementById("h-apply");
+    if(h) h.textContent = "This role is closed";
+    if(document.title.indexOf("Closed") !== 0){
+      document.title = "Closed — " + document.title;
+    }
+    posting.setAttribute("data-state", "closed");
+  } else {
+    posting.setAttribute("data-state", st.state);
+  }
+})();
+</script>
+</body>
+</html>

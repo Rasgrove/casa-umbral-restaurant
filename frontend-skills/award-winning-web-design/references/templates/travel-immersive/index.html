@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Meridian &amp; Wilde — Slow Travel, Wildly Told</title>
+<meta name="description" content="Meridian &amp; Wilde designs unhurried journeys to the world's quiet edges — boutique stays, small groups, and days shaped around wonder." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400&family=Space+Grotesk:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  /* ============================================================
+     MERIDIAN & WILDE — Travel · Immersive Plates
+     Direction: Analog Film Grain (aesthetic-directions.md #3)
+     + full-bleed destination plates & gentle parallax.
+     Palette: natural stone/clay + one vivid accent (electric jade).
+     ============================================================ */
+
+  :root {
+    /* --- natural base --- */
+    --ink:      #1b1a16;   /* near-black warm */
+    --soil:     #2a2721;   /* deep earth panel */
+    --stone:    #8a8578;   /* mid neutral */
+    --sand:     #d8d2c4;   /* warm light */
+    --paper:    #f4f0e7;   /* warm off-white */
+    --paper-2:  #eae4d6;   /* second paper */
+    /* --- one vivid accent --- */
+    --jade:     #12b880;   /* electric jade */
+    --jade-deep:#0c8a60;
+    --clay:     #c76b3f;   /* warm secondary flourish */
+
+    --ff-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+    --ff-body:    "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+    --ff-mono:    "DM Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+    /* fluid type (Utopia clamp — rem term kept for zoom/WCAG 1.4.4) */
+    --step--1: clamp(0.8rem, 0.76rem + 0.18vw, 0.9rem);
+    --step-0:  clamp(1rem, 0.93rem + 0.34vw, 1.2rem);
+    --step-1:  clamp(1.25rem, 1.12rem + 0.64vw, 1.6rem);
+    --step-2:  clamp(1.6rem, 1.3rem + 1.5vw, 2.6rem);
+    --step-3:  clamp(2.2rem, 1.6rem + 3vw, 4rem);
+    --step-hero: clamp(2.9rem, 1.2rem + 8.4vw, 8.5rem);
+
+    --edge: clamp(1.1rem, 5vw, 5rem);
+    --maxw: 1320px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--ff-body);
+    font-size: var(--step-0);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .display {
+    font-family: var(--ff-display);
+    font-weight: 400;
+    font-optical-sizing: auto;
+    line-height: 0.98;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  p { text-wrap: pretty; }
+  a { color: inherit; text-decoration: none; }
+  img, svg { display: block; max-width: 100%; }
+
+  .mono {
+    font-family: var(--ff-mono);
+    font-size: var(--step--1);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* --- global film grain over everything (signature) --- */
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    pointer-events: none;
+    opacity: 0.055;
+    mix-blend-mode: overlay;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* --- accessibility --- */
+  a:focus-visible, button:focus-visible, [tabindex]:focus-visible, input:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--jade);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .skip {
+    position: absolute;
+    left: -999px;
+    top: 0;
+    z-index: 200;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0.7rem 1.1rem;
+    border-radius: 0 0 8px 0;
+  }
+  .skip:focus { left: 0; }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px;
+    padding: 0; margin: -1px; overflow: hidden;
+    clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+
+  .wrap { max-width: var(--maxw); margin-inline: auto; padding-inline: var(--edge); }
+
+  /* ============================================================
+     PRELOADER
+     ============================================================ */
+  #preloader {
+    position: fixed; inset: 0; z-index: 120;
+    background: var(--soil); color: var(--paper);
+    display: grid; place-items: center;
+    transition: transform 0.9s var(--ease);
+  }
+  #preloader.done { transform: translateY(-100%); }
+  .pl-inner { text-align: center; }
+  .pl-mark { font-family: var(--ff-display); font-size: var(--step-2); letter-spacing: 0.02em; }
+  .pl-bar {
+    margin: 1.2rem auto 0; width: min(60vw, 320px); height: 2px;
+    background: rgba(244,240,231,0.2); overflow: hidden;
+  }
+  .pl-bar span { display: block; height: 100%; width: 0%; background: var(--jade); transition: width 0.2s linear; }
+  .pl-count { margin-top: 0.7rem; }
+
+  /* ============================================================
+     HEADER
+     ============================================================ */
+  header.site {
+    position: fixed; inset: 0 0 auto 0; z-index: 80;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem;
+    padding: clamp(0.9rem, 2vw, 1.6rem) var(--edge);
+    color: var(--paper);
+    transition: padding 0.4s var(--ease), background 0.4s var(--ease), color 0.4s var(--ease);
+  }
+  header.site.shrunk {
+    background: color-mix(in oklab, var(--paper) 92%, transparent);
+    color: var(--ink);
+    padding-block: 0.7rem;
+    backdrop-filter: blur(10px) saturate(130%);
+    box-shadow: 0 1px 0 rgba(27,26,22,0.08);
+  }
+  .brand {
+    font-family: var(--ff-display);
+    font-size: clamp(1.15rem, 0.9rem + 0.9vw, 1.6rem);
+    letter-spacing: -0.01em;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .brand .compass { width: 1.15em; height: 1.15em; flex: none; }
+  .brand .compass .needle { transform-origin: 50% 50%; animation: spin 26s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  nav.primary { display: flex; align-items: center; gap: clamp(1rem, 2.4vw, 2.4rem); }
+  nav.primary a.navlink {
+    position: relative; padding: 0.2rem 0;
+    font-size: var(--step--1); letter-spacing: 0.02em;
+  }
+  nav.primary a.navlink::after {
+    content: ""; position: absolute; left: 0; bottom: -2px;
+    width: 100%; height: 1px; background: currentColor;
+    transform: scaleX(0); transform-origin: left; transition: transform 0.35s var(--ease);
+  }
+  nav.primary a.navlink:hover::after,
+  nav.primary a.navlink:focus-visible::after { transform: scaleX(1); }
+  .nav-links { display: flex; gap: clamp(1rem, 2.4vw, 2.4rem); }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: var(--ff-body); font-size: var(--step--1);
+    letter-spacing: 0.02em;
+    padding: 0.7rem 1.25rem; border-radius: 999px;
+    border: 1px solid currentColor; background: transparent; color: inherit;
+    cursor: pointer;
+    transition: background 0.3s var(--ease), color 0.3s var(--ease), transform 0.3s var(--ease);
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn--solid {
+    background: var(--jade); color: #04140d; border-color: var(--jade);
+  }
+  .btn--solid:hover { background: var(--jade-deep); border-color: var(--jade-deep); color: var(--paper); }
+  .btn--ink { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .btn--ink:hover { background: var(--soil); }
+  .btn .arr { transition: transform 0.3s var(--ease); }
+  .btn:hover .arr { transform: translateX(4px); }
+
+  .menu-toggle { display: none; }
+
+  /* ============================================================
+     HERO — immersive full-bleed destination plate + parallax
+     ============================================================ */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 var(--edge) clamp(2rem, 5vw, 4rem);
+    color: var(--paper);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  /* the plate is a layered CSS/SVG landscape — no external images */
+  .plate {
+    position: absolute; inset: -8% 0 0 0; z-index: -3;
+    background:
+      radial-gradient(120% 90% at 70% 8%, #f6d9a6 0%, #e7a86a 22%, transparent 55%),
+      linear-gradient(180deg, #2b4a6f 0%, #3f6f88 30%, #86a98f 58%, #b98b56 78%, #6b4a2c 100%);
+  }
+  .plate svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero::after { /* legibility scrim */
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(180deg, rgba(15,20,25,0.32) 0%, transparent 34%, rgba(12,10,8,0.62) 100%);
+  }
+  .hero-sun {
+    position: absolute; z-index: -2; top: 12%; left: 66%;
+    width: clamp(90px, 14vw, 210px); aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(circle, #fff3d6 0%, #ffd98a 42%, rgba(255,196,110,0) 70%);
+    filter: blur(2px);
+  }
+
+  .hero-top {
+    position: absolute; top: clamp(6rem, 14vh, 9rem); left: var(--edge); right: var(--edge);
+    display: flex; justify-content: space-between; gap: 1rem;
+    color: var(--paper); opacity: 0.85;
+  }
+  .hero-inner { position: relative; z-index: 2; max-width: 16ch; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    margin-bottom: clamp(0.8rem, 2vw, 1.4rem);
+  }
+  .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--jade); box-shadow: 0 0 12px var(--jade); }
+  h1.hero-title {
+    font-size: var(--step-hero);
+    max-width: 14ch;
+    text-wrap: balance;
+    font-weight: 300;
+  }
+  h1.hero-title em { font-style: italic; color: var(--jade); }
+  .hero-sub {
+    margin-top: clamp(1rem, 2.4vw, 1.8rem);
+    max-width: 44ch; font-size: var(--step-1); line-height: 1.4;
+    color: var(--sand);
+  }
+  .hero-cta { margin-top: clamp(1.6rem, 3vw, 2.4rem); display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; }
+
+  /* search / enquire bar */
+  .searchbar {
+    margin-top: clamp(1.6rem, 3vw, 2.2rem);
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+    background: color-mix(in oklab, var(--paper) 94%, transparent);
+    color: var(--ink);
+    border-radius: 16px; padding: 0.5rem;
+    max-width: 640px;
+    box-shadow: 0 18px 50px rgba(10,8,6,0.35);
+    backdrop-filter: blur(6px);
+  }
+  .searchbar .field { display: flex; flex-direction: column; padding: 0.5rem 0.9rem; flex: 1 1 140px; }
+  .searchbar .field + .field { border-left: 1px solid rgba(27,26,22,0.12); }
+  .searchbar label { font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--stone); font-family: var(--ff-mono); }
+  .searchbar select, .searchbar input {
+    border: 0; background: transparent; font-family: var(--ff-body);
+    font-size: var(--step--1); color: var(--ink); padding: 0.15rem 0; width: 100%;
+  }
+  .searchbar .go { flex: 0 0 auto; align-self: stretch; }
+  .searchbar .go button { height: 100%; width: 100%; border-radius: 12px; }
+
+  .scroll-hint {
+    position: absolute; bottom: clamp(1rem, 3vw, 2rem); right: var(--edge);
+    z-index: 2; display: flex; align-items: center; gap: 0.6rem;
+    color: var(--paper); opacity: 0.8;
+  }
+  .scroll-hint .line { width: 44px; height: 1px; background: currentColor; position: relative; overflow: hidden; }
+  .scroll-hint .line::after {
+    content: ""; position: absolute; inset: 0; background: var(--jade);
+    transform: translateX(-100%); animation: sweep 2.4s var(--ease) infinite;
+  }
+  @keyframes sweep { 0% { transform: translateX(-100%); } 60%,100% { transform: translateX(100%); } }
+
+  /* ============================================================
+     MARQUEE
+     ============================================================ */
+  .marquee {
+    background: var(--ink); color: var(--paper);
+    padding: 0.9rem 0; overflow: hidden; white-space: nowrap;
+    border-block: 1px solid rgba(244,240,231,0.12);
+  }
+  .marquee .track { display: inline-flex; gap: 3rem; animation: slide 32s linear infinite; will-change: transform; }
+  .marquee:hover .track { animation-play-state: paused; }
+  .marquee span { font-family: var(--ff-display); font-size: var(--step-1); font-style: italic; opacity: 0.9; }
+  .marquee .star { color: var(--jade); font-style: normal; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  /* ============================================================
+     SECTION SCAFFOLD
+     ============================================================ */
+  section { position: relative; }
+  .section-pad { padding-block: clamp(4rem, 10vw, 9rem); }
+  .kicker { display: flex; align-items: center; gap: 0.8rem; color: var(--jade-deep); margin-bottom: 1.4rem; }
+  .kicker::before { content: ""; width: 34px; height: 1px; background: currentColor; }
+  .section-head { max-width: 34ch; }
+  .section-head h2 { font-size: var(--step-3); }
+  .section-lead { max-width: 52ch; color: color-mix(in oklab, var(--ink) 74%, transparent); margin-top: 1rem; }
+
+  /* reveal-on-scroll */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ============================================================
+     FEATURED DESTINATIONS GRID — plates + hover + price-from
+     ============================================================ */
+  .dest-grid {
+    margin-top: clamp(2rem, 5vw, 3.5rem);
+    display: grid; gap: clamp(0.9rem, 2vw, 1.4rem);
+    grid-template-columns: repeat(6, 1fr);
+    grid-auto-rows: clamp(190px, 26vw, 300px);
+  }
+  .plate-card {
+    position: relative; overflow: hidden; border-radius: 18px;
+    grid-column: span 2; grid-row: span 1;
+    color: var(--paper);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: clamp(1.1rem, 2.2vw, 1.7rem);
+    isolation: isolate; cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .plate-card.feature { grid-column: span 4; grid-row: span 2; }
+  .plate-card.wide { grid-column: span 3; }
+  .plate-card .bg { position: absolute; inset: 0; z-index: -2; transition: transform 0.9s var(--ease); }
+  .plate-card:hover .bg, .plate-card:focus-within .bg { transform: scale(1.06); }
+  .plate-card::after {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(180deg, rgba(10,12,14,0.05) 30%, rgba(8,7,5,0.78) 100%);
+    transition: background 0.5s var(--ease);
+  }
+  .plate-card:hover::after, .plate-card:focus-within::after {
+    background: linear-gradient(180deg, rgba(10,12,14,0.12) 20%, rgba(8,7,5,0.82) 100%);
+  }
+  .pc-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; }
+  .pc-region { color: var(--sand); }
+  .pc-name { font-family: var(--ff-display); font-size: var(--step-2); margin-top: 0.15rem; }
+  .plate-card.feature .pc-name { font-size: clamp(2rem, 1.2rem + 3vw, 3.6rem); }
+  .pc-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 0.7rem; gap: 0.6rem;
+    padding-top: 0.7rem; border-top: 1px solid rgba(244,240,231,0.22);
+  }
+  .pc-price b { font-family: var(--ff-display); font-size: 1.15em; }
+  .pc-price small { color: var(--sand); }
+  .pc-go {
+    width: 40px; height: 40px; border-radius: 50%; flex: none;
+    border: 1px solid rgba(244,240,231,0.5);
+    display: grid; place-items: center;
+    transition: background 0.35s var(--ease), color 0.35s var(--ease), transform 0.35s var(--ease);
+  }
+  .plate-card:hover .pc-go, .plate-card:focus-within .pc-go {
+    background: var(--jade); color: #04140d; border-color: var(--jade); transform: rotate(-45deg);
+  }
+  .pc-tag {
+    position: absolute; top: clamp(1rem,2vw,1.4rem); left: clamp(1rem,2vw,1.4rem);
+    background: color-mix(in oklab, var(--jade) 92%, transparent); color: #04140d;
+    padding: 0.28rem 0.7rem; border-radius: 999px;
+    font-family: var(--ff-mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase;
+  }
+
+  /* ============================================================
+     THE EXPERIENCE — sticky text + parallax plate
+     ============================================================ */
+  .experience { background: var(--soil); color: var(--paper); overflow: clip; }
+  .exp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+  .exp-media {
+    position: relative; border-radius: 20px; overflow: hidden;
+    aspect-ratio: 3/4; min-height: 380px;
+  }
+  .exp-media .bg { position: absolute; inset: -12% 0; z-index: 0; will-change: transform; }
+  .exp-media .cap {
+    position: absolute; z-index: 2; left: 1.2rem; bottom: 1.2rem;
+    color: var(--paper); font-family: var(--ff-mono); font-size: 0.7rem; letter-spacing: 0.1em;
+    background: rgba(10,8,6,0.4); padding: 0.4rem 0.7rem; border-radius: 8px; backdrop-filter: blur(4px);
+  }
+  .exp-copy .kicker { color: var(--jade); }
+  .exp-copy h2 { color: var(--paper); font-size: var(--step-3); }
+  .exp-lead { color: var(--sand); margin-top: 1.1rem; max-width: 46ch; }
+  .exp-list { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 0; }
+  .exp-list li { display: grid; grid-template-columns: auto 1fr; gap: 1.1rem; padding: 1.3rem 0; border-top: 1px solid rgba(244,240,231,0.16); }
+  .exp-list li:last-child { border-bottom: 1px solid rgba(244,240,231,0.16); }
+  .exp-list .num { font-family: var(--ff-mono); color: var(--jade); font-size: 0.85rem; }
+  .exp-list h3 { font-family: var(--ff-display); font-size: var(--step-1); }
+  .exp-list p { color: var(--sand); margin: 0.35rem 0 0; font-size: var(--step--1); }
+  .stats { display: flex; flex-wrap: wrap; gap: clamp(1.5rem, 4vw, 3rem); margin-top: 2.4rem; }
+  .stat .n { font-family: var(--ff-display); font-size: var(--step-2); color: var(--paper); }
+  .stat .l { color: var(--stone); font-size: var(--step--1); }
+
+  /* ============================================================
+     ITINERARY SAMPLE
+     ============================================================ */
+  .itin-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.4rem; }
+  .itin { margin-top: clamp(2rem, 4vw, 3rem); border-top: 1px solid rgba(27,26,22,0.16); }
+  .day {
+    display: grid; grid-template-columns: 90px 1fr auto; gap: clamp(1rem, 3vw, 2.4rem);
+    padding: clamp(1.4rem, 3vw, 2.2rem) 0;
+    border-bottom: 1px solid rgba(27,26,22,0.16);
+    align-items: start;
+    transition: background 0.4s var(--ease), padding-inline 0.4s var(--ease);
+  }
+  .day:hover { background: var(--paper-2); }
+  .day .d { font-family: var(--ff-mono); color: var(--jade-deep); font-size: 0.8rem; letter-spacing: 0.08em; }
+  .day .d small { display: block; color: var(--stone); margin-top: 0.3rem; }
+  .day h3 { font-family: var(--ff-display); font-size: var(--step-2); }
+  .day p { max-width: 54ch; color: color-mix(in oklab, var(--ink) 72%, transparent); margin: 0.5rem 0 0; }
+  .day .meta { text-align: right; color: var(--stone); font-family: var(--ff-mono); font-size: 0.7rem; letter-spacing: 0.08em; white-space: nowrap; }
+  .day .chip { display: inline-block; margin-top: 0.6rem; padding: 0.25rem 0.6rem; border: 1px solid rgba(27,26,22,0.2); border-radius: 999px; }
+
+  /* ============================================================
+     TESTIMONIALS
+     ============================================================ */
+  .testi { background: var(--ink); color: var(--paper); overflow: clip; }
+  .testi .kicker { color: var(--jade); }
+  .testi h2 { color: var(--paper); }
+  .quotes { margin-top: clamp(2rem, 4vw, 3rem); display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, 2.5vw, 1.8rem); }
+  .quote {
+    background: color-mix(in oklab, var(--soil) 80%, black);
+    border: 1px solid rgba(244,240,231,0.1);
+    border-radius: 18px; padding: clamp(1.4rem, 3vw, 2rem);
+    display: flex; flex-direction: column; gap: 1.1rem;
+  }
+  .quote .stars { color: var(--jade); letter-spacing: 0.2em; }
+  .quote blockquote { margin: 0; font-family: var(--ff-display); font-size: var(--step-1); line-height: 1.35; }
+  .quote .who { display: flex; align-items: center; gap: 0.8rem; margin-top: auto; }
+  .quote .av { width: 42px; height: 42px; border-radius: 50%; flex: none; display: grid; place-items: center; font-family: var(--ff-display); color: #04140d; background: var(--jade); }
+  .quote .who b { display: block; }
+  .quote .who span { color: var(--stone); font-size: var(--step--1); }
+
+  /* ============================================================
+     ENQUIRE CTA — full-bleed plate
+     ============================================================ */
+  .enquire { position: relative; color: var(--paper); overflow: hidden; isolation: isolate; }
+  .enquire .plate2 { position: absolute; inset: -12% 0 0; z-index: -3; }
+  .enquire::after { content:""; position:absolute; inset:0; z-index:-1; background: linear-gradient(180deg, rgba(12,14,16,0.55), rgba(8,7,5,0.72)); }
+  .enquire .inner { text-align: center; max-width: 30ch; margin-inline: auto; }
+  .enquire h2 { font-size: var(--step-hero); font-weight: 300; }
+  .enquire h2 em { font-style: italic; color: var(--jade); }
+  .enquire p { color: var(--sand); margin: 1.2rem auto 2rem; max-width: 44ch; font-size: var(--step-1); }
+  .enquire .cta-row { display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; }
+
+  /* ============================================================
+     FOOTER
+     ============================================================ */
+  footer.site { background: var(--soil); color: var(--sand); padding-top: clamp(3rem, 6vw, 5rem); }
+  .foot-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 2rem; }
+  .foot-brand .brand { color: var(--paper); }
+  .foot-brand p { max-width: 34ch; margin-top: 1rem; color: var(--stone); }
+  .foot-col h4 { font-family: var(--ff-mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--stone); margin: 0 0 1rem; }
+  .foot-col a { display: block; padding: 0.35rem 0; }
+  .foot-col a:hover { color: var(--paper); }
+  .bigword { font-family: var(--ff-display); font-size: clamp(3rem, 16vw, 15rem); line-height: 0.82; color: var(--paper); margin: clamp(2.5rem, 6vw, 5rem) 0 0; letter-spacing: -0.02em; opacity: 0.96; }
+  .bigword em { font-style: italic; color: var(--jade); }
+  .foot-bar { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; padding: 1.6rem 0; margin-top: 2rem; border-top: 1px solid rgba(244,240,231,0.12); color: var(--stone); font-size: var(--step--1); }
+
+  /* ============================================================
+     CUSTOM CURSOR (desktop pointer only)
+     ============================================================ */
+  .cursor { display: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .cursor {
+      display: block; position: fixed; top: 0; left: 0; z-index: 110;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--jade); pointer-events: none;
+      transform: translate(-50%, -50%);
+      transition: width 0.25s var(--ease), height 0.25s var(--ease), background 0.25s var(--ease), opacity 0.25s;
+      mix-blend-mode: difference;
+    }
+    .cursor.big { width: 58px; height: 58px; background: var(--paper); }
+    body.has-cursor { cursor: none; }
+    body.has-cursor a, body.has-cursor button, body.has-cursor input, body.has-cursor select, body.has-cursor summary { cursor: none; }
+  }
+
+  /* ============================================================
+     RESPONSIVE
+     ============================================================ */
+  @media (max-width: 940px) {
+    .menu-toggle {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: transparent; border: 1px solid currentColor; color: inherit;
+      border-radius: 999px; padding: 0.5rem 0.9rem; cursor: pointer;
+      font-family: var(--ff-body); font-size: var(--step--1);
+    }
+    nav.primary .nav-links, nav.primary .btn { display: none; }
+
+    .mobile-menu {
+      position: fixed; inset: 0; z-index: 100;
+      background: var(--soil); color: var(--paper);
+      display: flex; flex-direction: column; justify-content: center; gap: 0.4rem;
+      padding: var(--edge);
+      transform: translateY(-100%); transition: transform 0.55s var(--ease);
+    }
+    .mobile-menu.open { transform: none; }
+    .mobile-menu a { font-family: var(--ff-display); font-size: clamp(2rem, 9vw, 3.2rem); padding: 0.4rem 0; }
+    .mobile-menu .close { position: absolute; top: var(--edge); right: var(--edge); background: none; border: 1px solid var(--paper); color: var(--paper); border-radius: 999px; width: 46px; height: 46px; font-size: 1.4rem; cursor: pointer; }
+
+    .exp-grid { grid-template-columns: 1fr; }
+    .exp-media { order: -1; aspect-ratio: 16/10; min-height: 260px; }
+    .quotes { grid-template-columns: 1fr; }
+    .foot-top { grid-template-columns: 1fr 1fr; }
+    .foot-brand { grid-column: 1 / -1; }
+    .dest-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: clamp(200px, 44vw, 280px); }
+    .plate-card, .plate-card.feature, .plate-card.wide { grid-column: span 1; grid-row: span 1; }
+    .plate-card.feature { grid-column: span 2; }
+  }
+
+  @media (max-width: 560px) {
+    .searchbar .field + .field { border-left: 0; }
+    .day { grid-template-columns: 1fr; }
+    .day .meta { text-align: left; }
+    .dest-grid { grid-template-columns: 1fr; }
+    .plate-card.feature { grid-column: span 1; }
+    .hero-top { display: none; }
+  }
+
+  .mobile-menu { display: none; }
+  @media (max-width: 940px) { .mobile-menu { display: flex; } }
+
+  /* ============================================================
+     REDUCED MOTION — universal reset + real static fallbacks
+     ============================================================ */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+    .reveal { opacity: 1 !important; transform: none !important; }
+    #preloader { display: none !important; }
+    .marquee .track { animation: none !important; }
+    .cursor { display: none !important; }
+    body.has-cursor, body.has-cursor * { cursor: auto !important; }
+    .brand .compass .needle { animation: none !important; }
+    /* parallax layers already resolve to final transform in JS-off / reduced path */
+    .exp-media .bg, .plate { transform: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
+
+<!-- ============================= PRELOADER ============================= -->
+<div id="preloader" aria-hidden="true">
+  <div class="pl-inner">
+    <div class="pl-mark">Meridian &amp; Wilde</div>
+    <div class="pl-bar"><span></span></div>
+    <div class="pl-count mono">Charting the route… <b>0</b>%</div>
+  </div>
+</div>
+
+<!-- ============================= HEADER ============================= -->
+<header class="site" id="siteHeader">
+  <a class="brand" href="#top" aria-label="Meridian and Wilde — home">
+    <svg class="compass" viewBox="0 0 48 48" aria-hidden="true" fill="none">
+      <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="1.5"/>
+      <g class="needle">
+        <path d="M24 8 L28 24 L24 40 L20 24 Z" fill="var(--jade)"/>
+        <path d="M24 8 L28 24 L24 24 Z" fill="currentColor" opacity="0.5"/>
+      </g>
+      <circle cx="24" cy="24" r="2.4" fill="currentColor"/>
+    </svg>
+    <span>Meridian &amp; Wilde</span>
+  </a>
+
+  <nav class="primary" aria-label="Primary">
+    <div class="nav-links">
+      <a class="navlink" href="#destinations">Destinations</a>
+      <a class="navlink" href="#experience">The Experience</a>
+      <a class="navlink" href="#itinerary">Sample Journey</a>
+      <a class="navlink" href="#voices">Voices</a>
+    </div>
+    <a class="btn btn--solid" href="#enquire">Enquire <span class="arr" aria-hidden="true">→</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu">Menu</button>
+  </nav>
+</header>
+
+<!-- mobile menu -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <button class="close" id="menuClose" aria-label="Close menu">×</button>
+  <a href="#destinations">Destinations</a>
+  <a href="#experience">The Experience</a>
+  <a href="#itinerary">Sample Journey</a>
+  <a href="#voices">Voices</a>
+  <a href="#enquire">Enquire</a>
+</div>
+
+<main id="main">
+<span id="top"></span>
+
+<!-- ============================= HERO ============================= -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="plate" data-parallax="0.18" aria-hidden="true">
+    <!-- layered SVG mountain plate; decorative -->
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="ridge1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#6d94a6"/><stop offset="1" stop-color="#43606e"/>
+        </linearGradient>
+        <linearGradient id="ridge2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#93a884"/><stop offset="1" stop-color="#5c7156"/>
+        </linearGradient>
+        <linearGradient id="ridge3" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#c79a63"/><stop offset="1" stop-color="#6b4a2c"/>
+        </linearGradient>
+      </defs>
+      <path d="M0 430 L180 300 L360 400 L560 250 L760 380 L980 260 L1200 390 L1440 300 L1440 900 L0 900 Z" fill="url(#ridge1)" opacity="0.9"/>
+      <path d="M0 560 L240 420 L470 540 L700 410 L960 560 L1200 450 L1440 540 L1440 900 L0 900 Z" fill="url(#ridge2)" opacity="0.95"/>
+      <path d="M0 720 L260 620 L520 710 L820 600 L1100 700 L1440 640 L1440 900 L0 900 Z" fill="url(#ridge3)"/>
+      <g fill="#f4f0e7" opacity="0.9">
+        <path d="M560 250 L520 300 L600 300 Z"/>
+        <path d="M980 260 L945 305 L1015 305 Z"/>
+      </g>
+    </svg>
+  </div>
+  <div class="hero-sun" data-parallax="0.06" aria-hidden="true"></div>
+
+  <div class="hero-top mono">
+    <span>N 27° 59′ · E 86° 55′</span>
+    <span>Est. journeys since 2014</span>
+  </div>
+
+  <div class="hero-inner reveal" style="max-width: 46ch;">
+    <span class="eyebrow mono"><span class="dot" aria-hidden="true"></span> Slow travel, wildly told</span>
+    <h1 class="hero-title" id="hero-title">Go where the map <em>goes quiet.</em></h1>
+    <p class="hero-sub">Meridian &amp; Wilde designs unhurried journeys to the world's far, folded edges — boutique stays, small groups, and days shaped entirely around wonder.</p>
+
+    <form class="searchbar" role="search" aria-label="Find a journey" onsubmit="return false;">
+      <div class="field">
+        <label for="s-where">Where to</label>
+        <select id="s-where">
+          <option>Anywhere quiet</option>
+          <option>Patagonian Andes</option>
+          <option>Faroese Isles</option>
+          <option>High Atlas</option>
+          <option>Kii Peninsula</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="s-when">When</label>
+        <select id="s-when">
+          <option>Flexible</option>
+          <option>Spring</option>
+          <option>Autumn</option>
+          <option>Off-season</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="s-who">Travellers</label>
+        <input id="s-who" type="text" inputmode="numeric" value="2 guests" aria-label="Number of travellers" />
+      </div>
+      <div class="go">
+        <button class="btn btn--solid" type="submit">Find a journey <span class="arr" aria-hidden="true">→</span></button>
+      </div>
+    </form>
+
+    <div class="hero-cta">
+      <a class="btn" href="#enquire" style="border-color: rgba(244,240,231,0.6);">Speak to a designer</a>
+    </div>
+  </div>
+
+  <div class="scroll-hint mono" aria-hidden="true">
+    <span>Scroll to wander</span>
+    <span class="line"></span>
+  </div>
+</section>
+
+<!-- ============================= MARQUEE ============================= -->
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Boutique stays <span class="star">✳</span> Small groups <span class="star">✳</span> Carbon-conscious routing <span class="star">✳</span> No fixed itineraries <span class="star">✳</span> Local guardians <span class="star">✳</span></span>
+    <span>Boutique stays <span class="star">✳</span> Small groups <span class="star">✳</span> Carbon-conscious routing <span class="star">✳</span> No fixed itineraries <span class="star">✳</span> Local guardians <span class="star">✳</span></span>
+  </div>
+</div>
+
+<!-- ============================= DESTINATIONS ============================= -->
+<section class="section-pad" id="destinations">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker mono">01 — Featured journeys</span>
+      <h2>Places that ask you to slow down.</h2>
+      <p class="section-lead">Twelve to twenty guests, never more. Each journey is built with the people who call the place home — and priced whole, from the day you land.</p>
+    </div>
+
+    <div class="dest-grid">
+      <!-- FEATURE -->
+      <article class="plate-card feature reveal" tabindex="0" aria-label="Patagonian Andes journey, from 4,880 dollars">
+        <span class="pc-tag">Signature</span>
+        <div class="bg" aria-hidden="true" style="background:
+          radial-gradient(90% 60% at 20% 14%, #ffe8bf 0%, transparent 46%),
+          linear-gradient(180deg,#3a5f7a 0%, #4a7a7a 34%, #7a9a6a 60%, #b5834d 84%, #5f3f26 100%);"></div>
+        <div class="pc-meta">
+          <span class="pc-region mono">Argentina &amp; Chile</span>
+        </div>
+        <h3 class="pc-name">Patagonian Andes</h3>
+        <div class="pc-foot">
+          <span class="pc-price"><small class="mono">from</small> <b>$4,880</b> <small>· 11 days</small></span>
+          <span class="pc-go" aria-hidden="true">→</span>
+        </div>
+      </article>
+
+      <!-- standard cards -->
+      <article class="plate-card reveal" tabindex="0" aria-label="Faroese Isles journey, from 3,420 dollars">
+        <div class="bg" aria-hidden="true" style="background:
+          radial-gradient(80% 60% at 70% 10%, #dfeaf0 0%, transparent 50%),
+          linear-gradient(180deg,#546a76 0%, #6e8672 55%, #38463b 100%);"></div>
+        <div class="pc-meta"><span class="pc-region mono">North Atlantic</span></div>
+        <h3 class="pc-name">Faroese Isles</h3>
+        <div class="pc-foot">
+          <span class="pc-price"><small class="mono">from</small> <b>$3,420</b></span>
+          <span class="pc-go" aria-hidden="true">→</span>
+        </div>
+      </article>
+
+      <article class="plate-card reveal" tabindex="0" aria-label="High Atlas journey, from 2,760 dollars">
+        <div class="bg" aria-hidden="true" style="background:
+          radial-gradient(90% 60% at 40% 12%, #ffe6b0 0%, transparent 48%),
+          linear-gradient(180deg,#c98a4e 0%, #b06a3a 46%, #6e4426 100%);"></div>
+        <div class="pc-meta"><span class="pc-region mono">Morocco</span></div>
+        <h3 class="pc-name">High Atlas</h3>
+        <div class="pc-foot">
+          <span class="pc-price"><small class="mono">from</small> <b>$2,760</b></span>
+          <span class="pc-go" aria-hidden="true">→</span>
+        </div>
+      </article>
+
+      <article class="plate-card wide reveal" tabindex="0" aria-label="Kii Peninsula journey, from 5,240 dollars">
+        <span class="pc-tag">New for 2026</span>
+        <div class="bg" aria-hidden="true" style="background:
+          radial-gradient(70% 60% at 80% 16%, #ffd9cf 0%, transparent 52%),
+          linear-gradient(180deg,#4d6b5e 0%, #6b8a6e 50%, #274034 100%);"></div>
+        <div class="pc-meta"><span class="pc-region mono">Japan · Kumano Kodō</span></div>
+        <h3 class="pc-name">Kii Peninsula</h3>
+        <div class="pc-foot">
+          <span class="pc-price"><small class="mono">from</small> <b>$5,240</b> <small>· 9 days</small></span>
+          <span class="pc-go" aria-hidden="true">→</span>
+        </div>
+      </article>
+
+      <article class="plate-card reveal" tabindex="0" aria-label="Namib Desert journey, from 6,110 dollars">
+        <div class="bg" aria-hidden="true" style="background:
+          radial-gradient(90% 60% at 30% 14%, #ffedc4 0%, transparent 50%),
+          linear-gradient(180deg,#d98f4f 0%, #b5652f 52%, #7a3f1e 100%);"></div>
+        <div class="pc-meta"><span class="pc-region mono">Namibia</span></div>
+        <h3 class="pc-name">Namib Dunes</h3>
+        <div class="pc-foot">
+          <span class="pc-price"><small class="mono">from</small> <b>$6,110</b></span>
+          <span class="pc-go" aria-hidden="true">→</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= THE EXPERIENCE ============================= -->
+<section class="experience section-pad" id="experience">
+  <div class="wrap exp-grid">
+    <div class="exp-media reveal">
+      <div class="bg" data-parallax="0.12" aria-hidden="true" style="background:
+        radial-gradient(80% 50% at 60% 8%, #ffe6b8 0%, transparent 45%),
+        linear-gradient(180deg,#43606e 0%, #6d8a6a 45%, #8a6a44 78%, #4a3220 100%);"></div>
+      <span class="cap">Coastal light, Faroe Islands — Journey 07</span>
+    </div>
+
+    <div class="exp-copy">
+      <span class="kicker mono">02 — The experience</span>
+      <h2 class="reveal">Not a tour. A way of being somewhere.</h2>
+      <p class="exp-lead reveal">We keep the days loose on purpose. A route, a rhythm, and people who know the land — then room for the detour that becomes the memory.</p>
+
+      <ul class="exp-list">
+        <li class="reveal"><span class="num">01</span><div><h3>Stays with a soul</h3><p>Family guesthouses, restored farmsteads, and off-grid cabins — chosen for character, not stars.</p></div></li>
+        <li class="reveal"><span class="num">02</span><div><h3>Guardians, not guides</h3><p>Local hosts who share the stories, seasons, and secret hours no guidebook prints.</p></div></li>
+        <li class="reveal"><span class="num">03</span><div><h3>Lighter footprints</h3><p>Small groups, overland where we can, and a tree canopy restored for every traveller.</p></div></li>
+      </ul>
+
+      <div class="stats reveal">
+        <div class="stat"><div class="n">12</div><div class="l mono">Max group size</div></div>
+        <div class="stat"><div class="n">96%</div><div class="l mono">Would travel again</div></div>
+        <div class="stat"><div class="n">31</div><div class="l mono">Countries, quietly</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= ITINERARY SAMPLE ============================= -->
+<section class="section-pad" id="itinerary">
+  <div class="wrap">
+    <div class="itin-head">
+      <div class="section-head reveal">
+        <span class="kicker mono">03 — Sample journey</span>
+        <h2>Patagonian Andes, day by day.</h2>
+      </div>
+      <a class="btn btn--ink reveal" href="#enquire">Request full itinerary <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="itin">
+      <div class="day reveal">
+        <div class="d">Day 01<small>Arrival</small></div>
+        <div><h3>Landing in El Chaltén</h3><p>Slip into the trailhead village as the peaks catch fire at dusk. A welcome table of Patagonian lamb, and nowhere to be until morning.</p></div>
+        <div class="meta">Guesthouse<span class="chip">D</span></div>
+      </div>
+      <div class="day reveal">
+        <div class="d">Day 03<small>On foot</small></div>
+        <div><h3>The Fitz Roy amphitheatre</h3><p>A guided walk to Laguna de los Tres, timed for the light. Return slow, along the river, with a flask and no schedule.</p></div>
+        <div class="meta">Guesthouse<span class="chip">B · L</span></div>
+      </div>
+      <div class="day reveal">
+        <div class="d">Day 06<small>Crossing</small></div>
+        <div><h3>Over the border by water</h3><p>A quiet boat across Lago del Desierto into Chile — passports stamped at a hut in the woods, condors overhead.</p></div>
+        <div class="meta">Eco-cabin<span class="chip">B · D</span></div>
+      </div>
+      <div class="day reveal">
+        <div class="d">Day 09<small>Ice</small></div>
+        <div><h3>Walking on Grey Glacier</h3><p>Crampons on, blue crevasses below. An afternoon on the ice with a mountain guardian who's read this glacier for twenty years.</p></div>
+        <div class="meta">Refugio<span class="chip">B · L · D</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= TESTIMONIALS ============================= -->
+<section class="testi section-pad" id="voices">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker mono">04 — Voices</span>
+      <h2>What travellers carry home.</h2>
+    </div>
+
+    <div class="quotes">
+      <figure class="quote reveal">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>"They planned the silence as carefully as the sights. I've never felt less like a tourist and more like a guest."</blockquote>
+        <figcaption class="who"><span class="av" aria-hidden="true">RF</span><span><b>Rosa Fennell</b><span>Faroese Isles, 2025</span></span></figcaption>
+      </figure>
+      <figure class="quote reveal">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>"The detour our guardian suggested on day four is the story I've told a hundred times since."</blockquote>
+        <figcaption class="who"><span class="av" aria-hidden="true">DO</span><span><b>Devon Okoye</b><span>High Atlas, 2025</span></span></figcaption>
+      </figure>
+      <figure class="quote reveal">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote>"Small group, big room to breathe. Every stay felt hand-chosen, because it was."</blockquote>
+        <figcaption class="who"><span class="av" aria-hidden="true">MT</span><span><b>Mira Talbot</b><span>Patagonian Andes, 2024</span></span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= ENQUIRE CTA ============================= -->
+<section class="enquire section-pad" id="enquire" aria-labelledby="enquire-title">
+  <div class="plate2" data-parallax="0.1" aria-hidden="true" style="background:
+    radial-gradient(70% 50% at 70% 6%, #ffe7bc 0%, transparent 44%),
+    linear-gradient(180deg,#2e4a5e 0%, #4d6f70 38%, #7a9668 66%, #9c6f42 88%, #4a3220 100%);"></div>
+  <div class="wrap inner reveal">
+    <span class="kicker mono" style="justify-content:center; color: var(--jade);">05 — Begin</span>
+    <h2 id="enquire-title">Let's design your <em>quiet somewhere.</em></h2>
+    <p>Tell us what pulls you. A designer replies within two working days — no scripts, no packages, just a conversation.</p>
+    <div class="cta-row">
+      <a class="btn btn--solid" href="mailto:hello@meridianwilde.example">Start an enquiry <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn" href="#destinations" style="border-color: rgba(244,240,231,0.7); color: var(--paper);">Browse journeys</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================= FOOTER ============================= -->
+<footer class="site" role="contentinfo">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <span class="brand">
+          <svg class="compass" viewBox="0 0 48 48" aria-hidden="true" fill="none" style="color:var(--paper)">
+            <circle cx="24" cy="24" r="21" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M24 8 L28 24 L24 40 L20 24 Z" fill="var(--jade)"/>
+            <circle cx="24" cy="24" r="2.4" fill="currentColor"/>
+          </svg>
+          <span>Meridian &amp; Wilde</span>
+        </span>
+        <p>Designers of slow, low-impact journeys to the world's quiet edges. B-Corp pending. Member, Tourism Cares.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="#destinations">Destinations</a>
+        <a href="#itinerary">Sample journeys</a>
+        <a href="#experience">How we travel</a>
+        <a href="#enquire">Private journeys</a>
+      </div>
+      <div class="foot-col">
+        <h4>Studio</h4>
+        <a href="#">Our story</a>
+        <a href="#">Guardians network</a>
+        <a href="#">Impact &amp; carbon</a>
+        <a href="#">Journal</a>
+      </div>
+      <div class="foot-col">
+        <h4>Say hello</h4>
+        <a href="mailto:hello@meridianwilde.example">hello@meridianwilde.example</a>
+        <a href="tel:+000000000">+00 000 000 000</a>
+        <a href="#">Instagram</a>
+        <a href="#">Newsletter</a>
+      </div>
+    </div>
+
+    <div class="bigword" aria-hidden="true">Wander <em>far.</em></div>
+
+    <div class="foot-bar">
+      <span>© 2026 Meridian &amp; Wilde. An invented brand for demonstration.</span>
+      <span class="mono">Privacy · Terms · Booking conditions</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- PRELOADER (real progress-ish counter) ---------- */
+  var pre = document.getElementById("preloader");
+  if (pre && !reduce) {
+    var bar = pre.querySelector(".pl-bar span");
+    var num = pre.querySelector(".pl-count b");
+    var pct = 0;
+    var t = setInterval(function () {
+      pct += Math.max(2, Math.round((100 - pct) * 0.18));
+      if (pct >= 100) { pct = 100; clearInterval(t); setTimeout(finish, 260); }
+      bar.style.width = pct + "%";
+      num.textContent = pct;
+    }, 90);
+    function finish() { pre.classList.add("done"); setTimeout(function () { pre.remove(); }, 950); }
+    // safety: never trap the page
+    window.addEventListener("load", function () { setTimeout(function () { if (document.getElementById("preloader")) finish(); }, 2600); });
+  } else if (pre) {
+    pre.remove();
+  }
+
+  /* ---------- HEADER shrink ---------- */
+  var header = document.getElementById("siteHeader");
+  function onScrollHeader() {
+    if (window.scrollY > 40) header.classList.add("shrunk");
+    else header.classList.remove("shrunk");
+  }
+  onScrollHeader();
+  window.addEventListener("scroll", onScrollHeader, { passive: true });
+
+  /* ---------- MOBILE MENU ---------- */
+  var toggle = document.getElementById("menuToggle");
+  var menu = document.getElementById("mobileMenu");
+  var close = document.getElementById("menuClose");
+  function openMenu() { menu.classList.add("open"); menu.setAttribute("aria-hidden", "false"); toggle.setAttribute("aria-expanded", "true"); }
+  function closeMenu() { menu.classList.remove("open"); menu.setAttribute("aria-hidden", "true"); toggle.setAttribute("aria-expanded", "false"); }
+  if (toggle) toggle.addEventListener("click", openMenu);
+  if (close) close.addEventListener("click", closeMenu);
+  if (menu) menu.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", closeMenu); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(); });
+
+  /* ---------- REVEAL on scroll ---------- */
+  var reveals = document.querySelectorAll(".reveal");
+  if (reduce || !("IntersectionObserver" in window)) {
+    reveals.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.14, rootMargin: "0px 0px -8% 0px" });
+    reveals.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---------- GENTLE PARALLAX (signature) ---------- */
+  var layers = Array.prototype.slice.call(document.querySelectorAll("[data-parallax]"));
+  if (!reduce && layers.length) {
+    var ticking = false;
+    function apply() {
+      var vh = window.innerHeight;
+      layers.forEach(function (el) {
+        var speed = parseFloat(el.getAttribute("data-parallax")) || 0.1;
+        var rect = el.getBoundingClientRect();
+        var mid = rect.top + rect.height / 2;
+        var offset = (mid - vh / 2) * -speed;
+        el.style.transform = "translate3d(0," + offset.toFixed(1) + "px,0)";
+      });
+      ticking = false;
+    }
+    function req() { if (!ticking) { ticking = true; requestAnimationFrame(apply); } }
+    window.addEventListener("scroll", req, { passive: true });
+    window.addEventListener("resize", req, { passive: true });
+    apply();
+  }
+
+  /* ---------- CUSTOM CURSOR (desktop pointer only) ---------- */
+  var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var cursor = document.querySelector(".cursor");
+  if (fine && !reduce && cursor) {
+    document.body.classList.add("has-cursor");
+    var cx = 0, cy = 0, tx = 0, ty = 0;
+    window.addEventListener("pointermove", function (e) { tx = e.clientX; ty = e.clientY; }, { passive: true });
+    (function raf() {
+      cx += (tx - cx) * 0.2; cy += (ty - cy) * 0.2;
+      cursor.style.transform = "translate(" + cx.toFixed(1) + "px," + cy.toFixed(1) + "px) translate(-50%,-50%)";
+      requestAnimationFrame(raf);
+    })();
+    var hot = document.querySelectorAll("a, button, .plate-card, input, select, summary");
+    hot.forEach(function (el) {
+      el.addEventListener("pointerenter", function () { cursor.classList.add("big"); });
+      el.addEventListener("pointerleave", function () { cursor.classList.remove("big"); });
+    });
+  }
+
+  /* ---------- searchbar: friendly demo feedback ---------- */
+  var form = document.querySelector(".searchbar");
+  if (form) form.addEventListener("submit", function () {
+    var where = document.getElementById("s-where");
+    var btn = form.querySelector(".go button");
+    if (btn) { var old = btn.innerHTML; btn.innerHTML = "Charting " + (where ? where.value : "your route") + "…"; setTimeout(function () { btn.innerHTML = old; }, 1600); }
+  });
+})();
+</script>
+</body>
+</html>

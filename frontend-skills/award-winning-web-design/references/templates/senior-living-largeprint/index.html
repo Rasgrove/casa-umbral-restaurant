@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garden Court Senior Living — costs, care, floor plans and tours</title>
+<meta name="description" content="Fictional demo template for a senior living community: a persistent large-print and contrast control, three ways of living, floor plans with real square footage, the honest monthly all-in cost, staffing ratios and tour booking.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FBF2E4'/%3E%3Ccircle cx='32' cy='26' r='13' fill='%231E4D33'/%3E%3Crect x='30' y='34' width='4' height='20' fill='%238A3113'/%3E%3C/svg%3E">
+
+<!-- ============================================================
+     Restore the visitor's saved preferences BEFORE first paint, and
+     add .js so the control layer can appear. Values are whitelisted,
+     never written straight from storage into an attribute.
+     ============================================================ -->
+<script>
+(function(){
+  var d = document.documentElement;
+  d.classList.add('js');
+  try{
+    var t = localStorage.getItem('gc-type');
+    var c = localStorage.getItem('gc-contrast');
+    if(t === 'compact' || t === 'large' || t === 'largest'){ d.setAttribute('data-type', t); }
+    if(c === 'high' || c === 'daylight'){ d.setAttribute('data-contrast', c); }
+    /* No stored choice? Let the OS seed it, so the buttons and the
+       palette never disagree. An explicit choice always wins. */
+    else if(window.matchMedia && window.matchMedia('(prefers-contrast: more)').matches){
+      d.setAttribute('data-contrast', 'high');
+    }
+  }catch(e){ /* storage blocked — the CSS defaults stand, which are the designed ones */ }
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Atkinson+Hyperlegible+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+
+<style>
+/* ==============================================================
+   GARDEN COURT SENIOR LIVING — "Large-print composition"
+   Fictional demo brand.
+
+   THE INVERSION: the page is composed at LARGE. Compact is the
+   compromise, not the default. Nothing is a bolt-on: the type
+   scale and the palette pair are both tokens the visitor owns.
+
+   PALETTE — six values per contrast setting, and every pair is
+   verified at BOTH settings (figures beside each token).
+   ============================================================== */
+
+:root{
+  /* ---- DAYLIGHT (default) — warm sunlit cream with an apricot cast.
+         Deliberately NOT oyster-grey (funeral-home-register) and
+         NOT clinical white (medical-clinic-calm). ---- */
+  --paper:#FBF2E4;      /* sunlit cream, apricot cast                     */
+  --paper-2:#F4E6D2;    /* the warmer panel ground                        */
+  --ink:#241A0F;        /* warm near-black — 15.39:1 on paper (AAA)       */
+  --ink-soft:#4E3C29;   /* 9.45:1 on paper · 8.54:1 on paper-2 (AAA both) */
+  --green:#1E4D33;      /* ONE deep garden green — 8.74:1 on paper (AAA)  */
+  --terra:#8A3113;      /* ONE terracotta — 7.48:1 on paper (AAA)         */
+  --line:#8A7458;       /* the only line value — 4.01:1 on paper          */
+
+  /* the focus pair, rebound per band so the ring is never 1:1 */
+  --focus:var(--ink);
+  --focus-halo:var(--paper);
+
+  /* ---- THE SIGNATURE TOKEN ----
+     A MULTIPLIER on the visitor's own browser default, never a px
+     override. Someone who has already set 20px in their browser
+     gets 27.5px here, not 22px. Large is the designed state. */
+  --type-scale:1.375;
+
+  --sans:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono:"Atkinson Hyperlegible Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Type steps keep a rem term, so browser zoom AND the switch both work. */
+  --step--1:clamp(.82rem,.79rem + .12vw,.9rem);
+  --step-0:clamp(1rem,.97rem + .14vw,1.1rem);
+  --step-1:clamp(1.16rem,1.1rem + .28vw,1.34rem);
+  --step-2:clamp(1.38rem,1.24rem + .6vw,1.78rem);
+  --step-3:clamp(1.7rem,1.42rem + 1.15vw,2.5rem);
+  --step-4:clamp(2rem,1.6rem + 1.7vw,3.1rem);
+  --step-5:clamp(2.1rem,1.62rem + 2.1vw,3.4rem);
+
+  /* Gutters, hit targets and rules are PHYSICAL — they must not
+     grow with the type token, or the largest setting eats a 375px
+     screen and the 56px floor stops meaning 56px. */
+  --gutter:clamp(14px,4vw,52px);
+  --band:clamp(56px,7vw,120px);
+  --hit:56px;
+  --measure:32em;
+}
+
+/* ---- HIGH CONTRAST — the switch REBINDS THE PALETTE PAIR.
+        Ratios recomputed from the composited colours, not assumed. ---- */
+:root[data-contrast="high"]{
+  --paper:#FFFCF6;
+  --paper-2:#F7EEDF;
+  --ink:#120D07;        /* 18.88:1 on paper */
+  --ink-soft:#332619;   /* 14.32:1 on paper · 12.74:1 on paper-2 */
+  --green:#0F3A24;      /* 12.42:1 on paper */
+  --terra:#78290F;      /* 9.66:1 on paper */
+  --line:#5A4A36;       /* 8.31:1 on paper */
+}
+
+/* ---- THE TYPE SCALE — three states, Large is the default ---- */
+:root[data-type="largest"]{ --type-scale:1.625 }
+:root[data-type="compact"]{ --type-scale:1.125 }
+
+*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0 }
+
+html{
+  font-size:137.5%;                        /* static fallback = the Large default */
+  font-size:calc(100% * var(--type-scale));/* multiply the visitor's own default  */
+  -webkit-text-size-adjust:100%;
+  scroll-padding-top:7rem;
+}
+@media (prefers-reduced-motion: no-preference){ html{ scroll-behavior:smooth } }
+
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:var(--step-0);
+  line-height:1.62;
+  overflow-x:hidden;
+}
+
+/* Paper tooth. Decorative only; pointer-events:none so it never
+   intercepts a click. Removed entirely at high contrast and for
+   prefers-contrast:more — texture over text is the wrong trade on
+   a page built for people who find text hard. */
+body::after{
+  content:"";
+  position:fixed; inset:0; z-index:9; pointer-events:none;
+  opacity:.03; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+:root[data-contrast="high"] body::after{ display:none }
+@media (prefers-contrast: more){ body::after{ display:none } }
+
+/* ---------- type ---------- */
+h1,h2,h3{ line-height:1.14; font-weight:700; letter-spacing:-.012em; overflow-wrap:break-word; hyphens:auto }
+h1{ font-size:var(--step-5) }
+h2{ font-size:var(--step-4) }
+h3{ font-size:var(--step-2); line-height:1.2 }
+p,li,dd,dt,td,th{ overflow-wrap:break-word }
+p + p{ margin-top:.9em }
+.lede{ font-size:var(--step-2); line-height:1.36; max-width:22em }
+.measure{ max-width:var(--measure) }
+strong,b{ font-weight:700 }
+.num{ font-family:var(--mono); font-variant-numeric:tabular-nums lining-nums; letter-spacing:-.01em }
+
+.eyebrow{
+  font-family:var(--mono); font-size:var(--step--1); font-weight:600;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--terra);
+}
+/* DELIBERATELY NO `:root[data-contrast="high"] .eyebrow` RULE HERE.
+   It would be a no-op on paper (--terra is already rebound by the
+   :root block) but it scores 0-3-0 and would beat the 0-2-0
+   `.band--green .eyebrow` override — painting the eyebrow terracotta
+   on deep green at 1.29:1 in the HIGH state only. Measured, not
+   guessed. Rebind tokens on :root; never re-state a colour per
+   contrast state on a selector an inverted band has to beat. */
+
+/* ---------- links, buttons, hit targets ----------
+   --hit is 56px of PHYSICAL space at every type setting. */
+a{ color:var(--green); text-decoration-thickness:.09em; text-underline-offset:.22em }
+a:hover{ color:var(--terra) }
+
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:.5em;
+  min-height:var(--hit); min-width:var(--hit);
+  padding:.62em 1.25em; border:2px solid var(--green); border-radius:6px;
+  font:inherit; font-weight:700; text-decoration:none; cursor:pointer;
+  background:var(--green); color:var(--paper);     /* 8.74:1 · 12.42:1 high */
+  transition:background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+.btn:hover{ background:var(--ink); border-color:var(--ink); color:var(--paper) }
+.btn--quiet{ background:transparent; color:var(--green); border-color:var(--green) }
+.btn--quiet:hover{ background:var(--green); color:var(--paper) }
+
+:where(a,button,input,select,textarea,summary):focus-visible{
+  outline:3px solid var(--focus);
+  outline-offset:3px;
+  box-shadow:0 0 0 3px var(--focus-halo);
+  border-radius:4px;
+}
+
+.skip{
+  position:absolute; left:var(--gutter); top:-200px; z-index:60;
+  background:var(--ink); color:var(--paper); padding:1em 1.4em;
+  min-height:var(--hit); display:inline-flex; align-items:center;
+  border-radius:0 0 6px 6px; font-weight:700; text-decoration:none;
+}
+.skip:focus-visible{ top:0 }
+
+.vh{
+  position:absolute; width:1px; height:1px; overflow:hidden;
+  clip-path:inset(50%); white-space:nowrap;
+}
+
+.wrap{ width:100%; max-width:1240px; margin-inline:auto; padding-inline:var(--gutter) }
+
+/* ==============================================================
+   1 · HEADER — the preference layer lives here, on every screen.
+   ============================================================== */
+.site{
+  position:sticky; top:0; z-index:40;
+  background:var(--paper);
+  border-bottom:2px solid var(--line);
+}
+.site .row{
+  display:flex; flex-wrap:wrap; align-items:center; gap:.8rem 1.4rem;
+  padding-block:.7rem;
+}
+.mark{
+  display:inline-flex; align-items:baseline; gap:.45em;
+  font-weight:700; font-size:var(--step-1); text-decoration:none; color:var(--ink);
+  min-height:var(--hit); align-content:center; flex-wrap:wrap;
+}
+.mark .mark-b{ color:var(--green) }
+.mark small{ font-family:var(--mono); font-size:var(--step--1); font-weight:400; color:var(--ink-soft); letter-spacing:.08em }
+
+.tel{
+  margin-left:auto; display:inline-flex; align-items:center; gap:.5em;
+  min-height:var(--hit); padding:.4em .9em; border:2px solid var(--line); border-radius:6px;
+  font-weight:700; text-decoration:none; color:var(--ink); background:var(--paper-2);
+}
+.tel:hover{ border-color:var(--green); color:var(--green) }
+.tel .num{ font-weight:600 }
+
+/* ---- THE SIGNATURE CONTROL ----
+   A control, not content: hidden until .js exists, so a visitor
+   with scripts off is never shown a switch that cannot switch. */
+.prefs{ display:none }
+.js .prefs{
+  display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1.1rem;
+  width:100%; padding:.65rem 0 .2rem; border-top:1px solid var(--line);
+}
+.prefgroup{ display:flex; flex-wrap:wrap; align-items:center; gap:.4rem }
+.prefgroup > .lbl{
+  font-family:var(--mono); font-size:var(--step--1); font-weight:600;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft);
+  margin-right:.15em;
+}
+.pref{
+  display:inline-flex; align-items:center; justify-content:center; gap:.4em;
+  min-height:var(--hit); min-width:var(--hit); padding:.3em .85em;
+  background:var(--paper); color:var(--ink);
+  border:2px solid var(--line); border-radius:6px;
+  font:inherit; font-size:var(--step--1); font-weight:700; cursor:pointer;
+  transition:background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+.pref .a{ font-weight:700; line-height:1 }
+.pref[data-v="compact"] .a{ font-size:.95em }
+.pref[data-v="large"]   .a{ font-size:1.3em }
+.pref[data-v="largest"] .a{ font-size:1.75em }
+.pref:hover{ border-color:var(--green); color:var(--green) }
+.pref[aria-pressed="true"]{
+  background:var(--green); color:var(--paper); border-color:var(--green);
+}
+.pref[aria-pressed="true"]:hover{ background:var(--ink); border-color:var(--ink); color:var(--paper) }
+.prefnote{
+  flex:1 1 100%; font-size:var(--step--1); color:var(--ink-soft);
+  max-width:44em; padding-bottom:.5rem;
+}
+.prefnote b{ color:var(--ink) }
+/* <noscript> renders as a flex ITEM of .row when scripts are off;
+   without this the explanation is squeezed into a narrow column. */
+noscript{ flex:1 1 100%; width:100% }
+
+/* ---------- section nav (never collapsed into a burger: a large
+     -print page does not hide its own navigation) ---------- */
+.sectionnav{ background:var(--paper-2); border-bottom:2px solid var(--line) }
+.sectionnav ul{ list-style:none; display:flex; flex-wrap:wrap; gap:.2rem 1.4rem; padding-block:.35rem }
+.sectionnav a{
+  display:inline-flex; align-items:center; min-height:var(--hit);
+  color:var(--ink); font-weight:700; font-size:var(--step--1);
+  text-decoration-color:var(--line);
+}
+.sectionnav a:hover{ color:var(--green); text-decoration-color:currentColor }
+
+/* ==============================================================
+   2 · HERO — full-bleed, daylit, residents living.
+   ============================================================== */
+.hero{ position:relative; overflow:hidden; border-bottom:2px solid var(--line) }
+.hero::before{
+  content:""; position:absolute; inset:-12% -6% auto -6%; height:78%;
+  pointer-events:none;
+  background:radial-gradient(58% 72% at 20% 6%, rgba(255,206,138,.5), rgba(255,206,138,0) 72%);
+}
+@media (prefers-reduced-motion: no-preference){
+  .hero::before{ animation:sunwalk 64s ease-in-out infinite alternate }
+}
+@keyframes sunwalk{ from{ transform:translate3d(0,0,0) } to{ transform:translate3d(7%,3%,0) } }
+
+.hero .wrap{
+  position:relative; z-index:1;
+  min-height:88vh; min-height:88svh;
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.85fr);
+  gap:clamp(24px,4vw,64px); align-items:center;
+  padding-block:var(--band);
+}
+.hero h1{ margin:.5rem 0 .8rem }
+.hero .lede{ color:var(--ink-soft); margin-bottom:1.4rem }
+.hero .facts{ list-style:none; margin:0 0 1.8rem; display:grid; gap:.55rem; max-width:26em }
+.hero .facts li{ display:flex; gap:.65em; align-items:baseline }
+.hero .facts li::before{
+  content:""; flex:0 0 auto; width:.62em; height:.62em; border-radius:50%;
+  background:var(--terra); transform:translateY(-.1em);
+}
+.cta-row{ display:flex; flex-wrap:wrap; gap:.75rem }
+.hero .openline{
+  margin-top:1.5rem; padding-top:1rem; border-top:2px solid var(--line);
+  font-size:var(--step--1); color:var(--ink-soft); max-width:30em;
+}
+
+/* ---------- plates ---------- */
+.plate{ position:relative; border:2px solid var(--line); border-radius:10px; overflow:hidden; background:var(--paper-2) }
+.plate svg{ display:block; width:100%; height:auto }
+.plate figcaption{
+  padding:.7em 1em; border-top:2px solid var(--line);
+  font-family:var(--mono); font-size:var(--step--1); color:var(--ink-soft);
+}
+.plate .sky{ fill:#F7DCB4 }
+:root[data-contrast="high"] .plate .sky{ fill:#FBE6C6 }
+.plate .grass{ fill:#CFD9B4 }
+:root[data-contrast="high"] .plate .grass{ fill:#C4D1A4 }
+.plate .stone{ fill:#E4D3B8 }
+.plate .ln{ stroke:var(--ink); stroke-width:2.4; fill:none; stroke-opacity:.72 }
+.plate .ln--soft{ stroke-opacity:.34 }
+.plate .fig{ stroke:var(--ink); stroke-width:7; stroke-linecap:round; fill:none; stroke-opacity:.86 }
+.plate .head{ fill:var(--ink); fill-opacity:.86 }
+.plate .leaf{ fill:var(--green); fill-opacity:.8 }
+.plate .warm{ fill:var(--terra); fill-opacity:.85 }
+.plate text{ font-family:var(--mono); font-size:19px; font-weight:600; fill:var(--ink); fill-opacity:.78 }
+
+/* ==============================================================
+   3 · SECTION SHELL
+   ============================================================== */
+section{ padding-block:var(--band) }
+.sechead{ max-width:34em; margin-bottom:clamp(28px,3.5vw,60px) }
+.sechead h2{ margin:.35rem 0 .6rem }
+.sechead p{ color:var(--ink-soft); font-size:var(--step-1) }
+
+.band--panel{ background:var(--paper-2); border-block:2px solid var(--line) }
+.band--green{
+  background:var(--green); color:var(--paper);
+  border-block:2px solid var(--green);
+  /* the ring flips inside the inverted band — an ink ring here
+     would be 1.76:1 against the green and legally invisible */
+  --focus:var(--paper);
+  --focus-halo:var(--green);
+  /* defensive rebinding: nothing inside this band draws a hairline
+     today, but --line is inherited, and the page-level value is a
+     paper-ground value. Recomputed against green: 3.09:1 · 3.77:1
+     high — both clear the 3:1 non-text minimum. */
+  --line:color-mix(in srgb, var(--paper) 45%, var(--green));
+}
+.band--green .eyebrow{ color:var(--paper) }
+.band--green a{ color:var(--paper) }
+.band--green .btn{ background:var(--paper); color:var(--green); border-color:var(--paper) }
+.band--green .btn:hover{ background:var(--paper-2); border-color:var(--paper-2); color:var(--green) }
+
+/* ==============================================================
+   4 · THREE WAYS OF LIVING — three oversized paths (list family)
+   ============================================================== */
+.paths{ list-style:none; border-top:3px solid var(--ink) }
+.path{ border-bottom:3px solid var(--ink) }
+.path > .inner{
+  display:grid; grid-template-columns:5.5rem minmax(0,1.35fr) minmax(0,1fr);
+  gap:clamp(16px,2.6vw,46px); align-items:start;
+  padding-block:clamp(28px,3.4vw,54px);
+}
+.path .idx{ font-family:var(--mono); font-size:var(--step-2); font-weight:600; color:var(--terra) }
+.path h3{ font-size:var(--step-3); margin-bottom:.4rem }
+.path .claim{ font-size:var(--step-1); color:var(--ink-soft); max-width:26em }
+.path dl{ display:grid; grid-template-columns:auto 1fr; gap:.4rem 1rem; margin-top:1.1rem; font-size:var(--step--1) }
+.path dt{ font-family:var(--mono); font-weight:600; color:var(--ink-soft); letter-spacing:.06em; text-transform:uppercase }
+.path dd{ font-weight:700 }
+.path .price{
+  font-family:var(--mono); font-size:var(--step-3); font-weight:600;
+  color:var(--green); line-height:1.05; display:block;
+}
+.path .price small{ display:block; font-family:var(--sans); font-size:var(--step--1); font-weight:400; color:var(--ink-soft); margin-top:.4rem; letter-spacing:0 }
+.path ul.incl{ list-style:none; margin-top:1.1rem; display:grid; gap:.4rem; font-size:var(--step--1) }
+.path ul.incl li{ padding-left:1.5em; position:relative }
+.path ul.incl li::before{ content:"·"; position:absolute; left:.5em; font-weight:700; color:var(--terra) }
+
+/* ==============================================================
+   5 · FLOOR PLANS — zigzag family
+   ============================================================== */
+.plan{
+  display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+  gap:clamp(20px,3.4vw,60px); align-items:center;
+  padding-block:clamp(30px,3.6vw,58px); border-bottom:2px solid var(--line);
+}
+.plan:nth-child(even) .plan-fig{ order:2 }
+.plan h3{ margin-bottom:.5rem }
+.plan .sqft{
+  font-family:var(--mono); font-size:var(--step-2); font-weight:600; color:var(--green);
+  display:block; margin-bottom:.9rem;
+}
+.plan dl{ display:grid; grid-template-columns:auto 1fr; gap:.45rem 1.1rem; margin-top:1.1rem; font-size:var(--step--1) }
+.plan dt{ font-family:var(--mono); font-weight:600; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.06em }
+.plan dd{ font-weight:700 }
+
+/* ==============================================================
+   6 · COST — data-document family
+   ============================================================== */
+.figure-band{ text-align:left }
+.figure-band .big{
+  font-family:var(--mono); font-weight:600; line-height:1;
+  font-size:clamp(2.6rem,1.8rem + 4vw,5rem); display:block; margin:.6rem 0 .9rem;
+}
+.figure-band p{ max-width:34em; font-size:var(--step-1) }
+
+.tablewrap{ overflow-x:auto; border:2px solid var(--line); border-radius:8px; background:var(--paper) }
+.tablewrap:focus-visible{ outline:3px solid var(--focus); outline-offset:3px }
+table{ border-collapse:collapse; width:100%; min-width:34rem }
+caption{ text-align:left; padding:.9em 1em; font-weight:700; font-size:var(--step-1); border-bottom:2px solid var(--line) }
+th,td{ padding:.75em 1em; text-align:left; border-bottom:1px solid var(--line); vertical-align:top }
+thead th{ font-family:var(--mono); font-size:var(--step--1); text-transform:uppercase; letter-spacing:.1em; color:var(--ink-soft); border-bottom:2px solid var(--line) }
+tbody th{ font-weight:700 }
+td.n,th.n{ text-align:right; font-family:var(--mono); font-variant-numeric:tabular-nums lining-nums; white-space:nowrap }
+tbody tr:last-child td,tbody tr:last-child th{ border-bottom:none }
+tfoot td{ border-top:2px solid var(--line); border-bottom:none; font-size:var(--step--1); color:var(--ink-soft) }
+tbody.grp th[scope="rowgroup"]{
+  font-family:var(--mono); font-size:var(--step--1); text-transform:uppercase;
+  letter-spacing:.1em; color:var(--terra); border-bottom:2px solid var(--line);
+}
+.notincl{ list-style:none; display:grid; gap:.55rem; margin-top:1.4rem; max-width:34em }
+.notincl li{ padding-left:1.6em; position:relative }
+.notincl li::before{ content:"×"; position:absolute; left:.35em; font-weight:700; color:var(--terra) }
+
+/* ==============================================================
+   7 · A DAY HERE — timeline list
+   ============================================================== */
+.day{ list-style:none; counter-reset:none; border-top:2px solid var(--line); max-width:52em }
+.day li{
+  display:grid; grid-template-columns:6.5rem minmax(0,1fr);
+  gap:.5rem 1.4rem; padding-block:1rem; border-bottom:2px solid var(--line);
+}
+.day .t{ font-family:var(--mono); font-weight:600; color:var(--green); font-variant-numeric:tabular-nums }
+.day b{ display:block }
+.day span.sub{ color:var(--ink-soft); font-size:var(--step--1) }
+
+/* ==============================================================
+   8 · DINING — editorial split
+   ============================================================== */
+.split{
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(24px,4vw,64px); align-items:center;
+}
+.menu-week{ list-style:none; margin-top:1.4rem; display:grid; gap:.7rem; max-width:30em }
+.menu-week li{ display:grid; grid-template-columns:5.5rem minmax(0,1fr); gap:1rem; padding-bottom:.7rem; border-bottom:1px solid var(--line) }
+.menu-week .d{ font-family:var(--mono); font-weight:600; color:var(--terra); text-transform:uppercase; font-size:var(--step--1); letter-spacing:.08em }
+
+/* ==============================================================
+   9 · STAFFING — centered-poster stat family
+   ============================================================== */
+/* min(100%,…) is load-bearing, not a flourish: at Largest the root
+   is 26px, so a bare minmax(15rem,1fr) track floors at 390px and
+   overflows a 375px screen. The min() lets the track collapse. */
+.ratios{ list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:clamp(20px,2.6vw,44px) }
+.ratios li{ border-top:3px solid currentColor; padding-top:1rem }
+.ratios .v{ font-family:var(--mono); font-size:var(--step-4); font-weight:600; line-height:1; display:block; margin-bottom:.5rem }
+.ratios .k{ font-weight:700; display:block; margin-bottom:.35rem }
+/* .92, not .86: at .86 the composite is 6.94:1 on green — AA, but
+   this page's floor is AAA. .92 composites to 7.69:1 · 10.72:1 high. */
+.ratios .note{ font-size:var(--step--1); opacity:.92 }
+
+/* ==============================================================
+   10 · TOUR FORM — split form
+   ============================================================== */
+.formgrid{ display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:clamp(24px,4vw,64px); align-items:start }
+.field{ margin-bottom:1.15rem }
+.field label{ display:block; font-weight:700; margin-bottom:.4rem }
+.field .hint{ display:block; font-size:var(--step--1); color:var(--ink-soft); font-weight:400; margin-top:.15rem }
+input,select,textarea{
+  width:100%; min-height:var(--hit); padding:.6em .8em;
+  font:inherit; color:var(--ink); background:var(--paper);
+  border:2px solid var(--line); border-radius:6px;
+}
+textarea{ min-height:8rem; resize:vertical }
+select{ appearance:none; background-image:linear-gradient(45deg,transparent 49%,currentColor 50%),linear-gradient(-45deg,transparent 49%,currentColor 50%); background-size:.5em .5em; background-position:right 1.1em top 55%,right .65em top 55%; background-repeat:no-repeat; padding-right:2.4em }
+input:hover,select:hover,textarea:hover{ border-color:var(--green) }
+.err{ display:block; margin-top:.4rem; font-weight:700; color:var(--terra) }
+.field.bad input,.field.bad select,.field.bad textarea{ border-color:var(--terra) }
+.formstatus{ margin-top:1.1rem; font-weight:700; min-height:1.6em }
+.formstatus.ok{ color:var(--green) }
+.aside-card{ background:var(--paper-2); border:2px solid var(--line); border-radius:10px; padding:clamp(18px,2.4vw,34px) }
+.aside-card h3{ margin-bottom:.7rem }
+.aside-card ul{ list-style:none; display:grid; gap:.7rem; margin-top:1rem }
+.aside-card li{ padding-left:1.5em; position:relative }
+.aside-card li::before{ content:"→"; position:absolute; left:0; color:var(--terra); font-weight:700 }
+/* the 56px floor applies to inline links too, not just to buttons —
+   measured, because these two were the only pair on the page that
+   missed it (33px) while the page claimed the floor "throughout" */
+.aside-card li a{ display:inline-flex; align-items:center; min-height:var(--hit) }
+
+/* ==============================================================
+   11 · VISITING — full-bleed map family
+   ============================================================== */
+.mapgrid{ display:grid; gap:clamp(24px,3.4vw,56px) }
+.infocols{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:clamp(20px,2.8vw,44px) }
+.infocols h3{ font-size:var(--step-1); margin-bottom:.6rem; padding-top:.9rem; border-top:3px solid var(--terra) }
+.infocols dl{ display:grid; gap:.5rem }
+.infocols dt{ font-family:var(--mono); font-size:var(--step--1); text-transform:uppercase; letter-spacing:.08em; color:var(--ink-soft) }
+.infocols dd{ font-weight:700; margin-bottom:.5rem }
+
+/* ==============================================================
+   12 · FOOTER
+   ============================================================== */
+.sitefoot{ background:var(--ink); color:var(--paper); padding-block:var(--band);
+  --focus:var(--paper); --focus-halo:var(--ink); --line:rgba(251,242,228,.4) }
+.sitefoot a{ color:var(--paper) }
+.sitefoot a:hover{ color:#F5C99B }
+.footcols{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:clamp(20px,3vw,50px) }
+.footcols h3{ font-size:var(--step-1); margin-bottom:.7rem }
+.footcols ul{ list-style:none; display:grid; gap:.3rem }
+.footcols a{ display:inline-flex; align-items:center; min-height:var(--hit) }
+.demo-marker{
+  margin-top:2.6rem; padding-top:1.4rem; border-top:2px solid var(--line);
+  font-size:var(--step--1); line-height:1.75; max-width:60em; opacity:.94;
+}
+.demo-marker b{ letter-spacing:.1em; text-transform:uppercase }
+
+/* ==============================================================
+   13 · RESPONSIVE — nothing is HIDDEN here, only re-stacked.
+   ============================================================== */
+@media (max-width:1000px){
+  .hero .wrap{ grid-template-columns:minmax(0,1fr); min-height:0; padding-block:clamp(36px,7vw,80px) }
+  .hero .plate{ order:-1 }
+  .split,.formgrid,.plan{ grid-template-columns:minmax(0,1fr) }
+  .plan:nth-child(even) .plan-fig{ order:0 }
+  .path > .inner{ grid-template-columns:3.6rem minmax(0,1fr) }
+  .path .money{ grid-column:2 }
+}
+@media (max-width:620px){
+  .path > .inner{ grid-template-columns:minmax(0,1fr) }
+  .path .money{ grid-column:auto }
+  .day li{ grid-template-columns:minmax(0,1fr) }
+  .tel{ margin-left:0 }
+  .menu-week li{ grid-template-columns:minmax(0,1fr); gap:.2rem }
+}
+
+/* ==============================================================
+   14 · REDUCED MOTION — blanket reset PLUS a real per-effect
+        fallback for the one ambient loop on the page.
+   ============================================================== */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+    scroll-behavior:auto !important;
+  }
+  .hero::before{ animation:none; transform:none }   /* the sun stays where it was drawn */
+}
+
+/* ==============================================================
+   15 · PRINT — a plain, black-on-white reduction. No claims here
+        beyond legibility: drop the fixed overlay and the sticky
+        chrome so nothing floats over the text.
+   ============================================================== */
+@media print{
+  @page{ margin:16mm }
+  html{ font-size:100%; scroll-padding-top:0 }
+  body{ background:#fff; color:#000 }
+  body::after{ display:none }
+  .site{ position:static }
+  .prefs,.sectionnav,.skip,.cta-row,.hero::before{ display:none !important }
+  .plate,.tablewrap{ break-inside:avoid }
+  a[href^="http"]::after{ content:" (" attr(href) ")"; font-size:.85em }
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to the main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <div class="row">
+      <a class="mark" href="#top">
+        <span>Garden&nbsp;Court <span class="mark-b">Senior Living</span></span>
+        <small>Marlow Bend</small>
+      </a>
+      <a class="tel" href="tel:+15550161">
+        Call us <span class="num">(555)&nbsp;0161</span>
+      </a>
+
+      <!-- ===== THE SIGNATURE CONTROL =====
+           Two grouped sets of real buttons with aria-pressed.
+           .js-gated: a control that cannot work is not shown. -->
+      <div class="prefs">
+        <div class="prefgroup" role="group" aria-labelledby="lbl-type">
+          <span class="lbl" id="lbl-type">Text size</span>
+          <button type="button" class="pref" data-pref="type" data-v="compact" aria-pressed="false"><span class="a" aria-hidden="true">A</span> Compact</button>
+          <button type="button" class="pref" data-pref="type" data-v="large" aria-pressed="true"><span class="a" aria-hidden="true">A</span> Large</button>
+          <button type="button" class="pref" data-pref="type" data-v="largest" aria-pressed="false"><span class="a" aria-hidden="true">A</span> Largest</button>
+        </div>
+        <div class="prefgroup" role="group" aria-labelledby="lbl-con">
+          <span class="lbl" id="lbl-con">Contrast</span>
+          <button type="button" class="pref" data-pref="contrast" data-v="daylight" aria-pressed="true">Daylight</button>
+          <button type="button" class="pref" data-pref="contrast" data-v="high" aria-pressed="false">High contrast</button>
+        </div>
+        <p class="prefnote">
+          This page is <b>composed at Large</b>. Compact is the compromise, not the default &mdash;
+          it fits more on the screen and gives up some of the design to do it. Whatever you choose is
+          remembered on this device, and it multiplies whatever text size you have already set in your
+          own browser rather than replacing it.
+        </p>
+        <p class="vh" role="status" id="pref-status"></p>
+      </div>
+      <noscript>
+        <p class="prefnote">The text-size and contrast controls need JavaScript. Nothing is missing without
+        them: this page is already set at Large, the size it was designed at.</p>
+      </noscript>
+    </div>
+  </div>
+</header>
+
+<nav class="sectionnav" aria-label="Sections of this page">
+  <div class="wrap">
+    <ul>
+      <li><a href="#living">Three ways of living</a></li>
+      <li><a href="#plans">Floor plans</a></li>
+      <li><a href="#cost">What it costs</a></li>
+      <li><a href="#day">A day here</a></li>
+      <li><a href="#dining">Dining</a></li>
+      <li><a href="#staff">Staffing</a></li>
+      <li><a href="#tour">Book a tour</a></li>
+      <li><a href="#visit">Visiting &amp; directions</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- ============================================================
+     HERO — full-bleed, daylit
+     ============================================================ -->
+<div class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Independent &middot; Assisted &middot; Memory care</p>
+      <h1>Ninety-one people live here.</h1>
+      <p class="lede">This page tells you what Garden Court costs, who looks after the people who live in it,
+        and how to come and see it for yourself.</p>
+      <ul class="facts">
+        <li>Four acres, one site, three buildings connected under cover.</li>
+        <li>Every price below is the <strong>full monthly figure</strong> &mdash; not a starting-from.</li>
+        <li>No move-in fee, no community fee, no deposit held.</li>
+      </ul>
+      <div class="cta-row">
+        <a class="btn" href="#tour">Book a tour</a>
+        <a class="btn btn--quiet" href="#cost">See the monthly cost</a>
+      </div>
+      <p class="openline">Tours run <span class="num">10:00</span>&ndash;<span class="num">16:00</span>,
+        Monday to Saturday. You do not need an appointment before <span class="num">15:00</span> &mdash;
+        walk in and ask at the desk in the front hall.</p>
+    </div>
+
+    <figure class="plate">
+      <svg viewBox="0 0 1000 700" role="img" aria-label="Drawing of a sunlit walled garden courtyard: two residents sitting at a table under a broad tree, one person walking with a wheeled frame along a paved path, and a third kneeling at a raised planting bed beside a low brick wall, with the community building at the left.">
+        <rect class="sky" width="1000" height="430"/>
+        <circle cx="176" cy="112" r="118" fill="#FFDFAE" opacity=".62"/>
+        <circle cx="176" cy="112" r="52" fill="#FFCB7C"/>
+        <rect class="grass" y="430" width="1000" height="270"/>
+        <path class="stone" d="M0 470h1000v56H0z"/>
+        <path class="ln ln--soft" d="M0 470h1000M0 526h1000M180 470v56M400 470v56M620 470v56M840 470v56"/>
+        <!-- the building, left -->
+        <path d="M0 150h250v320H0z" fill="#EBD9BE"/>
+        <path class="ln" d="M0 150h250v320"/>
+        <path class="warm" d="M0 132h268l-18 22H0z"/>
+        <path class="ln ln--soft" d="M40 200h58v74H40zM136 200h58v74h-58zM40 320h58v74H40z"/>
+        <path class="ln" d="M136 330h58v140h-58z"/>
+        <!-- low brick wall -->
+        <path d="M292 386h708v46H292z" fill="#E0C7A6"/>
+        <path class="ln ln--soft" d="M292 386h708M292 409h708M340 386v46M420 386v46M500 386v46M580 386v46M660 386v46M740 386v46M820 386v46M900 386v46M980 386v46"/>
+        <!-- the tree -->
+        <path class="ln" d="M690 386v-96"/>
+        <ellipse class="leaf" cx="690" cy="228" rx="164" ry="98"/>
+        <ellipse class="leaf" cx="606" cy="272" rx="88" ry="56" opacity=".55"/>
+        <!-- table, two chairs, two seated residents -->
+        <path class="ln" d="M470 560h176M492 560v58M624 560v58"/>
+        <path d="M462 546h192v16H462z" fill="#EBD9BE"/>
+        <path class="ln" d="M462 546h192v16H462z"/>
+        <circle class="head" cx="446" cy="486" r="27"/>
+        <path class="fig" d="M446 514v42M446 528h-34M446 556h-16v34"/>
+        <path class="ln" d="M406 556h34v-52"/>
+        <circle class="head" cx="672" cy="480" r="27"/>
+        <path class="fig" d="M672 508v44M672 522h34M672 552h18v36"/>
+        <path class="ln" d="M712 552h-36v-52"/>
+        <!-- resident with a wheeled frame on the path -->
+        <circle class="head" cx="270" cy="452" r="26"/>
+        <path class="fig" d="M270 478v58M270 500l40 12M270 536l-16 52M270 536l18 52"/>
+        <path class="ln" d="M310 512h52v56M310 512v56M310 568h52"/>
+        <circle class="ln" cx="312" cy="576" r="9"/>
+        <circle class="ln" cx="360" cy="576" r="9"/>
+        <!-- raised bed and the resident kneeling at it -->
+        <path d="M760 520h206v70H760z" fill="#D9BE9A"/>
+        <path class="ln" d="M760 520h206v70H760z"/>
+        <path class="leaf" d="M790 520c0-26 12-40 12-40s12 14 12 40zM846 520c0-30 13-46 13-46s13 16 13 46zM902 520c0-24 11-38 11-38s11 14 11 38z"/>
+        <circle class="head" cx="716" cy="500" r="25"/>
+        <path class="fig" d="M716 524v40M716 540l38 8M716 564h-22"/>
+        <circle class="warm" cx="866" cy="642" r="14"/>
+        <circle class="warm" cx="908" cy="656" r="10" opacity=".6"/>
+      </svg>
+      <figcaption>The south courtyard, drawn from the plan. Illustration &mdash; not a photograph.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<!-- ============================================================
+     THREE WAYS OF LIVING — oversized paths
+     ============================================================ -->
+<section id="living" aria-labelledby="h-living">
+  <div class="wrap">
+    <div class="sechead">
+      <p class="eyebrow">01 &mdash; Three ways of living</p>
+      <h2 id="h-living">Independent, assisted, memory care</h2>
+      <p>Three buildings on one site. People move between them without leaving the address,
+        and without a new deposit or a new waiting list.</p>
+    </div>
+
+    <ul class="paths">
+      <li class="path">
+        <div class="inner">
+          <span class="idx num" aria-hidden="true">01</span>
+          <div>
+            <h3>Independent living</h3>
+            <p class="claim">Your own front door and your own key. Nobody comes in unless you ask them to,
+              or unless you have not pressed the morning check-in by <span class="num">11:00</span>.</p>
+            <dl>
+              <dt>Apartments</dt><dd><span class="num">41</span> &mdash; studio, one-bed and two-bed</dd>
+              <dt>Building</dt><dd>Wren House, three storeys, two lifts</dd>
+              <dt>Waiting list</dt><dd><span class="num">4</span> people, about <span class="num">7</span> months</dd>
+            </dl>
+          </div>
+          <div class="money">
+            <span class="price">&pound;2,340<small>a month, everything in the table below included. No care supplement at this level.</small></span>
+            <ul class="incl">
+              <li>All three meals, every day</li>
+              <li>Heating, water, electricity and wi-fi</li>
+              <li>Weekly housekeeping and bed linen</li>
+              <li>24-hour staffed emergency cord in every room</li>
+            </ul>
+          </div>
+        </div>
+      </li>
+
+      <li class="path">
+        <div class="inner">
+          <span class="idx num" aria-hidden="true">02</span>
+          <div>
+            <h3>Assisted living</h3>
+            <p class="claim">Help with the parts of the day that got hard &mdash; washing, dressing, medicines,
+              getting to the dining room &mdash; and none of the parts that did not.</p>
+            <dl>
+              <dt>Suites</dt><dd><span class="num">34</span> &mdash; studio and one-bed, all with a wet room</dd>
+              <dt>Building</dt><dd>Linden House, two storeys</dd>
+              <dt>Waiting list</dt><dd><span class="num">2</span> people, about <span class="num">3</span> months</dd>
+            </dl>
+          </div>
+          <div class="money">
+            <span class="price">&pound;3,180<small>a month, plus a care band of &pound;0, &pound;420 or &pound;860 set at the assessment and reviewed every six months.</small></span>
+            <ul class="incl">
+              <li>Everything in independent living</li>
+              <li>Personal care to the level in your plan</li>
+              <li>Medicines ordered, stored and given</li>
+              <li>Registered nurse on site <span class="num">07:00</span>&ndash;<span class="num">21:00</span></li>
+            </ul>
+          </div>
+        </div>
+      </li>
+
+      <li class="path">
+        <div class="inner">
+          <span class="idx num" aria-hidden="true">03</span>
+          <div>
+            <h3>Memory care</h3>
+            <p class="claim">A smaller house, a shorter corridor and the same twelve faces every day.
+              One floor, one loop, a door to the garden that is never locked in daylight.</p>
+            <dl>
+              <dt>Rooms</dt><dd><span class="num">16</span> &mdash; single rooms, en suite</dd>
+              <dt>Building</dt><dd>Ash House, single storey, own walled garden</dd>
+              <dt>Waiting list</dt><dd><span class="num">6</span> people, about <span class="num">11</span> months</dd>
+            </dl>
+          </div>
+          <div class="money">
+            <span class="price">&pound;4,420<small>a month, all in. There is no care band here &mdash; the staffing ratio is the same for everyone in the house.</small></span>
+            <ul class="incl">
+              <li>Everything in assisted living</li>
+              <li>Staffing at <span class="num">1</span> to <span class="num">4</span> through the day</li>
+              <li>Two staff awake overnight, every night</li>
+              <li>Families welcome at any hour, including meals</li>
+            </ul>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================
+     FLOOR PLANS — zigzag, with real square footage
+     ============================================================ -->
+<section id="plans" class="band--panel" aria-labelledby="h-plans">
+  <div class="wrap">
+    <div class="sechead">
+      <p class="eyebrow">02 &mdash; Floor plans</p>
+      <h2 id="h-plans">Three plans, measured</h2>
+      <p>Internal floor area, wall to wall, excluding the balcony. Every door on these plans is
+        <span class="num">900&nbsp;mm</span> clear and every wet room takes a wheelchair through it.</p>
+    </div>
+
+    <div class="plan">
+      <figure class="plate plan-fig">
+        <svg viewBox="0 0 700 500" role="img" aria-label="Floor plan drawing of a studio apartment: one main room with a bed alcove and a kitchen counter along the left wall, a wet room in the top right corner, an entrance hall with a cupboard, and a full-width window with a balcony door on the bottom wall.">
+          <rect x="40" y="40" width="620" height="420" fill="#F1E3CB"/>
+          <path class="ln" d="M40 40h620v420H40z"/>
+          <path class="ln" d="M430 40v170h230M40 330h150v130"/>
+          <path class="ln ln--soft" d="M120 60h180M120 74h180"/>
+          <path class="ln" d="M190 460v-56"/>
+          <path class="ln ln--soft" d="M190 404a56 56 0 0 1 56 56"/>
+          <path class="ln" d="M430 210h-56"/>
+          <path class="ln ln--soft" d="M374 210a56 56 0 0 0 56-56"/>
+          <path class="ln ln--soft" d="M240 460h300M240 448h300"/>
+          <rect x="62" y="96" width="52" height="200" fill="#DFC9A6"/>
+          <path class="ln ln--soft" d="M62 96h52v200H62z"/>
+          <rect x="470" y="70" width="150" height="70" fill="#DFC9A6"/>
+          <path class="ln ln--soft" d="M470 70h150v70H470z"/>
+          <circle class="ln ln--soft" cx="612" cy="176" r="18"/>
+          <rect x="250" y="120" width="140" height="180" fill="#E3D0AF"/>
+          <path class="ln ln--soft" d="M250 120h140v180H250z"/>
+          <text x="272" y="360">LIVING</text>
+          <text x="262" y="150">BED</text>
+          <text x="470" y="182">WET ROOM</text>
+          <text x="62" y="88">KITCHEN</text>
+          <text x="58" y="392">HALL</text>
+          <path class="ln ln--soft" d="M40 486h620M40 478v16M660 478v16"/>
+          <text x="286" y="500">7.6 m</text>
+        </svg>
+        <figcaption>Plan 01 &middot; The Wren &middot; drawn at 1:75</figcaption>
+      </figure>
+      <div>
+        <h3>The Wren &mdash; studio</h3>
+        <span class="sqft">41&nbsp;m&sup2; &middot; 441&nbsp;sq&nbsp;ft</span>
+        <p>One room that does three jobs, with the bed set into an alcove so the living end is not a
+          bedroom all day. Twenty-three of these; nineteen face the courtyard.</p>
+        <dl>
+          <dt>Ceiling</dt><dd><span class="num">2.65&nbsp;m</span></dd>
+          <dt>Window</dt><dd><span class="num">3.4&nbsp;m</span> wide, sill at <span class="num">520&nbsp;mm</span></dd>
+          <dt>Wet room</dt><dd><span class="num">2.1</span> &times; <span class="num">2.4&nbsp;m</span>, level entry</dd>
+          <dt>Outside</dt><dd>Balcony <span class="num">1.6</span> &times; <span class="num">2.8&nbsp;m</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="plan">
+      <figure class="plate plan-fig">
+        <svg viewBox="0 0 700 500" role="img" aria-label="Floor plan drawing of a one-bedroom apartment: a separate bedroom on the right with a wet room between it and the hall, an open living room and kitchen on the left, and a window wall along the bottom.">
+          <rect x="40" y="40" width="620" height="420" fill="#F1E3CB"/>
+          <path class="ln" d="M40 40h620v420H40z"/>
+          <path class="ln" d="M400 40v420M400 250h260M40 330h130v130"/>
+          <path class="ln" d="M400 400v-60"/>
+          <path class="ln ln--soft" d="M400 340a60 60 0 0 1 60 60"/>
+          <path class="ln" d="M400 160v-56"/>
+          <path class="ln ln--soft" d="M400 104a56 56 0 0 1 56 56"/>
+          <path class="ln" d="M170 460v-56"/>
+          <path class="ln ln--soft" d="M170 404a56 56 0 0 1 56 56"/>
+          <path class="ln ln--soft" d="M220 460h160M220 448h160M440 460h180M440 448h180M120 60h200M120 74h200"/>
+          <rect x="62" y="96" width="52" height="180" fill="#DFC9A6"/>
+          <path class="ln ln--soft" d="M62 96h52v180H62z"/>
+          <rect x="462" y="300" width="160" height="120" fill="#E3D0AF"/>
+          <path class="ln ln--soft" d="M462 300h160v120H462z"/>
+          <rect x="440" y="80" width="130" height="64" fill="#DFC9A6"/>
+          <path class="ln ln--soft" d="M440 80h130v64H440z"/>
+          <circle class="ln ln--soft" cx="614" cy="180" r="18"/>
+          <text x="190" y="230">LIVING</text>
+          <text x="470" y="286">BEDROOM</text>
+          <text x="436" y="196">WET ROOM</text>
+          <text x="62" y="88">KITCHEN</text>
+          <text x="56" y="392">HALL</text>
+          <path class="ln ln--soft" d="M40 486h620M40 478v16M660 478v16"/>
+          <text x="286" y="500">9.2 m</text>
+        </svg>
+        <figcaption>Plan 02 &middot; The Linden &middot; drawn at 1:75</figcaption>
+      </figure>
+      <div>
+        <h3>The Linden &mdash; one bedroom</h3>
+        <span class="sqft">58&nbsp;m&sup2; &middot; 624&nbsp;sq&nbsp;ft</span>
+        <p>A real bedroom with a real door, which matters more than the extra floor area does. The
+          wet room opens off the hall as well as the bedroom, so a visitor never walks through it.</p>
+        <dl>
+          <dt>Ceiling</dt><dd><span class="num">2.65&nbsp;m</span></dd>
+          <dt>Bedroom</dt><dd><span class="num">3.6</span> &times; <span class="num">4.1&nbsp;m</span></dd>
+          <dt>Wet room</dt><dd><span class="num">2.4</span> &times; <span class="num">2.4&nbsp;m</span>, two doors</dd>
+          <dt>Storage</dt><dd>Hall cupboard <span class="num">1.2&nbsp;m</span> wide</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="plan">
+      <figure class="plate plan-fig">
+        <svg viewBox="0 0 700 500" role="img" aria-label="Floor plan drawing of a two-bedroom corner apartment: two bedrooms along the right side each with a window, a shared wet room and a second shower room, and a large corner living room with windows on two walls.">
+          <rect x="40" y="40" width="620" height="420" fill="#F1E3CB"/>
+          <path class="ln" d="M40 40h620v420H40z"/>
+          <path class="ln" d="M420 40v420M420 236h240M420 356h240M40 330h130v130"/>
+          <path class="ln" d="M420 150v-56"/>
+          <path class="ln ln--soft" d="M420 94a56 56 0 0 1 56 56"/>
+          <path class="ln" d="M420 320v-56"/>
+          <path class="ln ln--soft" d="M420 264a56 56 0 0 1 56 56"/>
+          <path class="ln" d="M420 440v-56"/>
+          <path class="ln ln--soft" d="M420 384a56 56 0 0 1 56 56"/>
+          <path class="ln" d="M170 460v-56"/>
+          <path class="ln ln--soft" d="M170 404a56 56 0 0 1 56 56"/>
+          <path class="ln ln--soft" d="M220 460h180M220 448h180M40 120v180M52 120v180M480 40h140M480 52h140"/>
+          <rect x="62" y="96" width="52" height="170" fill="#DFC9A6"/>
+          <path class="ln ln--soft" d="M62 96h52v170H62z"/>
+          <rect x="452" y="80" width="160" height="120" fill="#E3D0AF"/>
+          <path class="ln ln--soft" d="M452 80h160v120H452z"/>
+          <rect x="452" y="382" width="160" height="56" fill="#E3D0AF"/>
+          <path class="ln ln--soft" d="M452 382h160v56H452z"/>
+          <rect x="446" y="256" width="120" height="60" fill="#DFC9A6"/>
+          <path class="ln ln--soft" d="M446 256h120v60H446z"/>
+          <circle class="ln ln--soft" cx="614" cy="290" r="18"/>
+          <text x="180" y="232">LIVING</text>
+          <text x="452" y="66">BEDROOM 1</text>
+          <text x="440" y="252">WET ROOM</text>
+          <text x="452" y="372">BEDROOM 2</text>
+          <text x="62" y="88">KITCHEN</text>
+          <text x="56" y="392">HALL</text>
+          <path class="ln ln--soft" d="M40 486h620M40 478v16M660 478v16"/>
+          <text x="284" y="500">11.4 m</text>
+        </svg>
+        <figcaption>Plan 03 &middot; The Ash &middot; drawn at 1:75</figcaption>
+      </figure>
+      <div>
+        <h3>The Ash &mdash; two bedroom, corner</h3>
+        <span class="sqft">79&nbsp;m&sup2; &middot; 850&nbsp;sq&nbsp;ft</span>
+        <p>Four of these, one on each corner of Wren House. Couples take them, and so do people who
+          want a room a daughter can actually stay in rather than a chair that folds out.</p>
+        <dl>
+          <dt>Ceiling</dt><dd><span class="num">2.65&nbsp;m</span></dd>
+          <dt>Bedrooms</dt><dd><span class="num">4.1</span> &times; <span class="num">3.9&nbsp;m</span> and <span class="num">3.2</span> &times; <span class="num">3.4&nbsp;m</span></dd>
+          <dt>Aspect</dt><dd>Windows on two walls, south and west</dd>
+          <dt>Outside</dt><dd>Corner balcony <span class="num">6.4&nbsp;m&sup2;</span></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     COST — the honest all-in figure, then the itemised table
+     ============================================================ -->
+<section class="band--green figure-band" aria-labelledby="h-figure">
+  <div class="wrap">
+    <p class="eyebrow">03 &mdash; What it costs</p>
+    <h2 id="h-figure"><span class="vh">The lowest full monthly price is </span><span class="big">&pound;2,340 a month</span></h2>
+    <p>That is the lowest full price anyone at Garden Court pays, and it is a total, not a base rate.
+      There is no move-in fee, no community fee, no annual amenity charge and no deposit.
+      The table below is every line that makes it up, and the list underneath it is every line that does not.</p>
+  </div>
+</section>
+
+<section id="cost" aria-labelledby="h-cost">
+  <div class="wrap">
+    <div class="sechead">
+      <h2 id="h-cost">Every line in the monthly figure</h2>
+      <p>Figures reviewed once a year, in April, with at least <span class="num">90</span> days&rsquo;
+        written notice of any change. Nobody&rsquo;s fee has ever changed mid-year.</p>
+    </div>
+
+    <div class="tablewrap" tabindex="0" role="region" aria-labelledby="h-cost">
+      <table>
+        <caption>Monthly charges by level of living &mdash; sample figures for this demonstration</caption>
+        <thead>
+          <tr>
+            <th scope="col">Line</th>
+            <th scope="col" class="n">Independent</th>
+            <th scope="col" class="n">Assisted</th>
+            <th scope="col" class="n">Memory care</th>
+          </tr>
+        </thead>
+        <tbody class="grp">
+          <tr><th scope="rowgroup" colspan="4">Home</th></tr>
+          <tr><th scope="row">Apartment or room</th><td class="n">&pound;1,480</td><td class="n">&pound;1,610</td><td class="n">&pound;1,780</td></tr>
+          <tr><th scope="row">Heating, water, electricity</th><td class="n">&pound;186</td><td class="n">&pound;186</td><td class="n">&pound;204</td></tr>
+          <tr><th scope="row">Wi-fi and the room telephone point</th><td class="n">&pound;24</td><td class="n">&pound;24</td><td class="n">&pound;24</td></tr>
+          <tr><th scope="row">Buildings insurance and maintenance</th><td class="n">&pound;92</td><td class="n">&pound;92</td><td class="n">&pound;104</td></tr>
+        </tbody>
+        <tbody class="grp">
+          <tr><th scope="rowgroup" colspan="4">Every day</th></tr>
+          <tr><th scope="row">Three cooked meals, plus tea and cake at four</th><td class="n">&pound;362</td><td class="n">&pound;362</td><td class="n">&pound;398</td></tr>
+          <tr><th scope="row">Housekeeping, weekly</th><td class="n">&pound;68</td><td class="n">&pound;96</td><td class="n">&pound;124</td></tr>
+          <tr><th scope="row">Personal laundry and bed linen</th><td class="n">&pound;54</td><td class="n">&pound;72</td><td class="n">&pound;86</td></tr>
+          <tr><th scope="row">Activities, outings and the minibus</th><td class="n">&pound;74</td><td class="n">&pound;74</td><td class="n">&pound;74</td></tr>
+        </tbody>
+        <tbody class="grp">
+          <tr><th scope="rowgroup" colspan="4">Care and cover</th></tr>
+          <tr><th scope="row">24-hour staffed emergency response</th><td class="n">&pound;0</td><td class="n">&pound;0</td><td class="n">&pound;0</td></tr>
+          <tr><th scope="row">Personal care, medicines, nursing cover</th><td class="n">&mdash;</td><td class="n">&pound;664</td><td class="n">&pound;1,626</td></tr>
+          <tr><th scope="row">Care band supplement, if assessed</th><td class="n">&mdash;</td><td class="n">&pound;0&ndash;860</td><td class="n">&mdash;</td></tr>
+        </tbody>
+        <tbody class="grp">
+          <tr><th scope="rowgroup" colspan="4">Total</th></tr>
+          <tr><th scope="row">Full monthly figure</th><td class="n"><strong>&pound;2,340</strong></td><td class="n"><strong>&pound;3,180</strong></td><td class="n"><strong>&pound;4,420</strong></td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td colspan="4">Sample data for a demonstration page. Column totals are the sum of the lines
+            above them, excluding the care band, which is set individually at assessment and shown
+            separately on the invoice.</td></tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <h3 style="margin-top:2.4rem">What the monthly figure does not cover</h3>
+    <ul class="notincl">
+      <li>Hairdressing in the salon &mdash; <span class="num">&pound;16</span> cut, <span class="num">&pound;24</span> cut and set, booked at the desk.</li>
+      <li>Chiropody, physiotherapy and dentistry from visiting private practitioners, billed by them to you.</li>
+      <li>A private telephone line or a personal television licence, if you want your own.</li>
+      <li>Guest meals &mdash; <span class="num">&pound;9.50</span> lunch, <span class="num">&pound;6</span> supper. The first two of each month are free, and nobody counts.</li>
+      <li>Prescriptions and anything your GP practice or your insurer would normally charge you for.</li>
+      <li>Moving your furniture in. We will help carry it; we will not pay the van.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================
+     A DAY HERE — timeline list
+     ============================================================ -->
+<section id="day" class="band--panel" aria-labelledby="h-day">
+  <div class="wrap">
+    <div class="sechead">
+      <p class="eyebrow">04 &mdash; A day here</p>
+      <h2 id="h-day">Nothing on this list is compulsory</h2>
+      <p>It is written down because people ask what the shape of a day looks like, not because
+        anyone is expected to keep to it.</p>
+    </div>
+    <ol class="day">
+      <li><span class="t">06:30</span><span><b>The kitchen opens.</b><span class="sub">Tea, toast and the papers in the front hall for anyone who is up early. Two staff are already on the floor.</span></span></li>
+      <li><span class="t">08:00</span><span><b>Breakfast, first sitting.</b><span class="sub">Cooked to order. Second sitting at 09:00; trays to rooms at any time, no charge and no fuss.</span></span></li>
+      <li><span class="t">10:00</span><span><b>Whatever is on.</b><span class="sub">Monday chair exercise, Tuesday choir, Wednesday the gardening group, Thursday cards, Friday the visiting library van.</span></span></li>
+      <li><span class="t">12:30</span><span><b>Lunch.</b><span class="sub">The main meal of the day. Two hot choices, a cold plate, and a pudding that is not negotiable.</span></span></li>
+      <li><span class="t">14:00</span><span><b>The minibus.</b><span class="sub">Tuesday to the market, Thursday to the coast, Saturday wherever six people agree on by Friday teatime.</span></span></li>
+      <li><span class="t">16:00</span><span><b>Tea and cake.</b><span class="sub">In the garden room, or in the courtyard when it is warm enough. This is when most visitors come.</span></span></li>
+      <li><span class="t">18:00</span><span><b>Supper.</b><span class="sub">Lighter &mdash; soup, a hot sandwich, something on toast. Served until 19:30 for anyone who is out.</span></span></li>
+      <li><span class="t">20:00</span><span><b>The night team comes on.</b><span class="sub">Five staff across the three houses, two of them awake in Ash House all night.</span></span></li>
+      <li><span class="t">22:00</span><span><b>Doors on the night latch.</b><span class="sub">Residents keep their own keys. Visitors ring the bell; somebody answers it.</span></span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================================================
+     DINING — editorial split
+     ============================================================ -->
+<section id="dining" aria-labelledby="h-dining">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <p class="eyebrow">05 &mdash; Dining</p>
+        <h2 id="h-dining">Cooked in the building, by people who eat it too</h2>
+        <p class="measure">Two chefs and four kitchen assistants, on site from <span class="num">06:00</span>.
+          Nothing arrives frozen except the peas, and the menu is written on a Friday for the week after,
+          from what the residents&rsquo; food group asked for on the Thursday.</p>
+        <p class="measure">Every dish is cooked in a soft version as well as the plated one, and it comes to the
+          table looking like food rather than like three scoops. Diabetic, coeliac, halal, kosher and
+          vegetarian are standing options, not special requests.</p>
+        <ul class="menu-week">
+          <li><span class="d">Mon</span><span>Braised beef, mashed swede, buttered greens &middot; leek and potato soup</span></li>
+          <li><span class="d">Tue</span><span>Fish pie, peas &middot; mushroom stroganoff &middot; rhubarb crumble</span></li>
+          <li><span class="d">Wed</span><span>Roast chicken, bread sauce, roast potatoes &middot; treacle sponge</span></li>
+          <li><span class="d">Thu</span><span>Lamb hotpot, red cabbage &middot; cauliflower cheese &middot; apple pie</span></li>
+          <li><span class="d">Fri</span><span>Battered haddock, chips, mushy peas &middot; jam roly-poly</span></li>
+        </ul>
+      </div>
+      <figure class="plate">
+        <svg viewBox="0 0 700 520" role="img" aria-label="Drawing of a laid dining table beside a tall window: two places set with plates, glasses and cutlery, a jug of flowers in the middle, and a view of a garden and low hills through the window.">
+          <rect width="700" height="520" fill="#F1E3CB"/>
+          <rect x="70" y="40" width="380" height="290" class="sky"/>
+          <rect x="70" y="250" width="380" height="80" class="grass"/>
+          <path class="leaf" d="M70 250c60-34 118-14 176-2s118 22 204-14v16H70z" opacity=".55"/>
+          <ellipse class="leaf" cx="176" cy="228" rx="46" ry="30"/>
+          <ellipse class="leaf" cx="344" cy="236" rx="34" ry="22" opacity=".7"/>
+          <circle cx="392" cy="98" r="30" fill="#FFCB7C"/>
+          <path class="ln" d="M70 40h380v290H70z"/>
+          <path class="ln ln--soft" d="M260 40v290M70 185h380"/>
+          <path class="ln" d="M56 330h408v18H56z"/>
+          <rect x="0" y="386" width="700" height="20" fill="#E0C7A6"/>
+          <rect x="0" y="406" width="700" height="114" fill="#D9BE9A"/>
+          <path class="ln" d="M0 386h700M0 406h700"/>
+          <ellipse cx="180" cy="440" rx="72" ry="24" fill="#FBF2E4"/>
+          <ellipse class="ln ln--soft" cx="180" cy="440" rx="72" ry="24"/>
+          <ellipse class="ln ln--soft" cx="180" cy="440" rx="46" ry="15"/>
+          <ellipse cx="520" cy="440" rx="72" ry="24" fill="#FBF2E4"/>
+          <ellipse class="ln ln--soft" cx="520" cy="440" rx="72" ry="24"/>
+          <ellipse class="ln ln--soft" cx="520" cy="440" rx="46" ry="15"/>
+          <path class="ln" d="M84 424v34M96 424v34M264 424v34M604 424v34M616 424v34"/>
+          <path class="ln" d="M336 386v-52h28v52zM330 334h40"/>
+          <path class="warm" d="M338 334c0-42 12-58 12-58s12 18 12 58z"/>
+          <ellipse class="warm" cx="350" cy="278" rx="16" ry="12"/>
+          <ellipse class="leaf" cx="324" cy="292" rx="14" ry="9"/>
+          <ellipse class="leaf" cx="376" cy="296" rx="12" ry="8"/>
+          <path class="ln ln--soft" d="M446 412h26v34h-26zM222 412h24v34h-24z"/>
+        </svg>
+        <figcaption>The garden room, laid for lunch. Illustration &mdash; not a photograph.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STAFFING — numbers, stated plainly
+     ============================================================ -->
+<section id="staff" class="band--green" aria-labelledby="h-staff">
+  <div class="wrap">
+    <div class="sechead">
+      <p class="eyebrow">06 &mdash; Staffing</p>
+      <h2 id="h-staff">The ratios, as numbers</h2>
+      <p style="color:inherit;opacity:.92">Most places will not print these. They are the single most useful
+        thing to compare between two communities, so here they are, and they are the same numbers we
+        give the inspector.</p>
+    </div>
+    <ul class="ratios">
+      <li><span class="v">1 : 6</span><span class="k">Assisted living, daytime</span><span class="note">07:00&ndash;20:00. One care assistant to six residents, plus the nurse and the team leader, who are not counted in that six.</span></li>
+      <li><span class="v">1 : 11</span><span class="k">Assisted living, overnight</span><span class="note">20:00&ndash;07:00, all staff awake. The senior on call sleeps on site and is not counted.</span></li>
+      <li><span class="v">1 : 4</span><span class="k">Memory care, daytime</span><span class="note">The same through the whole day, seven days. It does not drop at weekends.</span></li>
+      <li><span class="v">14 h</span><span class="k">Registered nurse on site</span><span class="note">07:00&ndash;21:00, every day of the year. Overnight there is a nurse on call within twenty minutes.</span></li>
+      <li><span class="v">4 y 7 m</span><span class="k">Median time our care staff have been here</span><span class="note">Measured across 38 care staff in post on the first of this month.</span></li>
+      <li><span class="v">1.0 %</span><span class="k">Shifts filled by agency, last 90 days</span><span class="note">11 shifts out of 1,092. We publish this monthly on the noticeboard in the front hall.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================
+     TOUR BOOKING — split form
+     ============================================================ -->
+<section id="tour" aria-labelledby="h-tour">
+  <div class="wrap">
+    <div class="sechead">
+      <p class="eyebrow">07 &mdash; Come and look</p>
+      <h2 id="h-tour">Book a tour</h2>
+      <p>An hour, at the pace of whoever is walking. You will meet residents, see a real apartment
+        rather than a show one, and eat lunch if the time suits.</p>
+    </div>
+
+    <div class="formgrid">
+      <form id="tourform" novalidate>
+        <div class="field">
+          <label for="f-name">Your name</label>
+          <input type="text" id="f-name" name="name" autocomplete="name" required>
+          <span class="err" id="e-name" hidden>Please tell us what to call you.</span>
+        </div>
+        <div class="field">
+          <label for="f-phone">Telephone
+            <span class="hint">The number we should ring. We will not text you.</span></label>
+          <input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" required>
+          <span class="err" id="e-phone" hidden>Please give us a number with at least seven digits.</span>
+        </div>
+        <div class="field">
+          <label for="f-email">Email
+            <span class="hint">Optional. Only used to send the confirmation.</span></label>
+          <input type="email" id="f-email" name="email" autocomplete="email">
+          <span class="err" id="e-email" hidden>That email address does not look complete.</span>
+        </div>
+        <div class="field">
+          <label for="f-who">Who is the tour for?</label>
+          <select id="f-who" name="who" required>
+            <option value="">Please choose</option>
+            <option>Myself</option>
+            <option>My parent</option>
+            <option>My husband or wife</option>
+            <option>Another relative or a friend</option>
+            <option>I work in health or social care</option>
+          </select>
+          <span class="err" id="e-who" hidden>Please choose one, so we send the right person to meet you.</span>
+        </div>
+        <div class="field">
+          <label for="f-level">Which part of Garden Court?</label>
+          <select id="f-level" name="level">
+            <option>Not sure yet &mdash; show me everything</option>
+            <option>Independent living (Wren House)</option>
+            <option>Assisted living (Linden House)</option>
+            <option>Memory care (Ash House)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-date">Preferred day</label>
+          <input type="date" id="f-date" name="date">
+        </div>
+        <div class="field">
+          <label for="f-note">Anything we should know first
+            <span class="hint">Stairs, hearing, a wheelchair, a language, a time of day that is better.</span></label>
+          <textarea id="f-note" name="note" rows="4"></textarea>
+        </div>
+        <button class="btn" type="submit">Request this tour</button>
+        <p class="formstatus" id="formstatus" role="status" aria-live="polite"></p>
+        <p class="hint" style="margin-top:1rem">This is a demonstration page. The form validates and
+          confirms in the browser and <strong>sends nothing anywhere</strong>. Wire it to your own
+          handler before you use it.</p>
+      </form>
+
+      <aside class="aside-card">
+        <h3>Or just turn up</h3>
+        <p>Somebody is at the desk in the front hall from <span class="num">08:00</span> to
+          <span class="num">20:00</span>, seven days. If you arrive before <span class="num">15:00</span>
+          on a weekday we will almost always be able to walk you round straight away.</p>
+        <ul>
+          <li>Ring <a href="tel:+15550161"><span class="num">(555) 0161</span></a> and ask for Tours</li>
+          <li>Email <a href="mailto:tours@example.com">tours@example.com</a></li>
+          <li>41 Wren Lane, Marlow Bend</li>
+        </ul>
+        <p style="margin-top:1.2rem">Bring the person who would be living here if you possibly can.
+          A tour without them tells you about the building; a tour with them tells you about the place.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     VISITING AND DIRECTIONS — full-bleed map
+     ============================================================ -->
+<section id="visit" class="band--panel" aria-labelledby="h-visit">
+  <div class="wrap">
+    <div class="sechead">
+      <p class="eyebrow">08 &mdash; Visiting &amp; directions</p>
+      <h2 id="h-visit">There are no visiting hours</h2>
+      <p>Come when you can come. Before <span class="num">08:00</span> and after <span class="num">20:00</span>
+        the front door is on the latch &mdash; ring the bell at the porch and somebody will let you in.</p>
+    </div>
+
+    <div class="mapgrid">
+      <figure class="plate">
+        <svg viewBox="0 0 1000 460" role="img" aria-label="Sketch map of the site: Wren Lane runs along the bottom with the visitor car park and main entrance off it, the three houses stand around a central courtyard garden, the bus stop is on Marlow Road to the west, and the station is two kilometres north-east.">
+          <rect width="1000" height="460" fill="#F1E3CB"/>
+          <path d="M0 372h1000v46H0z" fill="#E0C7A6"/>
+          <path d="M118 0h48v418h-48z" fill="#E0C7A6"/>
+          <path class="ln ln--soft" d="M0 372h1000M0 418h1000M118 0v418M166 0v418"/>
+          <path class="ln ln--soft" stroke-dasharray="12 12" d="M0 395h1000M142 0v372"/>
+          <rect x="250" y="96" width="230" height="120" fill="#EBD9BE"/>
+          <path class="ln" d="M250 96h230v120H250z"/>
+          <rect x="548" y="96" width="180" height="120" fill="#EBD9BE"/>
+          <path class="ln" d="M548 96h180v120H548z"/>
+          <rect x="548" y="256" width="180" height="86" fill="#EBD9BE"/>
+          <path class="ln" d="M548 256h180v86H548z"/>
+          <rect x="250" y="252" width="230" height="90" class="grass"/>
+          <path class="ln ln--soft" d="M250 252h230v90H250z"/>
+          <ellipse class="leaf" cx="316" cy="298" rx="30" ry="22"/>
+          <ellipse class="leaf" cx="416" cy="304" rx="24" ry="17" opacity=".7"/>
+          <path class="ln ln--soft" d="M480 156h68M638 216v40M365 216v36"/>
+          <rect x="790" y="252" width="150" height="90" fill="#E4D3B8"/>
+          <path class="ln ln--soft" d="M790 252h150v90H790zM790 282h150M790 312h150M840 252v90M890 252v90"/>
+          <path class="warm" d="M470 342h34v32h-34z"/>
+          <circle class="warm" cx="142" cy="238" r="16"/>
+          <path class="ln" d="M900 60l24-24 24 24M924 36v76"/>
+          <text x="250" y="86">WREN HOUSE</text>
+          <text x="548" y="86">LINDEN HOUSE</text>
+          <text x="548" y="246">ASH HOUSE</text>
+          <text x="256" y="242">COURTYARD GARDEN</text>
+          <text x="790" y="242">VISITOR PARKING &mdash; 14</text>
+          <text x="422" y="404">WREN LANE</text>
+          <text x="24" y="238">BUS 4, 4A</text>
+          <text x="24" y="150" transform="rotate(-90 24 150)">MARLOW ROAD</text>
+          <text x="898" y="132">N</text>
+          <text x="470" y="336">ENTRANCE</text>
+        </svg>
+        <figcaption>Site sketch. Not to scale &mdash; an illustration, not a survey.</figcaption>
+      </figure>
+
+      <div class="infocols">
+        <div>
+          <h3>Getting here</h3>
+          <dl>
+            <dt>Address</dt><dd>41 Wren Lane, Marlow Bend</dd>
+            <dt>By bus</dt><dd>Routes 4 and 4A stop on Marlow Road, <span class="num">120&nbsp;m</span> from the gate. Both are low-floor.</dd>
+            <dt>By train</dt><dd><span class="num">2&nbsp;km</span> from Marlow Bend station. We will collect you if you ring ahead.</dd>
+            <dt>By car</dt><dd>Turn in off Wren Lane at the low brick wall. Sat-nav takes you past it &mdash; it is the second entrance.</dd>
+          </dl>
+        </div>
+        <div>
+          <h3>Parking &amp; access</h3>
+          <dl>
+            <dt>Visitor spaces</dt><dd><span class="num">14</span>, free, no permit, no time limit</dd>
+            <dt>Accessible bays</dt><dd><span class="num">2</span>, both within <span class="num">20&nbsp;m</span> of the door</dd>
+            <dt>Entrance</dt><dd>Step-free from the car park and from the lane. Doors open on a push pad.</dd>
+            <dt>Inside</dt><dd>Two lifts, handrails on both sides of every corridor, a hearing loop at the desk and in the garden room.</dd>
+          </dl>
+        </div>
+        <div>
+          <h3>When you get here</h3>
+          <dl>
+            <dt>The desk</dt><dd>Staffed <span class="num">08:00</span>&ndash;<span class="num">20:00</span>, seven days</dd>
+            <dt>Out of hours</dt><dd>Ring the porch bell. Answered within about two minutes.</dd>
+            <dt>Children</dt><dd>Very welcome, at any hour, in every building.</dd>
+            <dt>Dogs</dt><dd>Welcome on a lead in the courtyard and the front hall.</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="sitefoot">
+  <div class="wrap">
+    <div class="footcols">
+      <div>
+        <h3>Garden Court Senior Living</h3>
+        <p>41 Wren Lane, Marlow Bend<br>
+          <a href="tel:+15550161"><span class="num">(555) 0161</span></a><br>
+          <a href="mailto:tours@example.com">tours@example.com</a></p>
+      </div>
+      <div>
+        <h3>On this page</h3>
+        <ul>
+          <li><a href="#living">Three ways of living</a></li>
+          <li><a href="#plans">Floor plans</a></li>
+          <li><a href="#cost">What it costs</a></li>
+          <li><a href="#staff">Staffing ratios</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Come and see it</h3>
+        <ul>
+          <li><a href="#tour">Book a tour</a></li>
+          <li><a href="#visit">Directions and parking</a></li>
+          <li><a href="#day">A day here</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="demo-marker">
+      <b>Fictional demonstration page.</b><br>
+      Garden Court Senior Living does not exist. It is an invented brand created solely as a design
+      template. Every name, price, floor area, waiting-list figure, staffing ratio, menu, address,
+      street and telephone number on this page is fabricated sample data. No company registration,
+      operating licence, regulator registration, inspection rating, certification, award, association
+      membership or press mention is claimed or implied, and none would be genuine. Telephone numbers
+      use the 555-01xx range reserved for fiction and email uses the reserved example.com domain.
+      Nothing here is advice &mdash; medical, care, legal or financial. Care-home registration,
+      inspection and fee-disclosure obligations differ by country and change over time: verify the
+      current rules with your own regulator and your own counsel at the time you write the real page,
+      and never restate this template&rsquo;s figures as fact. Do not publish this page, or any part
+      of its sample data, as a real business. <em>&ldquo;Garden Court&rdquo; is a weak, descriptive
+      name already used concurrently by several unrelated real communities; that is exactly why it is
+      safe as a placeholder and exactly why it is not yours. Replace it.</em>
+    </p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* =========================================================
+     1 · THE PREFERENCE LAYER
+     Progressive enhancement only. The CSS default state is the
+     designed state, so this script adds control, never content.
+     ========================================================= */
+  var root = document.documentElement;
+  var status = document.getElementById('pref-status');
+
+  var VALID = {
+    type:     { compact:'Compact', large:'Large', largest:'Largest' },
+    contrast: { daylight:'Daylight', high:'High contrast' }
+  };
+  var DEFAULTS = { type:'large', contrast:'daylight' };
+  var STORE    = { type:'gc-type', contrast:'gc-contrast' };
+
+  function current(kind){
+    var v = root.getAttribute('data-' + kind);
+    return (v && VALID[kind][v]) ? v : DEFAULTS[kind];
+  }
+
+  function apply(kind, value, announce){
+    if(!VALID[kind][value]) return;
+    root.setAttribute('data-' + kind, value);
+    try{ localStorage.setItem(STORE[kind], value); }catch(e){ /* storage blocked; the session still works */ }
+    sync();
+    if(announce && status){
+      status.textContent = (kind === 'type' ? 'Text size: ' : 'Contrast: ') + VALID[kind][value];
+    }
+  }
+
+  function sync(){
+    var buttons = document.querySelectorAll('.pref');
+    for(var i = 0; i < buttons.length; i++){
+      var b = buttons[i];
+      var kind = b.getAttribute('data-pref');
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === current(kind)));
+    }
+  }
+
+  var prefs = document.querySelector('.prefs');
+  if(prefs){
+    prefs.addEventListener('click', function(e){
+      var btn = e.target.closest ? e.target.closest('.pref') : null;
+      if(!btn) return;
+      apply(btn.getAttribute('data-pref'), btn.getAttribute('data-v'), true);
+    });
+  }
+  sync();   /* reconcile the markup with whatever the head script restored */
+
+  /* =========================================================
+     2 · TOUR FORM — validates and confirms in the browser.
+     Sends nothing anywhere.
+     ========================================================= */
+  var form = document.getElementById('tourform');
+  if(!form) return;
+  var out = document.getElementById('formstatus');
+
+  var checks = [
+    { id:'f-name',  err:'e-name',  test:function(v){ return v.trim().length > 1; } },
+    { id:'f-phone', err:'e-phone', test:function(v){ return (v.replace(/\D/g,'').length >= 7); } },
+    { id:'f-email', err:'e-email', test:function(v){ return v.trim() === '' || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); } },
+    { id:'f-who',   err:'e-who',   test:function(v){ return v !== ''; } }
+  ];
+
+  function mark(check, ok){
+    var input = document.getElementById(check.id);
+    var err   = document.getElementById(check.err);
+    input.closest('.field').classList.toggle('bad', !ok);
+    input.setAttribute('aria-invalid', ok ? 'false' : 'true');
+    if(ok){ err.setAttribute('hidden',''); input.removeAttribute('aria-describedby'); }
+    else  { err.removeAttribute('hidden'); input.setAttribute('aria-describedby', check.err); }
+    return ok;
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var firstBad = null, allOk = true;
+    for(var i = 0; i < checks.length; i++){
+      var input = document.getElementById(checks[i].id);
+      var ok = mark(checks[i], checks[i].test(input.value));
+      if(!ok){ allOk = false; if(!firstBad) firstBad = input; }
+    }
+    if(!allOk){
+      out.className = 'formstatus';
+      out.textContent = 'Please check the highlighted answers above.';
+      if(firstBad) firstBad.focus();
+      return;
+    }
+    var name = document.getElementById('f-name').value.trim();
+    out.className = 'formstatus ok';
+    out.textContent = 'Thank you, ' + name + '. In a live site this would reach the tours desk and we would '
+      + 'ring you back on (555) 0161 within one working day. Nothing was sent from this demonstration page.';
+    form.reset();
+    for(var j = 0; j < checks.length; j++){ mark(checks[j], true); }
+  });
+})();
+</script>
+</body>
+</html>

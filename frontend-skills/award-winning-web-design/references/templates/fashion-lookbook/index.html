@@ -1,0 +1,1210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MÉRIDIENNE — Nocturne No. 07 · Autumn Lookbook</title>
+<meta name="description" content="MÉRIDIENNE — Nocturne No. 07. An editorial lookbook of the autumn collection: full-bleed plates, quiet tailoring, a single ember accent." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+/* ============================================================
+   MÉRIDIENNE — Editorial Lookbook
+   Direction: Analog Film Grain (#3) + Warm Paper Luxury (#10)
+   Monochrome ink-on-bone + one ember accent. Sparse oversized
+   serif. Full-bleed procedural SVG plates. Slow luxe reveals.
+   ============================================================ */
+
+:root{
+  color-scheme: light;
+  --bone:#efe9df;          /* paper stock */
+  --bone-2:#e6ded1;        /* deeper paper */
+  --ink:#1a1714;           /* near-black warm ink */
+  --ink-soft:#4d453c;      /* muted ink */
+  --ink-faint:#8c8175;     /* captions / indices */
+  --line:#cabfae;          /* hairline */
+  --ember:#c8462b;         /* the one accent */
+  --ember-deep:#9c3420;
+  --noir:#141210;          /* dark plate ground */
+  --noir-2:#211d19;
+
+  --measure: 68ch;
+  --gutter: clamp(1.25rem, 4vw, 5rem);
+  --rule: 1px;
+
+  /* fluid type (Utopia clamp — rem term kept for zoom) */
+  --step--1: clamp(.78rem, .74rem + .18vw, .9rem);
+  --step-0:  clamp(1rem, .94rem + .3vw, 1.2rem);
+  --step-1:  clamp(1.3rem, 1.16rem + .6vw, 1.75rem);
+  --step-2:  clamp(1.7rem, 1.3rem + 1.9vw, 2.9rem);
+  --step-3:  clamp(2.3rem, 1.4rem + 4.2vw, 5rem);
+  --step-4:  clamp(3rem, 1rem + 9.4vw, 9.5rem);
+  --step-5:  clamp(3.6rem, .2rem + 14vw, 13rem);
+
+  --ease: cubic-bezier(.22,.61,.36,1);
+  --slow: 1.4s;
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; }
+body{
+  margin:0;
+  background:var(--bone);
+  color:var(--ink);
+  font-family:"Archivo", "Helvetica Neue", Arial, system-ui, sans-serif;
+  font-size:var(--step-0);
+  line-height:1.5;
+  font-synthesis:none;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+
+/* ---- film grain over the whole document ---- */
+body::after{
+  content:"";
+  position:fixed; inset:0; z-index:9000;
+  pointer-events:none;
+  opacity:.05;
+  mix-blend-mode:multiply;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+h1,h2,h3,.serif{
+  font-family:"Fraunces","Times New Roman",Georgia,serif;
+  font-weight:300;
+  font-optical-sizing:auto;
+  letter-spacing:-.015em;
+  line-height:.94;
+  text-wrap:balance;
+  margin:0;
+}
+p{ margin:0; text-wrap:pretty; }
+a{ color:inherit; text-decoration:none; }
+img,svg{ display:block; max-width:100%; }
+
+/* index / caption micro-type */
+.mono{
+  font-family:"Archivo","Helvetica Neue",Arial,sans-serif;
+  font-size:var(--step--1);
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:var(--ink-faint);
+  font-weight:500;
+}
+
+/* ---- skip link + focus ---- */
+.skip{
+  position:absolute; left:-999px; top:0; z-index:10000;
+  background:var(--ink); color:var(--bone);
+  padding:.7rem 1.1rem; letter-spacing:.1em;
+}
+.skip:focus{ left:.5rem; top:.5rem; }
+:focus-visible{
+  outline:2px solid var(--ember);
+  outline-offset:3px;
+}
+
+/* ============================================================
+   LAYOUT PRIMITIVES
+   ============================================================ */
+.wrap{ width:min(100% - (2 * var(--gutter)), 1500px); margin-inline:auto; }
+.section{ padding-block:clamp(4.5rem, 10vw, 11rem); }
+
+/* reveal (gated in JS + reduced-motion) */
+.reveal{ opacity:1; }
+.js .reveal{
+  opacity:0;
+  transform:translateY(26px);
+  transition:opacity var(--slow) var(--ease), transform var(--slow) var(--ease);
+  will-change:opacity, transform;
+}
+.js .reveal.in{ opacity:1; transform:none; }
+.js .reveal[data-d="1"]{ transition-delay:.12s; }
+.js .reveal[data-d="2"]{ transition-delay:.24s; }
+.js .reveal[data-d="3"]{ transition-delay:.36s; }
+
+/* line-mask reveal for hero words */
+.line{ display:block; overflow:hidden; }
+.line > span{ display:block; }
+.js .line > span{
+  transform:translateY(105%);
+  transition:transform 1.15s var(--ease);
+}
+.js .line.in > span{ transform:none; }
+
+/* ============================================================
+   PRELOADER
+   ============================================================ */
+.loader{
+  position:fixed; inset:0; z-index:9500;
+  background:var(--bone);
+  display:grid; place-items:center;
+  transition:opacity .8s var(--ease), visibility .8s;
+}
+.loader__inner{ text-align:center; }
+.loader__word{
+  font-family:"Fraunces",serif; font-weight:300;
+  font-size:var(--step-2); letter-spacing:.02em;
+  overflow:hidden;
+}
+.loader__count{ margin-top:1rem; }
+.loader__bar{
+  height:1px; width:min(60vw,340px); margin:1.4rem auto 0;
+  background:var(--line); position:relative; overflow:hidden;
+}
+.loader__bar::after{
+  content:""; position:absolute; inset:0;
+  background:var(--ink); transform:scaleX(var(--p,0)); transform-origin:left;
+  transition:transform .3s linear;
+}
+.loaded .loader{ opacity:0; visibility:hidden; }
+.no-js .loader{ display:none; }
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.masthead{
+  position:fixed; top:0; left:0; right:0; z-index:400;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:1rem;
+  padding:1.15rem var(--gutter);
+  mix-blend-mode:difference; color:#fff;
+  transition:padding .5s var(--ease);
+}
+.masthead.shrunk{ padding-block:.7rem; }
+.brand{
+  font-family:"Fraunces",serif; font-weight:400;
+  font-size:1.35rem; letter-spacing:.34em; text-transform:uppercase;
+  padding-left:.34em;
+}
+.nav{ display:flex; gap:clamp(1rem,3vw,2.6rem); align-items:center; }
+.nav a{ letter-spacing:.16em; text-transform:uppercase; font-size:var(--step--1); font-weight:500; }
+.nav a:not(.nav__cta){ position:relative; }
+.nav a:not(.nav__cta)::after{
+  content:""; position:absolute; left:0; bottom:-4px; height:1px; width:100%;
+  background:currentColor; transform:scaleX(0); transform-origin:right;
+  transition:transform .5s var(--ease);
+}
+.nav a:not(.nav__cta):hover::after,
+.nav a:not(.nav__cta):focus-visible::after{ transform:scaleX(1); transform-origin:left; }
+.nav__cta{ border:1px solid currentColor; padding:.5rem .95rem; border-radius:100px; }
+.nav__hide{ display:inline; }
+.menu-btn{ display:none; }
+
+/* ============================================================
+   HERO PLATE
+   ============================================================ */
+.hero{
+  position:relative;
+  min-height:100svh;
+  display:grid;
+  overflow:hidden;
+  background:var(--noir);
+  color:var(--bone);
+  isolation:isolate;
+}
+.hero__plate{ position:absolute; inset:0; z-index:0; }
+.hero__plate svg{ width:100%; height:100%; }
+.hero__scrim{
+  position:absolute; inset:0; z-index:1;
+  background:linear-gradient(180deg, rgba(20,18,16,.5) 0%, rgba(20,18,16,.15) 40%, rgba(20,18,16,.7) 100%);
+}
+.hero__content{
+  position:relative; z-index:2;
+  align-self:end;
+  width:min(100% - (2 * var(--gutter)), 1500px);
+  margin-inline:auto;
+  padding-bottom:clamp(3rem,8vh,7rem);
+  padding-top:8rem;
+}
+.hero__eyebrow{ display:flex; gap:1.4rem; align-items:center; color:var(--bone); opacity:.8; margin-bottom:clamp(1.2rem,3vh,2.2rem); }
+.hero__eyebrow .mono{ color:inherit; }
+.hero__eyebrow .tick{ flex:1; height:1px; background:currentColor; opacity:.35; max-width:min(38vw,340px); }
+.hero h1{
+  font-size:var(--step-5);
+  font-weight:300;
+  letter-spacing:-.02em;
+}
+.hero h1 em{ font-style:italic; }
+.hero__meta{
+  margin-top:clamp(1.6rem,4vh,2.8rem);
+  display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:1.5rem 2rem;
+}
+.hero__deck{ max-width:34ch; color:var(--bone); opacity:.86; font-size:var(--step-0); line-height:1.55; }
+.cta{
+  display:inline-flex; align-items:center; gap:.9rem;
+  border:1px solid var(--bone);
+  color:var(--bone);
+  padding:.95rem 1.5rem; border-radius:100px;
+  letter-spacing:.16em; text-transform:uppercase; font-size:var(--step--1); font-weight:500;
+  transition:background .5s var(--ease), color .5s var(--ease), transform .5s var(--ease);
+}
+.cta .dot{ width:6px; height:6px; border-radius:50%; background:var(--ember); transition:transform .5s var(--ease); }
+.cta:hover, .cta:focus-visible{ background:var(--bone); color:var(--noir); transform:translateY(-2px); }
+.cta:hover .dot, .cta:focus-visible .dot{ transform:scale(2.1); }
+.cta--ink{ border-color:var(--ink); color:var(--ink); }
+.cta--ink:hover, .cta--ink:focus-visible{ background:var(--ink); color:var(--bone); }
+
+.scrollcue{
+  position:absolute; z-index:2; left:var(--gutter); bottom:clamp(1.5rem,4vh,2.5rem);
+  writing-mode:vertical-rl; color:var(--bone); opacity:.7;
+  letter-spacing:.3em; text-transform:uppercase; font-size:var(--step--1);
+  display:flex; align-items:center; gap:.9rem;
+}
+.scrollcue .rail{ width:1px; height:52px; background:currentColor; position:relative; overflow:hidden; }
+.scrollcue .rail::after{
+  content:""; position:absolute; inset:0; background:var(--ember);
+  transform:translateY(-100%);
+  animation:railrun 2.6s var(--ease) infinite;
+}
+@keyframes railrun{ 40%{ transform:translateY(0); } 100%{ transform:translateY(100%); } }
+
+/* ============================================================
+   MANIFESTO / STORY intro strip
+   ============================================================ */
+.manifesto{ background:var(--bone); }
+.manifesto .wrap{ display:grid; grid-template-columns:1fr; gap:clamp(1.5rem,4vw,3rem); }
+.manifesto__lead{
+  font-family:"Fraunces",serif; font-weight:300;
+  font-size:var(--step-2); line-height:1.14; letter-spacing:-.015em;
+  max-width:24ch;
+}
+.manifesto__lead em{ font-style:italic; color:var(--ember-deep); }
+.manifesto__grid{
+  display:grid; grid-template-columns:1fr; gap:clamp(1.5rem,4vw,3rem);
+  border-top:1px solid var(--line); padding-top:clamp(1.5rem,4vw,3rem);
+}
+.manifesto__body{ color:var(--ink-soft); max-width:52ch; line-height:1.7; }
+.manifesto__body + .manifesto__body{ margin-top:1rem; }
+.colophon{ display:grid; gap:1.1rem; align-content:start; }
+.colophon dl{ margin:0; display:grid; grid-template-columns:auto 1fr; gap:.5rem 1.2rem; }
+.colophon dt{ color:var(--ink-faint); letter-spacing:.14em; text-transform:uppercase; font-size:var(--step--1); font-weight:500; }
+.colophon dd{ margin:0; font-family:"Fraunces",serif; font-weight:400; font-size:var(--step-0); }
+
+/* ============================================================
+   LOOKBOOK — vertical alternating plates
+   ============================================================ */
+.lookbook{ background:var(--bone); padding-top:0; }
+.look{
+  display:grid;
+  grid-template-columns:1fr;
+  align-items:center;
+  gap:clamp(1.5rem,4vw,4rem);
+  padding-block:clamp(3rem,7vw,7rem);
+  border-top:1px solid var(--line);
+}
+.look__frame{
+  position:relative;
+  aspect-ratio:4/5;
+  overflow:hidden;
+  background:var(--noir);
+}
+.look__frame svg{ width:100%; height:100%; }
+.look__cap{ display:grid; gap:1.1rem; align-content:center; }
+.look__no{
+  font-family:"Fraunces",serif; font-style:italic; font-weight:300;
+  font-size:var(--step-3); color:var(--ember-deep); line-height:1;
+}
+.look__title{ font-size:var(--step-2); }
+.look__desc{ color:var(--ink-soft); max-width:36ch; line-height:1.65; }
+.look__tags{ display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.4rem; }
+.look__tags span{
+  border:1px solid var(--line); border-radius:100px;
+  padding:.35rem .8rem; font-size:var(--step--1);
+  letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint);
+}
+/* the number ornament that scales with the reveal */
+.look__ord{
+  position:absolute; top:1rem; left:1rem; z-index:2;
+  color:var(--bone); mix-blend-mode:difference;
+  font-family:"Fraunces",serif; font-weight:300; font-size:var(--step-1);
+  letter-spacing:.05em;
+}
+
+/* ============================================================
+   COLLECTION / STORY dark chapter
+   ============================================================ */
+.chapter{
+  background:var(--noir); color:var(--bone);
+  position:relative; overflow:hidden;
+}
+.chapter__plate{ position:absolute; inset:0; z-index:0; opacity:.9; }
+.chapter__plate svg{ width:100%; height:100%; }
+.chapter .wrap{ position:relative; z-index:2; }
+.chapter__eyebrow{ display:flex; gap:1.2rem; align-items:center; margin-bottom:clamp(1.6rem,4vw,3rem); }
+.chapter__eyebrow .tick{ flex:1; height:1px; background:var(--bone); opacity:.28; }
+.chapter__eyebrow .mono{ color:var(--bone); opacity:.75; }
+.chapter h2{
+  font-size:var(--step-3);
+  max-width:16ch;
+  color:var(--bone);
+}
+.chapter h2 em{ font-style:italic; color:var(--ember); }
+.chapter__cols{
+  margin-top:clamp(2rem,5vw,3.5rem);
+  display:grid; grid-template-columns:1fr; gap:clamp(1.6rem,4vw,3rem);
+}
+.chapter__col p{ color:rgba(239,233,223,.78); line-height:1.75; max-width:46ch; }
+.chapter__col + .chapter__col{ border-top:1px solid rgba(239,233,223,.14); padding-top:clamp(1.6rem,4vw,3rem); }
+.chapter__col .mono{ color:var(--bone); opacity:.55; display:block; margin-bottom:.9rem; }
+
+/* ============================================================
+   PIECES GRID
+   ============================================================ */
+.pieces{ background:var(--bone-2); }
+.section-head{
+  display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between;
+  gap:1.5rem; margin-bottom:clamp(2rem,5vw,3.5rem);
+  border-bottom:1px solid var(--line); padding-bottom:clamp(1.4rem,3vw,2.2rem);
+}
+.section-head h2{ font-size:var(--step-3); }
+.section-head h2 em{ font-style:italic; }
+.section-head .lede{ color:var(--ink-soft); max-width:38ch; }
+.grid{
+  display:grid; grid-template-columns:1fr; gap:clamp(1.5rem,3vw,2.4rem);
+}
+.piece{ display:grid; gap:1rem; }
+.piece__frame{
+  position:relative; aspect-ratio:3/4; overflow:hidden; background:var(--noir);
+}
+.piece__frame svg{ width:100%; height:100%; transition:transform 1.4s var(--ease); }
+.piece:hover .piece__frame svg, .piece:focus-within .piece__frame svg{ transform:scale(1.04); }
+.piece__tag{
+  position:absolute; top:.8rem; left:.8rem; z-index:2;
+  background:var(--bone); color:var(--ink);
+  padding:.28rem .7rem; font-size:var(--step--1); letter-spacing:.12em; text-transform:uppercase; font-weight:500;
+}
+.piece__row{ display:flex; align-items:baseline; justify-content:space-between; gap:1rem; }
+.piece__name{ font-family:"Fraunces",serif; font-weight:400; font-size:var(--step-1); }
+.piece__price{ color:var(--ink-faint); font-variant-numeric:tabular-nums; letter-spacing:.02em; }
+.piece__meta{ color:var(--ink-soft); font-size:var(--step--1); letter-spacing:.06em; }
+.piece__link{
+  display:inline-flex; align-items:center; gap:.6rem; margin-top:.2rem;
+  letter-spacing:.14em; text-transform:uppercase; font-size:var(--step--1); font-weight:500;
+  color:var(--ember-deep);
+}
+.piece__link .arw{ transition:transform .5s var(--ease); }
+.piece:hover .piece__link .arw{ transform:translateX(5px); }
+
+/* ============================================================
+   MARQUEE
+   ============================================================ */
+.marquee{
+  background:var(--ink); color:var(--bone);
+  padding-block:clamp(1.1rem,2.5vw,1.7rem);
+  overflow:hidden; white-space:nowrap;
+  border-block:1px solid var(--ink);
+}
+.marquee__track{ display:inline-flex; gap:2.5rem; will-change:transform; }
+.js .marquee__track{ animation:slide 34s linear infinite; }
+.marquee span{
+  font-family:"Fraunces",serif; font-style:italic; font-weight:300;
+  font-size:var(--step-2);
+}
+.marquee .star{ color:var(--ember); font-style:normal; }
+@keyframes slide{ to{ transform:translateX(-50%); } }
+.marquee:hover .marquee__track{ animation-play-state:paused; }
+
+/* ============================================================
+   STOCKISTS / CTA
+   ============================================================ */
+.stockists{ background:var(--bone); }
+.stockists .wrap{ display:grid; grid-template-columns:1fr; gap:clamp(2rem,5vw,4rem); align-items:start; }
+.stockists h2{ font-size:var(--step-3); max-width:14ch; }
+.stockists h2 em{ font-style:italic; color:var(--ember-deep); }
+.stock-list{ display:grid; gap:0; }
+.stock-list li{ list-style:none; }
+.stock{
+  display:grid; grid-template-columns:auto 1fr auto; gap:1rem 1.4rem;
+  align-items:baseline;
+  padding-block:clamp(1rem,2.4vw,1.5rem);
+  border-top:1px solid var(--line);
+}
+.stock:last-child{ border-bottom:1px solid var(--line); }
+.stock__city{ font-family:"Fraunces",serif; font-weight:400; font-size:var(--step-1); }
+.stock__addr{ color:var(--ink-soft); font-size:var(--step--1); letter-spacing:.04em; }
+.stock__meta{ color:var(--ink-faint); font-size:var(--step--1); letter-spacing:.1em; text-transform:uppercase; text-align:right; }
+
+.appointment{
+  border:1px solid var(--line); background:var(--bone-2);
+  padding:clamp(1.6rem,4vw,2.6rem);
+  display:grid; gap:1.2rem; align-content:start;
+}
+.appointment h3{ font-size:var(--step-2); }
+.appointment p{ color:var(--ink-soft); line-height:1.65; }
+.field{ display:grid; gap:.5rem; }
+.field label{ letter-spacing:.14em; text-transform:uppercase; font-size:var(--step--1); color:var(--ink-faint); font-weight:500; }
+.field input{
+  font-family:inherit; font-size:var(--step-0); color:var(--ink);
+  background:transparent; border:none; border-bottom:1px solid var(--ink-faint);
+  padding:.55rem 0;
+}
+.field input::placeholder{ color:var(--ink-faint); opacity:.7; }
+.field input:focus{ outline:none; border-color:var(--ember); }
+.formnote{ font-size:var(--step--1); color:var(--ink-faint); letter-spacing:.02em; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer{ background:var(--noir); color:var(--bone); }
+.footer .wrap{ padding-block:clamp(3.5rem,7vw,6rem); }
+.footer__word{
+  font-family:"Fraunces",serif; font-weight:300;
+  font-size:var(--step-4); line-height:.9; letter-spacing:-.02em;
+  color:var(--bone);
+}
+.footer__word em{ font-style:italic; color:var(--ember); }
+.footer__cols{
+  margin-top:clamp(2.5rem,6vw,4.5rem);
+  display:grid; grid-template-columns:1fr; gap:2rem;
+  border-top:1px solid rgba(239,233,223,.16); padding-top:2rem;
+}
+.footer__cols h4{ margin:0 0 1rem; letter-spacing:.16em; text-transform:uppercase; font-size:var(--step--1); color:rgba(239,233,223,.55); font-weight:500; }
+.footer__cols ul{ margin:0; padding:0; list-style:none; display:grid; gap:.55rem; }
+.footer__cols a{ color:rgba(239,233,223,.85); }
+.footer__cols a:hover, .footer__cols a:focus-visible{ color:var(--ember); }
+.footer__base{
+  margin-top:clamp(2rem,5vw,3.5rem);
+  display:flex; flex-wrap:wrap; gap:1rem 2rem; justify-content:space-between;
+  border-top:1px solid rgba(239,233,223,.16); padding-top:1.6rem;
+  color:rgba(239,233,223,.55); font-size:var(--step--1); letter-spacing:.06em;
+}
+
+/* ============================================================
+   CUSTOM CURSOR (desktop, fine pointer only)
+   ============================================================ */
+.cursor{ display:none; }
+@media (hover:hover) and (pointer:fine){
+  .js .cursor{
+    display:grid; place-items:center;
+    position:fixed; top:0; left:0; z-index:9800;
+    width:12px; height:12px; border-radius:50%;
+    border:1px solid var(--ink);
+    pointer-events:none;
+    transform:translate(-50%,-50%);
+    transition:width .35s var(--ease), height .35s var(--ease), background .35s var(--ease), border-color .35s var(--ease), color .35s var(--ease);
+    mix-blend-mode:difference; color:#fff; border-color:#fff;
+    font-size:9px; letter-spacing:.1em; text-transform:uppercase;
+  }
+  .js .cursor.big{ width:82px; height:82px; background:var(--bone); mix-blend-mode:normal; border-color:transparent; color:var(--ink); }
+  .js.hide-native, .js.hide-native *{ cursor:none; }
+}
+
+/* ============================================================
+   RESPONSIVE — mobile-first upshifts
+   ============================================================ */
+@media (min-width:720px){
+  .manifesto .wrap{ grid-template-columns:1fr; }
+  .manifesto__grid{ grid-template-columns:1.4fr .9fr; }
+  .look{ grid-template-columns:1.1fr .9fr; }
+  .look:nth-child(even) .look__frame{ order:2; }
+  .look:nth-child(even) .look__cap{ order:1; }
+  .chapter__cols{ grid-template-columns:repeat(3,1fr); }
+  .chapter__col + .chapter__col{ border-top:none; border-left:1px solid rgba(239,233,223,.14); padding-top:0; padding-left:clamp(1.4rem,3vw,2.4rem); }
+  .grid{ grid-template-columns:repeat(2,1fr); }
+  .stockists .wrap{ grid-template-columns:1.15fr .85fr; }
+  .footer__cols{ grid-template-columns:2fr 1fr 1fr 1fr; }
+  .manifesto__lead{ font-size:var(--step-3); }
+}
+@media (min-width:1080px){
+  .grid{ grid-template-columns:repeat(4,1fr); }
+  .look{ gap:clamp(3rem,6vw,7rem); }
+}
+
+@media (max-width:719px){
+  .nav__hide{ display:none; }
+  .nav{ gap:1rem; }
+  .menu-btn{
+    display:inline-flex; align-items:center; gap:.5rem;
+    background:none; border:none; color:inherit; cursor:pointer;
+    letter-spacing:.16em; text-transform:uppercase; font-size:var(--step--1); font-weight:500;
+    font-family:inherit;
+  }
+  .scrollcue{ display:none; }
+}
+
+/* ============================================================
+   MOBILE MENU OVERLAY
+   ============================================================ */
+.overlay{
+  position:fixed; inset:0; z-index:600;
+  background:var(--noir); color:var(--bone);
+  display:grid; align-content:center; gap:.4rem;
+  padding:var(--gutter);
+  transform:translateY(-100%);
+  transition:transform .7s var(--ease);
+  visibility:hidden;
+}
+.overlay.open{ transform:none; visibility:visible; }
+.overlay a{
+  font-family:"Fraunces",serif; font-weight:300; font-size:var(--step-3);
+  color:var(--bone); padding-block:.3rem;
+}
+.overlay a em{ font-style:italic; color:var(--ember); }
+.overlay__close{
+  position:absolute; top:1.15rem; right:var(--gutter);
+  background:none; border:none; color:var(--bone); cursor:pointer;
+  letter-spacing:.16em; text-transform:uppercase; font-size:var(--step--1); font-weight:500; font-family:inherit;
+}
+.overlay__meta{ margin-top:2rem; color:rgba(239,233,223,.5); letter-spacing:.14em; text-transform:uppercase; font-size:var(--step--1); }
+
+/* ============================================================
+   REDUCED MOTION — universal net + real fallbacks
+   ============================================================ */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+    scroll-behavior:auto !important;
+  }
+  .js .reveal{ opacity:1 !important; transform:none !important; }
+  .js .line > span{ transform:none !important; }
+  .js .marquee__track{ animation:none !important; }
+  .scrollcue .rail::after{ animation:none !important; transform:translateY(0) !important; }
+  .cursor{ display:none !important; }
+  .loader{ display:none !important; }
+}
+</style>
+</head>
+<body class="no-js">
+<a class="skip" href="#lookbook">Skip to the lookbook</a>
+
+<!-- PRELOADER -->
+<div class="loader" aria-hidden="true">
+  <div class="loader__inner">
+    <div class="loader__word">Méridienne</div>
+    <div class="loader__count mono"><span id="pct">00</span> — Nocturne No. 07</div>
+    <div class="loader__bar"></div>
+  </div>
+</div>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<!-- HEADER -->
+<header class="masthead" id="masthead">
+  <a class="brand" href="#top" aria-label="Méridienne — home">Méridienne</a>
+  <nav class="nav" aria-label="Primary">
+    <a class="nav__hide" href="#lookbook">Lookbook</a>
+    <a class="nav__hide" href="#atelier">Atelier</a>
+    <a class="nav__hide" href="#pieces">Pieces</a>
+    <a class="nav__hide" href="#stockists">Stockists</a>
+    <a class="nav__cta" href="#appointment" data-cursor>Book a fitting</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="overlay">Menu</button>
+  </nav>
+</header>
+
+<!-- MOBILE OVERLAY -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Menu">
+  <button class="overlay__close" id="menuClose" aria-label="Close menu">Close</button>
+  <a href="#lookbook">Lookbook</a>
+  <a href="#atelier">The <em>Atelier</em></a>
+  <a href="#pieces">Pieces</a>
+  <a href="#stockists">Stockists</a>
+  <a href="#appointment">Book a <em>fitting</em></a>
+  <div class="overlay__meta">Nocturne No. 07 — Autumn 2026</div>
+</div>
+
+<main id="top">
+
+  <!-- ============ HERO PLATE ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__plate" aria-hidden="true">
+      <!-- Procedural editorial figure plate: a draped, backlit silhouette -->
+      <svg viewBox="0 0 1200 1500" preserveAspectRatio="xMidYMid slice" role="presentation">
+        <defs>
+          <linearGradient id="gGround" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#211d19"/>
+            <stop offset="0.55" stop-color="#151210"/>
+            <stop offset="1" stop-color="#0d0b0a"/>
+          </linearGradient>
+          <radialGradient id="gHalo" cx="0.62" cy="0.34" r="0.6">
+            <stop offset="0" stop-color="#c8462b" stop-opacity="0.42"/>
+            <stop offset="0.4" stop-color="#7a2c1c" stop-opacity="0.16"/>
+            <stop offset="1" stop-color="#151210" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="gDrape" x1="0.3" y1="0" x2="0.7" y2="1">
+            <stop offset="0" stop-color="#3b342d"/>
+            <stop offset="0.5" stop-color="#26211c"/>
+            <stop offset="1" stop-color="#17130f"/>
+          </linearGradient>
+          <linearGradient id="gRim" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#efe9df" stop-opacity="0"/>
+            <stop offset="0.86" stop-color="#efe9df" stop-opacity="0"/>
+            <stop offset="1" stop-color="#efe9df" stop-opacity="0.5"/>
+          </linearGradient>
+        </defs>
+        <rect width="1200" height="1500" fill="url(#gGround)"/>
+        <rect width="1200" height="1500" fill="url(#gHalo)"/>
+        <!-- horizon rule -->
+        <line x1="0" y1="1040" x2="1200" y2="1040" stroke="#efe9df" stroke-opacity="0.08"/>
+        <!-- draped figure, abstracted -->
+        <g>
+          <!-- long coat drape -->
+          <path d="M600 300
+                   C 690 320 720 400 712 500
+                   C 706 590 742 700 760 860
+                   C 776 1000 792 1180 812 1420
+                   L 388 1420
+                   C 408 1180 424 1000 440 860
+                   C 458 700 494 590 488 500
+                   C 480 400 510 320 600 300 Z"
+                fill="url(#gDrape)"/>
+          <!-- rim light on right edge -->
+          <path d="M600 300 C 690 320 720 400 712 500 C 706 590 742 700 760 860 C 776 1000 792 1180 812 1420"
+                fill="none" stroke="url(#gRim)" stroke-width="10" stroke-opacity="0.9"/>
+          <!-- inner fold shadow -->
+          <path d="M600 340 C 620 520 612 760 600 1100 C 594 1260 590 1360 588 1420"
+                fill="none" stroke="#0c0a09" stroke-width="18" stroke-opacity="0.5" stroke-linecap="round"/>
+          <!-- collar / head -->
+          <ellipse cx="600" cy="262" rx="52" ry="62" fill="#2a241e"/>
+          <path d="M548 300 Q600 340 652 300 L640 380 Q600 360 560 380 Z" fill="#211c17"/>
+        </g>
+        <!-- scattered ember flecks -->
+        <circle cx="880" cy="440" r="3" fill="#c8462b" fill-opacity="0.8"/>
+        <circle cx="330" cy="620" r="2" fill="#c8462b" fill-opacity="0.6"/>
+        <circle cx="920" cy="760" r="2.5" fill="#c8462b" fill-opacity="0.5"/>
+      </svg>
+    </div>
+    <div class="hero__scrim" aria-hidden="true"></div>
+
+    <div class="hero__content">
+      <div class="hero__eyebrow reveal">
+        <span class="mono">Autumn 2026</span>
+        <span class="tick" aria-hidden="true"></span>
+        <span class="mono">Nocturne No. 07</span>
+      </div>
+      <h1 id="hero-title">
+        <span class="line"><span>The Hour</span></span>
+        <span class="line"><span>Before <em>Dark</em></span></span>
+      </h1>
+      <div class="hero__meta">
+        <p class="hero__deck reveal" data-d="2">A collection cut for the blue hour — long tailoring, unlined wool, and one ember thread pulled through every seam.</p>
+        <a class="cta reveal" data-d="3" href="#lookbook" data-cursor-label="Enter">
+          <span class="dot" aria-hidden="true"></span> Enter the lookbook
+        </a>
+      </div>
+    </div>
+
+    <div class="scrollcue" aria-hidden="true">
+      Scroll <span class="rail"></span>
+    </div>
+  </section>
+
+  <!-- ============ MANIFESTO ============ -->
+  <section class="section manifesto" id="atelier" aria-labelledby="man-title">
+    <div class="wrap">
+      <h2 class="manifesto__lead reveal" id="man-title">
+        Twelve looks, cut and unlined, for the quiet turn of the year — <em>tailored to disappear into the evening.</em>
+      </h2>
+      <div class="manifesto__grid">
+        <div>
+          <p class="manifesto__body reveal">Nocturne No. 07 is not a season so much as a single hour: the blue moment when the light goes and the city switches on. Every garment in the book is built for that threshold — heavy enough to hold its line, soft enough to move without noise.</p>
+          <p class="manifesto__body reveal" data-d="1">We work in a palette of ash, bone, and unbleached wool, interrupted once — a single ember thread run through the lining, the buttonhole, the hem. You will not see it across a room. You will know it is there.</p>
+        </div>
+        <div class="colophon reveal" data-d="1" aria-label="Collection details">
+          <dl>
+            <dt>Collection</dt><dd>Nocturne 07</dd>
+            <dt>Season</dt><dd>Autumn 2026</dd>
+            <dt>Looks</dt><dd>Twelve</dd>
+            <dt>Cloth</dt><dd>Wool · Alpaca</dd>
+            <dt>Atelier</dt><dd>Anvers</dd>
+          </dl>
+          <a class="cta cta--ink" href="#pieces">See the pieces</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LOOKBOOK — alternating plates ============ -->
+  <section class="lookbook" id="lookbook" aria-label="Lookbook plates">
+    <div class="wrap">
+
+      <!-- LOOK 01 -->
+      <article class="look reveal">
+        <div class="look__frame">
+          <span class="look__ord" aria-hidden="true">01</span>
+          <svg viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Look 01 — a long charcoal overcoat over an ivory column, photographed against slate.">
+            <defs>
+              <linearGradient id="p1bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2620"/><stop offset="1" stop-color="#17130f"/></linearGradient>
+              <linearGradient id="p1coat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a332b"/><stop offset="1" stop-color="#211c16"/></linearGradient>
+            </defs>
+            <rect width="800" height="1000" fill="url(#p1bg)"/>
+            <line x1="0" y1="700" x2="800" y2="700" stroke="#efe9df" stroke-opacity="0.07"/>
+            <!-- ivory column dress -->
+            <path d="M400 250 C 452 262 470 340 462 460 C 456 560 470 720 480 940 L 320 940 C 330 720 344 560 338 460 C 330 340 348 262 400 250 Z" fill="#d8d2c4"/>
+            <!-- overcoat draped open -->
+            <path d="M400 230 C 470 244 500 320 500 430 C 500 560 520 760 528 960 L 452 960 C 452 720 452 520 450 430 C 448 350 430 300 400 300 C 370 300 352 350 350 430 C 348 520 348 720 348 960 L 272 960 C 280 760 300 560 300 430 C 300 320 330 244 400 230 Z" fill="url(#p1coat)"/>
+            <path d="M400 230 C 470 244 500 320 500 430 C 500 560 520 760 528 960" fill="none" stroke="#efe9df" stroke-opacity="0.16" stroke-width="4"/>
+            <ellipse cx="400" cy="196" rx="40" ry="48" fill="#2c261f"/>
+            <circle cx="400" cy="470" r="4" fill="#c8462b"/>
+          </svg>
+        </div>
+        <div class="look__cap">
+          <span class="look__no">01</span>
+          <h3 class="look__title serif">The Anvers Coat</h3>
+          <p class="look__desc">Unlined double-face wool, cut to the shin and left to fall open over an ivory column. One ember button at the throat.</p>
+          <div class="look__tags"><span>Wool 92%</span><span>Alpaca 8%</span><span>Made to order</span></div>
+        </div>
+      </article>
+
+      <!-- LOOK 02 -->
+      <article class="look reveal">
+        <div class="look__frame">
+          <span class="look__ord" aria-hidden="true">02</span>
+          <svg viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Look 02 — a fluid ember slip dress under a sheer ash overlay, lit from the side.">
+            <defs>
+              <linearGradient id="p2bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#201b16"/><stop offset="1" stop-color="#100d0b"/></linearGradient>
+              <linearGradient id="p2slip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8462b"/><stop offset="1" stop-color="#7f2c1a"/></linearGradient>
+            </defs>
+            <rect width="800" height="1000" fill="url(#p2bg)"/>
+            <radialGradient id="p2glow" cx="0.7" cy="0.35" r="0.6"><stop offset="0" stop-color="#c8462b" stop-opacity="0.3"/><stop offset="1" stop-color="#100d0b" stop-opacity="0"/></radialGradient>
+            <rect width="800" height="1000" fill="url(#p2glow)"/>
+            <!-- slip -->
+            <path d="M400 260 C 448 272 456 360 448 480 C 442 600 452 800 460 950 L 340 950 C 348 800 358 600 352 480 C 344 360 352 272 400 260 Z" fill="url(#p2slip)"/>
+            <!-- sheer overlay -->
+            <path d="M400 250 C 470 268 486 380 480 520 C 476 660 492 820 500 970 L 300 970 C 308 820 324 660 320 520 C 314 380 330 268 400 250 Z" fill="#efe9df" fill-opacity="0.1"/>
+            <path d="M400 250 C 470 268 486 380 480 520 C 476 660 492 820 500 970" fill="none" stroke="#efe9df" stroke-opacity="0.22" stroke-width="3"/>
+            <ellipse cx="400" cy="206" rx="38" ry="46" fill="#2a241d"/>
+          </svg>
+        </div>
+        <div class="look__cap">
+          <span class="look__no">02</span>
+          <h3 class="look__title serif">Ember Slip</h3>
+          <p class="look__desc">Bias-cut silk in deep ember, veiled under a sheer ash overlay so the colour reads only when the light moves.</p>
+          <div class="look__tags"><span>Silk 100%</span><span>Bias cut</span><span>Ash veil</span></div>
+        </div>
+      </article>
+
+      <!-- LOOK 03 -->
+      <article class="look reveal">
+        <div class="look__frame">
+          <span class="look__ord" aria-hidden="true">03</span>
+          <svg viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Look 03 — a boxy bone tailored suit with wide trousers against a warm dark plate.">
+            <defs>
+              <linearGradient id="p3bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d2820"/><stop offset="1" stop-color="#181410"/></linearGradient>
+            </defs>
+            <rect width="800" height="1000" fill="url(#p3bg)"/>
+            <line x1="120" y1="0" x2="120" y2="1000" stroke="#efe9df" stroke-opacity="0.06"/>
+            <!-- jacket -->
+            <path d="M400 250 L 520 300 L 512 560 L 470 560 L 470 620 L 330 620 L 330 560 L 288 560 L 280 300 Z" fill="#c9c1af"/>
+            <!-- lapel -->
+            <path d="M400 262 L 452 300 L 400 470 L 348 300 Z" fill="#b4ab98"/>
+            <path d="M400 262 L 400 470" stroke="#8f8674" stroke-width="3"/>
+            <!-- wide trousers -->
+            <path d="M336 620 L 388 620 L 384 950 L 320 950 Z" fill="#c9c1af"/>
+            <path d="M412 620 L 464 620 L 480 950 L 416 950 Z" fill="#c9c1af"/>
+            <ellipse cx="400" cy="206" rx="38" ry="46" fill="#2a241d"/>
+            <circle cx="400" cy="540" r="4" fill="#c8462b"/>
+          </svg>
+        </div>
+        <div class="look__cap">
+          <span class="look__no">03</span>
+          <h3 class="look__title serif">Bone Tailleur</h3>
+          <p class="look__desc">A boxy single-button jacket in bleached wool over trousers cut wide and cropped — architectural, unhurried.</p>
+          <div class="look__tags"><span>Wool 100%</span><span>Boxy fit</span><span>Cropped</span></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Nocturne No. 07 <span class="star">✳</span> Cut in Anvers <span class="star">✳</span> Made to order <span class="star">✳</span> Autumn 2026 <span class="star">✳</span></span>
+      <span>Nocturne No. 07 <span class="star">✳</span> Cut in Anvers <span class="star">✳</span> Made to order <span class="star">✳</span> Autumn 2026 <span class="star">✳</span></span>
+    </div>
+  </div>
+
+  <!-- ============ CHAPTER — dark story ============ -->
+  <section class="section chapter" aria-labelledby="chap-title">
+    <div class="chapter__plate" aria-hidden="true">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" role="presentation">
+        <defs>
+          <radialGradient id="cGlow" cx="0.2" cy="0.8" r="0.9"><stop offset="0" stop-color="#c8462b" stop-opacity="0.22"/><stop offset="1" stop-color="#141210" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1440" height="900" fill="#141210"/>
+        <rect width="1440" height="900" fill="url(#cGlow)"/>
+        <!-- topo-like contour threads -->
+        <g fill="none" stroke="#efe9df" stroke-opacity="0.06">
+          <path d="M-50 700 C 300 640 500 760 780 700 C 1050 644 1250 740 1500 680"/>
+          <path d="M-50 760 C 300 700 500 820 780 760 C 1050 704 1250 800 1500 740"/>
+          <path d="M-50 640 C 300 580 500 700 780 640 C 1050 584 1250 680 1500 620"/>
+        </g>
+        <g stroke="#c8462b" stroke-opacity="0.5">
+          <line x1="180" y1="180" x2="180" y2="240"/>
+          <line x1="150" y1="210" x2="210" y2="210"/>
+        </g>
+      </svg>
+    </div>
+    <div class="wrap">
+      <div class="chapter__eyebrow reveal">
+        <span class="mono">The Atelier</span>
+        <span class="tick" aria-hidden="true"></span>
+        <span class="mono">On cloth &amp; hours</span>
+      </div>
+      <h2 id="chap-title" class="reveal" data-d="1">Every seam is a <em>decision</em> made slowly, and left visible.</h2>
+      <div class="chapter__cols">
+        <div class="chapter__col reveal">
+          <span class="mono">01 — The Cloth</span>
+          <p>We mill a single unlined double-face wool with a spun-alpaca weft, so a coat can hold its architecture without a canvas underneath. Nothing is fused. Nothing hides.</p>
+        </div>
+        <div class="chapter__col reveal" data-d="1">
+          <span class="mono">02 — The Thread</span>
+          <p>One ember-dyed thread runs through every garment — a buttonhole, a bar-tack, a hem you will never advertise. It is the signature you keep for yourself.</p>
+        </div>
+        <div class="chapter__col reveal" data-d="2">
+          <span class="mono">03 — The Hours</span>
+          <p>Each look is cut to order in Anvers over roughly forty hours by two hands. We would rather make twelve pieces well than a hundred that arrive already tired.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PIECES GRID ============ -->
+  <section class="section pieces" id="pieces" aria-labelledby="pieces-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 id="pieces-title" class="serif">The <em>Pieces</em></h2>
+        <p class="lede">Four of the twelve, now open for made-to-order. Each is cut in Anvers and delivered in six weeks.</p>
+      </div>
+      <div class="grid">
+
+        <!-- piece 1 -->
+        <article class="piece reveal">
+          <div class="piece__frame">
+            <span class="piece__tag">MTO</span>
+            <svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The Anvers Coat — a long charcoal overcoat.">
+              <linearGradient id="q1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2620"/><stop offset="1" stop-color="#161210"/></linearGradient>
+              <rect width="600" height="800" fill="url(#q1)"/>
+              <path d="M300 150 C 360 162 384 250 384 360 C 384 500 400 660 408 780 L 192 780 C 200 660 216 500 216 360 C 216 250 240 162 300 150 Z" fill="#3a332b"/>
+              <path d="M300 160 L 300 780" stroke="#0d0b09" stroke-width="8" stroke-opacity="0.5"/>
+              <path d="M300 150 C 360 162 384 250 384 360 C 384 500 400 660 408 780" fill="none" stroke="#efe9df" stroke-opacity="0.14" stroke-width="3"/>
+              <circle cx="300" cy="300" r="5" fill="#c8462b"/>
+            </svg>
+          </div>
+          <div class="piece__row">
+            <span class="piece__name">The Anvers Coat</span>
+            <span class="piece__price">€1,480</span>
+          </div>
+          <div class="piece__meta">Unlined double-face wool · Charcoal</div>
+          <a class="piece__link" href="#appointment" data-cursor>Reserve <span class="arw" aria-hidden="true">→</span></a>
+        </article>
+
+        <!-- piece 2 -->
+        <article class="piece reveal" data-d="1">
+          <div class="piece__frame">
+            <span class="piece__tag">MTO</span>
+            <svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ember Slip — a bias-cut ember silk dress.">
+              <linearGradient id="q2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#201b16"/><stop offset="1" stop-color="#100d0b"/></linearGradient>
+              <linearGradient id="q2s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8462b"/><stop offset="1" stop-color="#7f2c1a"/></linearGradient>
+              <rect width="600" height="800" fill="url(#q2)"/>
+              <path d="M300 160 C 352 172 360 280 352 400 C 346 520 356 700 364 780 L 236 780 C 244 700 254 520 248 400 C 240 280 248 172 300 160 Z" fill="url(#q2s)"/>
+              <path d="M300 160 C 352 172 360 280 352 400 C 346 520 356 700 364 780" fill="none" stroke="#efe9df" stroke-opacity="0.2" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="piece__row">
+            <span class="piece__name">Ember Slip</span>
+            <span class="piece__price">€690</span>
+          </div>
+          <div class="piece__meta">Bias-cut silk · Ember under ash</div>
+          <a class="piece__link" href="#appointment" data-cursor>Reserve <span class="arw" aria-hidden="true">→</span></a>
+        </article>
+
+        <!-- piece 3 -->
+        <article class="piece reveal" data-d="2">
+          <div class="piece__frame">
+            <span class="piece__tag">MTO</span>
+            <svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Bone Tailleur — a bleached wool suit jacket.">
+              <linearGradient id="q3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d2820"/><stop offset="1" stop-color="#181410"/></linearGradient>
+              <rect width="600" height="800" fill="url(#q3)"/>
+              <path d="M300 170 L 410 214 L 404 520 L 360 520 L 360 600 L 240 600 L 240 520 L 196 520 L 190 214 Z" fill="#c9c1af"/>
+              <path d="M300 182 L 348 214 L 300 420 L 252 214 Z" fill="#b1a894"/>
+              <path d="M300 182 L 300 420" stroke="#8f8674" stroke-width="3"/>
+              <path d="M262 600 L 300 600 L 296 780 L 250 780 Z" fill="#c9c1af"/>
+              <path d="M304 600 L 342 600 L 356 780 L 310 780 Z" fill="#c9c1af"/>
+              <circle cx="300" cy="470" r="5" fill="#c8462b"/>
+            </svg>
+          </div>
+          <div class="piece__row">
+            <span class="piece__name">Bone Tailleur</span>
+            <span class="piece__price">€1,240</span>
+          </div>
+          <div class="piece__meta">Bleached wool · Boxy · Cropped</div>
+          <a class="piece__link" href="#appointment" data-cursor>Reserve <span class="arw" aria-hidden="true">→</span></a>
+        </article>
+
+        <!-- piece 4 -->
+        <article class="piece reveal" data-d="3">
+          <div class="piece__frame">
+            <span class="piece__tag">MTO</span>
+            <svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Nocturne Knit — a heavy ribbed roll-neck in ash.">
+              <linearGradient id="q4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#252019"/><stop offset="1" stop-color="#141110"/></linearGradient>
+              <rect width="600" height="800" fill="url(#q4)"/>
+              <path d="M300 180 C 356 190 380 240 380 320 C 380 460 388 620 392 720 L 208 720 C 212 620 220 460 220 320 C 220 240 244 190 300 180 Z" fill="#8a8072"/>
+              <g stroke="#6f6659" stroke-width="3" stroke-opacity="0.7">
+                <line x1="252" y1="230" x2="252" y2="710"/>
+                <line x1="282" y1="220" x2="282" y2="715"/>
+                <line x1="312" y1="220" x2="312" y2="715"/>
+                <line x1="342" y1="228" x2="342" y2="710"/>
+              </g>
+              <ellipse cx="300" cy="180" rx="46" ry="30" fill="#9a9082"/>
+              <ellipse cx="300" cy="176" rx="46" ry="20" fill="#7d7365"/>
+            </svg>
+          </div>
+          <div class="piece__row">
+            <span class="piece__name">Nocturne Knit</span>
+            <span class="piece__price">€520</span>
+          </div>
+          <div class="piece__meta">Heavy ribbed alpaca · Ash</div>
+          <a class="piece__link" href="#appointment" data-cursor>Reserve <span class="arw" aria-hidden="true">→</span></a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STOCKISTS + APPOINTMENT ============ -->
+  <section class="section stockists" id="stockists" aria-labelledby="stock-title">
+    <div class="wrap">
+      <div>
+        <h2 id="stock-title" class="serif reveal">Seen in <em>four</em> rooms.</h2>
+        <ul class="stock-list reveal" data-d="1">
+          <li class="stock">
+            <span class="stock__city serif">Anvers</span>
+            <span class="stock__addr">Atelier Méridienne · Kloosterstraat 44</span>
+            <span class="stock__meta">Flagship · By appointment</span>
+          </li>
+          <li class="stock">
+            <span class="stock__city serif">Paris</span>
+            <span class="stock__addr">Maison Verdure · 9 Rue de Poitou, Le Marais</span>
+            <span class="stock__meta">Concession</span>
+          </li>
+          <li class="stock">
+            <span class="stock__city serif">Copenhagen</span>
+            <span class="stock__addr">Grå Studio · Bredgade 21</span>
+            <span class="stock__meta">Stockist</span>
+          </li>
+          <li class="stock">
+            <span class="stock__city serif">Kyoto</span>
+            <span class="stock__addr">Kōya Gallery · Nakagyō-ku, Sanjō</span>
+            <span class="stock__meta">Trunk show · Nov</span>
+          </li>
+        </ul>
+      </div>
+
+      <form class="appointment reveal" data-d="1" id="appointment" aria-labelledby="appt-title" novalidate>
+        <h3 id="appt-title" class="serif">Book a fitting</h3>
+        <p>Nocturne No. 07 is made to order. Leave your details and the atelier will write to arrange a private measurement.</p>
+        <div class="field">
+          <label for="f-name">Name</label>
+          <input id="f-name" name="name" type="text" placeholder="Your name" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" placeholder="you@studio.com" autocomplete="email" required />
+        </div>
+        <button class="cta cta--ink" type="submit">
+          <span class="dot" aria-hidden="true"></span> Request the appointment
+        </button>
+        <p class="formnote" id="formnote" role="status" aria-live="polite">Private fittings in Anvers, Paris &amp; Copenhagen.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer" aria-labelledby="foot-title">
+  <div class="wrap">
+    <p class="footer__word" id="foot-title">Until <em>dark.</em></p>
+    <div class="footer__cols">
+      <div>
+        <h4>Méridienne</h4>
+        <ul>
+          <li>Nocturne No. 07 — the collection cut for the blue hour.</li>
+          <li>Atelier · Kloosterstraat 44, Anvers</li>
+          <li>studio@meridienne.atelier</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Collection</h4>
+        <ul>
+          <li><a href="#lookbook">Lookbook</a></li>
+          <li><a href="#pieces">Pieces</a></li>
+          <li><a href="#atelier">The Atelier</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <ul>
+          <li><a href="#stockists">Stockists</a></li>
+          <li><a href="#appointment">Book a fitting</a></li>
+          <li><a href="#top">Top</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="#pieces" aria-label="Méridienne on Instagram">Instagram</a></li>
+          <li><a href="#pieces" aria-label="Méridienne journal">Journal</a></li>
+          <li><a href="#appointment">Newsletter</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__base">
+      <span>© 2026 Méridienne — Atelier Anvers. A fictional label.</span>
+      <span>Made to order · Cut slowly</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var root = document.documentElement;
+  var body = document.body;
+  body.classList.remove("no-js");
+  body.classList.add("js");
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- PRELOADER ---------- */
+  var loader = document.querySelector(".loader");
+  var pct = document.getElementById("pct");
+  var bar = document.querySelector(".loader__bar");
+
+  function revealLines(){
+    document.querySelectorAll(".hero .line").forEach(function(l, i){
+      setTimeout(function(){ l.classList.add("in"); }, reduce ? 0 : 120 * i);
+    });
+    // trigger hero reveals immediately after load
+    document.querySelectorAll(".hero .reveal").forEach(function(el){ el.classList.add("in"); });
+  }
+
+  function finishLoad(){
+    body.classList.add("loaded");
+    revealLines();
+  }
+
+  if (reduce || !loader){
+    body.classList.add("loaded");
+    revealLines();
+  } else {
+    var n = 0;
+    var tick = setInterval(function(){
+      n += Math.floor(4 + Math.random()*11);
+      if (n >= 100){ n = 100; clearInterval(tick); }
+      if (pct) pct.textContent = ("0"+n).slice(-2);
+      if (bar) bar.style.setProperty("--p", (n/100).toFixed(3));
+      if (n === 100){ setTimeout(finishLoad, 380); }
+    }, 90);
+    // hard safety net so content never gets trapped behind the loader
+    setTimeout(function(){ if (!body.classList.contains("loaded")){ clearInterval(tick); finishLoad(); } }, 4000);
+  }
+
+  /* ---------- INTERSECTION REVEALS ---------- */
+  if (reduce || !("IntersectionObserver" in window)){
+    document.querySelectorAll(".reveal, .line").forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.16, rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll(".reveal, .line").forEach(function(el){
+      if (el.closest(".hero")) return; // hero handled by loader
+      io.observe(el);
+    });
+  }
+
+  /* ---------- HEADER SHRINK ---------- */
+  var masthead = document.getElementById("masthead");
+  var lastY = 0;
+  function onScroll(){
+    var y = window.scrollY || window.pageYOffset;
+    if (masthead) masthead.classList.toggle("shrunk", y > 40);
+    lastY = y;
+  }
+  window.addEventListener("scroll", onScroll, { passive:true });
+  onScroll();
+
+  /* ---------- MOBILE MENU ---------- */
+  var menuBtn = document.getElementById("menuBtn");
+  var overlay = document.getElementById("overlay");
+  var menuClose = document.getElementById("menuClose");
+  function openMenu(){
+    overlay.classList.add("open");
+    menuBtn.setAttribute("aria-expanded","true");
+    var first = overlay.querySelector("a");
+    if (first) first.focus();
+    document.addEventListener("keydown", escClose);
+  }
+  function closeMenu(){
+    overlay.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded","false");
+    menuBtn.focus();
+    document.removeEventListener("keydown", escClose);
+  }
+  function escClose(e){ if (e.key === "Escape") closeMenu(); }
+  if (menuBtn && overlay){
+    menuBtn.addEventListener("click", openMenu);
+    if (menuClose) menuClose.addEventListener("click", closeMenu);
+    overlay.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", closeMenu); });
+  }
+
+  /* ---------- APPOINTMENT FORM ---------- */
+  var form = document.getElementById("appointment");
+  var note = document.getElementById("formnote");
+  if (form){
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      var email = form.querySelector("#f-email");
+      if (email && !email.value.trim()){
+        note.textContent = "Please add an email so we can write back.";
+        email.focus();
+        return;
+      }
+      var name = form.querySelector("#f-name");
+      note.textContent = "Thank you" + (name && name.value.trim() ? ", " + name.value.trim().split(" ")[0] : "") + " — the atelier will be in touch to arrange your fitting.";
+      form.querySelectorAll("input").forEach(function(i){ i.value=""; });
+    });
+  }
+
+  /* ---------- CUSTOM CURSOR (desktop, fine pointer, no reduced-motion) ---------- */
+  var fine = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  if (fine && !reduce){
+    var cursor = document.getElementById("cursor");
+    var cx=0, cy=0, tx=0, ty=0, on=false;
+    body.classList.add("hide-native");
+    window.addEventListener("pointermove", function(e){
+      tx=e.clientX; ty=e.clientY;
+      if(!on){ on=true; cx=tx; cy=ty; }
+    }, { passive:true });
+    (function raf(){
+      cx += (tx-cx)*0.18; cy += (ty-cy)*0.18;
+      if (cursor) cursor.style.transform = "translate("+cx+"px,"+cy+"px) translate(-50%,-50%)";
+      requestAnimationFrame(raf);
+    })();
+    // grow the cursor over links / interactive targets
+    document.querySelectorAll("a, button, [data-cursor], .piece, .cta").forEach(function(el){
+      el.addEventListener("pointerenter", function(){
+        if (!cursor) return;
+        cursor.classList.add("big");
+        var label = el.getAttribute("data-cursor-label");
+        cursor.textContent = label || "";
+      });
+      el.addEventListener("pointerleave", function(){
+        if (!cursor) return;
+        cursor.classList.remove("big");
+        cursor.textContent = "";
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>

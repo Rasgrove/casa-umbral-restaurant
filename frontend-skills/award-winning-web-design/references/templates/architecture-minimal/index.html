@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier Skarn — Architecture</title>
+<meta name="description" content="Atelier Skarn is a fictional demonstration architecture practice working between Oslo and Zürich. Mass, light and the patience to leave both alone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ================================================================
+   ATELIER SKARN — Museum Minimal
+   near-white paper · ink · one warm grey (all plate tints derive
+   from that single grey via color-mix) · hairline rules · tiny type
+   ================================================================ */
+
+:root{
+  --paper:#FAF9F5;                                            /* near-white, warm   */
+  --plate:#F2EFE8;                                            /* mounted-plate tint */
+  --ink:#191712;                                              /* warm ink           */
+  --ink2:#5F594B;                                             /* secondary text     */
+  --grey:#8B8271;                                             /* THE warm grey      */
+  --hair:rgba(25,23,18,.16);                                  /* hairline           */
+  /* plate greys — tints/shades of the one warm grey */
+  --g1:color-mix(in oklch, var(--grey) 20%, var(--paper));
+  --g2:color-mix(in oklch, var(--grey) 45%, var(--paper));
+  --g3:color-mix(in oklch, var(--grey) 75%, var(--paper));
+  --g4:var(--grey);
+  --g5:color-mix(in oklch, var(--grey) 55%, var(--ink));
+  --sans:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --gutter:clamp(20px,5vw,76px);
+  --ease:cubic-bezier(.19,1,.22,1);                           /* one ease, everywhere */
+  --step--1:clamp(.6875rem,.66rem + .12vw,.78125rem);         /* labels 11–12.5px   */
+  --step-0:clamp(.9375rem,.9rem + .2vw,1.0625rem);            /* body 15–17px       */
+  --step-1:clamp(1.125rem,1.02rem + .5vw,1.5rem);             /* leads              */
+  --big:clamp(1.75rem,1rem + 3.6vw,4.25rem);                  /* footer mail        */
+  --hero:clamp(3.25rem,1.2rem + 11.5vw,11rem);                /* the name           */
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font:400 var(--step-0)/1.6 var(--sans);
+  color:var(--ink);
+  background:var(--paper);
+  font-feature-settings:"ss01" 0;
+}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0;padding:0}
+li{list-style:none}
+img,svg{max-width:100%;height:auto;display:block}
+a{color:inherit}
+
+/* faint paper tooth — static, decorative */
+body::after{
+  content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.04;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode:multiply;
+}
+
+::selection{background:var(--ink);color:var(--paper)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+
+.wrap{padding-inline:var(--gutter)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.rule{height:1px;background:var(--hair)}
+section[id],footer[id]{scroll-margin-top:96px}
+
+.skip{
+  position:absolute;left:var(--gutter);top:-48px;z-index:100;
+  background:var(--ink);color:var(--paper);padding:10px 16px;
+  font:500 var(--step--1)/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  text-decoration:none;transition:top .3s var(--ease);
+}
+.skip:focus-visible{top:12px}
+
+/* ---------------- header ---------------- */
+.site-head{
+  position:fixed;inset:0 0 auto 0;z-index:50;
+  background:color-mix(in srgb, var(--paper) 90%, transparent);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--hair);
+}
+.site-head__in{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;
+  padding-block:14px;
+}
+.wordmark{
+  font:500 .8125rem/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;
+  text-decoration:none;
+}
+.wordmark sup{font:400 .5rem/1 var(--mono);letter-spacing:.1em;vertical-align:super;color:var(--ink2);margin-left:.5em}
+.site-nav{margin-left:auto;width:100%;order:3}
+.site-nav ul{display:flex;gap:20px}
+.site-nav a{
+  font:400 .65625rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink2);text-decoration:none;
+}
+.site-nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.clock{
+  display:none;font:400 .65625rem/1 var(--mono);letter-spacing:.16em;color:var(--ink2);
+  font-variant-numeric:tabular-nums;
+}
+@media (min-width:680px){
+  .site-nav{width:auto;order:0}
+  .clock{display:inline}
+}
+
+/* ---------------- hero ---------------- */
+.hero{
+  min-height:100svh;
+  display:flex;flex-direction:column;
+  padding-top:clamp(110px,16svh,150px);
+  padding-bottom:clamp(24px,4svh,48px);
+}
+.hero-kicker{
+  font:400 var(--step--1)/1.7 var(--mono);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink2);
+}
+.hero-name{
+  margin-block:auto;
+  font-size:var(--hero);font-weight:300;line-height:.94;letter-spacing:-.035em;
+}
+.hero-name span{display:block}
+.hero-name .l2{margin-left:.75em}
+.hero-foot{margin-top:clamp(32px,6svh,64px)}
+.hero-foot .rule{margin-bottom:clamp(18px,3svh,28px)}
+.hero-cols{display:grid;gap:24px}
+.hero-phil{font:400 var(--step-1)/1.45 var(--sans);letter-spacing:-.01em;max-width:24ch;text-wrap:balance}
+.hero-meta{display:grid;gap:20px;align-content:start}
+.hero-meta p{font:400 var(--step--1)/1.8 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.hero-meta p strong{display:block;font-weight:500;color:var(--ink)}
+.cue{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.cue-line{width:1px;height:44px;background:var(--ink);opacity:.35;transform-origin:top}
+@media (min-width:820px){
+  .hero-cols{grid-template-columns:5fr 7fr;gap:24px}
+  .hero-meta{grid-template-columns:repeat(3,1fr)}
+}
+
+/* ---------------- section head ---------------- */
+.sec{padding-block:clamp(88px,15vh,176px) 0}
+.sec-head .rule{margin-bottom:16px}
+.sec-row{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.sec-idx{font:400 var(--step--1)/1 var(--mono);color:var(--ink2);letter-spacing:.1em}
+.sec-row h2{
+  font:500 .75rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;
+}
+.sec-note{margin-left:auto;font:400 var(--step--1)/1 var(--mono);letter-spacing:.08em;color:var(--ink2)}
+
+/* ---------------- projects ---------------- */
+.projects{
+  display:grid;gap:clamp(64px,10vh,128px) 24px;
+  margin-top:clamp(40px,7vh,72px);
+}
+.project{position:relative}
+.p-meta{
+  display:flex;align-items:baseline;gap:10px 18px;flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.p-idx{font:400 var(--step--1)/1 var(--mono);color:var(--ink2)}
+.p-title{font:500 var(--step-0)/1.2 var(--sans);letter-spacing:.01em}
+.p-title a{text-decoration:none}
+.p-title a::after{content:"";position:absolute;inset:0}     /* stretched link */
+.p-title a:focus-visible{outline:none}
+.p-title a:focus-visible::after{outline:2px solid var(--ink);outline-offset:6px}
+.p-tags{margin-left:auto;font:400 var(--step--1)/1.5 var(--mono);letter-spacing:.06em;color:var(--ink2)}
+.p-year{font:400 var(--step--1)/1 var(--mono);color:var(--ink);font-variant-numeric:tabular-nums}
+.p-view{
+  font:400 var(--step--1)/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink);opacity:0;transform:translateX(-6px);
+  transition:opacity .6s var(--ease),transform .6s var(--ease);
+}
+.project:hover .p-view,.project:focus-within .p-view{opacity:1;transform:none}
+@media (hover:none){.p-view{display:none}}
+.plate{
+  overflow:hidden;border:1px solid var(--hair);background:var(--plate);
+}
+.plate svg{width:100%}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion: no-preference){
+  .plate svg{transition:transform 1.6s var(--ease)}
+  .project:hover .plate svg,.project:focus-within .plate svg{transform:scale(1.025)}
+}
+@media (min-width:880px){
+  .projects{grid-template-columns:repeat(12,1fr)}
+  .project--full{grid-column:1 / -1}
+  .project--right{grid-column:5 / -1}
+  .project--left{grid-column:1 / 9}
+  .project--half-a{grid-column:1 / 7}
+  .project--half-b{grid-column:7 / -1}
+}
+
+/* drawing-plate internals (inline SVG inherits these) */
+.plate .ln{stroke:var(--ink);stroke-width:1.5;fill:none;stroke-opacity:.55}
+.plate .ln--soft{stroke-opacity:.22}
+.plate .fig{stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-opacity:.85}
+.plate .head{fill:var(--ink);fill-opacity:.85}
+.plate .shadow{fill:var(--ink);fill-opacity:.055}
+.plate text{
+  font-family:var(--mono);font-size:17px;letter-spacing:.14em;
+  fill:var(--ink);fill-opacity:.5;
+}
+
+/* ---------------- studio ---------------- */
+.studio-grid{display:grid;gap:48px 24px;margin-top:clamp(40px,7vh,72px)}
+.studio-lead{font:300 var(--step-1)/1.55 var(--sans);letter-spacing:-.005em;max-width:46ch;text-wrap:pretty}
+.studio-lead + .studio-lead{margin-top:1.2em}
+.facts div{
+  display:grid;grid-template-columns:1fr auto;gap:16px;align-items:baseline;
+  padding-block:12px;border-bottom:1px solid var(--hair);
+}
+.facts div:first-child{border-top:1px solid var(--hair)}
+.facts dt{font:400 var(--step--1)/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.facts dd{font:400 var(--step--1)/1 var(--mono);font-variant-numeric:tabular-nums}
+.principles{
+  display:grid;gap:32px 24px;
+  margin-top:clamp(56px,9vh,96px);padding-top:clamp(24px,4vh,40px);
+  border-top:1px solid var(--hair);
+}
+.principles li{max-width:38ch}
+.principles .pr-idx{font:400 var(--step--1)/1 var(--mono);color:var(--ink2);display:block;margin-bottom:12px}
+.principles h3{
+  font:500 .75rem/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;
+  margin-bottom:8px;
+}
+.principles p{font-size:var(--step--1);line-height:1.75;color:var(--ink2)}
+@media (min-width:880px){
+  .studio-grid{grid-template-columns:6fr 1fr 4fr 1fr}
+  .studio-copy{grid-column:1 / 2}
+  .facts{grid-column:3 / 4}
+  .principles{grid-template-columns:repeat(3,1fr)}
+}
+
+/* ---------------- awards ---------------- */
+.awards{margin-top:clamp(40px,7vh,72px)}
+.awards li{
+  display:grid;gap:4px 18px;grid-template-columns:1fr;
+  padding-block:16px;border-bottom:1px solid var(--hair);
+  transition:background-color .5s var(--ease),padding-inline .5s var(--ease);
+}
+.awards li:first-child{border-top:1px solid var(--hair)}
+.aw-year{font:400 var(--step--1)/1.6 var(--mono);color:var(--ink2);font-variant-numeric:tabular-nums}
+.aw-name{font:400 var(--step-0)/1.4 var(--sans)}
+.aw-proj{font:400 var(--step--1)/1.6 var(--mono);letter-spacing:.04em;color:var(--ink2)}
+.aw-res{
+  font:500 var(--step--1)/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink2);
+}
+@media (hover:hover){
+  .awards li:hover{background:color-mix(in srgb, var(--grey) 10%, var(--paper));padding-inline:12px}
+  .awards li:hover .aw-res{color:var(--ink)}
+}
+@media (min-width:820px){
+  .awards li{grid-template-columns:72px 1fr 1fr auto;align-items:baseline}
+}
+
+/* ---------------- footer / contact ---------------- */
+.site-foot{padding-bottom:32px}
+.f-invite{
+  margin-top:clamp(40px,7vh,72px);
+  font:400 var(--step--1)/1.7 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink2);
+}
+.f-mail{
+  display:inline-block;position:relative;margin-top:12px;
+  font:300 var(--big)/1.1 var(--sans);letter-spacing:-.025em;
+  text-decoration:none;overflow-wrap:anywhere;
+}
+.f-mail::after{
+  content:"";position:absolute;left:0;bottom:-4px;width:100%;height:1px;
+  background:var(--ink);transform:scaleX(0);transform-origin:left;
+  transition:transform .9s var(--ease);
+}
+.f-mail:hover::after,.f-mail:focus-visible::after{transform:scaleX(1)}
+.f-cols{
+  display:grid;gap:36px 24px;
+  margin-top:clamp(56px,9vh,96px);
+}
+.f-cols h3{
+  font:400 var(--step--1)/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink2);margin-bottom:14px;
+}
+.f-cols p,.f-cols li{font-size:var(--step--1);line-height:1.9;color:var(--ink)}
+.f-cols a{text-decoration:none;color:var(--ink)}
+.f-cols a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.f-bottom{
+  display:flex;flex-wrap:wrap;gap:8px 32px;align-items:baseline;
+  margin-top:clamp(48px,8vh,80px);padding-top:18px;border-top:1px solid var(--hair);
+}
+.f-bottom p,.f-bottom a{
+  font:400 .65625rem/1.7 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink2);
+}
+.f-bottom a{text-decoration:none}
+.f-bottom a:hover{color:var(--ink)}
+.f-top{margin-left:auto}
+@media (min-width:820px){
+  .f-cols{grid-template-columns:repeat(4,1fr)}
+}
+
+/* ================================================================
+   MOTION — slow, deliberate, one ease. Hidden states exist ONLY
+   when JS is present AND motion is allowed; otherwise everything
+   renders at rest (the real fallback).
+   ================================================================ */
+@media (prefers-reduced-motion: no-preference){
+  html{scroll-behavior:smooth}
+  .js [data-reveal]{
+    opacity:0;transform:translateY(26px);
+    transition:opacity 1.1s var(--ease),transform 1.3s var(--ease);
+    transition-delay:calc(var(--d,0) * 110ms);
+  }
+  .js [data-reveal].in{opacity:1;transform:none}
+  .js [data-line]{
+    transform:scaleX(0);transform-origin:left;
+    transition:transform 1.7s var(--ease) calc(var(--d,0) * 110ms);
+  }
+  .js [data-line].in{transform:scaleX(1)}
+  .cue-line{animation:cue 2.8s var(--ease) infinite}
+  @keyframes cue{
+    0%{transform:scaleY(0)}
+    55%{transform:scaleY(1);opacity:.35}
+    100%{transform:scaleY(1);opacity:0}
+  }
+}
+
+/* universal reduced-motion reset — belt over the braces above */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+    scroll-behavior:auto !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce){
+  .site-head{background:var(--paper);-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@media (prefers-contrast: more){
+  :root{--hair:rgba(25,23,18,.6);--ink2:#191712}
+  body::after{opacity:0}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head" id="top">
+  <div class="site-head__in wrap">
+    <a class="wordmark" href="#top">Atelier Skarn<sup>N 59.91°</sup></a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#studio">Studio</a></li>
+        <li><a href="#awards">Awards</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <span class="clock" aria-hidden="true">Oslo <span id="clock">––:––</span></span>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero wrap" aria-label="Introduction" data-stagger>
+    <p class="hero-kicker" data-reveal>Architecture &amp; research — Oslo / Zürich — est. 2011</p>
+    <h1 class="hero-name">
+      <span data-reveal>Atelier</span>
+      <span class="l2" data-reveal>Skarn</span>
+    </h1>
+    <div class="hero-foot">
+      <div class="rule" data-line></div>
+      <div class="hero-cols">
+        <p class="hero-phil" data-reveal>Mass, light and the patience to leave both alone.</p>
+        <div class="hero-meta">
+          <p data-reveal><strong>Practice</strong>Three partners<br>fourteen architects</p>
+          <p data-reveal><strong>Studios</strong>Oslo 59.91° N<br>Zürich 47.37° N</p>
+          <div class="cue" data-reveal>
+            <p class="hero-kicker">Selected work 01–06</p>
+            <span class="cue-line" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WORK ============ -->
+  <section class="sec" id="work" aria-labelledby="work-h">
+    <header class="sec-head wrap">
+      <div class="rule" data-line></div>
+      <div class="sec-row" data-reveal>
+        <span class="sec-idx">01</span>
+        <h2 id="work-h">Selected work</h2>
+        <span class="sec-note">2019 — 2026 · six projects</span>
+      </div>
+    </header>
+
+    <div class="projects wrap">
+
+      <!-- 01 · Kalkverk Pavilion -->
+      <article class="project project--full" data-reveal>
+        <div class="p-meta">
+          <span class="p-idx">01</span>
+          <h3 class="p-title"><a href="#">Kalkverk Pavilion</a></h3>
+          <span class="p-tags">Cultural — Vestfold, Norway</span>
+          <span class="p-year">2026</span>
+          <span class="p-view" aria-hidden="true">View →</span>
+        </div>
+        <figure class="plate">
+          <svg viewBox="0 0 1600 900" role="img" aria-label="South elevation drawing of a long, low pavilion: a thin dark roof slab carried by nine slender columns over a recessed glass hall, drawn in warm greys and ink hairlines">
+            <rect width="1600" height="900" fill="var(--plate)"/>
+            <rect y="620" width="1600" height="280" fill="var(--g1)"/>
+            <!-- recessed glass hall + core -->
+            <rect x="560" y="430" width="520" height="190" fill="var(--g2)"/>
+            <line class="ln ln--soft" x1="600" y1="430" x2="600" y2="620"/>
+            <line class="ln ln--soft" x1="680" y1="430" x2="680" y2="620"/>
+            <line class="ln ln--soft" x1="760" y1="430" x2="760" y2="620"/>
+            <line class="ln ln--soft" x1="840" y1="430" x2="840" y2="620"/>
+            <line class="ln ln--soft" x1="920" y1="430" x2="920" y2="620"/>
+            <line class="ln ln--soft" x1="1000" y1="430" x2="1000" y2="620"/>
+            <rect x="1080" y="430" width="200" height="190" fill="var(--g3)"/>
+            <!-- roof slab + columns -->
+            <rect x="260" y="380" width="1080" height="26" fill="var(--g5)"/>
+            <rect class="ln" x="260" y="380" width="1080" height="26"/>
+            <rect x="300" y="406" width="6" height="214" fill="var(--g5)"/>
+            <rect x="425" y="406" width="6" height="214" fill="var(--g5)"/>
+            <rect x="550" y="406" width="6" height="214" fill="var(--g5)"/>
+            <rect x="675" y="406" width="6" height="214" fill="var(--g5)"/>
+            <rect x="800" y="406" width="6" height="214" fill="var(--g5)"/>
+            <rect x="925" y="406" width="6" height="214" fill="var(--g5)"/>
+            <rect x="1050" y="406" width="6" height="214" fill="var(--g5)"/>
+            <rect x="1175" y="406" width="6" height="214" fill="var(--g5)"/>
+            <rect x="1300" y="406" width="6" height="214" fill="var(--g5)"/>
+            <!-- plinth, ground, shadow -->
+            <rect x="240" y="620" width="1120" height="14" fill="var(--g2)"/>
+            <line class="ln" x1="240" y1="620" x2="1360" y2="620"/>
+            <line class="ln" x1="0" y1="620" x2="1600" y2="620"/>
+            <rect class="shadow" x="280" y="640" width="1060" height="42"/>
+            <!-- trees -->
+            <ellipse class="ln" cx="150" cy="520" rx="20" ry="64"/>
+            <line class="ln" x1="150" y1="584" x2="150" y2="620"/>
+            <ellipse class="ln" cx="1470" cy="508" rx="24" ry="76"/>
+            <line class="ln" x1="1470" y1="584" x2="1470" y2="620"/>
+            <!-- figures -->
+            <line class="fig" x1="700" y1="586" x2="700" y2="620"/>
+            <circle class="head" cx="700" cy="578" r="6"/>
+            <line class="fig" x1="732" y1="590" x2="732" y2="620"/>
+            <circle class="head" cx="732" cy="582" r="5"/>
+            <!-- sheet annotation -->
+            <text x="70" y="92">01 · SOUTH ELEVATION — 1:200</text>
+            <g>
+              <line class="ln" x1="70" y1="830" x2="370" y2="830"/>
+              <line class="ln" x1="70" y1="822" x2="70" y2="830"/>
+              <line class="ln" x1="145" y1="822" x2="145" y2="830"/>
+              <line class="ln" x1="220" y1="822" x2="220" y2="830"/>
+              <line class="ln" x1="295" y1="822" x2="295" y2="830"/>
+              <line class="ln" x1="370" y1="822" x2="370" y2="830"/>
+              <text x="70" y="858">0</text><text x="332" y="858">20 M</text>
+            </g>
+          </svg>
+        </figure>
+      </article>
+
+      <!-- 02 · House Over the Quarry -->
+      <article class="project project--right" data-reveal>
+        <div class="p-meta">
+          <span class="p-idx">02</span>
+          <h3 class="p-title"><a href="#">House Over the Quarry</a></h3>
+          <span class="p-tags">Residential — Ticino, Switzerland</span>
+          <span class="p-year">2024</span>
+          <span class="p-view" aria-hidden="true">View →</span>
+        </div>
+        <figure class="plate">
+          <svg viewBox="0 0 1200 850" role="img" aria-label="Section drawing of a single-storey house cantilevering from the lip of a disused quarry, its glazed end hanging over the void, strata hairlines running through the rock">
+            <rect width="1200" height="850" fill="var(--plate)"/>
+            <!-- quarry body -->
+            <polygon points="560,700 580,560 640,470 700,430 1200,430 1200,850 560,850" fill="var(--g2)"/>
+            <line class="ln ln--soft" x1="612" y1="510" x2="1200" y2="510"/>
+            <line class="ln ln--soft" x1="586" y1="570" x2="1200" y2="570"/>
+            <line class="ln ln--soft" x1="572" y1="640" x2="1200" y2="640"/>
+            <line class="ln ln--soft" x1="562" y1="710" x2="1200" y2="710"/>
+            <line class="ln ln--soft" x1="560" y1="780" x2="1200" y2="780"/>
+            <line class="ln" x1="700" y1="430" x2="1200" y2="430"/>
+            <polyline class="ln" points="560,700 580,560 640,470 700,430"/>
+            <!-- valley floor -->
+            <line class="ln" x1="0" y1="700" x2="560" y2="700"/>
+            <!-- the house -->
+            <rect x="520" y="316" width="380" height="114" fill="var(--g4)"/>
+            <rect x="520" y="316" width="110" height="114" fill="var(--g2)"/>
+            <line class="ln ln--soft" x1="556" y1="316" x2="556" y2="430"/>
+            <line class="ln ln--soft" x1="592" y1="316" x2="592" y2="430"/>
+            <rect class="ln" x="520" y="316" width="380" height="114"/>
+            <rect class="shadow" x="700" y="430" width="210" height="18"/>
+            <!-- pines on the plateau -->
+            <polygon class="ln" points="1000,350 988,428 1012,428"/>
+            <polygon class="ln" points="1070,372 1060,430 1080,430"/>
+            <polygon class="ln" points="1140,340 1126,428 1154,428"/>
+            <!-- figure -->
+            <line class="fig" x1="944" y1="398" x2="944" y2="430"/>
+            <circle class="head" cx="944" cy="390" r="6"/>
+            <!-- sheet annotation -->
+            <text x="60" y="88">02 · SECTION THROUGH THE QUARRY — 1:250</text>
+            <g>
+              <line class="ln" x1="60" y1="792" x2="300" y2="792"/>
+              <line class="ln" x1="60" y1="784" x2="60" y2="792"/>
+              <line class="ln" x1="140" y1="784" x2="140" y2="792"/>
+              <line class="ln" x1="220" y1="784" x2="220" y2="792"/>
+              <line class="ln" x1="300" y1="784" x2="300" y2="792"/>
+              <text x="60" y="820">0</text><text x="262" y="820">15 M</text>
+            </g>
+          </svg>
+        </figure>
+      </article>
+
+      <!-- 03 · Vinter Archive -->
+      <article class="project project--left" data-reveal>
+        <div class="p-meta">
+          <span class="p-idx">03</span>
+          <h3 class="p-title"><a href="#">Vinter Archive</a></h3>
+          <span class="p-tags">Civic — Oslo, Norway</span>
+          <span class="p-year">2023</span>
+          <span class="p-view" aria-hidden="true">View →</span>
+        </div>
+        <figure class="plate">
+          <svg viewBox="0 0 1200 850" role="img" aria-label="North elevation drawing of a tall monolithic archive block pierced by a strict grid of narrow window slots, flanked by a low wall and a small annex, birches at the left">
+            <rect width="1200" height="850" fill="var(--plate)"/>
+            <rect y="620" width="1200" height="230" fill="var(--g1)"/>
+            <!-- flanking wall + annex -->
+            <rect x="170" y="596" width="260" height="24" fill="var(--g2)"/>
+            <line class="ln" x1="170" y1="596" x2="430" y2="596"/>
+            <rect x="770" y="488" width="190" height="132" fill="var(--g1)"/>
+            <rect class="ln" x="770" y="488" width="190" height="132"/>
+            <rect x="830" y="560" width="40" height="60" fill="var(--g3)"/>
+            <!-- monolith -->
+            <rect x="430" y="150" width="340" height="470" fill="var(--g3)"/>
+            <line class="ln" x1="430" y1="150" x2="770" y2="150"/>
+            <!-- slot grid: 8 columns x 4 rows -->
+            <g fill="var(--g5)">
+              <rect x="458" y="188" width="8" height="52"/><rect x="496" y="188" width="8" height="52"/><rect x="534" y="188" width="8" height="52"/><rect x="572" y="188" width="8" height="52"/><rect x="610" y="188" width="8" height="52"/><rect x="648" y="188" width="8" height="52"/><rect x="686" y="188" width="8" height="52"/><rect x="724" y="188" width="8" height="52"/>
+              <rect x="458" y="278" width="8" height="52"/><rect x="496" y="278" width="8" height="52"/><rect x="534" y="278" width="8" height="52"/><rect x="572" y="278" width="8" height="52"/><rect x="610" y="278" width="8" height="52"/><rect x="648" y="278" width="8" height="52"/><rect x="686" y="278" width="8" height="52"/><rect x="724" y="278" width="8" height="52"/>
+              <rect x="458" y="368" width="8" height="52"/><rect x="496" y="368" width="8" height="52"/><rect x="534" y="368" width="8" height="52"/><rect x="572" y="368" width="8" height="52"/><rect x="610" y="368" width="8" height="52"/><rect x="648" y="368" width="8" height="52"/><rect x="686" y="368" width="8" height="52"/><rect x="724" y="368" width="8" height="52"/>
+              <rect x="458" y="458" width="8" height="52"/><rect x="496" y="458" width="8" height="52"/><rect x="534" y="458" width="8" height="52"/><rect x="572" y="458" width="8" height="52"/><rect x="610" y="458" width="8" height="52"/><rect x="648" y="458" width="8" height="52"/><rect x="686" y="458" width="8" height="52"/><rect x="724" y="458" width="8" height="52"/>
+            </g>
+            <rect x="565" y="544" width="76" height="76" fill="var(--g5)"/>
+            <!-- ground + shadow -->
+            <line class="ln" x1="0" y1="620" x2="1200" y2="620"/>
+            <rect class="shadow" x="770" y="632" width="280" height="26"/>
+            <!-- birches -->
+            <ellipse class="ln" cx="250" cy="452" rx="16" ry="54"/>
+            <line class="ln" x1="250" y1="506" x2="250" y2="620"/>
+            <ellipse class="ln" cx="304" cy="474" rx="13" ry="44"/>
+            <line class="ln" x1="304" y1="518" x2="304" y2="620"/>
+            <!-- figures at the entrance -->
+            <line class="fig" x1="602" y1="588" x2="602" y2="620"/>
+            <circle class="head" cx="602" cy="580" r="6"/>
+            <line class="fig" x1="660" y1="592" x2="660" y2="620"/>
+            <circle class="head" cx="660" cy="584" r="5"/>
+            <!-- sheet annotation -->
+            <text x="60" y="88">03 · NORTH ELEVATION — 1:200</text>
+            <g>
+              <line class="ln" x1="60" y1="792" x2="300" y2="792"/>
+              <line class="ln" x1="60" y1="784" x2="60" y2="792"/>
+              <line class="ln" x1="140" y1="784" x2="140" y2="792"/>
+              <line class="ln" x1="220" y1="784" x2="220" y2="792"/>
+              <line class="ln" x1="300" y1="784" x2="300" y2="792"/>
+              <text x="60" y="820">0</text><text x="262" y="820">15 M</text>
+            </g>
+          </svg>
+        </figure>
+      </article>
+
+      <!-- 04 · Chapel of Still Water -->
+      <article class="project project--full" data-reveal>
+        <div class="p-meta">
+          <span class="p-idx">04</span>
+          <h3 class="p-title"><a href="#">Chapel of Still Water</a></h3>
+          <span class="p-tags">Sacred — Jutland, Denmark</span>
+          <span class="p-year">2022</span>
+          <span class="p-view" aria-hidden="true">View →</span>
+        </div>
+        <figure class="plate">
+          <svg viewBox="0 0 1600 900" role="img" aria-label="Lake elevation drawing of a narrow gabled chapel split by a single vertical slit of light, standing at the end of a timber jetty, its reflection dissolving into still water">
+            <rect width="1600" height="900" fill="var(--plate)"/>
+            <rect y="560" width="1600" height="340" fill="var(--g1)"/>
+            <!-- reflection first (under everything) -->
+            <polygon points="700,560 700,820 790,880 880,820 880,560" fill="var(--g4)" fill-opacity=".18"/>
+            <rect x="786" y="560" width="8" height="300" fill="var(--paper)" fill-opacity=".35"/>
+            <rect x="340" y="572" width="360" height="12" fill="var(--g5)" fill-opacity=".12"/>
+            <!-- chapel -->
+            <polygon points="700,560 700,300 790,240 880,300 880,560" fill="var(--g4)"/>
+            <polyline class="ln" points="700,300 790,240 880,300"/>
+            <rect x="786" y="252" width="8" height="308" fill="var(--paper)"/>
+            <!-- jetty -->
+            <rect x="340" y="548" width="360" height="12" fill="var(--g5)"/>
+            <line class="ln ln--soft" x1="380" y1="560" x2="380" y2="596"/>
+            <line class="ln ln--soft" x1="460" y1="560" x2="460" y2="600"/>
+            <line class="ln ln--soft" x1="540" y1="560" x2="540" y2="596"/>
+            <line class="ln ln--soft" x1="620" y1="560" x2="620" y2="600"/>
+            <!-- waterline + ripples -->
+            <line class="ln" x1="0" y1="560" x2="1600" y2="560"/>
+            <line class="ln ln--soft" x1="640" y1="616" x2="760" y2="616"/>
+            <line class="ln ln--soft" x1="820" y1="660" x2="950" y2="660"/>
+            <line class="ln ln--soft" x1="700" y1="716" x2="800" y2="716"/>
+            <!-- far shore marks -->
+            <line class="ln ln--soft" x1="1300" y1="544" x2="1300" y2="560"/>
+            <line class="ln ln--soft" x1="1340" y1="548" x2="1340" y2="560"/>
+            <line class="ln ln--soft" x1="1386" y1="540" x2="1386" y2="560"/>
+            <!-- figure on the jetty -->
+            <line class="fig" x1="600" y1="514" x2="600" y2="548"/>
+            <circle class="head" cx="600" cy="506" r="6"/>
+            <!-- sheet annotation -->
+            <text x="70" y="92">04 · ELEVATION FROM THE LAKE — 1:200</text>
+            <g>
+              <line class="ln" x1="70" y1="830" x2="370" y2="830"/>
+              <line class="ln" x1="70" y1="822" x2="70" y2="830"/>
+              <line class="ln" x1="145" y1="822" x2="145" y2="830"/>
+              <line class="ln" x1="220" y1="822" x2="220" y2="830"/>
+              <line class="ln" x1="295" y1="822" x2="295" y2="830"/>
+              <line class="ln" x1="370" y1="822" x2="370" y2="830"/>
+              <text x="70" y="858">0</text><text x="332" y="858">20 M</text>
+            </g>
+          </svg>
+        </figure>
+      </article>
+
+      <!-- 05 · Loam Works -->
+      <article class="project project--half-a" data-reveal>
+        <div class="p-meta">
+          <span class="p-idx">05</span>
+          <h3 class="p-title"><a href="#">Loam Works</a></h3>
+          <span class="p-tags">Adaptive reuse — Basel, Switzerland</span>
+          <span class="p-year">2021</span>
+          <span class="p-view" aria-hidden="true">View →</span>
+        </div>
+        <figure class="plate">
+          <svg viewBox="0 0 1000 1050" role="img" aria-label="Street elevation drawing of a converted brick factory with four sawtooth roof bays and a tall chimney; the new entrance is marked with a dashed insertion line">
+            <rect width="1000" height="1050" fill="var(--plate)"/>
+            <rect y="760" width="1000" height="290" fill="var(--g1)"/>
+            <!-- chimney (behind) -->
+            <rect x="800" y="300" width="36" height="220" fill="var(--g4)"/>
+            <line class="ln ln--soft" x1="800" y1="330" x2="836" y2="330"/>
+            <line class="ln ln--soft" x1="800" y1="346" x2="836" y2="346"/>
+            <!-- sawtooth bays -->
+            <polygon points="120,520 120,415 310,520" fill="var(--g3)"/>
+            <polygon points="310,520 310,415 500,520" fill="var(--g3)"/>
+            <polygon points="500,520 500,415 690,520" fill="var(--g3)"/>
+            <polygon points="690,520 690,415 880,520" fill="var(--g3)"/>
+            <rect x="126" y="430" width="12" height="80" fill="var(--g1)"/>
+            <rect x="316" y="430" width="12" height="80" fill="var(--g1)"/>
+            <rect x="506" y="430" width="12" height="80" fill="var(--g1)"/>
+            <rect x="696" y="430" width="12" height="80" fill="var(--g1)"/>
+            <polyline class="ln" points="120,520 120,415 310,520 310,415 500,520 500,415 690,520 690,415 880,520"/>
+            <!-- base -->
+            <rect x="120" y="520" width="760" height="240" fill="var(--g2)"/>
+            <rect class="ln" x="120" y="520" width="760" height="240"/>
+            <!-- windows -->
+            <g fill="var(--g1)">
+              <rect x="170" y="580" width="56" height="70"/><rect x="290" y="580" width="56" height="70"/>
+              <rect x="640" y="580" width="56" height="70"/><rect x="760" y="580" width="56" height="70"/>
+            </g>
+            <line class="ln ln--soft" x1="198" y1="580" x2="198" y2="650"/><line class="ln ln--soft" x1="170" y1="615" x2="226" y2="615"/>
+            <line class="ln ln--soft" x1="318" y1="580" x2="318" y2="650"/><line class="ln ln--soft" x1="290" y1="615" x2="346" y2="615"/>
+            <line class="ln ln--soft" x1="668" y1="580" x2="668" y2="650"/><line class="ln ln--soft" x1="640" y1="615" x2="696" y2="615"/>
+            <line class="ln ln--soft" x1="788" y1="580" x2="788" y2="650"/><line class="ln ln--soft" x1="760" y1="615" x2="816" y2="615"/>
+            <!-- new insertion: door + dashed markup -->
+            <rect x="430" y="600" width="140" height="160" fill="var(--g5)"/>
+            <rect class="ln" x="418" y="588" width="164" height="172" stroke-dasharray="7 7"/>
+            <!-- ground + shadow -->
+            <line class="ln" x1="0" y1="760" x2="1000" y2="760"/>
+            <rect class="shadow" x="150" y="776" width="700" height="30"/>
+            <!-- figures -->
+            <line class="fig" x1="380" y1="726" x2="380" y2="760"/>
+            <circle class="head" cx="380" cy="718" r="6"/>
+            <line class="fig" x1="414" y1="732" x2="414" y2="760"/>
+            <circle class="head" cx="414" cy="724" r="5"/>
+            <!-- sheet annotation -->
+            <text x="60" y="88">05 · STREET ELEVATION — 1:250</text>
+            <g>
+              <line class="ln" x1="60" y1="972" x2="300" y2="972"/>
+              <line class="ln" x1="60" y1="964" x2="60" y2="972"/>
+              <line class="ln" x1="140" y1="964" x2="140" y2="972"/>
+              <line class="ln" x1="220" y1="964" x2="220" y2="972"/>
+              <line class="ln" x1="300" y1="964" x2="300" y2="972"/>
+              <text x="60" y="1000">0</text><text x="262" y="1000">15 M</text>
+            </g>
+          </svg>
+        </figure>
+      </article>
+
+      <!-- 06 · Terrace School -->
+      <article class="project project--half-b" data-reveal>
+        <div class="p-meta">
+          <span class="p-idx">06</span>
+          <h3 class="p-title"><a href="#">Terrace School</a></h3>
+          <span class="p-tags">Education — Bergen, Norway</span>
+          <span class="p-year">2019</span>
+          <span class="p-view" aria-hidden="true">View →</span>
+        </div>
+        <figure class="plate">
+          <svg viewBox="0 0 1000 1050" role="img" aria-label="Hillside section drawing of a school arranged as three glazed classroom bars stepping down a terraced slope, linked by short stairs, small figures on the middle terrace">
+            <rect width="1000" height="1050" fill="var(--plate)"/>
+            <!-- terraced hill -->
+            <polygon points="0,1050 0,440 300,440 300,580 620,580 620,720 1000,720 1000,1050" fill="var(--g1)"/>
+            <line class="ln" x1="0" y1="440" x2="300" y2="440"/>
+            <line class="ln" x1="300" y1="440" x2="300" y2="580"/>
+            <line class="ln" x1="300" y1="580" x2="620" y2="580"/>
+            <line class="ln" x1="620" y1="580" x2="620" y2="720"/>
+            <line class="ln" x1="620" y1="720" x2="1000" y2="720"/>
+            <!-- classroom bar, top terrace -->
+            <rect x="30" y="356" width="250" height="84" fill="var(--g3)"/>
+            <rect x="42" y="372" width="226" height="52" fill="var(--g2)"/>
+            <line class="ln ln--soft" x1="98" y1="372" x2="98" y2="424"/>
+            <line class="ln ln--soft" x1="155" y1="372" x2="155" y2="424"/>
+            <line class="ln ln--soft" x1="212" y1="372" x2="212" y2="424"/>
+            <rect x="22" y="346" width="266" height="10" fill="var(--g5)"/>
+            <!-- classroom bar, middle terrace -->
+            <rect x="330" y="496" width="250" height="84" fill="var(--g3)"/>
+            <rect x="342" y="512" width="226" height="52" fill="var(--g2)"/>
+            <line class="ln ln--soft" x1="398" y1="512" x2="398" y2="564"/>
+            <line class="ln ln--soft" x1="455" y1="512" x2="455" y2="564"/>
+            <line class="ln ln--soft" x1="512" y1="512" x2="512" y2="564"/>
+            <rect x="322" y="486" width="266" height="10" fill="var(--g5)"/>
+            <!-- classroom bar, lower terrace -->
+            <rect x="650" y="636" width="250" height="84" fill="var(--g3)"/>
+            <rect x="662" y="652" width="226" height="52" fill="var(--g2)"/>
+            <line class="ln ln--soft" x1="718" y1="652" x2="718" y2="704"/>
+            <line class="ln ln--soft" x1="775" y1="652" x2="775" y2="704"/>
+            <line class="ln ln--soft" x1="832" y1="652" x2="832" y2="704"/>
+            <rect x="642" y="626" width="266" height="10" fill="var(--g5)"/>
+            <!-- linking stairs -->
+            <polyline class="ln" points="300,440 300,468 320,468 320,496 340,496 340,524 360,524 360,552 380,552 380,580"/>
+            <polyline class="ln" points="620,580 620,608 640,608 640,636 660,636 660,664 680,664 680,692 700,692 700,720"/>
+            <!-- shadows -->
+            <rect class="shadow" x="60" y="446" width="230" height="18"/>
+            <rect class="shadow" x="360" y="586" width="230" height="18"/>
+            <rect class="shadow" x="680" y="726" width="230" height="18"/>
+            <!-- tree -->
+            <ellipse class="ln" cx="952" cy="656" rx="18" ry="56"/>
+            <line class="ln" x1="952" y1="712" x2="952" y2="720"/>
+            <!-- children on the middle terrace -->
+            <line class="fig" x1="450" y1="606" x2="450" y2="628"/><circle class="head" cx="450" cy="600" r="5"/>
+            <line class="fig" x1="474" y1="610" x2="474" y2="628"/><circle class="head" cx="474" cy="604" r="4"/>
+            <line class="fig" x1="496" y1="608" x2="496" y2="628"/><circle class="head" cx="496" cy="602" r="4"/>
+            <!-- sheet annotation -->
+            <text x="60" y="88">06 · SECTION THROUGH THE HILL — 1:250</text>
+            <g>
+              <line class="ln" x1="60" y1="972" x2="300" y2="972"/>
+              <line class="ln" x1="60" y1="964" x2="60" y2="972"/>
+              <line class="ln" x1="140" y1="964" x2="140" y2="972"/>
+              <line class="ln" x1="220" y1="964" x2="220" y2="972"/>
+              <line class="ln" x1="300" y1="964" x2="300" y2="972"/>
+              <text x="60" y="1000">0</text><text x="262" y="1000">15 M</text>
+            </g>
+          </svg>
+        </figure>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ STUDIO ============ -->
+  <section class="sec" id="studio" aria-labelledby="studio-h">
+    <header class="sec-head wrap">
+      <div class="rule" data-line></div>
+      <div class="sec-row" data-reveal>
+        <span class="sec-idx">02</span>
+        <h2 id="studio-h">Studio</h2>
+        <span class="sec-note">Oslo · Zürich</span>
+      </div>
+    </header>
+
+    <div class="studio-grid wrap">
+      <div class="studio-copy" data-reveal>
+        <p class="studio-lead">Atelier Skarn is an architecture practice founded in 2011, working between Oslo and Zürich. We design civic rooms, houses and sacred spaces with a narrow set of materials — lime, timber, stone, daylight — and the conviction that a building&rsquo;s first duty is to grow quiet.</p>
+        <p class="studio-lead">Our drawings begin as sections; our sections begin as questions about light. What remains when the diagram is forgotten is the only part we consider architecture.</p>
+      </div>
+      <dl class="facts" data-reveal>
+        <div><dt>Founded</dt><dd>2011</dd></div>
+        <div><dt>Partners</dt><dd>03</dd></div>
+        <div><dt>Architects</dt><dd>14</dd></div>
+        <div><dt>Studios</dt><dd>Oslo · Zürich</dd></div>
+        <div><dt>Built works</dt><dd>23</dd></div>
+        <div><dt>In construction</dt><dd>09</dd></div>
+      </dl>
+    </div>
+
+    <ol class="principles wrap" data-stagger>
+      <li data-reveal>
+        <span class="pr-idx">i.</span>
+        <h3>Mass before image</h3>
+        <p>A building must stand well in fog, in scaffolding and in fifty years — long before it stands well in a photograph.</p>
+      </li>
+      <li data-reveal>
+        <span class="pr-idx">ii.</span>
+        <h3>Daylight is a material</h3>
+        <p>We budget light the way engineers budget load: measured, placed, and never wasted on effect.</p>
+      </li>
+      <li data-reveal>
+        <span class="pr-idx">iii.</span>
+        <h3>Detail is the ethic</h3>
+        <p>The junction nobody notices is the one we redraw the longest. Care is invisible until it is absent.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============ AWARDS ============ -->
+  <section class="sec" id="awards" aria-labelledby="awards-h">
+    <header class="sec-head wrap">
+      <div class="rule" data-line></div>
+      <div class="sec-row" data-reveal>
+        <span class="sec-idx">03</span>
+        <h2 id="awards-h">Selected recognition</h2>
+        <span class="sec-note">(07)</span>
+      </div>
+    </header>
+
+    <ol class="awards wrap" data-stagger>
+      <li data-reveal>
+        <span class="aw-year">2026</span>
+        <span class="aw-name">Nordic Prize for Building Culture</span>
+        <span class="aw-proj">Kalkverk Pavilion</span>
+        <span class="aw-res">Winner</span>
+      </li>
+      <li data-reveal>
+        <span class="aw-year">2025</span>
+        <span class="aw-name">European Medal for Quiet Architecture</span>
+        <span class="aw-proj">Vinter Archive</span>
+        <span class="aw-res">Finalist</span>
+      </li>
+      <li data-reveal>
+        <span class="aw-year">2024</span>
+        <span class="aw-name">Stone &amp; Light Biennale</span>
+        <span class="aw-proj">House Over the Quarry</span>
+        <span class="aw-res">Gold mention</span>
+      </li>
+      <li data-reveal>
+        <span class="aw-year">2023</span>
+        <span class="aw-name">Civic Trust of Norway</span>
+        <span class="aw-proj">Vinter Archive</span>
+        <span class="aw-res">Commendation</span>
+      </li>
+      <li data-reveal>
+        <span class="aw-year">2022</span>
+        <span class="aw-name">International Prize for Sacred Space</span>
+        <span class="aw-proj">Chapel of Still Water</span>
+        <span class="aw-res">Winner</span>
+      </li>
+      <li data-reveal>
+        <span class="aw-year">2021</span>
+        <span class="aw-name">Adaptive Reuse Council Honours</span>
+        <span class="aw-proj">Loam Works</span>
+        <span class="aw-res">Honour</span>
+      </li>
+      <li data-reveal>
+        <span class="aw-year">2019</span>
+        <span class="aw-name">Young Practice of the Year, Nordics</span>
+        <span class="aw-proj">Atelier Skarn</span>
+        <span class="aw-res">Winner</span>
+      </li>
+    </ol>
+  </section>
+
+  <!-- spacer so the footer rule breathes -->
+  <div class="sec" aria-hidden="true"></div>
+
+</main>
+
+<!-- ============ CONTACT / FOOTER ============ -->
+<footer class="site-foot" id="contact" aria-labelledby="contact-h">
+  <div class="sec-head wrap">
+    <div class="rule" data-line></div>
+    <div class="sec-row" data-reveal>
+      <span class="sec-idx">04</span>
+      <h2 id="contact-h">Contact</h2>
+      <span class="sec-note">Commissions · competitions · publication</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <p class="f-invite" data-reveal>Write first. We answer slowly, and completely.</p>
+    <a class="f-mail" href="mailto:studio@atelierskarn.no" data-reveal>studio@atelierskarn.no</a>
+
+    <div class="f-cols" data-stagger>
+      <div data-reveal>
+        <h3>Oslo</h3>
+        <p>Verksgata 11<br>0184 Oslo<br>Norway</p>
+      </div>
+      <div data-reveal>
+        <h3>Zürich</h3>
+        <p>Sihlfeldstrasse 87<br>8004 Zürich<br>Switzerland</p>
+      </div>
+      <div data-reveal>
+        <h3>Enquiries</h3>
+        <ul>
+          <li><a href="mailto:studio@atelierskarn.no">studio@atelierskarn.no</a></li>
+          <li><a href="tel:+4722000000">+47 22 00 00 00</a></li>
+        </ul>
+      </div>
+      <div data-reveal>
+        <h3>Elsewhere</h3>
+        <ul>
+          <li><a href="#">Journal</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Are.na</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="f-bottom">
+      <p>© <span id="year">2026</span> Atelier Skarn</p>
+      <p>A demonstration practice — all projects are fictional</p>
+      <a class="f-top" href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var d = document;
+  d.documentElement.classList.add('js');
+
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = [].slice.call(d.querySelectorAll('[data-reveal],[data-line]'));
+
+  /* stagger indices within any [data-stagger] group */
+  [].slice.call(d.querySelectorAll('[data-stagger]')).forEach(function (g) {
+    [].slice.call(g.querySelectorAll('[data-reveal]')).forEach(function (el, i) {
+      el.style.setProperty('--d', i);
+    });
+  });
+
+  /* slow, deliberate reveals — or everything at rest, immediately */
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  /* Oslo clock in the header (decorative, aria-hidden) */
+  var clock = d.getElementById('clock');
+  function tick() {
+    if (!clock) return;
+    try {
+      clock.textContent = new Intl.DateTimeFormat('en-GB', {
+        hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Oslo'
+      }).format(new Date());
+    } catch (err) {
+      clock.textContent = new Date().toTimeString().slice(0, 5);
+    }
+  }
+  tick();
+  setInterval(tick, 30000);
+
+  /* live copyright year */
+  var y = d.getElementById('year');
+  if (y) y.textContent = new Date().getFullYear();
+})();
+</script>
+
+</body>
+</html>

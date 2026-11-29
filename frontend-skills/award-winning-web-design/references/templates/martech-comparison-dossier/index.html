@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campaign Desk vs Newsletter Basic — comparison dossier</title>
+<meta name="description" content="Demo template: a head-to-head marketing-software comparison page. Every competitive claim carries a superscript into a dated footnote ledger. Fictional demo brands, invented figures and invented sources throughout.">
+<meta name="robots" content="noindex">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F7F4EE'/%3E%3Cpath d='M6 8h20M6 13h20M6 18h13' stroke='%2316150F' stroke-width='1.6'/%3E%3Cpath d='M6 24h9' stroke='%237C500C' stroke-width='3'/%3E%3Ccircle cx='24' cy='24' r='3' fill='%237C500C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+/* ===================================================================
+   CAMPAIGN DESK vs NEWSLETTER BASIC
+   Direction: "Evaluation dossier — footnoted broadsheet"  (HOUSE
+   direction; NOT one of the 24 in ../../aesthetic-directions.md).
+
+   Warm paper, near-black ink, hairline rules. No cards with shadows,
+   no elevation, no gradients, no scroll choreography. The argument is
+   set in a scholarly serif; the apparatus (tables, dates, chips,
+   figures) is set in Plex Sans/Mono.
+
+   Colour law on this page — read before you retune anything:
+     * ONE ochre. It marks an ADVANTAGE CELL and a FOOTNOTE ANCHOR.
+       Nothing else. It is applied to whichever product wins the row,
+       INCLUDING the competitor.
+     * There is NO negative colour. The competitor column is never red,
+       never greyed, never dimmed. This page is read by someone who
+       currently pays that competitor; a page that sneers loses them.
+     * State is never colour-only: every included / not-included cell
+       carries a drawn glyph plus visually-hidden words.
+
+   All contrast figures below were computed from COMPOSITED colours
+   (the ochre tint is pasted as a solid hex, not left as rgba()).
+   =================================================================== */
+
+:root{
+  /* --- paper & ink ------------------------------------------------ */
+  --paper:#F7F4EE;      /* ground — warmer and lighter than the library's
+                           over-used cream, which is on the banned-hex list */
+  --paper-2:#EFEAE0;    /* sunken band: masthead meta, scores, CTA       */
+  --ink:#16150F;        /* body ink   — 16.66:1 paper · 15.25:1 paper-2 · 14.20:1 adv-tint */
+  --ink-2:#4A4639;      /* secondary  —  8.59:1 paper ·  7.87:1 paper-2 ·  7.32:1 adv-tint */
+  --ink-3:#67614F;      /* mono labels AND every control border
+                           —  5.63:1 paper ·  5.15:1 paper-2 ·  4.80:1 adv-tint */
+  --rule:#E0D9CA;       /* decorative hairline (1.28:1 — never a control border) */
+  --rule-2:#BEB6A3;     /* structural hairline (1.84:1 — never a control border) */
+
+  /* --- the ONE ochre: advantage cells + footnote anchors ---------- */
+  --adv:#7C500C;        /* 6.36:1 paper · 5.82:1 paper-2 · 5.42:1 on its own tint */
+  --adv-tint:#E9E2D5;   /* SOLID composite of --adv at 11% over --paper.
+                           1.17:1 against paper — a TINT CANNOT CARRY STATE,
+                           which is why every cell also has a glyph + words. */
+  --adv-soft:rgba(124,80,12,.16);   /* focus halo ONLY — deliberately NOT the
+                                       footnote flash: it composites to #E3DACA,
+                                       where --ink-3 is 4.46:1. See @keyframes
+                                       fn-flash, which uses --adv-tint. */
+
+  --font-serif:'Source Serif 4',Georgia,'Times New Roman',serif;
+  --font-sans:'IBM Plex Sans','Helvetica Neue',Arial,system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,'SF Mono',Consolas,'Liberation Mono',monospace;
+
+  --step--2:clamp(.70rem,.68rem + .09vw,.77rem);
+  --step--1:clamp(.81rem,.79rem + .11vw,.89rem);
+  --step-0:clamp(.97rem,.93rem + .17vw,1.06rem);
+  --step-1:clamp(1.08rem,1.02rem + .27vw,1.26rem);
+  --step-2:clamp(1.26rem,1.13rem + .58vw,1.7rem);
+  --step-3:clamp(1.55rem,1.3rem + 1.1vw,2.35rem);
+  --step-h1:clamp(2rem,1.45rem + 2.5vw,3.4rem);
+
+  --pad:clamp(1rem,3.5vw,3rem);
+  --maxw:1160px;
+  --measure:68ch;
+  --ease:cubic-bezier(.2,.6,.2,1);
+  --hair:1px solid var(--rule);
+}
+
+*,*::before,*::after{ box-sizing:border-box }
+html{ scroll-behavior:smooth; scroll-padding-top:5.5rem }
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--font-sans); font-size:var(--step-0); line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{ font-family:var(--font-serif); font-weight:600; line-height:1.12;
+          letter-spacing:-.012em; margin:0; text-wrap:balance }
+p{ margin:0 0 1rem }
+a{ color:inherit }
+img,svg{ max-width:100% }
+table{ border-collapse:separate; border-spacing:0; width:100% }
+.wrap{ width:min(100% - 2*var(--pad),var(--maxw)); margin-inline:auto }
+.mono{ font-family:var(--font-mono); font-variant-numeric:tabular-nums;
+       font-feature-settings:"tnum" }
+.num{ font-variant-numeric:tabular-nums; font-feature-settings:"tnum" }
+
+/* screen-reader-only. Restored by NOTHING on purpose — this text exists
+   only in the accessibility tree, and every place it is used also has a
+   drawn glyph, so no sighted information is lost. */
+.vh{ position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+     overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0 }
+
+.skip{ position:absolute; left:-9999px; top:0; z-index:60; background:var(--ink);
+       color:var(--paper); padding:.7rem 1rem; font-size:var(--step--1) }
+.skip:focus{ left:.5rem; top:.5rem }
+
+:where(a,button,summary,[tabindex]):focus-visible{
+  outline:2px solid var(--ink); outline-offset:2px;
+  box-shadow:0 0 0 6px var(--adv-soft); border-radius:1px;
+}
+/* the 2px offset keeps the ring OFF any filled control, so it is always
+   measured against paper (16.66:1) or paper-2 (15.25:1), never against
+   the ink fill it would otherwise sit on at 1:1. */
+
+/* ---------------- header + breadcrumb --------------------------- */
+.hdr{ position:sticky; top:0; z-index:40; background:var(--paper);
+      border-bottom:1px solid var(--rule-2) }
+.hdr__in{ display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1.4rem;
+          padding:.7rem 0 }
+.mark{ display:inline-flex; align-items:center; gap:.5rem; text-decoration:none;
+       font-weight:600; font-size:var(--step--1); letter-spacing:.02em }
+.mark svg{ width:24px; height:24px; flex:none }
+.mark .m-ln{ stroke:var(--ink); stroke-width:1.6; fill:none }
+.mark .m-hi{ stroke:var(--adv); stroke-width:3; fill:none }
+.mark .m-dot{ fill:var(--adv) }
+.nav{ margin-left:auto; display:flex; flex-wrap:wrap; gap:.25rem 1.1rem;
+      font-size:var(--step--1) }
+.nav a{ text-decoration:none; color:var(--ink-2); padding:.45rem 0;
+        border-bottom:2px solid transparent }
+.nav a:hover{ color:var(--ink); border-bottom-color:var(--rule-2) }
+.nav a[aria-current="page"]{ color:var(--ink); border-bottom-color:var(--adv) }
+
+.crumb{ border-bottom:var(--hair); background:var(--paper) }
+.crumb ol{ list-style:none; display:flex; flex-wrap:wrap; align-items:center;
+           gap:.35rem .6rem; margin:0; padding:.6rem 0;
+           font-family:var(--font-mono); font-size:var(--step--2);
+           color:var(--ink-3); letter-spacing:.04em }
+.crumb a{ color:var(--ink-2) }
+.crumb li+li::before{ content:"/"; margin-right:.6rem; color:var(--rule-2) }
+.crumb [aria-current="page"]{ color:var(--ink) }
+
+/* ---------------- masthead -------------------------------------- */
+.mast{ min-height:44svh; display:flex; align-items:center;
+       padding:clamp(2rem,6vw,4.5rem) 0 clamp(1.5rem,4vw,3rem);
+       border-bottom:1px solid var(--rule-2) }
+.mast__grid{ display:grid; gap:clamp(1.5rem,4vw,3rem);
+             grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); align-items:end }
+h1{ font-size:var(--step-h1) }
+h1 .vs{ font-family:var(--font-mono); font-weight:400; font-size:.42em;
+        letter-spacing:.14em; text-transform:uppercase; display:block;
+        color:var(--ink-3); margin:.35rem 0 .25rem }
+.dateline{ margin:1.1rem 0 0; font-family:var(--font-mono);
+           font-size:var(--step--1); color:var(--ink-2);
+           border-top:2px solid var(--ink); padding-top:.55rem; display:inline-block }
+.dateline time{ font-weight:500; color:var(--ink) }
+.mast dl{ margin:0; display:grid; grid-template-columns:auto 1fr;
+          gap:.35rem 1rem; font-size:var(--step--1);
+          border-top:var(--hair); padding-top:.9rem }
+.mast dt{ font-family:var(--font-mono); font-size:var(--step--2);
+          text-transform:uppercase; letter-spacing:.08em; color:var(--ink-3) }
+.mast dd{ margin:0; color:var(--ink-2) }
+
+/* ---------------- generic section ------------------------------- */
+section{ padding:clamp(2.2rem,5.5vw,4rem) 0; border-bottom:var(--hair) }
+.folio{ display:flex; flex-wrap:wrap; align-items:baseline; gap:.5rem .9rem;
+        font-family:var(--font-mono); font-size:var(--step--2);
+        text-transform:uppercase; letter-spacing:.1em; color:var(--ink-3);
+        margin:0 0 1rem }
+.folio .n{ color:var(--ink); font-weight:500 }
+.sample{ font-family:var(--font-mono); font-size:.92em; letter-spacing:.04em;
+         text-transform:none; color:var(--adv); border:1px solid var(--adv);
+         padding:.05em .4em; border-radius:2px }
+h2{ font-size:var(--step-3); max-width:22ch }
+h3{ font-size:var(--step-1) }
+.lede{ font-family:var(--font-serif); font-size:var(--step-1);
+       max-width:var(--measure); line-height:1.5 }
+.note{ font-size:var(--step--1); color:var(--ink-2); max-width:var(--measure) }
+.band{ background:var(--paper-2) }
+
+/* ---------------- the thesis ------------------------------------ */
+.thesis{ display:grid; gap:clamp(1.2rem,3vw,2.4rem);
+         grid-template-columns:minmax(0,3fr) minmax(0,2fr); align-items:start }
+.thesis__axis{ border:1px solid var(--ink-3); padding:1rem 1.1rem;
+               font-size:var(--step--1) }
+.thesis__axis h3{ font-family:var(--font-mono); font-size:var(--step--2);
+                  text-transform:uppercase; letter-spacing:.1em;
+                  color:var(--ink-3); margin:0 0 .5rem; font-weight:500 }
+.thesis p{ font-family:var(--font-serif); font-size:var(--step-1); line-height:1.55 }
+
+/* ---------------- footnote anchors (THE SIGNATURE) -------------- */
+sup.fn{ font-family:var(--font-mono); font-size:.62em; line-height:0;
+        vertical-align:super; margin-left:.12em; white-space:nowrap }
+sup.fn a{ color:var(--adv); text-decoration:none;
+          border-bottom:1px solid var(--adv); padding:0 .12em }
+sup.fn a:hover{ background:var(--adv-tint) }
+sup.fn a::before{ content:"[" } sup.fn a::after{ content:"]" }
+
+.ledger{ list-style:none; margin:0; padding:0; counter-reset:src }
+.ledger li{ counter-increment:src; display:grid;
+            grid-template-columns:2.6rem minmax(0,1fr); gap:.4rem 1rem;
+            padding:.85rem 0; border-top:var(--hair); scroll-margin-top:6rem }
+.ledger li::before{ content:"[" counter(src) "]"; font-family:var(--font-mono);
+                    font-size:var(--step--2); color:var(--adv); padding-top:.2em }
+.ledger .src-name{ font-weight:500 }
+.ledger .src-url{ font-family:var(--font-mono); font-size:var(--step--2);
+                  color:var(--ink-2); word-break:break-all; display:block;
+                  margin:.15rem 0 }
+.ledger .src-when{ font-family:var(--font-mono); font-size:var(--step--2);
+                   color:var(--ink-3) }
+.ledger .src-claim{ font-size:var(--step--1); color:var(--ink-2); margin:.25rem 0 0 }
+/* The flash starts from the SOLID tint, not from --adv-soft. --adv-soft
+   composites to #E3DACA over paper, where --ink-3 (the .src-when date) is
+   4.46:1 — an AA failure for the 1.4s the animation is on screen. The tint
+   is the verified ground (ink 14.20 · ink-2 7.32 · ink-3 4.80 · adv 5.42),
+   so the animated and the reduced-motion paths now land on the same colour. */
+@keyframes fn-flash{ from{ background:var(--adv-tint) } to{ background:transparent } }
+.ledger li:target{ animation:fn-flash 1.4s var(--ease) 1 }
+.ledger li:target::before{ font-weight:500 }
+
+/* ---------------- comparison tables ----------------------------- */
+.tbl-scroll{ overflow-x:auto; overscroll-behavior-x:contain;
+             border:1px solid var(--rule-2) }
+.tbl-scroll:focus-visible{ outline:2px solid var(--ink); outline-offset:2px }
+table.cmp{ min-width:640px; font-size:var(--step--1); background:var(--paper) }
+.cmp caption{ text-align:left; padding:.9rem 1rem; background:var(--paper-2);
+              border-bottom:1px solid var(--rule-2); font-size:var(--step--1);
+              color:var(--ink-2) }
+.cmp caption b{ color:var(--ink) }
+.cmp th,.cmp td{ text-align:left; padding:.75rem 1rem; vertical-align:top;
+                 border-bottom:var(--hair) }
+.cmp thead th{ background:var(--paper-2); font-size:var(--step--2);
+               text-transform:uppercase; letter-spacing:.08em; font-weight:500;
+               color:var(--ink-2); border-bottom:1px solid var(--ink-3) }
+/* No `position:sticky` on the head. It would never fire: .tbl-scroll is the
+   scrollport, its height is auto, so it never scrolls VERTICALLY — and a
+   declaration that cannot fire is a maintenance lie. If your matrix grows
+   past a screen, give .tbl-scroll a max-height and add the sticky back
+   together with it, not before. */
+.cmp thead th b{ display:block; font-family:var(--font-serif);
+                 font-size:var(--step-0); letter-spacing:0; text-transform:none;
+                 color:var(--ink) }
+.cmp tbody th[scope="row"]{ font-weight:500; width:30%; color:var(--ink) }
+.cmp th.grp{ background:var(--paper-2); font-family:var(--font-mono);
+             font-size:var(--step--2); text-transform:uppercase;
+             letter-spacing:.1em; color:var(--ink-2); font-weight:500;
+             border-bottom:1px solid var(--rule-2) }
+.cmp tbody tr:last-child td,.cmp tbody tr:last-child th{ border-bottom:0 }
+/* THE ADVANTAGE CELL — applied to whichever product wins the row.
+   The tint is 1.17:1 against paper, so it is a REINFORCEMENT ONLY. */
+.cmp td.adv{ background:var(--adv-tint);
+             box-shadow:inset 3px 0 0 0 var(--adv) }
+.cmp td .q{ display:block; color:var(--ink-2); font-size:.94em; margin-top:.2rem }
+.cmp td.adv .q{ color:var(--ink-2) }
+
+/* included / not-included glyphs — shape carries the state, never colour */
+.mk{ display:inline-flex; align-items:center; gap:.45rem; font-weight:500 }
+.mk svg{ width:15px; height:15px; flex:none; stroke:var(--ink);
+         stroke-width:1.8; fill:none }
+.mk--no svg{ stroke:var(--ink-2) }
+.mk--no{ color:var(--ink-2) }
+
+/* ---------------- disclosure ------------------------------------ */
+details.all{ margin-top:1.4rem; border-top:1px solid var(--ink-3) }
+details.all>summary{ cursor:pointer; list-style:none; padding:.9rem 0;
+  display:flex; align-items:center; gap:.7rem; font-family:var(--font-mono);
+  font-size:var(--step--1); letter-spacing:.04em; min-height:44px }
+details.all>summary::-webkit-details-marker{ display:none }
+details.all>summary .chev{ width:14px; height:14px; flex:none; stroke:var(--adv);
+  stroke-width:2; fill:none; transition:transform .2s var(--ease) }
+details.all[open]>summary .chev{ transform:rotate(90deg) }
+details.all>summary .hint{ color:var(--ink-3); margin-left:auto }
+details.all .tbl-scroll{ margin-bottom:1rem }
+
+/* ---------------- deep dives ------------------------------------ */
+.dive{ display:grid; gap:clamp(1.2rem,3.5vw,2.6rem);
+       grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); align-items:center;
+       padding:clamp(1.6rem,4vw,2.6rem) 0; border-top:var(--hair) }
+.dive:first-of-type{ border-top:0 }
+.dive:nth-child(even) .plate{ order:-1 }
+.plate{ border:1px solid var(--rule-2); background:var(--paper-2); padding:.6rem }
+.plate svg{ display:block; width:100% ; height:auto }
+.plate .ln{ stroke:var(--ink); stroke-width:1.4; fill:none; stroke-opacity:.6 }
+.plate .ln--soft{ stroke-opacity:.28 }
+.plate .fill{ fill:var(--ink); fill-opacity:.1 }
+.plate .dot{ fill:var(--ink); fill-opacity:.7 }
+.plate .dot--out{ fill:none; stroke:var(--ink-3); stroke-width:1.3 }
+.plate .hi{ stroke:var(--adv); stroke-width:1.8; fill:none }
+.plate .hi-fill{ fill:var(--adv); fill-opacity:.18 }
+.plate text{ font-family:var(--font-mono); font-size:13px; letter-spacing:.06em;
+             fill:var(--ink); fill-opacity:.62 }
+.dive h3{ margin-bottom:.6rem }
+.dive .axis-tag{ font-family:var(--font-mono); font-size:var(--step--2);
+                 text-transform:uppercase; letter-spacing:.1em; color:var(--adv);
+                 margin:0 0 .4rem }
+
+/* ---------------- score strip ----------------------------------- */
+.scores{ display:grid; gap:1.4rem; margin-top:1.6rem }
+.score{ display:grid; grid-template-columns:minmax(0,1fr); gap:.4rem;
+        border-top:var(--hair); padding-top:1rem }
+.score__head{ display:flex; flex-wrap:wrap; align-items:baseline; gap:.4rem .8rem }
+.score__site{ font-weight:500 }
+.score__row{ display:grid; grid-template-columns:minmax(7rem,10rem) minmax(0,1fr) auto;
+             align-items:center; gap:.6rem 1rem; padding:.28rem 0;
+             font-size:var(--step--1) }
+.score__name{ font-family:var(--font-mono); font-size:var(--step--2) }
+.bar{ height:12px; background:var(--rule); border:1px solid var(--rule-2) }
+.bar i{ display:block; height:100%; background:var(--ink-2);
+        width:calc(var(--score) / 5 * 100%) }
+.score__val{ font-family:var(--font-mono); white-space:nowrap }
+.score__val b{ font-weight:500 }
+.score__val span{ color:var(--ink-2) }
+
+/* ---------------- verdict cards (EQUAL WEIGHT) ------------------ */
+.verdicts{ display:grid; gap:clamp(1rem,3vw,2rem);
+           grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:1.6rem }
+/* Both cards use the IDENTICAL treatment and the IDENTICAL type scale.
+   If you downgrade one of them you have written an ad, not a dossier. */
+.verdict{ border:1px solid var(--ink-3); padding:clamp(1.1rem,3vw,1.8rem);
+          background:var(--paper) }
+.verdict h3{ font-size:var(--step-2); margin-bottom:.7rem }
+.verdict ul{ margin:0; padding-left:1.1rem; font-size:var(--step--1) }
+.verdict li{ margin-bottom:.5rem }
+.verdict .who{ font-family:var(--font-mono); font-size:var(--step--2);
+               text-transform:uppercase; letter-spacing:.1em; color:var(--ink-3);
+               margin:0 0 .5rem }
+
+/* ---------------- migration ------------------------------------- */
+.steps{ list-style:none; counter-reset:step; margin:1.4rem 0 0; padding:0;
+        display:grid; gap:0 }
+.steps li{ counter-increment:step; display:grid;
+           grid-template-columns:3.2rem minmax(0,1fr) auto; gap:.4rem 1.2rem;
+           padding:1rem 0; border-top:var(--hair); align-items:baseline }
+.steps li::before{ content:counter(step,decimal-leading-zero);
+                   font-family:var(--font-mono); font-size:var(--step-1);
+                   color:var(--adv) }
+.steps h3{ font-size:var(--step-1); margin-bottom:.3rem }
+.steps .cost{ font-family:var(--font-mono); font-size:var(--step--2);
+              color:var(--ink-3); text-align:right; white-space:nowrap }
+
+/* ---------------- FAQ ------------------------------------------- */
+.faq{ margin-top:1.4rem; border-top:var(--hair) }
+.faq details{ border-bottom:var(--hair) }
+.faq summary{ cursor:pointer; list-style:none; padding:.95rem 2rem .95rem 0;
+              position:relative; font-family:var(--font-serif);
+              font-size:var(--step-1); min-height:44px }
+.faq summary::-webkit-details-marker{ display:none }
+.faq summary::after{ content:"+"; position:absolute; right:.2rem; top:.85rem;
+                     font-family:var(--font-mono); color:var(--adv);
+                     font-size:var(--step-1) }
+.faq details[open] summary::after{ content:"\2212" }
+.faq .a{ padding:0 0 1.1rem; max-width:var(--measure) }
+
+/* ---------------- sibling cluster ------------------------------- */
+.cluster{ display:grid; gap:0; margin-top:1.2rem; border-top:var(--hair) }
+.cluster a{ display:grid; grid-template-columns:minmax(0,1fr) auto;
+            gap:.3rem 1rem; align-items:baseline; padding:.95rem 0;
+            border-bottom:var(--hair); text-decoration:none; min-height:44px }
+.cluster a:hover .c-title{ text-decoration:underline;
+                           text-underline-offset:.2em }
+.c-title{ font-family:var(--font-serif); font-size:var(--step-1) }
+.c-meta{ font-family:var(--font-mono); font-size:var(--step--2);
+         color:var(--ink-3); white-space:nowrap }
+.c-sub{ grid-column:1/-1; font-size:var(--step--1); color:var(--ink-2); margin:0 }
+
+/* ---------------- CTA + footer ---------------------------------- */
+.cta__in{ display:grid; gap:1.2rem 2.5rem;
+          grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); align-items:center }
+.btn{ display:inline-flex; align-items:center; justify-content:center;
+      min-height:48px; padding:.75rem 1.4rem; background:var(--ink);
+      color:var(--paper); text-decoration:none; font-weight:500;
+      font-size:var(--step--1); border:1px solid var(--ink) }
+.btn:hover{ background:var(--ink-2); border-color:var(--ink-2) }
+.btn--quiet{ background:transparent; color:var(--ink); border-color:var(--ink-3) }
+.btn--quiet:hover{ background:var(--adv-tint); border-color:var(--adv) }
+.cta__acts{ display:flex; flex-wrap:wrap; gap:.7rem }
+.ftr{ padding:clamp(2rem,5vw,3.5rem) 0; font-size:var(--step--1);
+      color:var(--ink-2) }
+.ftr .demo{ border:1px solid var(--ink-3); padding:1rem 1.1rem;
+            max-width:80ch; margin:1rem 0 }
+.ftr .demo strong{ color:var(--ink) }
+.ftr nav{ display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; margin-top:1rem }
+
+/* ================= responsive ==================================== */
+@media (max-width:900px){
+  .mast__grid,.thesis,.dive,.cta__in{ grid-template-columns:minmax(0,1fr) }
+  .dive:nth-child(even) .plate{ order:0 }
+  .verdicts{ grid-template-columns:minmax(0,1fr) }
+}
+@media (max-width:719.98px){
+  /* The 2-column table becomes ONE CARD PER PRODUCT, from the SAME DOM.
+     No second table, no JS, and no horizontal scrolling. The criterion is
+     reprinted inside every row by content:attr(data-label). */
+  .tbl-scroll{ border:0 }
+  table.cmp{ display:grid; grid-template-columns:minmax(0,1fr); min-width:0 }
+  .cmp caption{ border:1px solid var(--rule-2); border-bottom:0 }
+  .cmp thead,.cmp tbody,.cmp tr{ display:contents }
+  .cmp tbody th[scope="row"],.cmp th.grp,.cmp thead th:first-child{ display:none }
+  .cmp thead th{ padding:1rem; border-top:1px solid var(--ink-3) }
+  .cmp td{ border-left:1px solid var(--rule-2); border-right:1px solid var(--rule-2) }
+  .cmp td::before{ content:attr(data-label); display:block;
+                   font-family:var(--font-mono); font-size:var(--step--2);
+                   text-transform:uppercase; letter-spacing:.07em;
+                   color:var(--ink-3); margin-bottom:.3rem }
+  .cmp .c-us{ order:1 } .cmp .c-them{ order:2 }
+  .cmp thead th.h-us{ order:1 } .cmp thead th.h-them{ order:2 }
+  .score__row{ grid-template-columns:minmax(0,1fr); gap:.25rem }
+  .steps li{ grid-template-columns:2.6rem minmax(0,1fr) }
+  .steps .cost{ grid-column:2; text-align:left }
+  .ledger li{ grid-template-columns:2.4rem minmax(0,1fr) }
+}
+@media (max-width:420px){
+  .nav{ margin-left:0; width:100% }
+}
+
+/* ================= preference media ============================== */
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto }                       /* real substitute: jump */
+  *,*::before,*::after{
+    animation-duration:.001ms!important; animation-iteration-count:1!important;
+    transition-duration:.001ms!important; scroll-behavior:auto!important;
+  }
+  /* per-effect fallbacks — each named, each still delivering its meaning */
+  .ledger li:target{ animation:none; background:var(--adv-tint) } /* stays lit */
+  details.all>summary .chev{ transition:none }                    /* [open] still rotates it */
+}
+@media (prefers-contrast: more){
+  :root{ --rule:#B7AE9A; --rule-2:#8E866F; --ink-3:#514C3D; --ink-2:#332F25 }
+}
+@media (forced-colors: active){
+  .cmp td.adv{ background:Canvas; box-shadow:none;
+               outline:2px solid CanvasText; outline-offset:-2px }
+  .bar{ border:1px solid CanvasText } .bar i{ background:CanvasText }
+  .mk svg{ stroke:CanvasText } .plate .hi{ stroke:CanvasText }
+  sup.fn a{ border-bottom:1px solid LinkText }
+  .thesis__axis,.verdict,.ftr .demo{ border:1px solid CanvasText }
+}
+@media print{
+  .hdr,.nav,.cta{ display:none }
+  details.all[open]{ break-inside:auto }
+  body{ background:#fff }
+  .ledger li{ break-inside:avoid }
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <!-- The wordmark is the back-affordance, so it leaves the page: this file is
+         a detail page under /comparisons/, and ../../ is the site root. -->
+    <a class="mark" href="../../">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path class="m-ln" d="M4 7h24M4 12h24M4 17h14"/>
+        <path class="m-hi" d="M4 24h9"/>
+        <circle class="m-dot" cx="24" cy="24" r="3"/>
+      </svg>
+      <span>Campaign Desk</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#thesis">The difference</a>
+      <a href="#table" aria-current="page">Comparison</a>
+      <a href="#scores">Scores</a>
+      <a href="#migrate">Moving your lists</a>
+      <a href="#sources">Sources</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="crumb" aria-label="Breadcrumb">
+  <div class="wrap">
+    <ol>
+      <!-- Real ancestors, not in-page anchors: the assumed parent of this file is
+           the comparisons index at ../ , and the site root is ../../ . -->
+      <li><a href="../../">Campaign Desk</a></li>
+      <li><a href="../">Comparisons</a></li>
+      <li aria-current="page">Campaign Desk vs Newsletter Basic</li>
+    </ol>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- ============================================================ 01 -->
+<section class="mast" aria-labelledby="h1">
+  <div class="wrap mast__grid">
+    <div>
+      <h1 id="h1">Campaign&nbsp;Desk <span class="vs">compared with</span> Newsletter&nbsp;Basic</h1>
+      <p class="dateline">Comparison last verified
+        <time datetime="2026-07-20">20 July 2026</time> · re-checked quarterly</p>
+    </div>
+    <dl>
+      <dt>Written by</dt>
+      <dd>Campaign Desk. We sell one of the two products on this page — read <a href="#faq-bias">how to check us</a>.</dd>
+      <dt>Sources</dt>
+      <dd><span class="num">8</span> dated entries in the <a href="#sources">footnote ledger</a>, each with the page it was read from.</dd>
+      <dt>Not on this page</dt>
+      <dd>No award, certification, registration or press mention is claimed. <span class="sample">demo page</span></dd>
+    </dl>
+  </div>
+</section>
+
+<!-- ============================================================ 02 -->
+<section id="thesis" aria-labelledby="h-thesis">
+  <div class="wrap">
+    <p class="folio"><span class="n">02</span> <span>The one axis that matters</span></p>
+    <h2 id="h-thesis">They are not competing on features. They are competing on what a contact <em>is</em>.</h2>
+    <div class="thesis" style="margin-top:1.4rem">
+      <div>
+        <p>Both products write a mail, check it against spam filters, send it, and show you who
+        opened it. On that work they are close enough that a feature table is close to noise.
+        The single axis on which they genuinely differ is <strong>whether a contact has a
+        history</strong>. In Newsletter Basic a contact is a row on a list, and a send is the
+        unit of work: you pick a list, you pick a mail, you press send.<sup class="fn"><a href="#s3" data-src="3">3</a></sup>
+        In Campaign Desk a contact is a stream of events, and the unit of work is a rule that
+        watches that stream — so a segment re-evaluates itself, and a journey can wait, branch,
+        and stop on something the contact did three weeks after the mail went out.</p>
+        <p>Everything else in this dossier follows from that one difference, including the
+        places where it costs you. Lifecycle machinery is a tax on a simple send: more objects
+        to name, more state to reason about, a slower first campaign. If you send one newsletter
+        to one list on a schedule, that tax buys you nothing, and the honest recommendation is
+        the card headed <a href="#choose-them">When to choose Newsletter Basic</a> — which is
+        set in the same size and the same box as our own.</p>
+      </div>
+      <div class="thesis__axis">
+        <h3>The axis, stated once</h3>
+        <p style="font-family:var(--font-sans);font-size:var(--step--1);line-height:1.55">
+        <strong>Newsletter Basic models sends. Campaign Desk models contacts over time.</strong></p>
+        <p style="font-family:var(--font-sans);font-size:var(--step--1);line-height:1.55;margin-bottom:0">
+        Every row in the table below is downstream of that. If a row is not downstream of it,
+        it is a detail, and we have tried not to spend your attention on it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 03 -->
+<section id="table" aria-labelledby="h-table">
+  <div class="wrap">
+    <p class="folio"><span class="n">03</span> <span>Head to head</span> <span class="sample">demo figures</span></p>
+    <h2 id="h-table">Six rows that decide it</h2>
+    <p class="note" style="margin:.8rem 0 1.4rem">The ochre band marks the product that wins the
+      row — <strong>including where that is Newsletter Basic</strong>. Two of these six rows are
+      theirs. The tint is a reinforcement only: the state is written in words in every cell.</p>
+
+    <div class="tbl-scroll">
+      <table class="cmp">
+        <caption><b>Lead comparison</b> — the six criteria that change the decision, as at
+          <time datetime="2026-07-20">20 July 2026</time>. The exhaustive matrix is below.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Criterion</th>
+            <th scope="col" class="h-us">Ours <b>Campaign Desk</b></th>
+            <th scope="col" class="h-them">Theirs <b>Newsletter Basic</b></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">What a segment is</th>
+            <td class="c-us adv" data-label="What a segment is">
+              <span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Live rule<span class="vh">Included</span></span>
+              <span class="q">Re-evaluates on every event; a contact leaves the segment by itself when it stops matching.</span>
+            </td>
+            <td class="c-them" data-label="What a segment is">
+              <span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Saved filter<span class="vh">Included</span></span>
+              <span class="q">Runs when you open it, and freezes into a static list at send time.<sup class="fn"><a href="#s3" data-src="3">3</a></sup></span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Automation depth</th>
+            <td class="c-us adv" data-label="Automation depth">
+              <span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Branching journeys<span class="vh">Included</span></span>
+              <span class="q">Wait, condition, split and exit steps; a contact can sit mid-journey for weeks.</span>
+            </td>
+            <td class="c-them" data-label="Automation depth">
+              <span class="mk mk--no"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8"/><circle cx="8" cy="8" r="6"/></svg>Linear only<span class="vh">Not included</span></span>
+              <span class="q">Timed sequences from one trigger, no conditional branch.<sup class="fn"><a href="#s2" data-src="2">2</a></sup></span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Time to first send</th>
+            <td class="c-us" data-label="Time to first send">
+              <span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>About a working day<span class="vh">Included</span></span>
+              <span class="q">Domain authentication plus one journey to model before the first mail is useful.</span>
+            </td>
+            <td class="c-them adv" data-label="Time to first send">
+              <span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Under an hour<span class="vh">Included</span></span>
+              <span class="q">Genuinely faster, and this is not a small thing if you send weekly and nothing else.</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Price at 25,000 contacts</th>
+            <td class="c-us" data-label="Price at 25,000 contacts">
+              <span class="mono">$249</span> / month
+              <span class="q">Billed on contacts, unlimited sends.<sup class="fn"><a href="#s6" data-src="6">6</a></sup></span>
+            </td>
+            <td class="c-them adv" data-label="Price at 25,000 contacts">
+              <span class="mono">$139</span> / month
+              <span class="q">Billed on contacts, capped at 6 sends per contact per month.<sup class="fn"><a href="#s1" data-src="1">1</a></sup> Cheaper, and for a weekly newsletter the cap never binds.</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Getting your data back out</th>
+            <td class="c-us adv" data-label="Getting your data back out">
+              <span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Full export, self-serve<span class="vh">Included</span></span>
+              <span class="q">Contacts, events, suppression list and template HTML, on demand, no ticket.<sup class="fn"><a href="#s7" data-src="7">7</a></sup></span>
+            </td>
+            <td class="c-them" data-label="Getting your data back out">
+              <span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Contacts only, self-serve<span class="vh">Included</span></span>
+              <span class="q">Suppression list is exportable by support request.<sup class="fn"><a href="#s4" data-src="4">4</a></sup> Ask for it <em>before</em> you decide anything.</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Revenue attribution</th>
+            <td class="c-us adv" data-label="Revenue attribution">
+              <span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Per contact, 30-day window<span class="vh">Included</span></span>
+              <span class="q">Attributed to the contact, so a journey that ends in a purchase four mails later still reports.</span>
+            </td>
+            <td class="c-them" data-label="Revenue attribution">
+              <span class="mk mk--no"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8"/><circle cx="8" cy="8" r="6"/></svg>Per send only<span class="vh">Not included</span></span>
+              <span class="q">Opens, clicks and orders are reported against one send.<sup class="fn"><a href="#s3" data-src="3">3</a></sup></span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ---------- progressive disclosure: the exhaustive matrix ---------- -->
+    <details class="all" id="allfeatures">
+      <summary>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+        Compare all 40 features
+        <span class="hint">40 rows · 6 groups</span>
+      </summary>
+
+      <div class="tbl-scroll" role="region" tabindex="0"
+           aria-label="Full 40-feature comparison matrix, scrollable">
+        <table class="cmp">
+          <caption><b>Full matrix</b> — 40 features in 6 groups. Where a feature is absent it says
+            &ldquo;Not included&rdquo; in words; no cell is left empty and no cell is a bare tick.
+            <span class="sample">demo figures</span></caption>
+          <thead>
+            <tr>
+              <th scope="col">Feature</th>
+              <th scope="col" class="h-us">Ours <b>Campaign Desk</b></th>
+              <th scope="col" class="h-them">Theirs <b>Newsletter Basic</b></th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr><th class="grp" colspan="3" scope="rowgroup">Sending &amp; deliverability</th></tr>
+            <tr><th scope="row">Dedicated sending IP</th>
+              <td class="c-us adv" data-label="Sending · Dedicated IP"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Included from 50k<span class="vh">Included</span></span></td>
+              <td class="c-them" data-label="Sending · Dedicated IP"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Add-on, <span class="mono">$40</span>/mo<span class="vh">Included</span></span></td></tr>
+            <tr><th scope="row">DKIM / SPF / DMARC setup</th>
+              <td class="c-us" data-label="Sending · DKIM, SPF, DMARC"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Guided, with a checker<span class="vh">Included</span></span></td>
+              <td class="c-them adv" data-label="Sending · DKIM, SPF, DMARC"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Guided, with a checker<span class="vh">Included</span></span><span class="q">Theirs walks a non-technical user through a registrar UI better than ours does.<sup class="fn"><a href="#s2" data-src="2">2</a></sup></span></td></tr>
+            <tr><th scope="row">IP warm-up schedule</th>
+              <td class="c-us adv" data-label="Sending · IP warm-up"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Automatic, 21 days<span class="vh">Included</span></span></td>
+              <td class="c-them" data-label="Sending · IP warm-up"><span class="mk mk--no"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8"/><circle cx="8" cy="8" r="6"/></svg>Not included<span class="vh">Not included</span></span><span class="q">Shared pool only.<sup class="fn"><a href="#s1" data-src="1">1</a></sup></span></td></tr>
+            <tr><th scope="row">Send-time throttling</th>
+              <td class="c-us adv" data-label="Sending · Throttling"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Per-hour rate cap<span class="vh">Included</span></span></td>
+              <td class="c-them" data-label="Sending · Throttling"><span class="mk mk--no"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8"/><circle cx="8" cy="8" r="6"/></svg>Not included<span class="vh">Not included</span></span></td></tr>
+            <tr><th scope="row">Monthly send cap</th>
+              <td class="c-us adv" data-label="Sending · Monthly cap"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>None<span class="vh">Included</span></span></td>
+              <td class="c-them" data-label="Sending · Monthly cap"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>6 per contact / month<span class="vh">Included</span></span><sup class="fn"><a href="#s1" data-src="1">1</a></sup></td></tr>
+            <tr><th scope="row">Bounce &amp; complaint handling</th>
+              <td class="c-us" data-label="Sending · Bounces"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Automatic suppression<span class="vh">Included</span></span></td>
+              <td class="c-them" data-label="Sending · Bounces"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Automatic suppression<span class="vh">Included</span></span></td></tr>
+            <tr><th scope="row">Inbox-placement preview</th>
+              <td class="c-us" data-label="Sending · Inbox preview"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>12 clients<span class="vh">Included</span></span></td>
+              <td class="c-them adv" data-label="Sending · Inbox preview"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>30 clients<span class="vh">Included</span></span><span class="q">More coverage than ours, and it is included on their entry plan.<sup class="fn"><a href="#s1" data-src="1">1</a></sup></span></td></tr>
+            <tr><th scope="row">Custom return-path domain</th>
+              <td class="c-us adv" data-label="Sending · Return path"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Included<span class="vh">Included</span></span></td>
+              <td class="c-them" data-label="Sending · Return path"><span class="mk mk--no"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8"/><circle cx="8" cy="8" r="6"/></svg>Not included<span class="vh">Not included</span></span></td></tr>
+          </tbody>
+
+          <tbody>
+            <tr><th class="grp" colspan="3" scope="rowgroup">Lists &amp; segmentation</th></tr>
+            <tr><th scope="row">Rule-based live segments</th>
+              <td class="c-us adv" data-label="Segments · Live rules"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Unlimited<span class="vh">Included</span></span></td>
+              <td class="c-them" data-label="Segments · Live rules"><span class="mk mk--no"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8"/><circle cx="8" cy="8" r="6"/></svg>Not included<span class="vh">Not included</span></span><span class="q">Saved filters instead.<sup class="fn"><a href="#s3" data-src="3">3</a></sup></span></td></tr>
+            <tr><th scope="row">Saved filters</th>
+              <td class="c-us" data-label="Segments · Saved filters"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Included<span class="vh">Included</span></span></td>
+              <td class="c-them" data-label="Segments · Saved filters"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Included<span class="vh">Included</span></span></td></tr>
+            <tr><th scope="row">Behavioural conditions</th>
+              <td class="c-us adv" data-label="Segments · Behavioural"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Any event, any window<span class="vh">Included</span></span></td>
+              <td class="c-them" data-label="Segments · Behavioural"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Opened / clicked only<span class="vh">Included</span></span><sup class="fn"><a href="#s3" data-src="3">3</a></sup></td></tr>
+            <tr><th scope="row">Custom contact fields</th>
+              <td class="c-us" data-label="Segments · Custom fields"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>60 per account<span class="vh">Included</span></span></td>
+              <td class="c-them" data-label="Segments · Custom fields"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>25 per account<span class="vh">Included</span></span><sup class="fn"><a href="#s3" data-src="3">3</a></sup></td></tr>
+            <tr><th scope="row">Duplicate detection on import</th>
+              <td class="c-us" data-label="Segments · Duplicates"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>By e-mail<span class="vh">Included</span></span></td>
+              <td class="c-them adv" data-label="Segments · Duplicates"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>By e-mail or custom key<span class="vh">Included</span></span><span class="q">Better than ours if your CRM id is the real identity.<sup class="fn"><a href="#s3" data-src="3">3</a></sup></span></td></tr>
+            <tr><th scope="row">Suppression list, account-wide</th>
+              <td class="c-us" data-label="Segments · Suppression"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Included<span class="vh">Included</span></span></td>
+              <td class="c-them" data-label="Segments · Suppression"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Included<span class="vh">Included</span></span></td></tr>
+            <tr><th scope="row">Consent &amp; source recorded per contact</th>
+              <td class="c-us adv" data-label="Segments · Consent record"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Timestamp, source, IP<span class="vh">Included</span></span></td>
+              <td class="c-them" data-label="Segments · Consent record"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Timestamp only<span class="vh">Included</span></span><sup class="fn"><a href="#s3" data-src="3">3</a></sup></td></tr>
+            <tr><th scope="row">Sunset / inactive-contact rules</th>
+              <td class="c-us adv" data-label="Segments · Sunset rules"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Automatic<span class="vh">Included</span></span></td>
+              <td class="c-them" data-label="Segments · Sunset rules"><span class="mk mk--no"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8"/><circle cx="8" cy="8" r="6"/></svg>Manual only<span class="vh">Not included</span></span></td></tr>
+          </tbody>
+
+          <tbody>
+            <tr><th class="grp" colspan="3" scope="rowgroup">Automation</th></tr>
+            <tr><th scope="row">Welcome sequence</th>
+              <td class="c-us" data-label="Automation · Welcome"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Included<span class="vh">Included</span></span></td>
+              <td class="c-them" data-label="Automation · Welcome"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Included<span class="vh">Included</span></span></td></tr>
+            <tr><th scope="row">Conditional branch step</th>
+              <td class="c-us adv" data-label="Automation · Branch"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Unlimited depth<span class="vh">Included</span></span></td>
+              <td class="c-them" data-label="Automation · Branch"><span class="mk mk--no"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8"/><circle cx="8" cy="8" r="6"/></svg>Not included<span class="vh">Not included</span></span><sup class="fn"><a href="#s2" data-src="2">2</a></sup></td></tr>
+            <tr><th scope="row">Wait-until-event step</th>
+              <td class="c-us adv" data-label="Automation · Wait until"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Up to 90 days<span class="vh">Included</span></span></td>
+              <td class="c-them" data-label="Automation · Wait until"><span class="mk mk--no"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8"/><circle cx="8" cy="8" r="6"/></svg>Fixed delays only<span class="vh">Not included</span></span><sup class="fn"><a href="#s2" data-src="2">2</a></sup></td></tr>
+            <tr><th scope="row">Exit conditions</th>
+              <td class="c-us adv" data-label="Automation · Exit"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Any event<span class="vh">Included</span></span></td>
+              <td class="c-them" data-label="Automation · Exit"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Unsubscribe only<span class="vh">Included</span></span><sup class="fn"><a href="#s2" data-src="2">2</a></sup></td></tr>
+            <tr><th scope="row">Transactional / triggered sends</th>
+              <td class="c-us adv" data-label="Automation · Transactional"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Same account, same API<span class="vh">Included</span></span></td>
+              <td class="c-them" data-label="Automation · Transactional"><span class="mk mk--no"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8"/><circle cx="8" cy="8" r="6"/></svg>Not included<span class="vh">Not included</span></span></td></tr>
+            <tr><th scope="row">Journey preview for one contact</th>
+              <td class="c-us adv" data-label="Automation · Preview"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Step-through simulator<span class="vh">Included</span></span></td>
+              <td class="c-them" data-label="Automation · Preview"><span class="mk mk--no"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8"/><circle cx="8" cy="8" r="6"/></svg>Not included<span class="vh">Not included</span></span></td></tr>
+            <tr><th scope="row">Scheduled recurring newsletter</th>
+              <td class="c-us" data-label="Automation · Recurring"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Included<span class="vh">Included</span></span></td>
+              <td class="c-them adv" data-label="Automation · Recurring"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Included, with an RSS source<span class="vh">Included</span></span><span class="q">Ours has no RSS-to-newsletter step at all.<sup class="fn"><a href="#s5" data-src="5">5</a></sup></span></td></tr>
+          </tbody>
+
+          <tbody>
+            <tr><th class="grp" colspan="3" scope="rowgroup">Content &amp; templates</th></tr>
+            <tr><th scope="row">Drag-and-drop editor</th>
+              <td class="c-us" data-label="Content · Editor"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Included<span class="vh">Included</span></span></td>
+              <td class="c-them adv" data-label="Content · Editor"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Included<span class="vh">Included</span></span><span class="q">Fewer clicks to a finished mail. Try both before you weigh anything else here.</span></td></tr>
+            <tr><th scope="row">Raw HTML template import</th>
+              <td class="c-us" data-label="Content · HTML import"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Included<span class="vh">Included</span></span></td>
+              <td class="c-them" data-label="Content · HTML import"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Included<span class="vh">Included</span></span></td></tr>
+            <tr><th scope="row">Reusable content blocks</th>
+              <td class="c-us adv" data-label="Content · Blocks"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Shared, versioned<span class="vh">Included</span></span></td>
+              <td class="c-them" data-label="Content · Blocks"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Copy on use<span class="vh">Included</span></span></td></tr>
+            <tr><th scope="row">Conditional content in a mail</th>
+              <td class="c-us adv" data-label="Content · Conditional"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Any segment rule<span class="vh">Included</span></span></td>
+              <td class="c-them" data-label="Content · Conditional"><span class="mk mk--no"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8"/><circle cx="8" cy="8" r="6"/></svg>Not included<span class="vh">Not included</span></span></td></tr>
+            <tr><th scope="row">Plain-text alternative part</th>
+              <td class="c-us" data-label="Content · Plain text"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Auto, editable<span class="vh">Included</span></span></td>
+              <td class="c-them" data-label="Content · Plain text"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Auto, editable<span class="vh">Included</span></span></td></tr>
+            <tr><th scope="row">Accessibility checks on the mail</th>
+              <td class="c-us adv" data-label="Content · Accessibility"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Contrast + alt text + language<span class="vh">Included</span></span></td>
+              <td class="c-them" data-label="Content · Accessibility"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Alt text only<span class="vh">Included</span></span></td></tr>
+          </tbody>
+
+          <tbody>
+            <tr><th class="grp" colspan="3" scope="rowgroup">Reporting</th></tr>
+            <tr><th scope="row">Per-send report</th>
+              <td class="c-us" data-label="Reporting · Per send"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Included<span class="vh">Included</span></span></td>
+              <td class="c-them" data-label="Reporting · Per send"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Included<span class="vh">Included</span></span></td></tr>
+            <tr><th scope="row">Per-contact timeline</th>
+              <td class="c-us adv" data-label="Reporting · Contact timeline"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Full event history<span class="vh">Included</span></span></td>
+              <td class="c-them" data-label="Reporting · Contact timeline"><span class="mk mk--no"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8"/><circle cx="8" cy="8" r="6"/></svg>Not included<span class="vh">Not included</span></span><sup class="fn"><a href="#s3" data-src="3">3</a></sup></td></tr>
+            <tr><th scope="row">Revenue attribution window</th>
+              <td class="c-us adv" data-label="Reporting · Attribution"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Configurable, 1–90 days<span class="vh">Included</span></span></td>
+              <td class="c-them" data-label="Reporting · Attribution"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Fixed at the send<span class="vh">Included</span></span><sup class="fn"><a href="#s3" data-src="3">3</a></sup></td></tr>
+            <tr><th scope="row">A/B testing</th>
+              <td class="c-us" data-label="Reporting · A/B"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Subject, sender, content<span class="vh">Included</span></span></td>
+              <td class="c-them" data-label="Reporting · A/B"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Subject line only<span class="vh">Included</span></span></td></tr>
+            <tr><th scope="row">Scheduled report e-mail</th>
+              <td class="c-us" data-label="Reporting · Scheduled"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Weekly or monthly<span class="vh">Included</span></span></td>
+              <td class="c-them adv" data-label="Reporting · Scheduled"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Any cadence, per recipient<span class="vh">Included</span></span><span class="q">More flexible than ours.<sup class="fn"><a href="#s5" data-src="5">5</a></sup></span></td></tr>
+            <tr><th scope="row">Raw event export</th>
+              <td class="c-us adv" data-label="Reporting · Raw events"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>CSV and webhook<span class="vh">Included</span></span></td>
+              <td class="c-them" data-label="Reporting · Raw events"><span class="mk mk--no"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8"/><circle cx="8" cy="8" r="6"/></svg>Not included<span class="vh">Not included</span></span><sup class="fn"><a href="#s4" data-src="4">4</a></sup></td></tr>
+          </tbody>
+
+          <tbody>
+            <tr><th class="grp" colspan="3" scope="rowgroup">Data, integrations &amp; admin</th></tr>
+            <tr><th scope="row">Public API</th>
+              <td class="c-us" data-label="Admin · API"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>REST, documented<span class="vh">Included</span></span></td>
+              <td class="c-them" data-label="Admin · API"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>REST, documented<span class="vh">Included</span></span></td></tr>
+            <tr><th scope="row">Outbound webhooks</th>
+              <td class="c-us adv" data-label="Admin · Webhooks"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Per event type<span class="vh">Included</span></span></td>
+              <td class="c-them" data-label="Admin · Webhooks"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Unsubscribes only<span class="vh">Included</span></span><sup class="fn"><a href="#s4" data-src="4">4</a></sup></td></tr>
+            <tr><th scope="row">Full account export</th>
+              <td class="c-us adv" data-label="Admin · Export"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Self-serve, all objects<span class="vh">Included</span></span></td>
+              <td class="c-them" data-label="Admin · Export"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Contacts self-serve; rest by request<span class="vh">Included</span></span><sup class="fn"><a href="#s4" data-src="4">4</a></sup></td></tr>
+            <tr><th scope="row">Roles &amp; permissions</th>
+              <td class="c-us adv" data-label="Admin · Roles"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>5 roles, per-list scope<span class="vh">Included</span></span></td>
+              <td class="c-them" data-label="Admin · Roles"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>Admin and editor<span class="vh">Included</span></span></td></tr>
+            <tr><th scope="row">Audit log</th>
+              <td class="c-us adv" data-label="Admin · Audit log"><span class="mk"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>13 months<span class="vh">Included</span></span></td>
+              <td class="c-them" data-label="Admin · Audit log"><span class="mk mk--no"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8"/><circle cx="8" cy="8" r="6"/></svg>Not included<span class="vh">Not included</span></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Rows where Newsletter Basic wins are tinted the same ochre as ours, on purpose.
+        A matrix in which the competitor never wins a row is not a matrix, it is an advertisement,
+        and every buyer who has ever read one knows it.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============================================================ 04 -->
+<section id="dives" aria-labelledby="h-dives">
+  <div class="wrap">
+    <p class="folio"><span class="n">04</span> <span>The axis, in three places</span></p>
+    <h2 id="h-dives">Where &ldquo;sends versus contacts&rdquo; actually shows up</h2>
+
+    <article class="dive" aria-labelledby="d1">
+      <div>
+        <p class="axis-tag">Axis · 1 of 3 — segmentation</p>
+        <h3 id="d1">A list is a photograph. A segment is a standing query.</h3>
+        <p>In Newsletter Basic you filter, you like what you see, you save it, and at send time
+        that filter is resolved once into a fixed set of addresses.<sup class="fn"><a href="#s3" data-src="3">3</a></sup>
+        That is the correct design for a newsletter, and it is a trap for a lifecycle programme:
+        the contact who unsubscribed from product mail on Tuesday is still in Thursday's frozen list.</p>
+        <p>A Campaign Desk segment is a rule that the system re-runs against the event stream.
+        Membership is a consequence, not a copy. The practical effect is that you stop maintaining
+        lists and start maintaining definitions — which is fewer objects, not more, once you are
+        past about four of them.</p>
+      </div>
+      <figure class="plate" style="margin:0">
+        <svg viewBox="0 0 520 300" role="img" aria-label="Diagram contrasting two ways of holding a group of contacts: on the left, a fixed rectangle labelled LIST enclosing eight dots, with two dots stranded outside it; on the right, a dashed ochre boundary labelled RULE that follows the dots, enclosing seven of them and releasing one that has moved away">
+          <rect x="0" y="0" width="520" height="300" fill="none"/>
+          <text x="16" y="30">STATIC LIST</text>
+          <text x="286" y="30">LIVE RULE</text>
+          <rect class="fill" x="20" y="52" width="200" height="188"/>
+          <rect class="ln" x="20" y="52" width="200" height="188"/>
+          <g class="dot">
+            <circle cx="62" cy="94" r="6"/><circle cx="112" cy="86" r="6"/>
+            <circle cx="166" cy="108" r="6"/><circle cx="74" cy="146" r="6"/>
+            <circle cx="128" cy="152" r="6"/><circle cx="182" cy="164" r="6"/>
+            <circle cx="66" cy="204" r="6"/><circle cx="140" cy="206" r="6"/>
+          </g>
+          <circle class="dot--out" cx="248" cy="120" r="6"/>
+          <circle class="dot--out" cx="244" cy="196" r="6"/>
+          <text x="20" y="268">2 contacts changed. The list did not.</text>
+          <path class="hi-fill" d="M300 66 L470 58 L492 148 L452 236 L332 244 L296 168 Z"/>
+          <path class="hi" stroke-dasharray="7 6" d="M300 66 L470 58 L492 148 L452 236 L332 244 L296 168 Z"/>
+          <g class="dot">
+            <circle cx="342" cy="98" r="6"/><circle cx="404" cy="88" r="6"/>
+            <circle cx="452" cy="112" r="6"/><circle cx="330" cy="158" r="6"/>
+            <circle cx="398" cy="164" r="6"/><circle cx="456" cy="182" r="6"/>
+            <circle cx="376" cy="220" r="6"/>
+          </g>
+          <circle class="dot--out" cx="504" cy="248" r="6"/>
+          <path class="ln ln--soft" d="M470 216 L498 242"/>
+          <text x="298" y="284">The boundary moved with them.</text>
+        </svg>
+      </figure>
+    </article>
+
+    <article class="dive" aria-labelledby="d2">
+      <div>
+        <p class="axis-tag">Axis · 2 of 3 — automation</p>
+        <h3 id="d2">A sequence has one path. A journey has a decision in it.</h3>
+        <p>Newsletter Basic automations fire from one trigger and step forward on fixed delays,
+        with unsubscribe as the only way out.<sup class="fn"><a href="#s2" data-src="2">2</a></sup>
+        Every branch you want has to be built as a separate automation with a separate trigger,
+        and the contact can be in several of them at once. That is where the duplicate-mail
+        complaints come from, and it is a structural consequence, not sloppiness.</p>
+        <p>A Campaign Desk journey holds the contact in one place. It can wait on an event rather
+        than a clock, split on a condition, and exit on anything you name. The cost is honest:
+        you have to think about the shape of the thing before you build it, and that is the first
+        working day this page told you about.</p>
+      </div>
+      <figure class="plate" style="margin:0">
+        <svg viewBox="0 0 520 300" role="img" aria-label="Diagram contrasting two automation shapes: on the left, a straight chain of four boxes joined by arrows with fixed day delays; on the right, an ochre flow that splits at a diamond decision node into two paths, one of which waits for an event before rejoining">
+          <text x="16" y="30">FIXED SEQUENCE</text>
+          <text x="286" y="30">JOURNEY</text>
+          <g>
+            <rect class="fill" x="26" y="60" width="180" height="34"/><rect class="ln" x="26" y="60" width="180" height="34"/>
+            <rect class="fill" x="26" y="122" width="180" height="34"/><rect class="ln" x="26" y="122" width="180" height="34"/>
+            <rect class="fill" x="26" y="184" width="180" height="34"/><rect class="ln" x="26" y="184" width="180" height="34"/>
+            <path class="ln" d="M116 94v28M116 156v28M116 218v26"/>
+            <text x="128" y="114">+2 d</text><text x="128" y="176">+5 d</text><text x="128" y="238">+9 d</text>
+          </g>
+          <text x="26" y="278">One path. Exit = unsubscribe.</text>
+          <g>
+            <rect class="hi-fill" x="306" y="52" width="170" height="32"/><rect class="hi" x="306" y="52" width="170" height="32"/>
+            <path class="hi" d="M391 84v22"/>
+            <path class="hi-fill" d="M391 106 L433 134 L391 162 L349 134 Z"/>
+            <path class="hi" d="M391 106 L433 134 L391 162 L349 134 Z"/>
+            <path class="hi" d="M349 134H312v70h44M433 134h37v70h-44"/>
+            <rect class="hi-fill" x="292" y="204" width="88" height="30"/><rect class="hi" x="292" y="204" width="88" height="30"/>
+            <rect class="hi-fill" x="404" y="204" width="88" height="30"/><rect class="hi" x="404" y="204" width="88" height="30"/>
+            <text x="300" y="196">bought</text><text x="412" y="196">waited</text>
+          </g>
+          <text x="292" y="278">Exit on any event you name.</text>
+        </svg>
+      </figure>
+    </article>
+
+    <article class="dive" aria-labelledby="d3">
+      <div>
+        <p class="axis-tag">Axis · 3 of 3 — reporting</p>
+        <h3 id="d3">The send is not the thing that made the money.</h3>
+        <p>Per-send reporting attributes an order to the last mail that was opened before it.
+        That is fine for a newsletter with a link in it and misleading for a five-step journey,
+        because the mail that gets the credit is usually the one closest to the checkout, not
+        the one that did the persuading.</p>
+        <p>Campaign Desk attributes to the contact over a window you set, so the whole journey
+        shows up. Take the number with the same suspicion you take any attribution number: it is
+        a model, it is ours, and you should reconcile it against your own order data before you
+        move budget on it. We would rather write that sentence than have you find it out later.</p>
+      </div>
+      <figure class="plate" style="margin:0">
+        <svg viewBox="0 0 520 300" role="img" aria-label="Diagram contrasting two reporting models: on the left, four separate bars each labelled with its own send; on the right, a single ochre horizontal timeline for one contact with four event marks along it and a bracket spanning all four labelled thirty-day window">
+          <text x="16" y="30">PER SEND</text>
+          <text x="286" y="30">PER CONTACT</text>
+          <g>
+            <rect class="fill" x="26" y="70" width="120" height="20"/><rect class="ln" x="26" y="70" width="120" height="20"/>
+            <rect class="fill" x="26" y="110" width="76" height="20"/><rect class="ln" x="26" y="110" width="76" height="20"/>
+            <rect class="fill" x="26" y="150" width="152" height="20"/><rect class="ln" x="26" y="150" width="152" height="20"/>
+            <rect class="fill" x="26" y="190" width="54" height="20"/><rect class="ln" x="26" y="190" width="54" height="20"/>
+            <path class="ln ln--soft" d="M26 62v160"/>
+            <text x="186" y="165">credit</text>
+          </g>
+          <text x="26" y="266">Four rows. No contact in any of them.</text>
+          <g>
+            <path class="hi" d="M300 150h196"/>
+            <circle class="hi-fill" cx="322" cy="150" r="9"/><circle class="hi" cx="322" cy="150" r="9"/>
+            <circle class="hi-fill" cx="382" cy="150" r="9"/><circle class="hi" cx="382" cy="150" r="9"/>
+            <circle class="hi-fill" cx="436" cy="150" r="9"/><circle class="hi" cx="436" cy="150" r="9"/>
+            <circle class="hi-fill" cx="486" cy="150" r="9"/><circle class="hi" cx="486" cy="150" r="9"/>
+            <path class="hi" d="M300 186v14h196v-14"/>
+            <text x="330" y="222">30-day window</text>
+            <text x="300" y="128">one contact</text>
+          </g>
+          <text x="292" y="266">One row. Every touch on it.</text>
+        </svg>
+      </figure>
+    </article>
+  </div>
+</section>
+
+<!-- ============================================================ 05 -->
+<section id="scores" class="band" aria-labelledby="h-scores">
+  <div class="wrap">
+    <p class="folio"><span class="n">05</span> <span>Third-party scores</span> <span class="sample">placeholder platforms</span></p>
+    <h2 id="h-scores">Read the count before you read the score</h2>
+    <p class="note" style="margin-top:.9rem">A 4.9 from 38 reviewers and a 4.5 from 4,600 are not
+      the same claim, and the second one is far more evidence. Both bars below are drawn in the same
+      ink at the same weight — the review platform is not a scoreboard we are allowed to colour.
+      <strong>Platform names here are placeholders.</strong> Put the real ones in, screenshot the
+      listing, and date it in the ledger, or take this section out.</p>
+
+    <div class="scores">
+      <div class="score">
+        <p class="score__head"><span class="score__site">Buyer-review marketplace</span>
+          <span class="c-meta mono">checked <time datetime="2026-05-12">12 May 2026</time><sup class="fn"><a href="#s8" data-src="8">8</a></sup></span></p>
+        <div class="score__row">
+          <span class="score__name">Campaign Desk</span>
+          <span class="bar" style="--score:4.8" aria-hidden="true"><i></i></span>
+          <span class="score__val"><b>4.8</b> / 5 <span>from <span class="num">41</span> reviews</span></span>
+        </div>
+        <div class="score__row">
+          <span class="score__name">Newsletter Basic</span>
+          <span class="bar" style="--score:4.6" aria-hidden="true"><i></i></span>
+          <span class="score__val"><b>4.6</b> / 5 <span>from <span class="num">4,612</span> reviews</span></span>
+        </div>
+        <p class="note" style="margin:.5rem 0 0">We are ahead by 0.2 on a sample more than a
+          hundred times smaller — 41 against 4,612. That is not a win; it is a smaller sample.</p>
+      </div>
+
+      <div class="score">
+        <p class="score__head"><span class="score__site">IT-manager review site</span>
+          <span class="c-meta mono">checked <time datetime="2026-05-12">12 May 2026</time><sup class="fn"><a href="#s8" data-src="8">8</a></sup></span></p>
+        <div class="score__row">
+          <span class="score__name">Campaign Desk</span>
+          <span class="bar" style="--score:4.4" aria-hidden="true"><i></i></span>
+          <span class="score__val"><b>4.4</b> / 5 <span>from <span class="num">96</span> reviews</span></span>
+        </div>
+        <div class="score__row">
+          <span class="score__name">Newsletter Basic</span>
+          <span class="bar" style="--score:4.5" aria-hidden="true"><i></i></span>
+          <span class="score__val"><b>4.5</b> / 5 <span>from <span class="num">1,180</span> reviews</span></span>
+        </div>
+        <p class="note" style="margin:.5rem 0 0">They are ahead here, and the recurring theme in our
+          three-star reviews is setup time. It is the same complaint the thesis above predicts.</p>
+      </div>
+
+      <div class="score">
+        <p class="score__head"><span class="score__site">App-marketplace listing</span>
+          <span class="c-meta mono">checked <time datetime="2026-05-12">12 May 2026</time><sup class="fn"><a href="#s8" data-src="8">8</a></sup></span></p>
+        <div class="score__row">
+          <span class="score__name">Campaign Desk</span>
+          <span class="bar" style="--score:4.6" aria-hidden="true"><i></i></span>
+          <span class="score__val"><b>4.6</b> / 5 <span>from <span class="num">210</span> reviews</span></span>
+        </div>
+        <div class="score__row">
+          <span class="score__name">Newsletter Basic</span>
+          <span class="bar" style="--score:4.7" aria-hidden="true"><i></i></span>
+          <span class="score__val"><b>4.7</b> / 5 <span>from <span class="num">2,940</span> reviews</span></span>
+        </div>
+        <p class="note" style="margin:.5rem 0 0">Sort both listings by lowest first and read ten of
+          each. It is twenty minutes and it is worth more than this whole section.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 06 -->
+<section id="verdicts" aria-labelledby="h-verdicts">
+  <div class="wrap">
+    <p class="folio"><span class="n">06</span> <span>Which one, for whom</span></p>
+    <h2 id="h-verdicts">Two recommendations, same size box</h2>
+    <div class="verdicts">
+      <article class="verdict" aria-labelledby="v-us">
+        <p class="who">Choose ours if</p>
+        <h3 id="v-us">When to choose Campaign Desk</h3>
+        <ul>
+          <li>More than one thing triggers a mail — a signup, a purchase, an expiry, a support ticket.</li>
+          <li>You want one journey to hold a contact for weeks, and to stop by itself when the contact acts.</li>
+          <li>You are being asked what e-mail earned, and &ldquo;the last send before the order&rdquo; is not an answer you can defend.</li>
+          <li>You have someone — even a quarter of someone — whose job includes owning the programme.</li>
+          <li>Your list is over roughly 10,000 and the interesting behaviour is in a minority of it.</li>
+        </ul>
+      </article>
+      <article class="verdict" id="choose-them" aria-labelledby="v-them">
+        <p class="who">Choose theirs if</p>
+        <h3 id="v-them">When to choose Newsletter Basic</h3>
+        <ul>
+          <li>One newsletter, one list, on a schedule. This is the case they are built for and we are not.</li>
+          <li>Nobody owns the programme. Their editor gets a mail out today; ours asks you to model something first.</li>
+          <li>Budget is the binding constraint — at 25,000 contacts they are <span class="mono">$110</span> a month cheaper.<sup class="fn"><a href="#s1" data-src="1">1</a></sup></li>
+          <li>Your newsletter comes out of an RSS feed. We have no equivalent step at all.<sup class="fn"><a href="#s5" data-src="5">5</a></sup></li>
+          <li>You already run Newsletter Basic, it is not hurting, and nothing in the six rows above described a problem you actually have. Staying is a decision, and it is often the right one.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 07 -->
+<section id="migrate" class="band" aria-labelledby="h-migrate">
+  <div class="wrap">
+    <p class="folio"><span class="n">07</span> <span>Moving your lists</span> <span class="sample">demo timings</span></p>
+    <h2 id="h-migrate">How to move your lists across — including the part that goes wrong</h2>
+    <p class="lede" style="margin-top:.9rem">The question behind the whole page is not
+      &ldquo;which is better&rdquo;. It is <em>can I actually leave</em>. Here is the shape of it,
+      with the time cost on your side rather than ours.</p>
+
+    <ol class="steps">
+      <li>
+        <div>
+          <h3>Export contacts and — separately — ask for the suppression list</h3>
+          <p class="note" style="margin:0">Contacts export themselves from their dashboard as CSV.
+          The suppression list does not; it comes by support request, and it is the file that
+          matters most.<sup class="fn"><a href="#s4" data-src="4">4</a></sup> Send that request
+          <strong>before</strong> you commit to anything, and treat the reply time as data about
+          the vendor. Mailing someone who unsubscribed at your old provider is the one migration
+          mistake that has legal weight.</p>
+        </div>
+        <span class="cost">You: 20 min<br>Them: 1–3 days</span>
+      </li>
+      <li>
+        <div>
+          <h3>Re-authenticate the sending domain</h3>
+          <p class="note" style="margin:0">New DKIM keys, a new return-path record, and a DMARC
+          record you probably already have. It is one visit to your DNS registrar. Keep the old
+          provider's records in place until the last send has left them.</p>
+        </div>
+        <span class="cost">You: 30 min<br>+ DNS propagation</span>
+      </li>
+      <li>
+        <div>
+          <h3>Rebuild one automation, not all of them</h3>
+          <p class="note" style="margin:0">Pick the sequence that earns the most and rebuild that
+          one as a journey. Leave the rest running at the old provider for a fortnight. A parallel
+          run is cheap; a big-bang cutover on a sending domain is not.</p>
+        </div>
+        <span class="cost">You: half a day</span>
+      </li>
+      <li>
+        <div>
+          <h3>Warm the new path with your engaged segment first</h3>
+          <p class="note" style="margin:0">Send to people who opened something in the last 30 days
+          before you send to anyone else. Our warm-up runs 21 days automatically; the reputation
+          you are rebuilding is your domain's, and it does not transfer with the CSV.<sup class="fn"><a href="#s7" data-src="7">7</a></sup></p>
+        </div>
+        <span class="cost">Elapsed: 21 days</span>
+      </li>
+      <li>
+        <div>
+          <h3>Close the old account only after a full billing cycle</h3>
+          <p class="note" style="margin:0">Keep it read-only for one month so you can still pull a
+          report you forgot. Then export everything one final time and close it. Do the same to us
+          if you leave — our export is self-serve and stays self-serve.<sup class="fn"><a href="#s7" data-src="7">7</a></sup></p>
+        </div>
+        <span class="cost">Elapsed: 1 cycle</span>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================================================ 08 -->
+<section id="faq" aria-labelledby="h-faq">
+  <div class="wrap">
+    <p class="folio"><span class="n">08</span> <span>Objections</span></p>
+    <h2 id="h-faq">The questions this page deserves</h2>
+    <div class="faq">
+      <details id="faq-bias">
+        <summary>You sell one of these. Why would I trust the table?</summary>
+        <div class="a">
+          <p>You shouldn't, on its own. What you can do is check it cheaply: every competitive claim
+          here ends in a bracketed number that goes to a <a href="#sources">dated source</a> —
+          their pricing page, their docs, their changelog — so you can open the same page we read
+          and see whether it still says that. Two of the six lead rows are theirs, and six rows in
+          the full matrix are theirs. If you find a row where we have quietly rounded in our own
+          favour, that is a bug and <a href="mailto:dossier@campaigndesk.example.com">we want the mail</a>.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Will my unsubscribes really carry over?</summary>
+        <div class="a">
+          <p>Only if you move the suppression list, and that file is the one that does not come out
+          of a self-serve export at Newsletter Basic.<sup class="fn"><a href="#s4" data-src="4">4</a></sup>
+          Request it first. If a migration guide anywhere — ours included — tells you to import
+          contacts and start sending without reconciling suppressions, close the tab.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Do I have to rebuild my templates?</summary>
+        <div class="a">
+          <p>Raw HTML imports on both sides, so a hand-coded template moves as a file. Anything
+          built in their drag-and-drop editor does not move as a structure — it moves as the HTML
+          it compiled to, which will import and will then be awkward to edit. Budget an afternoon
+          per template you actually still send.</p>
+        </div>
+      </details>
+      <details>
+        <summary>What does it cost to leave <em>you</em>?</summary>
+        <div class="a">
+          <p>Nothing, and no notice period. Contacts, events, suppression list and template HTML
+          export themselves from the account without a ticket.<sup class="fn"><a href="#s7" data-src="7">7</a></sup>
+          We put that in the lead table as one of our six rows because a comparison page that
+          criticises another vendor's exit path and hides its own is not worth reading.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Your review count is much lower. Is that a red flag?</summary>
+        <div class="a">
+          <p>It is a real disadvantage and we have left it in section 05 at full size. We are
+          smaller and younger, and 41 reviews cannot tell you what 4,612 can. What it does mean is
+          that a bad month is more visible in our average than in theirs — read the one-star
+          reviews on both, not the headline.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Is Newsletter Basic a bad product?</summary>
+        <div class="a">
+          <p>No. It is a good product with a narrower model, and for a weekly newsletter it is the
+          better buy — faster to a first send, cheaper at the same contact count, and with a
+          preview matrix wider than ours.<sup class="fn"><a href="#s1" data-src="1">1</a></sup>
+          If you take one thing from this page, take the axis, not the verdict.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 09 -->
+<section id="cluster" aria-labelledby="h-cluster">
+  <div class="wrap">
+    <p class="folio"><span class="n">09</span> <span>Related dossiers</span></p>
+    <h2 id="h-cluster">Newsletter Basic alternatives, and the rest of the shelf</h2>
+    <p class="note" style="margin-top:.8rem">&ldquo;Campaign Desk vs Newsletter Basic&rdquo; and
+      &ldquo;Newsletter Basic alternatives&rdquo; are different questions asked by different
+      people. This page answers the first. The second is a survey, and it belongs on its own page
+      — which is why it is a link and not a section.</p>
+    <div class="cluster">
+      <!-- Siblings under the same parent index, addressed relatively — the reverse-order
+           survey is a real other page, never a section that re-answers the head-to-head. -->
+      <a href="../newsletter-basic-alternatives/">
+        <span class="c-title">Newsletter Basic alternatives: six tools people move to, and why</span>
+        <span class="c-meta">survey · 12 min</span>
+        <p class="c-sub">A survey page, not a head-to-head. We are one of the six and we say so at the top.</p>
+      </a>
+      <a href="../campaign-desk-vs-automation-suite/">
+        <span class="c-title">Campaign Desk vs a marketing-automation suite</span>
+        <span class="c-meta">dossier · 9 min</span>
+        <p class="c-sub">The comparison in the other direction — where we are the small, narrow one.</p>
+      </a>
+      <a href="../moving-off-newsletter-basic/">
+        <span class="c-title">Moving off Newsletter Basic: the migration runbook</span>
+        <span class="c-meta">runbook · 15 min</span>
+        <p class="c-sub">Section 07 of this page, expanded, with the DNS records written out.</p>
+      </a>
+      <a href="../../method/how-we-compare/">
+        <span class="c-title">How we build these comparisons</span>
+        <span class="c-meta">method · 4 min</span>
+        <p class="c-sub">Who writes them, how often they are re-verified, and what we do when a competitor ships the thing we said they lacked.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 10 -->
+<section id="sources" aria-labelledby="h-sources">
+  <div class="wrap">
+    <p class="folio"><span class="n">10</span> <span>Footnote ledger</span> <span class="sample">invented sources</span></p>
+    <h2 id="h-sources">Every claim above, and where it came from</h2>
+    <p class="note" id="freshness" style="margin:.9rem 0 1.2rem">
+      <span class="num">8</span> sources · oldest check
+      <time datetime="2026-05-12">12 May 2026</time> · this dossier is re-verified quarterly.</p>
+
+    <!-- ONE data block. This is the edit surface for the quarterly pass: change a
+         date here, regenerate the <ol> below, done. The script compares all four
+         fields of every entry — name, url, checked, claim — against the rendered
+         ledger and warns in the console naming each one that has drifted, so the
+         page cannot quietly disagree with its own ledger.
+         Literal "&" here, "&amp;" in the <ol>: this is a raw-text script. -->
+    <script type="application/json" id="provenance">
+    [
+      {"id":"s1","name":"Newsletter Basic — Pricing","url":"https://newsletterbasic.example.com/pricing","checked":"2026-07-20","claim":"Plan price at 25,000 contacts; the 6-sends-per-contact monthly cap; shared IP pool; inbox-preview client count on the entry plan."},
+      {"id":"s2","name":"Newsletter Basic — Automations documentation","url":"https://newsletterbasic.example.com/docs/automations","checked":"2026-07-18","claim":"Fixed-delay steps only; no conditional branch; unsubscribe as the sole exit condition; the domain-authentication walkthrough."},
+      {"id":"s3","name":"Newsletter Basic — Segments & contacts documentation","url":"https://newsletterbasic.example.com/docs/segments","checked":"2026-07-18","claim":"Saved filters resolve to a static list at send time; opened/clicked conditions only; 25 custom fields; consent timestamp; per-send reporting model."},
+      {"id":"s4","name":"Newsletter Basic — Exporting your data","url":"https://newsletterbasic.example.com/docs/exporting-your-data","checked":"2026-06-30","claim":"Contacts export self-serve; suppression list and raw events by support request; webhooks limited to unsubscribes."},
+      {"id":"s5","name":"Newsletter Basic — Changelog","url":"https://newsletterbasic.example.com/changelog","checked":"2026-07-20","claim":"RSS-sourced recurring newsletter; per-recipient scheduled report cadence. Both shipped since the previous quarterly pass."},
+      {"id":"s6","name":"Campaign Desk — Pricing","url":"https://campaigndesk.example.com/pricing","checked":"2026-07-20","claim":"Our own plan price at 25,000 contacts, billed on contacts with unlimited sends."},
+      {"id":"s7","name":"Campaign Desk — Sending limits, warm-up and export","url":"https://campaigndesk.example.com/docs/limits","checked":"2026-07-14","claim":"21-day automatic warm-up; dedicated IP from 50,000 contacts; self-serve export of contacts, events, suppressions and template HTML."},
+      {"id":"s8","name":"Review-platform listings (platform names are placeholders in this demo)","url":"https://reviews.example.com/listings","checked":"2026-05-12","claim":"Average score and review count for both products on three review platforms. The oldest entry in this ledger — re-check it first."}
+    ]
+    </script>
+
+    <ol class="ledger">
+      <li id="s1">
+        <div>
+          <span class="src-name">Newsletter Basic — Pricing</span>
+          <span class="src-url">https://newsletterbasic.example.com/pricing</span>
+          <span class="src-when">read <time datetime="2026-07-20">20 July 2026</time></span>
+          <p class="src-claim">Plan price at 25,000 contacts; the 6-sends-per-contact monthly cap; shared IP pool; inbox-preview client count on the entry plan.</p>
+        </div>
+      </li>
+      <li id="s2">
+        <div>
+          <span class="src-name">Newsletter Basic — Automations documentation</span>
+          <span class="src-url">https://newsletterbasic.example.com/docs/automations</span>
+          <span class="src-when">read <time datetime="2026-07-18">18 July 2026</time></span>
+          <p class="src-claim">Fixed-delay steps only; no conditional branch; unsubscribe as the sole exit condition; the domain-authentication walkthrough.</p>
+        </div>
+      </li>
+      <li id="s3">
+        <div>
+          <span class="src-name">Newsletter Basic — Segments &amp; contacts documentation</span>
+          <span class="src-url">https://newsletterbasic.example.com/docs/segments</span>
+          <span class="src-when">read <time datetime="2026-07-18">18 July 2026</time></span>
+          <p class="src-claim">Saved filters resolve to a static list at send time; opened/clicked conditions only; 25 custom fields; consent timestamp; per-send reporting model.</p>
+        </div>
+      </li>
+      <li id="s4">
+        <div>
+          <span class="src-name">Newsletter Basic — Exporting your data</span>
+          <span class="src-url">https://newsletterbasic.example.com/docs/exporting-your-data</span>
+          <span class="src-when">read <time datetime="2026-06-30">30 June 2026</time></span>
+          <p class="src-claim">Contacts export self-serve; suppression list and raw events by support request; webhooks limited to unsubscribes.</p>
+        </div>
+      </li>
+      <li id="s5">
+        <div>
+          <span class="src-name">Newsletter Basic — Changelog</span>
+          <span class="src-url">https://newsletterbasic.example.com/changelog</span>
+          <span class="src-when">read <time datetime="2026-07-20">20 July 2026</time></span>
+          <p class="src-claim">RSS-sourced recurring newsletter; per-recipient scheduled report cadence. Both shipped since the previous quarterly pass.</p>
+        </div>
+      </li>
+      <li id="s6">
+        <div>
+          <span class="src-name">Campaign Desk — Pricing</span>
+          <span class="src-url">https://campaigndesk.example.com/pricing</span>
+          <span class="src-when">read <time datetime="2026-07-20">20 July 2026</time></span>
+          <p class="src-claim">Our own plan price at 25,000 contacts, billed on contacts with unlimited sends.</p>
+        </div>
+      </li>
+      <li id="s7">
+        <div>
+          <span class="src-name">Campaign Desk — Sending limits, warm-up and export</span>
+          <span class="src-url">https://campaigndesk.example.com/docs/limits</span>
+          <span class="src-when">read <time datetime="2026-07-14">14 July 2026</time></span>
+          <p class="src-claim">21-day automatic warm-up; dedicated IP from 50,000 contacts; self-serve export of contacts, events, suppressions and template HTML.</p>
+        </div>
+      </li>
+      <li id="s8">
+        <div>
+          <span class="src-name">Review-platform listings (platform names are placeholders in this demo)</span>
+          <span class="src-url">https://reviews.example.com/listings</span>
+          <span class="src-when">read <time datetime="2026-05-12">12 May 2026</time></span>
+          <p class="src-claim">Average score and review count for both products on three review platforms. The oldest entry in this ledger — re-check it first.</p>
+        </div>
+      </li>
+    </ol>
+
+    <p class="note" style="margin-top:1.2rem">Every URL above is on the reserved
+      <span class="mono">example.com</span> domain and resolves to nothing. In a real dossier they
+      are the competitor's own live pages, and that is the point: a claim about a vendor should be
+      checkable against that vendor, not against us.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 11 -->
+<section id="next" class="cta band" aria-labelledby="h-next">
+  <div class="wrap cta__in">
+    <div>
+      <p class="folio"><span class="n">11</span> <span>Next step</span></p>
+      <h2 id="h-next">Bring the export, not the decision</h2>
+      <p class="note" style="max-width:52ch">If section 06 pointed you at the other card, close
+      this page with our blessing. If it pointed here, the useful next step is small: request the
+      suppression list from your current provider, and send us the contact export. We will rebuild
+      one automation as a journey and show you the difference on your own list.</p>
+    </div>
+    <div class="cta__acts">
+      <a class="btn" href="#migrate">Start with step 01</a>
+      <a class="btn btn--quiet" href="mailto:dossier@campaigndesk.example.com">Mail the person who wrote this</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <p><strong>Campaign Desk</strong> · Comparison dossier · Last verified
+      <time datetime="2026-07-20">20 July 2026</time></p>
+    <p class="demo">
+      <strong>Fictional demo page.</strong> &ldquo;Campaign Desk&rdquo; and &ldquo;Newsletter
+      Basic&rdquo; are invented, deliberately descriptive placeholder names used to make this
+      template concrete; both were web-checked against the e-mail-software category before use and
+      neither is a real product. Every price, feature, limit, timescale, review score, review
+      count, review platform and source URL on this page is invented, and all source URLs are on
+      the reserved <span class="mono">example.com</span> domain. No trademark registration, award,
+      certification, accreditation, customer count or press mention is claimed anywhere here, and
+      none should be added until it can be evidenced. Do not publish a comparison page naming a
+      real competitor without checking every claim against that competitor's own current pages and
+      dating it in the ledger.
+    </p>
+    <nav aria-label="Footer">
+      <a href="#thesis">The difference</a>
+      <a href="#table">Comparison</a>
+      <a href="#choose-them">When to choose Newsletter Basic</a>
+      <a href="#migrate">Moving your lists</a>
+      <a href="#sources">Footnote ledger</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+/* ------------------------------------------------------------------
+   The ledger is authored TWICE on purpose, and the script's job is to
+   make sure it stays one thing:
+     - #provenance (inline JSON) is the EDIT SURFACE for the quarterly pass
+     - the <ol class="ledger"> is the RENDERED ledger, so a visitor with
+       JavaScript off loses nothing at all
+   The script (1) names every superscript anchor from the JSON, so a
+   screen-reader user hears the source instead of "link, 3"; (2) recomputes
+   the freshness line against today; (3) diffs ALL FOUR fields of every entry
+   — name, url, checked, claim — against the rendered ledger, plus the count,
+   the ids in both directions and the order, and warns in the console listing
+   each field that has drifted. It never WRITES a source.
+
+   NOTE for reusers: `#provenance` is a raw-text <script>, so HTML entities
+   are NOT decoded inside it. Write a literal "&" in the JSON and "&amp;" in
+   the rendered ledger — the diff normalises whitespace, not entities, and
+   an "&amp;" left in the JSON would reach a chip's aria-label verbatim.
+   ------------------------------------------------------------------ */
+(function(){
+  var el = document.getElementById('provenance');
+  if(!el) return;
+  var data;
+  try { data = JSON.parse(el.textContent); } catch(e){
+    console.warn('[dossier] provenance JSON did not parse — the rendered ledger is still correct.'); return;
+  }
+  var byId = {}, i;
+  for(i=0;i<data.length;i++){ byId[data[i].id] = data[i]; }
+
+  var MONTHS = ['January','February','March','April','May','June','July',
+                'August','September','October','November','December'];
+  function human(iso){
+    var p = iso.split('-');
+    return parseInt(p[2],10) + ' ' + MONTHS[parseInt(p[1],10)-1] + ' ' + p[0];
+  }
+
+  /* 1 · name every provenance chip from the data */
+  var chips = document.querySelectorAll('sup.fn a[data-src]');
+  for(i=0;i<chips.length;i++){
+    var s = byId['s' + chips[i].getAttribute('data-src')];
+    if(!s) continue;
+    chips[i].setAttribute('aria-label',
+      'Source ' + chips[i].getAttribute('data-src') + ': ' + s.name +
+      ', checked ' + human(s.checked));
+    chips[i].title = s.name + ' — checked ' + human(s.checked);
+  }
+
+  /* 2 · recompute freshness against today. The static line in the markup
+         states only facts that cannot go stale; this adds the elapsed part. */
+  var oldest = data[0].checked, n;
+  for(i=1;i<data.length;i++){ if(data[i].checked < oldest) oldest = data[i].checked; }
+  var days = Math.floor((Date.now() - Date.parse(oldest + 'T00:00:00Z')) / 86400000);
+  var stale = 0;
+  for(i=0;i<data.length;i++){
+    if(Math.floor((Date.now() - Date.parse(data[i].checked + 'T00:00:00Z'))/86400000) > 90) stale++;
+  }
+  var fresh = document.getElementById('freshness');
+  if(fresh && days >= 0){
+    fresh.innerHTML = '<span class="num">' + data.length + '</span> sources · oldest check <time datetime="' +
+      oldest + '">' + human(oldest) + '</time>, ' + days + ' days ago · <strong>' + stale +
+      '</strong> of ' + data.length + ' now older than 90 days · re-verified quarterly.';
+  }
+
+  /* 3 · the two copies must agree, or the page is lying about its own sources.
+         ALL FOUR fields of every entry are compared — name, url, checked,
+         claim — plus the count, the ids in both directions, and the ORDER:
+         the ledger prints its [n] from a CSS counter, so an entry that moves
+         renumbers every chip pointing at it. Text is whitespace-normalised so
+         re-indenting the markup is not drift; anything else is. */
+  function norm(s){ return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+  function cell(li, sel){ var n = li.querySelector(sel); return n ? norm(n.textContent) : null; }
+  var lis = document.querySelectorAll('.ledger > li'), drift = [], seen = {}, k, f;
+  if(lis.length !== data.length) drift.push('count: ' + lis.length + ' rendered vs ' + data.length + ' in JSON');
+  for(i=0;i<lis.length;i++){
+    var d = byId[lis[i].id];
+    if(!d){ drift.push('rendered id "' + lis[i].id + '" is not in the JSON'); continue; }
+    seen[d.id] = 1;
+    if(data[i] !== d){
+      drift.push(d.id + ' position: rendered ' + (i + 1) + ', JSON ' +
+                 (indexOfEntry(d) + 1) + ' — the printed [n] no longer matches the chip');
+    }
+    var t = lis[i].querySelector('time');
+    f = [['name',  cell(lis[i], '.src-name'),  norm(d.name)],
+         ['url',   cell(lis[i], '.src-url'),   norm(d.url)],
+         ['date',  t ? t.getAttribute('datetime') : null, d.checked],
+         ['claim', cell(lis[i], '.src-claim'), norm(d.claim)]];
+    for(k = 0; k < f.length; k++){
+      if(f[k][1] !== f[k][2]){
+        drift.push(d.id + ' ' + f[k][0] + ': rendered ' +
+                   (f[k][1] === null ? '(element missing)' : '"' + f[k][1] + '"') +
+                   ' vs JSON "' + f[k][2] + '"');
+      }
+    }
+  }
+  for(i=0;i<data.length;i++){
+    if(!seen[data[i].id]) drift.push(data[i].id + ' is in the JSON with no rendered <li> — regenerate the <ol>');
+  }
+  function indexOfEntry(entry){
+    for(var j=0;j<data.length;j++){ if(data[j] === entry) return j; }
+    return -1;
+  }
+  if(drift.length){
+    console.warn('[dossier] the rendered ledger has drifted from #provenance — ' +
+                 'regenerate the <ol> before publishing:\n  ' + drift.join('\n  '));
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaultline — Money that finally feels calm</title>
+<meta name="description" content="Vaultline is the light, trust-first banking app. Spend, save, and split with specular-glass clarity, fee transparency, and bank-grade security.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- tokens ---------- */
+:root{
+  /* light gradient canvas */
+  --bg:#eef2fb;
+  --bg-2:#f6f4ff;
+  --ink:#111726;          /* near-black slate ink */
+  --muted:#5a6478;
+  --muted-2:#818aa0;
+  /* one confident accent + supporting trust hues */
+  --accent:#3b5bff;       /* Vaultline blue */
+  --accent-deep:#2540d8;
+  --iris:#7c9cff;
+  --lilac:#b388ff;
+  --mint:#34d3a6;         /* positive / income */
+  --coral:#ff7a6b;        /* spend / alert */
+  --gold:#ffc857;
+  /* glass */
+  --glass:rgba(255,255,255,.55);
+  --glass-strong:rgba(255,255,255,.72);
+  --glass-brd:rgba(255,255,255,.85);
+  --hair:rgba(17,23,38,.09);
+  --scrim:rgba(255,255,255,.5);
+  --shadow-lg:0 24px 60px -22px rgba(37,64,120,.45);
+  --shadow-md:0 14px 40px -20px rgba(37,64,120,.42);
+  --shadow-sm:0 6px 18px -10px rgba(37,64,120,.35);
+  --r:22px;
+  --r-sm:14px;
+  --max:1180px;
+  /* fluid type — keep the rem term (WCAG 1.4.4 zoom) */
+  --step--1:clamp(.82rem,.79rem + .14vw,.9rem);
+  --step-0:clamp(1rem,.95rem + .22vw,1.13rem);
+  --step-1:clamp(1.2rem,1.1rem + .5vw,1.5rem);
+  --step-2:clamp(1.5rem,1.3rem + .9vw,2.1rem);
+  --step-3:clamp(2rem,1.5rem + 2vw,3rem);
+  --step-4:clamp(2.6rem,1.6rem + 4.4vw,5.2rem);
+  --step-5:clamp(3.2rem,1.7rem + 6.4vw,7rem);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Inter,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  font-size:var(--step-0);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{
+  font-family:"Bricolage Grotesque",Inter,system-ui,sans-serif;
+  font-weight:600;
+  line-height:1.02;
+  letter-spacing:-.02em;
+  margin:0;
+  text-wrap:balance;
+}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+ul{margin:0;padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+.tabnum{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+
+/* ---------- atmospheric backdrop ---------- */
+.canvas{position:fixed;inset:0;z-index:-2;overflow:hidden;background:
+  radial-gradient(120% 90% at 15% -10%, var(--bg-2), transparent 55%),
+  linear-gradient(180deg,#e9eefc 0%,#eef2fb 45%,#f3f0ff 100%);}
+.orb{position:absolute;border-radius:50%;filter:blur(58px);opacity:.62;mix-blend-mode:multiply;will-change:transform}
+.orb.a{width:52vmax;height:52vmax;left:-14vmax;top:-16vmax;background:radial-gradient(circle at 35% 35%,#9ab4ff,transparent 62%)}
+.orb.b{width:44vmax;height:44vmax;right:-12vmax;top:8vmax;background:radial-gradient(circle at 60% 40%,#c9b3ff,transparent 62%)}
+.orb.c{width:40vmax;height:40vmax;left:34vmax;top:52vmax;background:radial-gradient(circle at 50% 50%,#a9f0d8,transparent 60%)}
+@media (prefers-reduced-motion:no-preference){
+  .orb.a{animation:drift 26s ease-in-out infinite alternate}
+  .orb.b{animation:drift2 30s ease-in-out infinite alternate}
+  .orb.c{animation:drift 34s ease-in-out infinite alternate -6s}
+}
+@keyframes drift{to{transform:translate(6%,7%) scale(1.12)}}
+@keyframes drift2{to{transform:translate(-7%,5%) scale(1.16)}}
+/* grain so the light gradient never bands / looks plasticky */
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- specular glass ---------- */
+.glass{
+  position:relative;
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(20px) saturate(160%);
+  backdrop-filter:blur(20px) saturate(160%);
+  border-radius:var(--r);
+  box-shadow:var(--shadow-md);
+  isolation:isolate;
+}
+/* the specular 1px gradient edge (the signature move) */
+.glass::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(140deg,rgba(255,255,255,.98),rgba(255,255,255,.35) 34%,rgba(124,156,255,.18) 60%,rgba(255,255,255,.7));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+}
+/* inner top highlight */
+.glass::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -14px 30px -22px rgba(37,64,120,.5);
+}
+.wrap{width:min(100% - 2.4rem,var(--max));margin-inline:auto}
+
+/* ---------- header ---------- */
+.site-head{position:fixed;top:0;left:0;right:0;z-index:60;transition:transform .4s ease}
+.nav{display:flex;align-items:center;gap:1.2rem;margin-top:.8rem;padding:.6rem .6rem .6rem 1.1rem;border-radius:18px}
+.nav.glass::after{box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.brand{display:flex;align-items:center;gap:.6rem;font-family:"Bricolage Grotesque";font-weight:700;font-size:1.16rem;letter-spacing:-.02em}
+.brand .mark{width:30px;height:30px;flex:none}
+.nav-links{display:flex;gap:.3rem;margin-left:auto}
+.nav-links a{padding:.5rem .8rem;border-radius:11px;color:var(--muted);font-weight:500;font-size:.94rem;transition:color .2s,background .2s}
+.nav-links a:hover{color:var(--ink);background:rgba(255,255,255,.6)}
+.nav-cta{display:flex;gap:.5rem;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:.5rem;border-radius:12px;padding:.66rem 1.1rem;font-weight:600;font-size:.94rem;
+  transition:transform .18s cubic-bezier(.2,.7,.3,1),box-shadow .18s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn-primary{background:linear-gradient(180deg,var(--accent),var(--accent-deep));color:#fff;box-shadow:0 10px 24px -10px rgba(59,91,255,.7),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn-primary:hover{box-shadow:0 16px 30px -10px rgba(59,91,255,.8),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn-ghost{background:rgba(255,255,255,.65);color:var(--ink);box-shadow:inset 0 0 0 1px var(--hair)}
+.btn-ghost:hover{background:#fff}
+.menu-toggle{display:none;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px var(--hair);align-items:center;justify-content:center}
+.menu-toggle span,.menu-toggle span::before,.menu-toggle span::after{content:"";display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;position:relative;transition:.25s}
+.menu-toggle span::before{position:absolute;top:-6px}.menu-toggle span::after{position:absolute;top:6px}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;display:flex;align-items:center;padding:8.5rem 0 4rem}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,3vw,3.4rem);align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.8rem;font-weight:600;letter-spacing:.02em;
+  color:var(--accent-deep);padding:.4rem .8rem;border-radius:999px;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1px var(--hair);margin-bottom:1.3rem}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(52,211,166,.22)}
+.hero h1{font-size:var(--step-5);font-weight:700;letter-spacing:-.035em;margin-bottom:1.2rem}
+.hero h1 .glow{background:linear-gradient(115deg,var(--accent),var(--lilac) 60%,var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:var(--step-1);color:var(--muted);max-width:34ch;margin-bottom:1.8rem;text-wrap:pretty;line-height:1.4}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
+.store-btn{display:inline-flex;align-items:center;gap:.6rem;padding:.7rem 1.1rem;border-radius:14px;background:var(--ink);color:#fff;
+  box-shadow:0 12px 28px -14px rgba(17,23,38,.8),inset 0 1px 0 rgba(255,255,255,.14);transition:transform .18s,box-shadow .18s}
+.store-btn:hover{transform:translateY(-2px);box-shadow:0 18px 34px -14px rgba(17,23,38,.9)}
+.store-btn small{display:block;font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;opacity:.7;line-height:1}
+.store-btn b{font-family:"Bricolage Grotesque";font-weight:600;font-size:1rem;line-height:1.05}
+.hero-note{display:flex;align-items:center;gap:.6rem;margin-top:1.4rem;font-size:.86rem;color:var(--muted-2)}
+.avatars{display:flex}
+.avatars span{width:26px;height:26px;border-radius:50%;margin-left:-8px;box-shadow:0 0 0 2px #fff}
+.avatars span:first-child{margin-left:0}
+
+/* ---------- app preview card ---------- */
+.app-card{padding:1.1rem;border-radius:30px}
+.app-inner{background:linear-gradient(170deg,#fbfcff,#eef1fc);border-radius:22px;padding:1.2rem;box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 1px 2px rgba(37,64,120,.12);position:relative;overflow:hidden}
+.app-inner::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 60% at 80% -10%,rgba(124,156,255,.18),transparent 55%);pointer-events:none}
+.app-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;position:relative}
+.app-top .who{display:flex;align-items:center;gap:.55rem;font-size:.82rem;color:var(--muted)}
+.app-top .who .pf{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--iris),var(--lilac));box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.bell{width:34px;height:34px;border-radius:11px;background:#fff;box-shadow:var(--shadow-sm);display:grid;place-items:center;color:var(--muted)}
+.balance-label{font-size:.78rem;color:var(--muted-2);letter-spacing:.02em}
+.balance{font-family:"Bricolage Grotesque";font-weight:700;font-size:clamp(2.2rem,7vw,2.8rem);letter-spacing:-.03em;margin:.1rem 0 .1rem;position:relative}
+.balance small{font-size:1.1rem;color:var(--muted-2);font-weight:600}
+.balance-delta{display:inline-flex;align-items:center;gap:.35rem;font-size:.82rem;font-weight:600;color:var(--mint);background:rgba(52,211,166,.14);padding:.2rem .55rem;border-radius:999px}
+/* sparkline */
+.spark{margin:1rem 0 1.1rem;position:relative}
+.spark svg{width:100%;height:64px;overflow:visible}
+.chip-row{display:flex;gap:.5rem;margin-bottom:1.1rem}
+.chip{flex:1;background:#fff;border-radius:14px;padding:.7rem .75rem;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:.15rem}
+.chip .ic{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#fff;margin-bottom:.25rem}
+.chip .lbl{font-size:.72rem;color:var(--muted-2)}
+.chip .val{font-weight:700;font-size:.98rem}
+.tx-list{display:flex;flex-direction:column;gap:.15rem}
+.tx-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.4rem}
+.tx-head h4{font-size:.9rem;font-weight:600}
+.tx-head a{font-size:.78rem;color:var(--accent);font-weight:600}
+.tx{display:flex;align-items:center;gap:.7rem;padding:.5rem;border-radius:12px;transition:background .2s}
+.tx:hover{background:rgba(255,255,255,.7)}
+.tx .ti{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none;color:#fff;font-weight:700;font-size:.9rem;font-family:"Bricolage Grotesque"}
+.tx .tmeta{flex:1;min-width:0}
+.tx .tmeta b{display:block;font-size:.9rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx .tmeta span{font-size:.76rem;color:var(--muted-2)}
+.tx .tamt{font-weight:700;font-size:.94rem;white-space:nowrap}
+.tx .tamt.pos{color:var(--mint)}
+
+/* section scaffolding */
+section{position:relative;padding:clamp(3.5rem,7vw,6rem) 0}
+.sec-head{max-width:60ch;margin-bottom:2.4rem}
+.sec-tag{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.7rem}
+.sec-head h2{font-size:var(--step-3);margin-bottom:.7rem}
+.sec-head p{color:var(--muted);font-size:var(--step-1);line-height:1.4}
+
+/* ---------- trust strip ---------- */
+.trust{padding:1.4rem 0}
+.trust-inner{display:flex;flex-wrap:wrap;align-items:center;gap:1.2rem 2.2rem;justify-content:space-between;padding:1.1rem 1.5rem;border-radius:20px}
+.trust-item{display:flex;align-items:center;gap:.7rem;font-size:.9rem;font-weight:600;color:var(--muted)}
+.trust-item svg{width:22px;height:22px;color:var(--accent);flex:none}
+.trust-item b{color:var(--ink)}
+.trust-sep{width:1px;height:26px;background:var(--hair)}
+
+/* ---------- feature bento ---------- */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(150px,auto);gap:1rem}
+.cell{padding:1.5rem;border-radius:var(--r);display:flex;flex-direction:column;overflow:hidden;transition:transform .3s cubic-bezier(.2,.7,.3,1)}
+.cell:hover{transform:translateY(-4px)}
+.cell h3{font-size:var(--step-1);margin-bottom:.5rem}
+.cell p{color:var(--muted);font-size:.94rem;line-height:1.45}
+.cell .ic-lg{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:#fff;margin-bottom:1rem;box-shadow:var(--shadow-sm)}
+.cell.hero-cell{grid-column:span 2;grid-row:span 2}
+.cell.wide{grid-column:span 2}
+.cell .foot-vis{margin-top:auto;padding-top:1.2rem}
+/* mini bar viz inside hero cell */
+.bars{display:flex;align-items:flex-end;gap:.55rem;height:120px;margin-top:auto}
+.bars .bar{flex:1;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,var(--iris),var(--accent));position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.bars .bar.alt{background:linear-gradient(180deg,#cdd8ff,#aebeff)}
+.bars .bar span{position:absolute;top:-1.3rem;left:0;right:0;text-align:center;font-size:.68rem;color:var(--muted-2);font-weight:600}
+/* toggle in a cell */
+.pill-toggle{display:inline-flex;background:rgba(255,255,255,.7);border-radius:999px;padding:3px;box-shadow:inset 0 0 0 1px var(--hair);margin-top:auto}
+.pill-toggle b{font-size:.8rem;padding:.4rem .9rem;border-radius:999px;color:var(--muted)}
+.pill-toggle b.on{background:var(--ink);color:#fff;box-shadow:var(--shadow-sm)}
+/* rings */
+.ring-wrap{margin-top:auto;display:flex;gap:.9rem;align-items:center}
+.ring{--p:72;width:74px;height:74px;flex:none}
+.card-chip{margin-top:auto;aspect-ratio:1.586;width:100%;max-width:220px;border-radius:16px;padding:1rem;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#26315e,#3b5bff 70%,#7c9cff);box-shadow:var(--shadow-md);color:#fff}
+.card-chip .cc-top{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;letter-spacing:.1em;opacity:.85}
+.card-chip .cc-num{margin-top:1.1rem;font-family:"Bricolage Grotesque";font-weight:600;letter-spacing:.12em;font-size:.94rem}
+.card-chip .cc-bot{display:flex;justify-content:space-between;margin-top:.6rem;font-size:.72rem;opacity:.85}
+.card-chip .cc-emv{position:absolute;top:2.6rem;left:1rem;width:32px;height:24px;border-radius:5px;background:linear-gradient(135deg,#ffe08a,#e6a94f)}
+.card-chip .cc-glow{position:absolute;inset:0;background:radial-gradient(80% 60% at 90% 10%,rgba(255,255,255,.35),transparent 55%)}
+
+/* ---------- product surface (balance + transactions) ---------- */
+.surface-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:1.2rem;align-items:stretch}
+.panel{padding:1.6rem;border-radius:var(--r)}
+.panel h3{font-size:var(--step-1);margin-bottom:.2rem}
+.panel .sub{color:var(--muted-2);font-size:.86rem;margin-bottom:1.2rem}
+.acct-head{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;margin-bottom:1.4rem}
+.big-balance{font-family:"Bricolage Grotesque";font-weight:700;font-size:clamp(2.4rem,6vw,3.4rem);letter-spacing:-.03em}
+.big-balance small{font-size:1.2rem;color:var(--muted-2);font-weight:600}
+.seg{display:inline-flex;background:rgba(255,255,255,.65);border-radius:12px;padding:3px;box-shadow:inset 0 0 0 1px var(--hair)}
+.seg button{font-size:.82rem;font-weight:600;padding:.45rem .85rem;border-radius:9px;color:var(--muted);transition:.2s}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:var(--shadow-sm)}
+.area{position:relative}
+.area svg{width:100%;height:170px;overflow:visible}
+.area .glab{position:absolute;top:.2rem;right:0;font-size:.74rem;color:var(--muted-2);font-weight:600}
+.legend{display:flex;gap:1.2rem;margin-top:1rem;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:.45rem;font-size:.8rem;color:var(--muted)}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+/* transactions panel */
+.txp .tx{padding:.7rem .55rem;border-radius:13px}
+.txp .tx+.tx{border-top:1px solid var(--hair)}
+.txp .tx:hover{background:rgba(255,255,255,.7);border-top-color:transparent}
+.txp .day{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2);margin:.9rem .55rem .2rem}
+.filter-row{display:flex;gap:.4rem;margin-bottom:.6rem;flex-wrap:wrap}
+.filter-row button{font-size:.78rem;font-weight:600;color:var(--muted);padding:.35rem .7rem;border-radius:999px;background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1px var(--hair);transition:.2s}
+.filter-row button[aria-pressed="true"]{background:var(--accent);color:#fff;box-shadow:none}
+
+/* ---------- numbers band ---------- */
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.stat{padding:1.6rem;border-radius:var(--r);text-align:left}
+.stat .n{font-family:"Bricolage Grotesque";font-weight:700;font-size:clamp(2.2rem,4.5vw,3.2rem);letter-spacing:-.03em;line-height:1;background:linear-gradient(120deg,var(--ink),var(--accent-deep));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .l{color:var(--muted);font-size:.9rem;margin-top:.5rem}
+
+/* ---------- pricing / fees clarity ---------- */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;align-items:stretch}
+.plan{padding:1.8rem;border-radius:var(--r);display:flex;flex-direction:column}
+.plan.featured{background:var(--glass-strong)}
+.plan.featured::after{box-shadow:inset 0 1px 0 rgba(255,255,255,1),0 0 0 2px rgba(59,91,255,.5)}
+.plan .badge{align-self:flex-start;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:linear-gradient(180deg,var(--accent),var(--accent-deep));padding:.25rem .6rem;border-radius:999px;margin-bottom:.9rem}
+.plan h3{font-size:1.3rem;margin-bottom:.3rem}
+.plan .price{font-family:"Bricolage Grotesque";font-weight:700;font-size:2.6rem;letter-spacing:-.03em;margin:.3rem 0 .1rem}
+.plan .price small{font-size:.95rem;color:var(--muted-2);font-weight:600}
+.plan .desc{color:var(--muted);font-size:.9rem;margin-bottom:1.2rem}
+.plan ul{display:flex;flex-direction:column;gap:.6rem;margin-bottom:1.5rem}
+.plan li{display:flex;gap:.55rem;font-size:.9rem;color:var(--ink)}
+.plan li svg{width:18px;height:18px;color:var(--mint);flex:none;margin-top:.15rem}
+.plan li.muted{color:var(--muted-2)}
+.plan li.muted svg{color:var(--muted-2)}
+.plan .btn{justify-content:center;margin-top:auto}
+/* fee table */
+.fees{margin-top:1.4rem;padding:1.4rem 1.6rem;border-radius:var(--r)}
+.fees h3{font-size:1.1rem;margin-bottom:.9rem}
+.fee-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 0;border-top:1px solid var(--hair);font-size:.92rem}
+.fee-row:first-of-type{border-top:0}
+.fee-row .free{color:var(--mint);font-weight:700}
+.fee-row .amt{font-weight:600}
+.fee-row span:first-child{color:var(--muted)}
+
+/* ---------- final CTA ---------- */
+.cta{padding-bottom:5rem}
+.cta-card{padding:clamp(2rem,5vw,3.8rem);border-radius:30px;text-align:center;position:relative;overflow:hidden}
+.cta-card::after{box-shadow:inset 0 1px 0 rgba(255,255,255,1)}
+.cta-card h2{font-size:var(--step-4);margin-bottom:1rem}
+.cta-card p{color:var(--muted);font-size:var(--step-1);max-width:44ch;margin:0 auto 1.8rem}
+.cta-card .hero-cta{justify-content:center}
+
+/* ---------- footer ---------- */
+footer{padding:3rem 0 2.5rem;position:relative}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2rem 1.5rem}
+.foot-brand .brand{margin-bottom:.9rem}
+.foot-brand p{color:var(--muted);font-size:.9rem;max-width:32ch}
+.foot-col h4{font-family:Inter;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);margin-bottom:.9rem}
+.foot-col a{display:block;color:var(--muted);font-size:.92rem;padding:.3rem 0;transition:color .2s}
+.foot-col a:hover{color:var(--ink)}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-top:2.6rem;padding-top:1.5rem;border-top:1px solid var(--hair);font-size:.84rem;color:var(--muted-2)}
+.foot-legal{max-width:70ch;font-size:.78rem;color:var(--muted-2);line-height:1.5;margin-top:1rem}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:1.6rem;transform:translateX(-50%) translateY(140%);z-index:80;
+  padding:.8rem 1.2rem;border-radius:14px;font-weight:600;font-size:.92rem;display:flex;align-items:center;gap:.6rem;
+  transition:transform .45s cubic-bezier(.2,.9,.3,1)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast .tk{width:22px;height:22px;border-radius:50%;background:var(--mint);display:grid;place-items:center;color:#fff}
+
+/* custom cursor */
+.cursor{position:fixed;top:0;left:0;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--accent);
+  transform:translate(-50%,-50%);pointer-events:none;z-index:90;transition:width .2s,height .2s,background .2s,border-color .2s;mix-blend-mode:multiply}
+.cursor.big{width:58px;height:58px;background:rgba(59,91,255,.1);border-color:transparent}
+.cursor-dot{position:fixed;top:0;left:0;width:6px;height:6px;border-radius:50%;background:var(--accent);transform:translate(-50%,-50%);pointer-events:none;z-index:91}
+@media (hover:hover) and (pointer:fine){body.has-cursor{cursor:none}body.has-cursor a,body.has-cursor button{cursor:none}}
+
+/* ---------- responsive ---------- */
+@media (max-width:920px){
+  .nav-links{display:none}
+  .menu-toggle{display:flex}
+  .hero-grid{grid-template-columns:1fr;gap:2.4rem}
+  .app-card{max-width:440px;margin-inline:auto;width:100%}
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .cell.hero-cell{grid-column:span 2;grid-row:auto}
+  .cell.wide{grid-column:span 2}
+  .surface-grid{grid-template-columns:1fr}
+  .numbers{grid-template-columns:repeat(2,1fr)}
+  .plans{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .wrap{width:min(100% - 1.6rem,var(--max))}
+  .hero{padding-top:7rem}
+  .chip-row{flex-wrap:wrap}
+  .bento{grid-template-columns:1fr}
+  .cell.hero-cell,.cell.wide{grid-column:auto}
+  .numbers{grid-template-columns:1fr 1fr}
+  .trust-sep{display:none}
+  .foot-grid{grid-template-columns:1fr}
+  .foot-bottom{flex-direction:column;align-items:flex-start}
+}
+
+/* ---------- a11y preference gates ---------- */
+@media (prefers-reduced-transparency:reduce){
+  .glass,.nav,.plan.featured{background:#f4f6fd;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 10px 30px -18px rgba(37,64,120,.4)}
+  .glass::before{background:linear-gradient(140deg,rgba(255,255,255,1),rgba(120,140,200,.4))}
+}
+@media (prefers-contrast:more){
+  :root{--muted:#333c4d;--muted-2:#3c4557;--hair:rgba(17,23,38,.35)}
+  .grain{opacity:0}
+  .glass{background:#fff}
+  .glass::before{background:var(--ink)}
+  .nav-links a{color:var(--ink)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+  .reveal{opacity:1 !important;transform:none !important}
+  .orb{animation:none !important}
+  .cursor,.cursor-dot{display:none !important}
+}
+</style>
+</head>
+<body>
+<!-- backdrop -->
+<div class="canvas" aria-hidden="true">
+  <div class="orb a"></div>
+  <div class="orb b"></div>
+  <div class="orb c"></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+
+<a class="btn btn-ghost" href="#main" style="position:fixed;left:-999px;top:0;z-index:100" onfocus="this.style.left='12px';this.style.top='12px'" onblur="this.style.left='-999px'">Skip to content</a>
+
+<!-- header -->
+<header class="site-head">
+  <div class="wrap">
+    <nav class="nav glass" aria-label="Primary">
+      <a class="brand" href="#" aria-label="Vaultline home">
+        <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+          <defs>
+            <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#7c9cff"/><stop offset=".6" stop-color="#3b5bff"/><stop offset="1" stop-color="#34d3a6"/>
+            </linearGradient>
+          </defs>
+          <rect x="3" y="3" width="34" height="34" rx="11" fill="url(#mg)"/>
+          <rect x="3" y="3" width="34" height="34" rx="11" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1"/>
+          <path d="M12 13l8 15 8-15" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Vaultline
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#account">The app</a>
+        <a href="#numbers">Why us</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+      <div class="nav-cta">
+        <a class="btn btn-ghost" href="#pricing">Sign in</a>
+        <a class="btn btn-primary" href="#cta">Open account</a>
+        <button class="menu-toggle" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span></button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- hero -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow reveal"><span class="dot"></span> No hidden fees · Ever</span>
+          <h1 class="reveal">Money that finally feels <span class="glow">calm.</span></h1>
+          <p class="lede reveal">Vaultline is the light, trust-first account that shows you every number as it moves — spend, save and split with clarity built in.</p>
+          <div class="hero-cta reveal">
+            <a class="store-btn" href="#cta" aria-label="Download Vaultline on the App Store">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.9c0-2 1.6-3 1.7-3-.9-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.2 2-1.4 2.4-.4 6 1 8 .6 1 1.4 2.1 2.4 2 .9 0 1.3-.6 2.4-.6s1.4.6 2.4.6 1.7-1 2.3-2c.7-1.1 1-2.2 1-2.3 0 0-1.9-.7-1.9-2.8zM14.5 6.3c.5-.6.9-1.5.8-2.3-.8 0-1.7.5-2.2 1.1-.5.5-.9 1.4-.8 2.2.8.1 1.7-.4 2.2-1z"/></svg>
+              <span><small>Download on the</small><b>App Store</b></span>
+            </a>
+            <a class="store-btn" href="#cta" aria-label="Get Vaultline on Google Play">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3.3v17.4c0 .5.5.8.9.5l9.6-8.7c.3-.3.3-.7 0-1L4.9 2.8c-.4-.3-.9 0-.9.5zM15.9 13.9l2.6-1.5c.8-.5.8-1.3 0-1.7l-2.6-1.5-2.3 2.1 2.3 2.6zM13 11.4L5.6 4.6l7.4 6.8zM5.6 19.4l7.4-6.8-2.3-2.1-5.1 8.9z"/></svg>
+              <span><small>Get it on</small><b>Google Play</b></span>
+            </a>
+          </div>
+          <div class="hero-note reveal">
+            <div class="avatars" aria-hidden="true">
+              <span style="background:linear-gradient(135deg,#7c9cff,#3b5bff)"></span>
+              <span style="background:linear-gradient(135deg,#34d3a6,#7c9cff)"></span>
+              <span style="background:linear-gradient(135deg,#ff7a6b,#ffc857)"></span>
+              <span style="background:linear-gradient(135deg,#b388ff,#7c9cff)"></span>
+            </div>
+            Trusted by <b style="color:var(--ink)">210,000+</b> members · 4.9 rating
+          </div>
+        </div>
+
+        <!-- app preview card -->
+        <div class="app-card glass reveal" role="img" aria-label="Vaultline app preview: an everyday account with a balance of 12,480.60 pounds, up 4.2 percent this month, quick actions to send, add and split money, and a list of recent transactions.">
+          <div class="app-inner">
+            <div class="app-top">
+              <div class="who"><span class="pf"></span> Good afternoon, Mara</div>
+              <div class="bell" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg>
+              </div>
+            </div>
+            <div class="balance-label">Everyday balance</div>
+            <div class="balance tabnum">£12,480<small>.60</small></div>
+            <div class="balance-delta"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg> +4.2% this month</div>
+            <div class="spark" aria-hidden="true">
+              <svg viewBox="0 0 300 64" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b5bff" stop-opacity=".28"/><stop offset="1" stop-color="#3b5bff" stop-opacity="0"/></linearGradient>
+                </defs>
+                <path d="M0,48 C30,40 45,22 75,26 C105,30 120,10 150,14 C185,18 200,36 230,30 C260,24 280,8 300,12 L300,64 L0,64 Z" fill="url(#sg)"/>
+                <path d="M0,48 C30,40 45,22 75,26 C105,30 120,10 150,14 C185,18 200,36 230,30 C260,24 280,8 300,12" fill="none" stroke="#3b5bff" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="chip-row">
+              <div class="chip">
+                <span class="ic" style="background:linear-gradient(135deg,#3b5bff,#7c9cff)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span>
+                <span class="lbl">Send</span><span class="val">Instant</span>
+              </div>
+              <div class="chip">
+                <span class="ic" style="background:linear-gradient(135deg,#34d3a6,#7c9cff)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+                <span class="lbl">Add money</span><span class="val">Free</span>
+              </div>
+              <div class="chip">
+                <span class="ic" style="background:linear-gradient(135deg,#b388ff,#7c9cff)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="12" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="17" cy="17" r="3"/><path d="M9.5 10.5l5-2.5M9.5 13.5l5 2.5"/></svg></span>
+                <span class="lbl">Split</span><span class="val">1-tap</span>
+              </div>
+            </div>
+            <div class="tx-list">
+              <div class="tx-head"><h4>Recent activity</h4><a href="#account">See all</a></div>
+              <div class="tx">
+                <span class="ti" style="background:linear-gradient(135deg,#34d3a6,#2fae86)">SP</span>
+                <span class="tmeta"><b>Salary — Northwind Co.</b><span>Today · 09:02</span></span>
+                <span class="tamt pos tabnum">+£3,240.00</span>
+              </div>
+              <div class="tx">
+                <span class="ti" style="background:linear-gradient(135deg,#ff7a6b,#ff9a6b)">RO</span>
+                <span class="tmeta"><b>Rowan Coffee House</b><span>Today · 08:14</span></span>
+                <span class="tamt tabnum">−£4.20</span>
+              </div>
+              <div class="tx">
+                <span class="ti" style="background:linear-gradient(135deg,#7c9cff,#3b5bff)">VA</span>
+                <span class="tmeta"><b>Vault · Round-ups</b><span>Yesterday</span></span>
+                <span class="tamt tabnum">−£12.80</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- trust strip -->
+  <section class="trust" aria-label="Security and trust">
+    <div class="wrap">
+      <div class="trust-inner glass reveal">
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 9.5C8 19.3 5 15.5 5 11V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          <span><b>Bank-grade</b> 256-bit encryption</span>
+        </div>
+        <div class="trust-sep" aria-hidden="true"></div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
+          <span>Deposits protected up to <b>£85,000</b></span>
+        </div>
+        <div class="trust-sep" aria-hidden="true"></div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
+          <span><b>24/7</b> fraud monitoring</span>
+        </div>
+        <div class="trust-sep" aria-hidden="true"></div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+          <span>Regulated &amp; e-money licensed</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- feature bento -->
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-tag">Built for clarity</div>
+        <h2>Every feature earns its place on the glass.</h2>
+        <p>No dark patterns, no buried fees. Just the tools people actually open the app for — rendered so you can trust what you see.</p>
+      </div>
+      <div class="bento">
+        <div class="cell hero-cell glass reveal">
+          <div class="ic-lg" style="background:linear-gradient(135deg,#3b5bff,#7c9cff)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l3-3 3 3 5-6"/></svg>
+          </div>
+          <h3>Spending, in plain sight</h3>
+          <p>Live categories, weekly trends and a running balance that updates the instant a payment clears — no refresh, no guessing.</p>
+          <div class="bars" aria-hidden="true">
+            <div class="bar alt" style="height:42%"><span>Mon</span></div>
+            <div class="bar" style="height:64%"><span>Tue</span></div>
+            <div class="bar alt" style="height:38%"><span>Wed</span></div>
+            <div class="bar" style="height:82%"><span>Thu</span></div>
+            <div class="bar alt" style="height:56%"><span>Fri</span></div>
+            <div class="bar" style="height:70%"><span>Sat</span></div>
+            <div class="bar alt" style="height:30%"><span>Sun</span></div>
+          </div>
+        </div>
+
+        <div class="cell glass reveal">
+          <div class="ic-lg" style="background:linear-gradient(135deg,#34d3a6,#2fae86)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 12l1.8 1.8L15 9.5"/></svg>
+          </div>
+          <h3>Auto-save vaults</h3>
+          <p>Round up every purchase and stash the change. Watch goals fill in real time.</p>
+          <div class="ring-wrap" aria-hidden="true">
+            <svg class="ring" viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" fill="none" stroke="rgba(17,23,38,.08)" stroke-width="9"/><circle cx="40" cy="40" r="32" fill="none" stroke="#34d3a6" stroke-width="9" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="56" transform="rotate(-90 40 40)"/></svg>
+            <div><div style="font-family:'Bricolage Grotesque';font-weight:700;font-size:1.3rem">72%</div><div style="font-size:.8rem;color:var(--muted)">Holiday fund</div></div>
+          </div>
+        </div>
+
+        <div class="cell glass reveal">
+          <div class="ic-lg" style="background:linear-gradient(135deg,#b388ff,#7c9cff)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+          </div>
+          <h3>Fee-free abroad</h3>
+          <p>Real exchange rates in 150+ countries. What you see is what you pay.</p>
+          <div class="pill-toggle" aria-hidden="true"><b class="on">Home</b><b>Abroad</b></div>
+        </div>
+
+        <div class="cell wide glass reveal">
+          <div class="ic-lg" style="background:linear-gradient(135deg,#26315e,#3b5bff)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>
+          </div>
+          <h3>A card you can freeze in a tap</h3>
+          <p>Instant virtual cards, granular controls, and a single toggle to lock everything if your phone goes missing.</p>
+          <div class="card-chip" aria-hidden="true">
+            <div class="cc-glow"></div>
+            <div class="cc-top"><span>VAULTLINE</span><span>debit</span></div>
+            <div class="cc-emv"></div>
+            <div class="cc-num">4821 ·· ·· 0093</div>
+            <div class="cc-bot"><span>M. ELLERY</span><span>08/29</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- product surface: balance + transactions -->
+  <section id="account">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-tag">The everyday account</div>
+        <h2>Your balance and every transaction, on one calm surface.</h2>
+        <p>This is the real screen — filter by category, switch the timeframe, and see exactly where the money went. Try it.</p>
+      </div>
+      <div class="surface-grid">
+        <div class="panel glass reveal">
+          <div class="acct-head">
+            <div>
+              <h3>Everyday · GBP</h3>
+              <div class="sub">Sort code 04-00-72 · ····3901</div>
+              <div class="big-balance tabnum">£12,480<small>.60</small></div>
+            </div>
+            <div class="seg" role="group" aria-label="Chart timeframe">
+              <button type="button" data-range="7" aria-pressed="false">1W</button>
+              <button type="button" data-range="30" aria-pressed="true">1M</button>
+              <button type="button" data-range="90" aria-pressed="false">3M</button>
+            </div>
+          </div>
+          <div class="area">
+            <div class="glab" id="rangeLabel">Last 30 days</div>
+            <svg viewBox="0 0 600 170" preserveAspectRatio="none" role="img" aria-label="Balance trend over the selected period, rising overall.">
+              <defs>
+                <linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b5bff" stop-opacity=".26"/><stop offset="1" stop-color="#3b5bff" stop-opacity="0"/></linearGradient>
+                <linearGradient id="ag2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34d3a6" stop-opacity=".2"/><stop offset="1" stop-color="#34d3a6" stop-opacity="0"/></linearGradient>
+              </defs>
+              <g id="grid" stroke="rgba(17,23,38,.06)" stroke-width="1">
+                <line x1="0" y1="42" x2="600" y2="42"/><line x1="0" y1="85" x2="600" y2="85"/><line x1="0" y1="128" x2="600" y2="128"/>
+              </g>
+              <path id="areaFill" fill="url(#ag)" d=""/>
+              <path id="areaLine" fill="none" stroke="#3b5bff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d=""/>
+              <circle id="areaDot" r="5" fill="#fff" stroke="#3b5bff" stroke-width="3"/>
+            </svg>
+          </div>
+          <div class="legend">
+            <span><i style="background:#3b5bff"></i> Balance</span>
+            <span><i style="background:#34d3a6"></i> Income £3,240</span>
+            <span><i style="background:#ff7a6b"></i> Spending £1,864</span>
+          </div>
+        </div>
+
+        <div class="panel txp glass reveal">
+          <h3>Transactions</h3>
+          <div class="sub">Filter to see the whole story</div>
+          <div class="filter-row" role="group" aria-label="Filter transactions by category">
+            <button type="button" data-f="all" aria-pressed="true">All</button>
+            <button type="button" data-f="income" aria-pressed="false">Income</button>
+            <button type="button" data-f="food" aria-pressed="false">Food</button>
+            <button type="button" data-f="transport" aria-pressed="false">Transport</button>
+            <button type="button" data-f="savings" aria-pressed="false">Savings</button>
+          </div>
+          <div id="txContainer"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- numbers band -->
+  <section id="numbers">
+    <div class="wrap">
+      <div class="numbers">
+        <div class="stat glass reveal"><div class="n tabnum" data-count="210000" data-suffix="+">0</div><div class="l">Members who switched</div></div>
+        <div class="stat glass reveal"><div class="n tabnum" data-count="0" data-prefix="£" data-suffix="" data-fixed="hidden">£0</div><div class="l">Hidden fees, always</div></div>
+        <div class="stat glass reveal"><div class="n tabnum" data-count="1.9" data-suffix="B" data-prefix="£" data-decimals="1">£0</div><div class="l">Moved safely last year</div></div>
+        <div class="stat glass reveal"><div class="n tabnum" data-count="60" data-suffix="s">0</div><div class="l">Average time to open</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- pricing / fees clarity -->
+  <section id="pricing">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-tag">Honest pricing</div>
+        <h2>Pick a plan. Read the whole price.</h2>
+        <p>Three plans, no asterisks. The full fee schedule is printed right below — because clarity is the product.</p>
+      </div>
+      <div class="plans">
+        <div class="plan glass reveal">
+          <h3>Everyday</h3>
+          <div class="price tabnum">£0<small>/mo</small></div>
+          <div class="desc">Everything you need to spend and save with zero monthly cost.</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> UK account + contactless card</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Instant spend notifications</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> 1 auto-save vault</li>
+            <li class="muted"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg> Fee-free withdrawals abroad</li>
+          </ul>
+          <a class="btn btn-ghost" href="#cta">Start free</a>
+        </div>
+        <div class="plan featured glass reveal">
+          <span class="badge">Most chosen</span>
+          <h3>Plus</h3>
+          <div class="price tabnum">£4.99<small>/mo</small></div>
+          <div class="desc">For people who travel, split, and save on purpose.</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Everything in Everyday</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Unlimited vaults + round-ups</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Fee-free spend in 150+ countries</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Priority 24/7 human support</li>
+          </ul>
+          <a class="btn btn-primary" href="#cta">Choose Plus</a>
+        </div>
+        <div class="plan glass reveal">
+          <h3>Metal</h3>
+          <div class="price tabnum">£12.99<small>/mo</small></div>
+          <div class="desc">Premium perks, engraved card, and higher limits.</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Everything in Plus</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Engraved metal card</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Worldwide travel insurance</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> 1.2% AER on savings</li>
+          </ul>
+          <a class="btn btn-ghost" href="#cta">Go Metal</a>
+        </div>
+      </div>
+
+      <div class="fees glass reveal">
+        <h3>The full fee schedule</h3>
+        <div class="fee-row"><span>Opening an account</span><span class="free">Free</span></div>
+        <div class="fee-row"><span>Card payments &amp; contactless</span><span class="free">Free</span></div>
+        <div class="fee-row"><span>Bank transfers (UK, Faster Payments)</span><span class="free">Free</span></div>
+        <div class="fee-row"><span>ATM withdrawals up to £400/mo</span><span class="free">Free</span></div>
+        <div class="fee-row"><span>ATM withdrawals over £400/mo</span><span class="amt tabnum">1.5%</span></div>
+        <div class="fee-row"><span>Same-day expedited transfer</span><span class="amt tabnum">£0.50</span></div>
+        <div class="fee-row"><span>Replacement card (physical)</span><span class="amt tabnum">£4.99</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- final CTA -->
+  <section class="cta" id="cta">
+    <div class="wrap">
+      <div class="cta-card glass reveal">
+        <h2>Open your account in <span class="glow" style="background:linear-gradient(115deg,var(--accent),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent">60 seconds.</span></h2>
+        <p>No paperwork, no branch visit. Just your phone and a smile at the camera. Cancel any time — the exit is as clear as the entrance.</p>
+        <div class="hero-cta">
+          <a class="store-btn" href="#" aria-label="Download Vaultline on the App Store">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.9c0-2 1.6-3 1.7-3-.9-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.2 2-1.4 2.4-.4 6 1 8 .6 1 1.4 2.1 2.4 2 .9 0 1.3-.6 2.4-.6s1.4.6 2.4.6 1.7-1 2.3-2c.7-1.1 1-2.2 1-2.3 0 0-1.9-.7-1.9-2.8zM14.5 6.3c.5-.6.9-1.5.8-2.3-.8 0-1.7.5-2.2 1.1-.5.5-.9 1.4-.8 2.2.8.1 1.7-.4 2.2-1z"/></svg>
+            <span><small>Download on the</small><b>App Store</b></span>
+          </a>
+          <a class="store-btn" href="#" aria-label="Get Vaultline on Google Play">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3.3v17.4c0 .5.5.8.9.5l9.6-8.7c.3-.3.3-.7 0-1L4.9 2.8c-.4-.3-.9 0-.9.5zM15.9 13.9l2.6-1.5c.8-.5.8-1.3 0-1.7l-2.6-1.5-2.3 2.1 2.3 2.6zM13 11.4L5.6 4.6l7.4 6.8zM5.6 19.4l7.4-6.8-2.3-2.1-5.1 8.9z"/></svg>
+            <span><small>Get it on</small><b>Google Play</b></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#" aria-label="Vaultline home">
+          <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="11" fill="url(#mg)"/><path d="M12 13l8 15 8-15" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Vaultline
+        </a>
+        <p>The light, trust-first account. Money that finally feels calm — no hidden fees, no dark patterns.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Product</h4>
+        <a href="#features">Features</a>
+        <a href="#account">The app</a>
+        <a href="#pricing">Plans &amp; fees</a>
+        <a href="#cta">Open account</a>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+        <a href="#">Blog</a>
+      </div>
+      <div class="foot-col">
+        <h4>Trust</h4>
+        <a href="#">Security</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Complaints</a>
+      </div>
+    </div>
+    <p class="foot-legal">Vaultline is a fictional brand created for design demonstration only — not a real financial institution and not an offer of any financial product. Any figures, rates and protections shown are illustrative. In a real build, e-money and deposit-protection claims must reflect your actual regulatory authorisations.</p>
+    <div class="foot-bottom">
+      <span>© 2026 Vaultline Money Ltd. Demo template.</span>
+      <span>Made on glass · London</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span class="tk" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span><span id="toastMsg"></span></div>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ----- reveal on scroll ----- */
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if (reduce || !('IntersectionObserver' in window)) {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: .14, rootMargin: '0px 0px -8% 0px' });
+    reveals.forEach(function(el){ io.observe(el); });
+  }
+
+  /* ----- sticky header hide on scroll down ----- */
+  var head = document.querySelector('.site-head'), lastY = 0;
+  window.addEventListener('scroll', function(){
+    var y = window.scrollY;
+    if (y > lastY && y > 200) head.style.transform = 'translateY(-120%)';
+    else head.style.transform = 'translateY(0)';
+    lastY = y;
+  }, { passive: true });
+
+  /* ----- mobile menu ----- */
+  var menuBtn = document.getElementById('menuBtn');
+  if (menuBtn){
+    menuBtn.addEventListener('click', function(){
+      var open = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', String(!open));
+      alert('Menu: Features · The app · Why us · Pricing\n(Demo overlay — wire to real navigation to ship.)');
+      menuBtn.setAttribute('aria-expanded','false');
+    });
+  }
+
+  /* ----- toast ----- */
+  var toast = document.getElementById('toast'), toastMsg = document.getElementById('toastMsg'), toastT;
+  function showToast(msg){
+    toastMsg.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastT);
+    toastT = setTimeout(function(){ toast.classList.remove('show'); }, 3200);
+  }
+
+  /* ----- transactions data + render/filter ----- */
+  var TX = [
+    { day:'Today',     name:'Salary — Northwind Co.', meta:'09:02 · Faster Payment', amt:3240.00, cat:'income',    ini:'NW', c1:'#34d3a6', c2:'#2fae86' },
+    { day:'Today',     name:'Rowan Coffee House',     meta:'08:14 · Contactless',    amt:-4.20,   cat:'food',      ini:'RO', c1:'#ff7a6b', c2:'#ff9a6b' },
+    { day:'Today',     name:'Vault · Round-ups',      meta:'Auto-save',              amt:-12.80,  cat:'savings',   ini:'VA', c1:'#7c9cff', c2:'#3b5bff' },
+    { day:'Yesterday', name:'Metro Transit',          meta:'18:31 · Travel',         amt:-2.90,   cat:'transport', ini:'MT', c1:'#3b5bff', c2:'#7c9cff' },
+    { day:'Yesterday', name:'Greenrow Market',        meta:'12:47 · Groceries',      amt:-38.64,  cat:'food',      ini:'GM', c1:'#ff7a6b', c2:'#ffb08a' },
+    { day:'Yesterday', name:'Split from Devi',        meta:'Dinner · Sunbird',       amt:16.50,   cat:'income',    ini:'DV', c1:'#b388ff', c2:'#7c9cff' },
+    { day:'Mon 12',    name:'Aurora Rail',            meta:'07:58 · Season top-up',  amt:-64.00,  cat:'transport', ini:'AR', c1:'#3b5bff', c2:'#26315e' },
+    { day:'Mon 12',    name:'Vault · Holiday fund',   meta:'Scheduled',              amt:-150.00, cat:'savings',   ini:'HF', c1:'#34d3a6', c2:'#7c9cff' }
+  ];
+  var txContainer = document.getElementById('txContainer');
+  function fmt(n){
+    var s = Math.abs(n).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+    return (n >= 0 ? '+£' : '−£') + s;
+  }
+  function renderTx(filter){
+    var rows = TX.filter(function(t){ return filter === 'all' || t.cat === filter; });
+    var html = '', lastDay = '';
+    if (!rows.length){ txContainer.innerHTML = '<p style="color:var(--muted);padding:1rem .55rem">No transactions in this category.</p>'; return; }
+    rows.forEach(function(t){
+      if (t.day !== lastDay){ html += '<div class="day">' + t.day + '</div>'; lastDay = t.day; }
+      html += '<div class="tx">' +
+        '<span class="ti" style="background:linear-gradient(135deg,' + t.c1 + ',' + t.c2 + ')">' + t.ini + '</span>' +
+        '<span class="tmeta"><b>' + t.name + '</b><span>' + t.meta + '</span></span>' +
+        '<span class="tamt tabnum' + (t.amt >= 0 ? ' pos' : '') + '">' + fmt(t.amt) + '</span>' +
+        '</div>';
+    });
+    txContainer.innerHTML = html;
+  }
+  renderTx('all');
+  var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.filter-row button'));
+  filterBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      filterBtns.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true');
+      renderTx(b.getAttribute('data-f'));
+    });
+  });
+
+  /* ----- balance area chart (data-driven per range) ----- */
+  var SERIES = {
+    '7':  [11980,12040,11890,12180,12310,12220,12480],
+    '30': [10240,10510,10380,10720,11040,10910,11260,11580,11430,11720,12010,11870,12180,12480],
+    '90': [8600,8920,9210,9080,9540,9880,9760,10120,10480,10360,10740,11080,10960,11340,11720,11580,11960,12180,12480]
+  };
+  var W = 600, H = 170, PAD = 8;
+  function buildPath(data){
+    var min = Math.min.apply(null, data), max = Math.max.apply(null, data);
+    var span = (max - min) || 1;
+    var stepX = (W) / (data.length - 1);
+    var pts = data.map(function(v,i){
+      var x = i * stepX;
+      var y = PAD + (H - PAD*2) * (1 - (v - min) / span);
+      return [x, y];
+    });
+    // smooth-ish line via simple line segments (keeps deps zero)
+    var line = 'M' + pts.map(function(p){ return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' L');
+    var fill = line + ' L' + W + ',' + H + ' L0,' + H + ' Z';
+    return { line:line, fill:fill, last:pts[pts.length-1] };
+  }
+  var areaLine = document.getElementById('areaLine'),
+      areaFill = document.getElementById('areaFill'),
+      areaDot  = document.getElementById('areaDot'),
+      rangeLabel = document.getElementById('rangeLabel');
+  var rangeText = { '7':'Last 7 days', '30':'Last 30 days', '90':'Last 3 months' };
+  function setRange(r){
+    var p = buildPath(SERIES[r] || SERIES['30']);
+    areaLine.setAttribute('d', p.line);
+    areaFill.setAttribute('d', p.fill);
+    areaDot.setAttribute('cx', p.last[0]); areaDot.setAttribute('cy', p.last[1]);
+    rangeLabel.textContent = rangeText[r] || 'Last 30 days';
+  }
+  setRange('30');
+  var segBtns = Array.prototype.slice.call(document.querySelectorAll('.seg button'));
+  segBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      segBtns.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true');
+      setRange(b.getAttribute('data-range'));
+    });
+  });
+
+  /* ----- count-up numbers band ----- */
+  // shared formatter: big integers get thousands separators, small values keep decimals
+  function fmtNum(v, d){
+    if (Math.abs(v) >= 100000) return Math.round(v).toLocaleString('en-GB');
+    return v.toFixed(d || 0);
+  }
+  function animateCount(el){
+    var target = parseFloat(el.getAttribute('data-count')) || 0;
+    var prefix = el.getAttribute('data-prefix') || '';
+    var suffix = el.getAttribute('data-suffix') || '';
+    var decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+    var isHidden = el.getAttribute('data-fixed') === 'hidden';
+    if (isHidden){ el.textContent = prefix + '0' + suffix; return; }
+    if (reduce){
+      el.textContent = prefix + fmtNum(target, decimals) + suffix; return;
+    }
+    var start = null, dur = 1500;
+    function step(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = prefix + fmtNum(target * eased, decimals) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = prefix + fmtNum(target, decimals) + suffix;
+    }
+    requestAnimationFrame(step);
+  }
+  var counters = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
+  if (reduce || !('IntersectionObserver' in window)){
+    counters.forEach(function(el){
+      var prefix = el.getAttribute('data-prefix') || '', suffix = el.getAttribute('data-suffix') || '';
+      var decimals = parseInt(el.getAttribute('data-decimals') || '0',10);
+      var target = parseFloat(el.getAttribute('data-count')) || 0;
+      if (el.getAttribute('data-fixed') === 'hidden'){ el.textContent = prefix + '0' + suffix; }
+      else el.textContent = prefix + fmtNum(target, decimals) + suffix;
+    });
+  } else {
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ animateCount(e.target); cio.unobserve(e.target); }
+      });
+    }, { threshold: .5 });
+    counters.forEach(function(el){ cio.observe(el); });
+  }
+
+  /* ----- store buttons -> toast (demo) ----- */
+  Array.prototype.slice.call(document.querySelectorAll('.store-btn, a[href="#cta"].btn-primary')).forEach(function(b){
+    b.addEventListener('click', function(){
+      showToast('Demo only — this is a design template, not a live app.');
+    });
+  });
+
+  /* ----- custom cursor (desktop, fine pointer, motion allowed) ----- */
+  var fine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if (fine && !reduce){
+    var cur = document.createElement('div'); cur.className = 'cursor';
+    var dot = document.createElement('div'); dot.className = 'cursor-dot';
+    document.body.appendChild(cur); document.body.appendChild(dot);
+    document.body.classList.add('has-cursor');
+    var cx=0, cy=0, tx=0, ty=0;
+    window.addEventListener('pointermove', function(e){
+      tx = e.clientX; ty = e.clientY;
+      dot.style.transform = 'translate(' + tx + 'px,' + ty + 'px) translate(-50%,-50%)';
+    });
+    (function raf(){
+      cx += (tx - cx) * 0.18; cy += (ty - cy) * 0.18;
+      cur.style.transform = 'translate(' + cx + 'px,' + cy + 'px) translate(-50%,-50%)';
+      requestAnimationFrame(raf);
+    })();
+    var interactive = 'a, button, .tx, .chip, .cell, .plan';
+    document.addEventListener('pointerover', function(e){
+      if (e.target.closest(interactive)) cur.classList.add('big');
+    });
+    document.addEventListener('pointerout', function(e){
+      if (e.target.closest(interactive)) cur.classList.remove('big');
+    });
+  }
+})();
+</script>
+</body>
+</html>

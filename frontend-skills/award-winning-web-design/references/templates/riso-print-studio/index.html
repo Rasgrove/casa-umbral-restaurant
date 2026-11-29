@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Two Ink Press — two-colour riso printing, binding &amp; finishing</title>
+<meta name="description" content="Demo template for a two-colour risograph print studio: misregistered ink plates, spec tables, paper &amp; ink stocks, a working quote calculator and artwork guidelines. Fictional demo brand, sample data throughout.">
+<meta name="robots" content="noindex">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F3F0E6'/%3E%3Ccircle cx='12' cy='16' r='9' fill='%23FF48B0'/%3E%3Ccircle cx='20' cy='16' r='9' fill='%230078BF'/%3E%3Cpath d='M16 7.94 A9 9 0 0 1 16 24.06 A9 9 0 0 1 16 7.94 Z' fill='%23002077'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&amp;family=Syne:wght@600;700;800&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+/* ==================================================================
+   TWO INK PRESS — Risograph / Print Texture  (aesthetic direction #19)
+   Fictional demo brand. Two spot inks + their multiply overlap.
+
+   COLOUR LAW (three inks total, no fourth):
+     ink A  fluoro pink  #FF48B0
+     ink B  blue         #0078BF
+     A x B  overlap      #002077   <- computed multiply of A, then B,
+                                      over the stock #F3F0E6. This is the
+                                      only ink that carries text.
+   Stated contrast (sRGB, WCAG 2.x, computed for this file):
+     #002077 on #F3F0E6 ....... 12.5:1   body + headings
+     #445A96 on #F3F0E6 ........ 5.8:1   secondary / meta ink (72% tint)
+     #002077 on #F3F0E6 (stock-2 #EAE4D2) . 11.2:1
+     #445A96 on #EAE4D2 ........ 5.2:1
+     #002077 on #FF48B0 ........ 4.6:1   the ONLY ink allowed as a
+                                          text-bearing fill
+     #5C6FA1 on #F3F0E6 ........ 4.3:1   control borders (>= 3:1)
+     #8692B4 on #F3F0E6 ........ 2.7:1   DECORATIVE hairline only, never
+                                          a control boundary, never text
+     #FF48B0 on #F3F0E6 ........ 2.7:1   shape only, never text
+     #0078BF on #F3F0E6 ........ 4.1:1   shape only, never text
+     #F3F0E6 on #002077 ....... 12.5:1   type on the ink footer, and the
+                                          paper half of the focus ring
+   The focus ring is TWO-TONE for this reason: the page has two opposite
+   grounds (paper sections, ink footer) and no single ink is visible on
+   both. Ink outline + paper halo, so one tone always contrasts. Grounds
+   the ring can land on: #F3F0E6 12.5:1, #EAE4D2 11.2:1, #002077 12.5:1
+   (via the halo). Add a ground, re-check it.
+   The page-wide multiply grain darkens ink AND stock together. Its
+   darkest speckle is ~0.83x (layer opacity .5 over a .34 noise rect),
+   which takes the 12.5:1 body pair to a worst case of 9.3:1 — still
+   above AAA. Raise .grain{opacity} and you must redo that arithmetic.
+   ================================================================== */
+
+:root{
+  /* --- paper stocks (paper, not ink) --- */
+  --stock:#F3F0E6;      /* uncoated warm white — the press sheet */
+  --stock-2:#EAE4D2;    /* second sheet, for bands */
+  --stock-3:#DED7C2;    /* kraft-ish, swatches only */
+
+  /* --- the three inks --- */
+  --ink-a:#FF48B0;      /* plate A */
+  --ink-b:#0078BF;      /* plate B */
+  --ink-x:#002077;      /* A x B — the third ink, and all type */
+  --ink-2:#445A96;      /* 72% tint of the overlap ink */
+  --rule:#8692B4;       /* 45% tint — decorative hairlines only */
+  --rule-2:#5C6FA1;     /* 62% tint — control borders, 4.3:1 */
+
+  /* --- MISREGISTRATION: the signature, as three numbers --- */
+  --mis:1;                        /* 1 = out of register, 0 = in register */
+  --mis-ax:-4px; --mis-ay:-3px;   /* plate A drift */
+  --mis-bx:4px;  --mis-by:3px;    /* plate B drift */
+
+  --f-display:'Syne','Helvetica Neue',Helvetica,Arial,system-ui,sans-serif;
+  --f-body:'Work Sans','Helvetica Neue',Helvetica,Arial,system-ui,sans-serif;
+  --f-mono:'Courier Prime',ui-monospace,'Courier New',Courier,monospace;
+
+  --step--2:clamp(.68rem,.65rem + .14vw,.78rem);
+  --step--1:clamp(.8rem,.76rem + .2vw,.92rem);
+  --step-0:clamp(1rem,.96rem + .22vw,1.1rem);
+  --step-1:clamp(1.12rem,1.02rem + .5vw,1.45rem);
+  --step-2:clamp(1.45rem,1.15rem + 1.3vw,2.25rem);
+  --step-3:clamp(1.9rem,1.4rem + 2.4vw,3.3rem);
+  --step-4:clamp(2.4rem,1.2rem + 5.6vw,5.6rem);
+
+  --pad:clamp(18px,4.5vw,72px);
+  --maxw:1440px;
+  --ease:cubic-bezier(.2,.75,.25,1);
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+
+html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+
+body{
+  margin:0;
+  background:var(--stock);
+  color:var(--ink-x);
+  font-family:var(--f-body);
+  font-size:var(--step-0);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  /* clip, not hidden: `hidden` would make <body> a scroll container and
+     break the sticky header. `clip` does not. */
+  overflow-x:clip;
+}
+
+/* Universal reduced-motion net. Every effect below ALSO has a real
+   per-effect fallback, so nothing depends on this net alone. */
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+  }
+}
+
+img,svg{ max-width:100%; }
+a{ color:inherit; }
+
+/* FOCUS RING — two-tone, because this page has two opposite grounds.
+   The outline is ink; the box-shadow fills the 3px offset gap with paper.
+   On a paper ground the halo IS the ground (invisible, nothing changes
+   visually) and the ink outline carries the indicator: 12.5:1 on --stock,
+   11.2:1 on the --stock-2 band. On the ink footer the outline would be
+   #002077 on #002077 = 1.00:1, and there the paper halo carries it at
+   12.5:1 (9.3:1 under the worst grain speckle). Exactly one tone is
+   visible on any ground, so no ground has to be enumerated.
+   Keep BOTH tones if you add a dark panel: a one-colour ring cannot be
+   safe on paper and on ink at the same time. Geometry is exact —
+   spread 3px covers [0,3px] outside the border box, outline-offset:3px
+   starts the outline at 3px, so halo and ring abut with no seam. */
+:focus-visible{
+  outline:3px solid var(--ink-x);
+  outline-offset:3px;
+  box-shadow:0 0 0 3px var(--stock);
+}
+/* <main> is focused programmatically by the skip link (it carries
+   tabindex="-1"), so its ring wraps the whole document. Draw it INSET:
+   `overflow-x:clip` on <body> would cut the left and right edges off an
+   outset ring. The inset edges land on --stock / --stock-2 (12.5:1 /
+   11.2:1), so the paper halo has no work to do and is dropped rather
+   than painted outside the clip. */
+main:focus-visible{ outline-offset:-3px; box-shadow:none; }
+
+h1,h2,h3,h4{ font-family:var(--f-display); font-weight:800; line-height:1.02; letter-spacing:-.015em; margin:0; }
+p{ margin:0 0 1em; }
+
+.wrap{ width:100%; max-width:var(--maxw); margin-inline:auto; padding-inline:var(--pad); }
+
+.mono{ font-family:var(--f-mono); font-size:var(--step--1); letter-spacing:.02em; font-variant-numeric:tabular-nums; }
+.meta{ color:var(--ink-2); }
+
+.skip{
+  position:absolute; left:-9999px; top:0; z-index:200;
+  background:var(--ink-x); color:var(--stock);
+  padding:.7rem 1.1rem; font-family:var(--f-mono); font-size:.85rem;
+}
+.skip:focus{ left:.5rem; top:.5rem; }
+
+/* ---------- paper grain: inline data-URI SVG, no external asset ------ */
+.grain{
+  position:fixed; inset:0; z-index:80; pointer-events:none;
+  mix-blend-mode:multiply; opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.34'/%3E%3C/svg%3E");
+  background-size:180px 180px;
+}
+.defs-only{ position:absolute; width:0; height:0; overflow:hidden; }
+
+/* ==================================================================
+   THE SIGNATURE — misregistered ink layers
+   Two aria-hidden ghost copies in ink A and ink B sit BEHIND the real,
+   fully readable text, blended with multiply so their overlap paints the
+   third ink. Nothing is hidden: the readable copy is always in the DOM,
+   always opaque, and needs neither JS nor a blend mode to be legible.
+   ================================================================== */
+/* The stock background is load-bearing, not decoration: `isolation` gives
+   the ghosts an opaque backdrop, so their multiply resolves to exactly the
+   #002077 the plates produce. Without it the fringe overlap would render
+   #002284 (pink x blue with no paper in the stack) and the page would
+   contain two different "third inks". */
+.mis{ position:relative; isolation:isolate; display:block; background:var(--stock); }
+.mis .g{
+  position:absolute; inset:0; z-index:1;
+  pointer-events:none; -webkit-user-select:none; user-select:none;
+  mix-blend-mode:multiply;
+  transition:translate .5s var(--ease);
+}
+.mis .g.a{ color:var(--ink-a); translate:calc(var(--mis-ax) * var(--mis)) calc(var(--mis-ay) * var(--mis)); }
+.mis .g.b{ color:var(--ink-b); translate:calc(var(--mis-bx) * var(--mis)) calc(var(--mis-by) * var(--mis)); }
+.mis .t{ position:relative; z-index:2; color:var(--ink-x); display:block; }
+
+/* ink plates (artwork) — same two-layer idea, in SVG */
+.plate{
+  position:relative; isolation:isolate; overflow:hidden;
+  background:var(--stock);
+  aspect-ratio:4/5;
+  border:1px solid var(--rule);
+}
+.plate .ink{
+  position:absolute; inset:0; display:block; width:100%; height:100%;
+  mix-blend-mode:multiply;
+  transition:translate .5s var(--ease);
+}
+.plate .ink.a{ translate:calc(var(--mis-ax) * var(--mis)) calc(var(--mis-ay) * var(--mis)); }
+.plate .ink.b{ translate:calc(var(--mis-bx) * var(--mis)) calc(var(--mis-by) * var(--mis)); }
+
+/* HOVER SNAP: pull the plates back into register.
+   Pointer-only enhancement — the keyboard/touch equivalent is the
+   "Pull into register" switch in the header, which does the same thing
+   to every plate at once via :root:has().
+   There is deliberately NO :focus-within twin of these rules. `.work` is
+   <article> > div[role=img] + h3 + p and `.hero-plate` is <figure> > svg +
+   div[role=img] + figcaption: neither holds a focusable descendant, so
+   `.work:focus-within .plate` / `.hero-plate:focus-within` could never
+   fire — they were dead CSS and are gone. Do not add them back unless you
+   put a real control inside the plate; making the plate itself tabbable
+   would only add a tab stop that announces nothing new. */
+@media (hover:hover) and (pointer:fine){
+  .work:hover .plate,
+  .hero-plate:hover,
+  .swatch-demo:hover{ --mis:0; }
+}
+
+/* the global switch — pure CSS, works with JS disabled */
+:root:has(#reg:checked){ --mis:0; }
+
+/* settle-into-register on load. Declared ONLY inside no-preference, so
+   reduced motion never sees the keyframes at all (it does not rely on
+   the universal net above). Ghosts are decorative and aria-hidden. */
+@media (prefers-reduced-motion: no-preference){
+  .mis .g{ animation:settle .95s var(--ease) both; }
+  .mis .g.b{ animation-delay:.08s; }
+  @keyframes settle{
+    from{ transform:translate(0,-16px) rotate(-.7deg); opacity:0; }
+    to  { transform:none; opacity:1; }
+  }
+}
+
+/* ---------- scroll reveal: visible by default, hidden only when JS is
+     present AND motion is allowed ---------- */
+.reveal{ opacity:1; transform:none; }
+@media (prefers-reduced-motion: no-preference){
+  .js .reveal{ opacity:0; transform:translateY(16px); transition:opacity .6s var(--ease), transform .6s var(--ease); }
+  .js .reveal.in{ opacity:1; transform:none; }
+}
+
+/* ==================================================================
+   HEADER
+   ================================================================== */
+.site-head{
+  position:sticky; top:0; z-index:60;
+  background:var(--stock);
+  border-bottom:1px solid var(--rule-2);
+}
+.head-in{
+  display:flex; align-items:center; gap:clamp(12px,2vw,28px);
+  padding-block:.7rem;
+}
+.wordmark{
+  font-family:var(--f-display); font-weight:800;
+  font-size:clamp(1.05rem,2.2vw,1.4rem); letter-spacing:-.03em;
+  text-transform:uppercase; text-decoration:none;
+  --mis-ax:-2px; --mis-ay:-1px; --mis-bx:2px; --mis-by:1px;
+  flex:0 0 auto;
+}
+.site-nav{ margin-left:auto; min-width:0; }
+.site-nav ul{
+  display:flex; gap:clamp(10px,1.6vw,22px); list-style:none; margin:0; padding:0;
+  overflow-x:auto; scrollbar-width:thin;
+}
+.site-nav a{
+  font-family:var(--f-mono); font-size:var(--step--1);
+  text-decoration:none; white-space:nowrap;
+  padding:.35rem 0; border-bottom:2px solid transparent;
+  color:var(--ink-x);
+}
+.site-nav a:hover{ border-bottom-color:var(--ink-x); }
+
+.reg-toggle{
+  display:flex; align-items:center; gap:.5rem; flex:0 0 auto;
+  font-family:var(--f-mono); font-size:var(--step--2);
+  border:1px solid var(--rule-2); padding:.35rem .6rem;
+  cursor:pointer; white-space:nowrap; color:var(--ink-x);
+}
+.reg-toggle input{ accent-color:var(--ink-x); width:1rem; height:1rem; margin:0; }
+
+/* ==================================================================
+   HERO
+   ================================================================== */
+.hero{
+  min-height:100vh;
+  min-height:100svh;
+  display:flex; align-items:center;
+  padding-block:clamp(2rem,6vh,5rem);
+  position:relative;
+}
+.hero-grid{
+  display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  gap:clamp(24px,4vw,64px); align-items:center; width:100%;
+}
+.eyebrow{
+  font-family:var(--f-mono); font-size:var(--step--1);
+  text-transform:uppercase; letter-spacing:.12em; color:var(--ink-2);
+  display:flex; align-items:center; gap:.6rem; flex-wrap:wrap;
+  margin-bottom:1.2rem;
+}
+.eyebrow::before{
+  content:""; width:2.4rem; height:4px; background:var(--ink-a); flex:0 0 auto;
+}
+h1{ font-size:var(--step-4); text-transform:uppercase; letter-spacing:-.04em; line-height:.94; }
+.hero .lede{
+  font-size:var(--step-1); max-width:46ch; margin-top:1.4rem; color:var(--ink-x);
+}
+.hero-actions{ display:flex; flex-wrap:wrap; gap:.8rem; margin-top:1.8rem; }
+
+.btn{
+  display:inline-block; font-family:var(--f-mono); font-size:var(--step--1);
+  text-transform:uppercase; letter-spacing:.08em; text-decoration:none;
+  padding:.85rem 1.4rem; border:2px solid var(--ink-x); border-radius:0; cursor:pointer;
+  background:var(--ink-x); color:var(--stock);          /* 12.5:1 */
+  transition:translate .25s var(--ease);
+}
+.btn:hover{ translate:-2px -2px; }
+.btn.ghost{ background:transparent; color:var(--ink-x); }   /* 12.5:1 */
+.btn.ghost:hover{ background:var(--ink-a); color:var(--ink-x); } /* 4.6:1 */
+
+.hero-meta{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:1px; margin-top:2.4rem; background:var(--rule);
+  border:1px solid var(--rule);
+}
+.hero-meta div{ background:var(--stock); padding:.85rem 1rem; }
+.hero-meta dt{ font-family:var(--f-mono); font-size:var(--step--2); text-transform:uppercase; letter-spacing:.1em; color:var(--ink-2); }
+.hero-meta dd{ margin:.25rem 0 0; font-family:var(--f-display); font-weight:700; font-size:var(--step-1); }
+
+.hero-plate{ position:relative; }
+.hero-plate .plate{ aspect-ratio:4/5; --mis-ax:-7px; --mis-ay:-5px; --mis-bx:7px; --mis-by:5px; }
+.reg-mark{ position:absolute; top:-14px; right:-6px; width:34px; height:34px; color:var(--ink-2); }
+.plate-cap{
+  font-family:var(--f-mono); font-size:var(--step--2); color:var(--ink-2);
+  margin-top:.6rem; display:flex; justify-content:space-between; gap:1rem;
+}
+
+.demo-flag{
+  font-family:var(--f-mono); font-size:var(--step--2);
+  border:1px dashed var(--rule-2); padding:.5rem .75rem;
+  color:var(--ink-2); margin-top:1.6rem; display:inline-block;
+}
+
+/* ==================================================================
+   SECTION FURNITURE
+   ================================================================== */
+section{ padding-block:clamp(3.5rem,9vh,7.5rem); }
+.band{ background:var(--stock-2); }
+.sec-head{
+  display:grid; grid-template-columns:auto minmax(0,1fr); gap:clamp(16px,3vw,48px);
+  align-items:end; border-bottom:2px solid var(--ink-x); padding-bottom:1rem; margin-bottom:2.6rem;
+}
+.sec-num{
+  font-family:var(--f-mono); font-size:var(--step--1); color:var(--ink-2);
+  letter-spacing:.1em;
+}
+.sec-head h2{ font-size:var(--step-3); text-transform:uppercase; letter-spacing:-.03em; }
+.sec-head .sub{ grid-column:2; margin:.6rem 0 0; max-width:60ch; color:var(--ink-x); }
+
+/* ---------- services ---------- */
+.svc-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:clamp(20px,3vw,40px); }
+.svc{ border-top:2px solid var(--ink-x); padding-top:1.1rem; }
+.svc h3{ font-size:var(--step-2); text-transform:uppercase; }
+.svc .svc-i{ font-family:var(--f-mono); font-size:var(--step--2); color:var(--ink-2); letter-spacing:.1em; }
+.svc p{ margin-top:.7rem; }
+
+.tscroll{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+table.spec{
+  width:100%; min-width:280px; border-collapse:collapse;
+  font-family:var(--f-mono); font-size:var(--step--1);
+  font-variant-numeric:tabular-nums; text-align:left;
+}
+table.spec caption{
+  text-align:left; font-family:var(--f-mono); font-size:var(--step--2);
+  color:var(--ink-2); padding-bottom:.6rem;
+}
+table.spec th,table.spec td{ padding:.5rem .6rem .5rem 0; border-bottom:1px solid var(--rule); vertical-align:top; }
+table.spec th{ font-weight:400; color:var(--ink-2); width:52%; }
+table.spec td{ color:var(--ink-x); }
+table.spec tbody tr:last-child th,table.spec tbody tr:last-child td{ border-bottom:none; }
+
+/* ---------- works ---------- */
+.works-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:clamp(20px,3vw,38px); }
+.work h3{ font-size:var(--step-1); text-transform:uppercase; margin-top:.9rem; }
+.work .work-meta{ font-family:var(--f-mono); font-size:var(--step--2); color:var(--ink-2); margin-top:.35rem; }
+.work .work-meta span{ display:block; }
+.chip-inks{ display:inline-flex; gap:.28rem; vertical-align:middle; margin-left:.4rem; }
+.chip-inks i{ width:.68rem; height:.68rem; border-radius:50%; display:block; }
+.chip-inks i.a{ background:var(--ink-a); }
+.chip-inks i.b{ background:var(--ink-b); }
+.chip-inks i.x{ background:var(--ink-x); }
+
+/* ---------- stocks & inks ---------- */
+.stock-cols{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(24px,4vw,56px); align-items:start; }
+.swatch-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:1rem; margin-bottom:2rem; }
+.swatch .chip{ height:86px; border:1px solid var(--rule-2); }
+.swatch .chip.a{ background:var(--ink-a); }
+.swatch .chip.b{ background:var(--ink-b); }
+.swatch .chip.x{ background:var(--ink-x); }
+.swatch .lbl{ font-family:var(--f-mono); font-size:var(--step--2); margin-top:.45rem; color:var(--ink-x); }
+.swatch .lbl b{ display:block; font-weight:700; }
+.swatch .lbl span{ color:var(--ink-2); }
+
+.ramp{ display:flex; margin-top:.4rem; border:1px solid var(--rule-2); }
+.ramp i{ flex:1; height:34px; display:block; }
+.ramp i.a{ background:var(--ink-a); }
+.ramp i.b{ background:var(--ink-b); }
+.ramp i.p70{ opacity:.7; }
+.ramp i.p40{ opacity:.4; }
+.ramp i.p20{ opacity:.2; }
+.ramp-lbl{ display:flex; font-family:var(--f-mono); font-size:var(--step--2); color:var(--ink-2); }
+.ramp-lbl span{ flex:1; }
+
+.swatch-demo{
+  position:relative; isolation:isolate; background:var(--stock);
+  border:1px solid var(--rule-2); height:190px; margin-top:1.4rem; overflow:hidden;
+  --mis-ax:-11px; --mis-ay:-8px; --mis-bx:11px; --mis-by:8px;
+}
+.swatch-demo .ink{ position:absolute; inset:0; width:100%; height:100%; mix-blend-mode:multiply; transition:translate .5s var(--ease); }
+.swatch-demo .ink.a{ translate:calc(var(--mis-ax) * var(--mis)) calc(var(--mis-ay) * var(--mis)); }
+.swatch-demo .ink.b{ translate:calc(var(--mis-bx) * var(--mis)) calc(var(--mis-by) * var(--mis)); }
+
+/* ---------- quote ---------- */
+.quote-grid{ display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); gap:clamp(24px,4vw,56px); align-items:start; }
+.qform{ display:grid; gap:1.1rem; }
+.field{ display:grid; gap:.35rem; }
+.field label{ font-family:var(--f-mono); font-size:var(--step--2); text-transform:uppercase; letter-spacing:.1em; color:var(--ink-2); }
+.field input,.field select{
+  font-family:var(--f-mono); font-size:var(--step--1); color:var(--ink-x);
+  background:var(--stock); border:2px solid var(--rule-2);
+  padding:.6rem .7rem; width:100%; border-radius:0;
+}
+.field input:disabled,.field select:disabled{ color:var(--ink-2); border-color:var(--rule); cursor:not-allowed; }
+.field .hint{ font-family:var(--f-mono); font-size:var(--step--2); color:var(--ink-2); }
+.field-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1.1rem; }
+
+.q-out{ border:2px solid var(--ink-x); background:var(--stock); padding:clamp(16px,2.4vw,28px); }
+.q-out h3{ font-size:var(--step-1); text-transform:uppercase; }
+.q-summary{ font-family:var(--f-mono); font-size:var(--step--1); color:var(--ink-2); margin:.5rem 0 1.2rem; }
+table.lines{ width:100%; border-collapse:collapse; font-family:var(--f-mono); font-size:var(--step--1); font-variant-numeric:tabular-nums; }
+table.lines th,table.lines td{ padding:.45rem 0; border-bottom:1px solid var(--rule); text-align:left; }
+table.lines td.n{ text-align:right; white-space:nowrap; }
+table.lines th{ font-weight:400; color:var(--ink-2); }
+table.lines tfoot th,table.lines tfoot td{ border-bottom:none; border-top:2px solid var(--ink-x); padding-top:.7rem; color:var(--ink-x); font-weight:700; }
+.q-total{ font-family:var(--f-display); font-size:var(--step-3); font-weight:800; letter-spacing:-.03em; margin-top:.8rem; }
+.q-percopy{ font-family:var(--f-mono); font-size:var(--step--1); color:var(--ink-2); }
+.q-note{ font-family:var(--f-mono); font-size:var(--step--2); color:var(--ink-2); margin-top:1rem; border-top:1px solid var(--rule); padding-top:.8rem; }
+
+/* ---------- artwork ---------- */
+.steps{ list-style:none; margin:0; padding:0; display:grid; gap:1px; background:var(--rule); border:1px solid var(--rule); }
+.steps li{ background:var(--stock); padding:1.1rem clamp(14px,2vw,22px); display:grid; grid-template-columns:3rem minmax(0,1fr); gap:1rem; align-items:start; }
+.steps .n{ font-family:var(--f-mono); font-size:var(--step--1); color:var(--ink-2); padding-top:.2rem; }
+.steps h3{ font-size:var(--step-1); text-transform:uppercase; margin-bottom:.35rem; }
+.steps p{ margin:0; }
+.steps code{ font-family:var(--f-mono); font-size:.92em; background:var(--stock-2); padding:.05em .35em; }
+.art-cols{ display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); gap:clamp(24px,4vw,56px); align-items:start; margin-top:2.4rem; }
+.dos{ list-style:none; margin:0; padding:0; font-family:var(--f-mono); font-size:var(--step--1); }
+.dos li{ display:grid; grid-template-columns:2.2rem minmax(0,1fr); gap:.5rem; padding:.5rem 0; border-bottom:1px solid var(--rule); }
+.dos li:last-child{ border-bottom:none; }
+.dos .yes{ color:var(--ink-x); font-weight:700; }
+.dos .no{ color:var(--ink-2); font-weight:700; }
+
+/* ---------- contact ---------- */
+.contact-grid{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(24px,4vw,56px); align-items:start; }
+.cform{ display:grid; gap:1.1rem; }
+.cform textarea{
+  font-family:var(--f-mono); font-size:var(--step--1); color:var(--ink-x);
+  background:var(--stock); border:2px solid var(--rule-2); padding:.6rem .7rem;
+  width:100%; min-height:8rem; resize:vertical; border-radius:0;
+}
+.addr{ font-style:normal; }
+.addr dl{ display:grid; grid-template-columns:auto minmax(0,1fr); gap:.35rem 1.2rem; margin:0; font-family:var(--f-mono); font-size:var(--step--1); }
+.addr dt{ color:var(--ink-2); text-transform:uppercase; letter-spacing:.08em; font-size:var(--step--2); padding-top:.15rem; }
+.addr dd{ margin:0; }
+.sample{
+  font-family:var(--f-mono); font-size:.86em; color:var(--ink-2);
+  border:1px solid var(--rule-2); padding:0 .32em; white-space:nowrap;
+}
+
+/* ---------- footer ---------- */
+.site-foot{ background:var(--ink-x); color:var(--stock); padding-block:clamp(3rem,7vh,5.5rem); }
+.site-foot a{ color:var(--stock); }
+.foot-mark{ font-family:var(--f-display); font-weight:800; font-size:var(--step-4); text-transform:uppercase; letter-spacing:-.04em; line-height:.9; }
+.foot-cols{ display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:clamp(18px,3vw,40px); margin-top:2.4rem; font-family:var(--f-mono); font-size:var(--step--1); }
+.foot-cols h2{ font-family:var(--f-mono); font-weight:700; font-size:var(--step--2); text-transform:uppercase; letter-spacing:.12em; opacity:.75; margin-bottom:.6rem; } /* 7.5:1 on the ink ground */
+.foot-cols ul{ list-style:none; margin:0; padding:0; }
+.foot-cols li{ padding:.15rem 0; }
+.disclaimer{
+  margin-top:2.6rem; padding-top:1.4rem; border-top:1px solid rgba(243,240,230,.35);
+  font-family:var(--f-mono); font-size:var(--step--2); line-height:1.75; max-width:88ch;
+}
+
+/* ==================================================================
+   RESPONSIVE
+   ================================================================== */
+@media (max-width:1000px){
+  .hero-grid,.stock-cols,.quote-grid,.art-cols,.contact-grid{ grid-template-columns:minmax(0,1fr); }
+  .hero{ min-height:auto; padding-block:clamp(2.5rem,8vh,5rem); }
+  .hero-plate{ max-width:460px; }
+}
+@media (max-width:760px){
+  .head-in{ flex-wrap:wrap; row-gap:.6rem; }
+  .site-nav{ order:3; width:100%; margin-left:0; }
+  .reg-toggle{ margin-left:auto; }
+  .sec-head{ grid-template-columns:minmax(0,1fr); }
+  .sec-head .sub{ grid-column:1; }
+  .steps li{ grid-template-columns:minmax(0,1fr); gap:.3rem; }
+}
+@media (max-width:420px){
+  /* Scale the misregistration down with the viewport. These have to be
+     re-stated per element: --mis-* is set DIRECTLY on .hero-plate .plate
+     and .swatch-demo, so a :root override alone would never reach them. */
+  :root{ --mis-ax:-3px; --mis-ay:-2px; --mis-bx:3px; --mis-by:2px; }
+  .hero-plate .plate{ --mis-ax:-5px; --mis-ay:-4px; --mis-bx:5px; --mis-by:4px; }
+  .swatch-demo{ --mis-ax:-7px; --mis-ay:-5px; --mis-bx:7px; --mis-by:5px; }
+  .works-grid{ grid-template-columns:minmax(0,1fr); }
+  .hero-meta{ grid-template-columns:minmax(0,1fr); }
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- halftone patterns, defined once, referenced by every plate ---------- -->
+<svg class="defs-only" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <pattern id="ht-a" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2.5" fill="#FF48B0"></circle>
+    </pattern>
+    <pattern id="ht-a-fine" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="2.5" cy="2.5" r="1.15" fill="#FF48B0"></circle>
+    </pattern>
+    <pattern id="ht-b" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2.5" fill="#0078BF"></circle>
+    </pattern>
+    <pattern id="ht-b-fine" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="2.5" cy="2.5" r="1.15" fill="#0078BF"></circle>
+    </pattern>
+  </defs>
+</svg>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="wordmark mis" href="#main">
+      <span class="g a" aria-hidden="true">Two Ink Press</span>
+      <span class="g b" aria-hidden="true">Two Ink Press</span>
+      <span class="t">Two Ink Press</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#stocks">Paper &amp; ink</a></li>
+        <li><a href="#quote">Pricing</a></li>
+        <li><a href="#artwork">Send artwork</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <label class="reg-toggle" for="reg">
+      <input type="checkbox" id="reg">
+      <span>Pull into register</span>
+    </label>
+  </div>
+</header>
+
+<!-- tabindex="-1" is what makes the skip link actually skip: without it the
+     browser moves the scroll position but leaves focus on the link, so the
+     next Tab walks straight back into the header nav. -->
+<main id="main" tabindex="-1">
+
+  <!-- ============================ HERO ============================ -->
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Short-run riso · Two spot inks · 25–500 copies</p>
+
+        <h1 class="mis" id="hero-h">
+          <span class="g a" aria-hidden="true">Two inks, deliberately out of register.</span>
+          <span class="g b" aria-hidden="true">Two inks, deliberately out of register.</span>
+          <span class="t">Two inks, deliberately out of register.</span>
+        </h1>
+
+        <p class="lede">Two Ink Press is a two-drum riso room. We print zines, posters, artist books and record inserts in runs of 25 to 500 — one spot ink per pass, on uncoated stock, letting the overlap do the work of a third colour.</p>
+
+        <div class="hero-actions">
+          <a class="btn" href="#quote">Price a job</a>
+          <a class="btn ghost" href="#artwork">How to send artwork</a>
+        </div>
+
+        <dl class="hero-meta">
+          <div><dt>Max sheet</dt><dd>A3</dd></div>
+          <div><dt>Registration</dt><dd>±1.5 mm</dd></div>
+          <div><dt>Run length</dt><dd>25–500</dd></div>
+          <div><dt>Turnaround</dt><dd>7–10 days</dd></div>
+        </dl>
+
+        <p class="demo-flag">Fictional demo brand · every figure on this page is sample data</p>
+      </div>
+
+      <figure class="hero-plate" style="margin:0">
+        <svg class="reg-mark" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+          <circle cx="17" cy="17" r="10" fill="none" stroke="currentColor" stroke-width="1"></circle>
+          <circle cx="17" cy="17" r="4" fill="none" stroke="currentColor" stroke-width="1"></circle>
+          <path d="M17 0v34M0 17h34" stroke="currentColor" stroke-width="1"></path>
+        </svg>
+
+        <div class="plate" role="img" aria-label="Two-colour riso plate: a large pink disc and halftone field printed over a blue rectangle, wave and bar structure, with the two plates visibly out of register.">
+          <svg class="ink a" viewBox="0 0 400 500" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice">
+            <circle cx="262" cy="164" r="128" fill="#FF48B0"></circle>
+            <rect x="34" y="352" width="332" height="22" fill="#FF48B0"></rect>
+            <rect x="34" y="392" width="332" height="86" fill="url(#ht-a)"></rect>
+            <circle cx="86" cy="96" r="26" fill="#FF48B0"></circle>
+            <path d="M34 300h332v10H34z" fill="#FF48B0"></path>
+          </svg>
+          <svg class="ink b" viewBox="0 0 400 500" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice">
+            <rect x="34" y="52" width="212" height="248" fill="#0078BF"></rect>
+            <circle cx="118" cy="410" r="58" fill="#0078BF"></circle>
+            <rect x="256" y="330" width="110" height="148" fill="url(#ht-b)"></rect>
+            <path d="M34 322c56-26 112 26 168 0s112 26 164 0" fill="none" stroke="#0078BF" stroke-width="9"></path>
+            <rect x="286" y="60" width="80" height="80" fill="url(#ht-b-fine)"></rect>
+          </svg>
+        </div>
+        <figcaption class="plate-cap">
+          <span>Plate A pink · Plate B blue · A×B overlap</span>
+          <span>Hover to register</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ========================== SERVICES ========================== -->
+  <section id="services" class="band" aria-labelledby="services-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-num">01</p>
+        <h2 id="services-h">Print · Bind · Finish</h2>
+        <p class="sub">Everything happens in one room, which is why the specs below are short. If a job needs perfect trapping, four process colours or a thousand copies, we will say so and point you at a litho house.</p>
+      </div>
+
+      <div class="svc-grid">
+        <article class="svc reveal">
+          <p class="svc-i">01 / PRINT</p>
+          <h3>Duplication</h3>
+          <p>One ink per pass on a two-drum duplicator. A two-colour job goes through the machine twice; the sheet moves slightly between passes, and that movement is the look.</p>
+          <div class="tscroll">
+            <table class="spec">
+              <caption>Sample press specification — replace with your own machine</caption>
+              <tbody>
+                <tr><th scope="row">Max sheet</th><td>297 × 420 mm (A3)</td></tr>
+                <tr><th scope="row">Max image area</th><td>291 × 413 mm</td></tr>
+                <tr><th scope="row">Resolution</th><td>600 × 600 dpi</td></tr>
+                <tr><th scope="row">Inks loaded</th><td>2 drums, swappable</td></tr>
+                <tr><th scope="row">Registration tolerance</th><td>±1.5 mm, sheet to sheet</td></tr>
+                <tr><th scope="row">Run length</th><td>25 – 500 copies</td></tr>
+                <tr><th scope="row">Stock weight</th><td>80 – 210 gsm uncoated</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="svc reveal">
+          <p class="svc-i">02 / BIND</p>
+          <h3>Binding</h3>
+          <p>Hand-collated, hand-bound. Page counts are limited by the bind, not the press — a saddle stitch stops looking like a book somewhere past forty-eight pages.</p>
+          <div class="tscroll">
+            <table class="spec">
+              <caption>Sample binding limits</caption>
+              <tbody>
+                <tr><th scope="row">Saddle stitch</th><td>8 – 48 pp · A5, A4</td></tr>
+                <tr><th scope="row">Side staple</th><td>up to 60 pp · A5, A4</td></tr>
+                <tr><th scope="row">Japanese stab</th><td>12 – 80 pp · waxed linen</td></tr>
+                <tr><th scope="row">Loose leaves</th><td>any · banded or in a folder</td></tr>
+                <tr><th scope="row">Page multiple</th><td>4 (folded booklets)</td></tr>
+                <tr><th scope="row">Creep allowance</th><td>0.15 mm per folded sheet</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="svc reveal">
+          <p class="svc-i">03 / FINISH</p>
+          <h3>Finishing</h3>
+          <p>Guillotine, bone folder, numbering stamp. No lamination, no spot UV, no foil — riso ink sits on the surface of the sheet and does not want to be sealed under anything.</p>
+          <div class="tscroll">
+            <table class="spec">
+              <caption>Sample finishing options</caption>
+              <tbody>
+                <tr><th scope="row">Trim</th><td>guillotine, ±0.5 mm</td></tr>
+                <tr><th scope="row">Fold</th><td>single, gate, concertina to 6 panels</td></tr>
+                <tr><th scope="row">Perforation</th><td>1 line per sheet</td></tr>
+                <tr><th scope="row">Numbering</th><td>hand-stamped, sequential</td></tr>
+                <tr><th scope="row">Round corner</th><td>6 mm radius</td></tr>
+                <tr><th scope="row">Drying</th><td>48 h before packing, always</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================== WORK ============================ -->
+  <section id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-num">02</p>
+        <h2 id="work-h">Recent runs</h2>
+        <p class="sub">Six jobs off the press. Every plate below is drawn in the same two inks; hover one to pull it into register, or use the switch in the header to register all of them at once.</p>
+      </div>
+
+      <div class="works-grid">
+
+        <article class="work reveal">
+          <div class="plate" role="img" aria-label="Riso plate for Wet Season: a column of pink discs over blue wave bands.">
+            <svg class="ink a" viewBox="0 0 400 500" aria-hidden="true" focusable="false"><circle cx="120" cy="120" r="72" fill="#FF48B0"></circle><circle cx="250" cy="250" r="72" fill="#FF48B0"></circle><circle cx="120" cy="380" r="72" fill="#FF48B0"></circle><rect x="290" y="40" width="72" height="420" fill="url(#ht-a-fine)"></rect></svg>
+            <svg class="ink b" viewBox="0 0 400 500" aria-hidden="true" focusable="false"><path d="M20 160c60-34 120 34 180 0s120 34 180 0" fill="none" stroke="#0078BF" stroke-width="16"></path><path d="M20 260c60-34 120 34 180 0s120 34 180 0" fill="none" stroke="#0078BF" stroke-width="16"></path><path d="M20 360c60-34 120 34 180 0s120 34 180 0" fill="none" stroke="#0078BF" stroke-width="16"></path><rect x="20" y="40" width="150" height="60" fill="#0078BF"></rect></svg>
+          </div>
+          <h3>Wet Season</h3>
+          <p class="work-meta">
+            <span>32 pp · A5 zine · saddle stitch</span>
+            <span>150 copies · bulky uncoated 90 gsm</span>
+            <span>Pink + blue <span class="chip-inks" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="x"></i></span></span>
+          </p>
+        </article>
+
+        <article class="work reveal">
+          <div class="plate" role="img" aria-label="Riso plate for Night Shift Radio: concentric pink arcs crossing a blue halftone square.">
+            <svg class="ink a" viewBox="0 0 400 500" aria-hidden="true" focusable="false"><g fill="none" stroke="#FF48B0" stroke-width="12"><circle cx="200" cy="270" r="50"></circle><circle cx="200" cy="270" r="95"></circle><circle cx="200" cy="270" r="140"></circle><circle cx="200" cy="270" r="185"></circle></g><circle cx="200" cy="270" r="20" fill="#FF48B0"></circle></svg>
+            <svg class="ink b" viewBox="0 0 400 500" aria-hidden="true" focusable="false"><rect x="40" y="40" width="320" height="120" fill="url(#ht-b)"></rect><rect x="40" y="180" width="140" height="18" fill="#0078BF"></rect><rect x="40" y="212" width="96" height="18" fill="#0078BF"></rect><rect x="40" y="420" width="320" height="40" fill="#0078BF"></rect></svg>
+          </div>
+          <h3>Night Shift Radio</h3>
+          <p class="work-meta">
+            <span>A2 poster · single sheet</span>
+            <span>80 copies · ivory laid 160 gsm</span>
+            <span>Pink + blue <span class="chip-inks" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="x"></i></span></span>
+          </p>
+        </article>
+
+        <article class="work reveal">
+          <div class="plate" role="img" aria-label="Riso plate for Field Notes volume three: a pink halftone field behind blue contour lines.">
+            <svg class="ink a" viewBox="0 0 400 500" aria-hidden="true" focusable="false"><rect x="0" y="0" width="400" height="500" fill="url(#ht-a-fine)"></rect><rect x="60" y="60" width="280" height="80" fill="#FF48B0"></rect></svg>
+            <svg class="ink b" viewBox="0 0 400 500" aria-hidden="true" focusable="false"><g fill="none" stroke="#0078BF" stroke-width="7"><path d="M20 470c70-60 100-140 180-150s110-70 180-90"></path><path d="M20 420c70-60 100-140 180-150s110-70 180-90"></path><path d="M20 370c70-60 100-140 180-150s110-70 180-90"></path><path d="M20 320c70-60 100-140 180-150s110-70 180-90"></path></g></svg>
+          </div>
+          <h3>Field Notes vol. 3</h3>
+          <p class="work-meta">
+            <span>48 pp · A5 · Japanese stab bind</span>
+            <span>60 copies · recycled grey 120 gsm</span>
+            <span>Pink + blue <span class="chip-inks" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="x"></i></span></span>
+          </p>
+        </article>
+
+        <article class="work reveal">
+          <div class="plate" role="img" aria-label="Riso plate for Cold Open: a pink half-disc over a set of blue vertical bars.">
+            <svg class="ink a" viewBox="0 0 400 500" aria-hidden="true" focusable="false"><path d="M200 60a190 190 0 0 1 0 380z" fill="#FF48B0"></path><rect x="30" y="60" width="120" height="120" fill="url(#ht-a)"></rect></svg>
+            <svg class="ink b" viewBox="0 0 400 500" aria-hidden="true" focusable="false"><g fill="#0078BF"><rect x="30" y="40" width="26" height="420"></rect><rect x="76" y="40" width="14" height="420"></rect><rect x="110" y="40" width="34" height="420"></rect><rect x="164" y="40" width="18" height="420"></rect><rect x="202" y="40" width="46" height="420"></rect><rect x="268" y="40" width="22" height="420"></rect><rect x="310" y="40" width="60" height="420"></rect></g></svg>
+          </div>
+          <h3>Cold Open</h3>
+          <p class="work-meta">
+            <span>Record insert · 4 pp folded</span>
+            <span>300 copies · uncoated white 100 gsm</span>
+            <span>Pink + blue <span class="chip-inks" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="x"></i></span></span>
+          </p>
+        </article>
+
+        <article class="work reveal">
+          <div class="plate" role="img" aria-label="Riso plate for Municipal Swimming Pools: a pink rounded rectangle with lane lines over a blue halftone water field.">
+            <svg class="ink a" viewBox="0 0 400 500" aria-hidden="true" focusable="false"><rect x="40" y="120" width="320" height="260" rx="18" fill="#FF48B0"></rect><g stroke="#F3F0E6" stroke-width="8"><path d="M40 172h320M40 224h320M40 276h320M40 328h320"></path></g></svg>
+            <svg class="ink b" viewBox="0 0 400 500" aria-hidden="true" focusable="false"><rect x="0" y="230" width="400" height="270" fill="url(#ht-b)"></rect><circle cx="300" cy="90" r="52" fill="#0078BF"></circle><rect x="40" y="60" width="180" height="16" fill="#0078BF"></rect></svg>
+          </div>
+          <h3>Municipal Swimming Pools</h3>
+          <p class="work-meta">
+            <span>64 pp · A4 · side staple</span>
+            <span>200 copies · uncoated white 100 gsm</span>
+            <span>Pink + blue <span class="chip-inks" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="x"></i></span></span>
+          </p>
+        </article>
+
+        <article class="work reveal">
+          <div class="plate" role="img" aria-label="Riso plate for Ten Bridges: pink arches standing on blue deck bars.">
+            <svg class="ink a" viewBox="0 0 400 500" aria-hidden="true" focusable="false"><g fill="none" stroke="#FF48B0" stroke-width="18"><path d="M40 320a60 60 0 0 1 120 0"></path><path d="M180 320a60 60 0 0 1 120 0"></path><path d="M300 320a60 60 0 0 1 100 0"></path></g><rect x="40" y="80" width="200" height="70" fill="url(#ht-a)"></rect></svg>
+            <svg class="ink b" viewBox="0 0 400 500" aria-hidden="true" focusable="false"><g fill="#0078BF"><rect x="20" y="316" width="360" height="20"></rect><rect x="20" y="358" width="360" height="10"></rect><rect x="20" y="392" width="360" height="46"></rect></g><circle cx="330" cy="140" r="44" fill="url(#ht-b-fine)"></circle></svg>
+          </div>
+          <h3>Ten Bridges</h3>
+          <p class="work-meta">
+            <span>6-panel concertina · A4 long</span>
+            <span>120 copies · kraft 140 gsm</span>
+            <span>Pink + blue <span class="chip-inks" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="x"></i></span></span>
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= PAPER & INK ========================== -->
+  <section id="stocks" class="band" aria-labelledby="stocks-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-num">03</p>
+        <h2 id="stocks-h">Paper &amp; ink</h2>
+        <p class="sub">Two inks and a short shelf of uncoated paper. There is no third ink drum — the third colour is what happens where the first two land on top of each other.</p>
+      </div>
+
+      <div class="stock-cols">
+        <div class="reveal">
+          <h3 style="font-size:var(--step-1);text-transform:uppercase;margin-bottom:1rem">Ink</h3>
+
+          <div class="swatch-row">
+            <div class="swatch">
+              <div class="chip a"></div>
+              <p class="lbl"><b>Plate A</b><span>Fluoro pink · #FF48B0</span></p>
+              <div class="ramp" aria-hidden="true"><i class="a"></i><i class="a p70"></i><i class="a p40"></i><i class="a p20"></i></div>
+              <div class="ramp-lbl" aria-hidden="true"><span>100</span><span>70</span><span>40</span><span>20</span></div>
+            </div>
+            <div class="swatch">
+              <div class="chip b"></div>
+              <p class="lbl"><b>Plate B</b><span>Blue · #0078BF</span></p>
+              <div class="ramp" aria-hidden="true"><i class="b"></i><i class="b p70"></i><i class="b p40"></i><i class="b p20"></i></div>
+              <div class="ramp-lbl" aria-hidden="true"><span>100</span><span>70</span><span>40</span><span>20</span></div>
+            </div>
+            <div class="swatch">
+              <div class="chip x"></div>
+              <p class="lbl"><b>A × B</b><span>Overlap · #002077</span></p>
+              <p class="lbl" style="margin-top:.45rem"><span>Not a third drum. This is plate A multiplied by plate B on the stock — and it is the only ink on this page that carries type.</span></p>
+            </div>
+          </div>
+
+          <div class="swatch-demo" role="img" aria-label="Demonstration: a pink disc and a blue disc overlapping. Where they cross, the two inks multiply into the third, dark colour.">
+            <svg class="ink a" viewBox="0 0 400 190" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet"><circle cx="165" cy="95" r="70" fill="#FF48B0"></circle><rect x="20" y="20" width="60" height="150" fill="url(#ht-a)"></rect></svg>
+            <svg class="ink b" viewBox="0 0 400 190" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet"><circle cx="235" cy="95" r="70" fill="#0078BF"></circle><rect x="320" y="20" width="60" height="150" fill="url(#ht-b)"></rect></svg>
+          </div>
+          <p class="mono meta" style="margin-top:.5rem">Hover the block above, or flip the header switch, to pull both discs into register.</p>
+        </div>
+
+        <div class="reveal">
+          <h3 style="font-size:var(--step-1);text-transform:uppercase;margin-bottom:1rem">Stock</h3>
+          <div class="tscroll">
+            <table class="spec">
+              <caption>Sample house stocks and sheet prices — replace with your merchant's list</caption>
+              <thead>
+                <tr><th scope="col">Stock</th><th scope="col">Weight</th><th scope="col">Per sheet</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Bulky uncoated, white</th><td>90 gsm</td><td>£0.08</td></tr>
+                <tr><th scope="row">Uncoated offset, white</th><td>100 gsm</td><td>£0.09</td></tr>
+                <tr><th scope="row">Recycled, grey</th><td>120 gsm</td><td>£0.12</td></tr>
+                <tr><th scope="row">Kraft, unbleached</th><td>140 gsm</td><td>£0.15</td></tr>
+                <tr><th scope="row">Laid, ivory</th><td>160 gsm</td><td>£0.18</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:.8rem;margin-top:1.6rem">
+            <div class="swatch"><div class="chip" style="background:var(--stock);height:60px"></div><p class="lbl"><span>White</span></p></div>
+            <div class="swatch"><div class="chip" style="background:var(--stock-2);height:60px"></div><p class="lbl"><span>Off-white</span></p></div>
+            <div class="swatch"><div class="chip" style="background:var(--stock-3);height:60px"></div><p class="lbl"><span>Kraft</span></p></div>
+          </div>
+
+          <p class="mono meta" style="margin-top:1.4rem">Coated, gloss and pre-printed stocks will not take riso ink cleanly. Anything above 210 gsm has to be hand-fed and priced as a poster.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================== QUOTE ============================= -->
+  <section id="quote" aria-labelledby="quote-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-num">04</p>
+        <h2 id="quote-h">Price a job</h2>
+        <p class="sub">The rate card below is the whole of our pricing. The calculator just does the arithmetic on it — every line it prints is one of these rates multiplied by something you chose.</p>
+      </div>
+
+      <div class="quote-grid">
+        <form class="qform reveal" id="quote-form" novalidate>
+          <div class="field">
+            <label for="q-format">Format</label>
+            <select id="q-format" name="format">
+              <option value="a5" selected>A5 booklet — 4 pp per A4 sheet</option>
+              <option value="a4">A4 booklet — 4 pp per A3 sheet</option>
+              <option value="poster">A3 poster — single sheet, one side</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="q-pages">Pages</label>
+              <input type="number" id="q-pages" name="pages" value="24" min="4" max="64" step="4" inputmode="numeric">
+              <span class="hint">4 – 64, rounded up to a multiple of 4</span>
+            </div>
+            <div class="field">
+              <label for="q-copies">Copies</label>
+              <input type="number" id="q-copies" name="copies" value="100" min="25" max="500" step="25" inputmode="numeric">
+              <span class="hint">25 – 500</span>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="q-inks">Inks</label>
+              <select id="q-inks" name="inks">
+                <option value="1">1 — one pass</option>
+                <option value="2" selected>2 — two passes, with overlap</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="q-bind">Binding</label>
+              <select id="q-bind" name="bind">
+                <option value="saddle" selected>Saddle stitch</option>
+                <option value="side">Side staple</option>
+                <option value="stab">Japanese stab bind</option>
+                <option value="none">Loose leaves</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="q-stock">Stock</label>
+            <select id="q-stock" name="stock">
+              <option value="bulky90">Bulky uncoated, white — 90 gsm</option>
+              <option value="white100" selected>Uncoated offset, white — 100 gsm</option>
+              <option value="grey120">Recycled, grey — 120 gsm</option>
+              <option value="kraft140">Kraft, unbleached — 140 gsm</option>
+              <option value="ivory160">Laid, ivory — 160 gsm</option>
+            </select>
+          </div>
+
+          <p class="mono meta" style="margin:0">Figures recalculate as you change these fields. With JavaScript off, the panel shows the worked example for the settings above and the full rate card still applies.</p>
+        </form>
+
+        <div class="q-out reveal">
+          <h3>Estimate</h3>
+          <p class="q-summary" id="q-summary">24 pp A5 booklet · 100 copies · 2 inks · Uncoated offset, white 100 gsm · Saddle stitch</p>
+
+          <div class="tscroll">
+            <table class="lines">
+              <caption class="mono meta" style="text-align:left;padding-bottom:.6rem">Sample rates. Not a contract, not a real business.</caption>
+              <thead>
+                <tr><th scope="col">Line</th><th scope="col">Basis</th><th scope="col" class="n">Amount</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Job setup &amp; proof</th><td>flat</td><td class="n">£18.00</td></tr>
+                <tr><th scope="row">Masters</th><td id="q-masters">24 masters @ £1.15</td><td class="n" id="q-cost-masters">£27.60</td></tr>
+                <tr><th scope="row">Impressions</th><td id="q-impressions">2,400 @ £0.028</td><td class="n" id="q-cost-print">£67.20</td></tr>
+                <tr><th scope="row">Paper</th><td id="q-paper">600 sheets @ £0.09</td><td class="n" id="q-cost-paper">£54.00</td></tr>
+                <tr><th scope="row">Binding</th><td id="q-bindbasis">£12.00 setup + 100 @ £0.35</td><td class="n" id="q-cost-bind">£47.00</td></tr>
+              </tbody>
+              <tfoot>
+                <tr><th scope="row">Total</th><td id="q-sheets">6 sheets per copy · 12 sides</td><td class="n" id="q-total">£213.80</td></tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <p class="q-total" aria-live="polite"><span id="q-total-big">£213.80</span></p>
+          <p class="q-percopy" id="q-percopy">£2.14 per copy</p>
+
+          <p class="q-note">Masters: one per ink, per side of sheet. Impressions: sides × inks × copies, priced in three bands. Overs are run at cost and are not included above. A real studio would add VAT, delivery and a deposit line here.</p>
+        </div>
+      </div>
+
+      <div class="tscroll reveal" style="margin-top:3rem">
+        <table class="spec">
+          <caption>Rate card — the printed source for every figure the calculator uses. Sample data.</caption>
+          <thead>
+            <tr><th scope="col">Line</th><th scope="col">Basis</th><th scope="col">Rate</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Job setup &amp; proof</th><td>per job</td><td>£18.00</td></tr>
+            <tr><th scope="row">Master</th><td>one per ink, per side</td><td>£1.15</td></tr>
+            <tr><th scope="row">Impressions, 1 – 799</th><td>each</td><td>£0.042</td></tr>
+            <tr><th scope="row">Impressions, 800 – 1,999</th><td>each</td><td>£0.034</td></tr>
+            <tr><th scope="row">Impressions, 2,000 +</th><td>each</td><td>£0.028</td></tr>
+            <tr><th scope="row">Saddle stitch</th><td>setup + per copy</td><td>£12.00 + £0.35</td></tr>
+            <tr><th scope="row">Side staple</th><td>setup + per copy</td><td>£8.00 + £0.22</td></tr>
+            <tr><th scope="row">Japanese stab bind</th><td>setup + per copy</td><td>£20.00 + £1.10</td></tr>
+            <tr><th scope="row">Loose leaves</th><td>—</td><td>£0.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= ARTWORK ============================ -->
+  <section id="artwork" class="band" aria-labelledby="artwork-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-num">05</p>
+        <h2 id="artwork-h">Sending artwork</h2>
+        <p class="sub">Riso is a separation process, not a colour process. You do not send us a colour file and pick two inks — you send us one greyscale file per ink, and we load the drums to match.</p>
+      </div>
+
+      <ol class="steps reveal">
+        <li>
+          <span class="n">01</span>
+          <div>
+            <h3>Separate by ink, not by colour</h3>
+            <p>Build one greyscale layer per ink. Black in that layer means 100% of that ink; 40% grey means a 40% halftone of it. Where two layers both carry ink, you get the overlap colour — plan for it rather than discovering it.</p>
+          </div>
+        </li>
+        <li>
+          <span class="n">02</span>
+          <div>
+            <h3>Export one file per plate</h3>
+            <p>300 dpi, greyscale, no ICC conversion, at final trim size. Name them so we cannot get them the wrong way round: <code>jobname_A_pink.pdf</code> and <code>jobname_B_blue.pdf</code>.</p>
+          </div>
+        </li>
+        <li>
+          <span class="n">03</span>
+          <div>
+            <h3>Design for ±1.5 mm of drift</h3>
+            <p>The sheet moves between passes. Do not build artwork that only works when the plates land perfectly — no hairline keylines around a second-ink fill, no two-ink type below 14 pt, no reliance on a 0.5 mm gap.</p>
+          </div>
+        </li>
+        <li>
+          <span class="n">04</span>
+          <div>
+            <h3>Keep solids under 85%</h3>
+            <p>Riso ink sits on the surface and takes 48 hours to dry. Large flat solids will offset onto the facing page and roller-mark down the run. A 70% halftone reads darker on the sheet than a 100% solid looks on screen.</p>
+          </div>
+        </li>
+        <li>
+          <span class="n">05</span>
+          <div>
+            <h3>Margins and bleed</h3>
+            <p>5 mm clear of trim on all four sides. Full bleed is possible but has to be printed on a larger sheet and trimmed down, which changes the stock line on your quote — tell us up front.</p>
+          </div>
+        </li>
+        <li>
+          <span class="n">06</span>
+          <div>
+            <h3>Send a link, get a proof</h3>
+            <p>Any file link is fine. We come back within two working days with a printed proof of one spread in the actual inks on the actual stock, photographed and posted. Nothing goes to a full run without that proof signed off.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="art-cols">
+        <div class="reveal">
+          <h3 style="font-size:var(--step-1);text-transform:uppercase;margin-bottom:.9rem">Things that print beautifully, and things that do not</h3>
+          <ul class="dos">
+            <li><span class="yes">DO</span><span>Coarse halftones — 34 to 65 lpi looks like riso, finer just looks like a bad photocopy.</span></li>
+            <li><span class="yes">DO</span><span>Overprint deliberately: let plate A and plate B cross so the overlap colour appears where you want it.</span></li>
+            <li><span class="yes">DO</span><span>Type in one ink at a time. Single-ink type is crisp at any size the paper can hold.</span></li>
+            <li><span class="yes">DO</span><span>Leave the paper doing work. Unprinted stock is the fourth value in a two-ink job.</span></li>
+            <li><span class="no">NO</span><span>Fine registration tricks: knockout keylines, 0.25 pt rules between inks, tight two-ink logos.</span></li>
+            <li><span class="no">NO</span><span>Full-page 100% solids, especially on the reverse of another full-page solid.</span></li>
+            <li><span class="no">NO</span><span>CMYK or RGB artwork sent as one flat file and a note saying "use pink and blue".</span></li>
+            <li><span class="no">NO</span><span>Photographs converted straight to greyscale without a halftone. They come out muddy.</span></li>
+          </ul>
+        </div>
+
+        <div class="reveal">
+          <div class="tscroll">
+            <table class="spec">
+              <caption>File checklist</caption>
+              <tbody>
+                <tr><th scope="row">Format</th><td>PDF/X-1a, TIFF or PSD</td></tr>
+                <tr><th scope="row">Colour mode</th><td>greyscale, 8-bit</td></tr>
+                <tr><th scope="row">Resolution</th><td>300 dpi at trim size</td></tr>
+                <tr><th scope="row">Halftone</th><td>34 – 65 lpi, applied by you</td></tr>
+                <tr><th scope="row">Max density</th><td>85%</td></tr>
+                <tr><th scope="row">Safe margin</th><td>5 mm from trim</td></tr>
+                <tr><th scope="row">Bleed</th><td>3 mm, on an oversize sheet</td></tr>
+                <tr><th scope="row">Fonts</th><td>outlined or embedded</td></tr>
+                <tr><th scope="row">One file per</th><td>ink, per side</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mono meta" style="margin-top:1.2rem">"Risograph" and "RISO" are trademarks of Riso Kagaku Corporation. This page uses "riso" descriptively, for the stencil-duplication process — it is not a claim of affiliation, authorisation or dealership. Confirm the current trademark position before you publish any page that uses the word.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= CONTACT ============================ -->
+  <section id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-num">06</p>
+        <h2 id="contact-h">Come to the room</h2>
+        <p class="sub">We would rather you saw the inks on the actual stock before you commit to a run. Bring a rough, or a file, or nothing at all.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="reveal">
+          <form class="cform" id="contact-form">
+            <div class="field">
+              <label for="c-name">Your name</label>
+              <input type="text" id="c-name" name="name" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="c-email">Email</label>
+              <input type="email" id="c-email" name="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="c-kind">What is it</label>
+              <select id="c-kind" name="kind">
+                <option>Zine or booklet</option>
+                <option>Poster</option>
+                <option>Artist book</option>
+                <option>Record insert or sleeve</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="c-msg">Tell us about the job</label>
+              <textarea id="c-msg" name="message" required></textarea>
+            </div>
+            <div>
+              <button class="btn" type="submit">Send it over</button>
+            </div>
+            <p class="mono meta" style="margin:0">Demo form. It is not wired to a backend and submitting it stores nothing — connect it to your own handler before you ship.</p>
+          </form>
+        </div>
+
+        <div class="reveal">
+          <address class="addr">
+            <dl>
+              <dt>Studio</dt>
+              <dd>Unit 4, Ferrous Yard<br>Bell Lane<br>Riverside <span class="sample">sample address</span></dd>
+              <dt>Email</dt>
+              <dd><a href="mailto:press@twoinkpress.example">press@twoinkpress.example</a> <span class="sample">reserved .example domain</span></dd>
+              <dt>Phone</dt>
+              <dd>01632 960 148 <span class="sample">drama-reserved number</span></dd>
+            </dl>
+          </address>
+
+          <div class="tscroll" style="margin-top:1.8rem">
+            <table class="spec">
+              <caption>Sample opening hours — the press room, not a shop</caption>
+              <tbody>
+                <tr><th scope="row">Monday – Thursday</th><td>10:00 – 18:00</td></tr>
+                <tr><th scope="row">Friday</th><td>10:00 – 15:00, collections only</td></tr>
+                <tr><th scope="row">Saturday</th><td>by appointment</td></tr>
+                <tr><th scope="row">Sunday</th><td>closed</td></tr>
+                <tr><th scope="row">Drying room</th><td>48 h before any collection</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="mono meta" style="margin-top:1.4rem">Open studio on the last Thursday of the month: bring a file, print one A4 sheet in two inks, keep it. Sample event — replace or remove it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="foot-mark">Two Ink<br>Press</p>
+
+    <div class="foot-cols">
+      <div>
+        <h2>Studio</h2>
+        <ul>
+          <li>Unit 4, Ferrous Yard</li>
+          <li>Bell Lane, Riverside</li>
+          <li>Sample address</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:press@twoinkpress.example">press@twoinkpress.example</a></li>
+          <li>01632 960 148</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Sections</h2>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#stocks">Paper &amp; ink</a></li>
+          <li><a href="#quote">Pricing</a></li>
+          <li><a href="#artwork">Send artwork</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Colophon</h2>
+        <ul>
+          <li>Ink A #FF48B0</li>
+          <li>Ink B #0078BF</li>
+          <li>A × B #002077</li>
+          <li>Stock #F3F0E6</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="disclaimer">
+      <b>Fictional demonstration page.</b> "Two Ink Press" is an invented brand built to demonstrate a print-studio layout. No such company exists. It holds no company registration, no certification and no award; it has been mentioned in no publication; none of its work, clients, staff, opening hours or events are real. Every price, rate, specification, tolerance, run length, page count and stock figure on this page is sample data invented for layout purposes, and the quote calculator prices nothing that can be bought. The address is invented, the domain uses the reserved <code>.example</code> TLD, and the telephone number is drawn from a range reserved for fiction — verify both before you publish. Replace all of it before this page goes anywhere near a real business.
+    </p>
+  </div>
+</footer>
+
+<div class="grain" aria-hidden="true"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var doc = document;
+
+  /* ---------- small helpers ---------- */
+  function el(id){ return doc.getElementById(id); }
+  function txt(id, s){ var n = el(id); if(n){ n.textContent = s; } }
+  function numOf(id, fallback){
+    var n = el(id);
+    if(!n){ return fallback; }
+    var v = parseFloat(n.value);
+    return isFinite(v) ? v : fallback;
+  }
+  function valOf(id, fallback){
+    var n = el(id);
+    return (n && n.value) ? n.value : fallback;
+  }
+  function clamp(v, lo, hi){ return v < lo ? lo : (v > hi ? hi : v); }
+  function money(n){ return '£' + n.toFixed(2); }
+  /* per-impression rates are quoted to three places on the rate card,
+     so they must NOT go through money() — 0.028 would print as £0.03 */
+  function rateStr(n){ return '£' + n.toFixed(3); }
+  function grp(n){
+    // thousands separator without relying on locale data
+    var s = String(Math.round(n)), out = '', i, c = 0;
+    for(i = s.length - 1; i >= 0; i--){
+      out = s.charAt(i) + out;
+      c++;
+      if(c % 3 === 0 && i > 0){ out = ',' + out; }
+    }
+    return out;
+  }
+
+  /* =================================================================
+     1. SCROLL REVEAL
+     Base CSS keeps .reveal visible; the hidden start state only exists
+     under `.js` AND no-preference, so nothing can get stuck invisible.
+     ================================================================= */
+  function initReveal(){
+    var els = [].slice.call(doc.querySelectorAll('.reveal'));
+    if(!els.length){ return; }
+
+    function showAll(){
+      for(var i = 0; i < els.length; i++){ els[i].classList.add('in'); }
+    }
+
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce || !('IntersectionObserver' in window)){ showAll(); return; }
+
+    var io = new IntersectionObserver(function(entries){
+      for(var i = 0; i < entries.length; i++){
+        if(entries[i].isIntersecting){
+          entries[i].target.classList.add('in');
+          io.unobserve(entries[i].target);
+        }
+      }
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+
+    for(var i = 0; i < els.length; i++){ io.observe(els[i]); }
+    window.setTimeout(showAll, 3000);   // safety net
+  }
+
+  /* =================================================================
+     2. QUOTE CALCULATOR
+     Every rate here is also printed in the visible rate card, and the
+     HTML ships the default result already rendered, so the panel is
+     correct and complete with JavaScript disabled.
+     ================================================================= */
+  var SETUP_FEE  = 18.00;
+  var MASTER_FEE = 1.15;
+
+  var FORMATS = {
+    a5:     { label: 'A5 booklet',  poster: false },
+    a4:     { label: 'A4 booklet',  poster: false },
+    poster: { label: 'A3 poster',   poster: true  }
+  };
+  var STOCKS = {
+    bulky90:  { label: 'Bulky uncoated, white 90 gsm',  price: 0.08 },
+    white100: { label: 'Uncoated offset, white 100 gsm', price: 0.09 },
+    grey120:  { label: 'Recycled, grey 120 gsm',        price: 0.12 },
+    kraft140: { label: 'Kraft, unbleached 140 gsm',     price: 0.15 },
+    ivory160: { label: 'Laid, ivory 160 gsm',           price: 0.18 }
+  };
+  var BINDS = {
+    saddle: { label: 'Saddle stitch',      setup: 12.00, per: 0.35 },
+    side:   { label: 'Side staple',        setup:  8.00, per: 0.22 },
+    stab:   { label: 'Japanese stab bind', setup: 20.00, per: 1.10 },
+    none:   { label: 'Loose leaves',       setup:  0.00, per: 0.00 }
+  };
+
+  function rateFor(impressions){
+    if(impressions >= 2000){ return 0.028; }
+    if(impressions >= 800){  return 0.034; }
+    return 0.042;
+  }
+
+  var lastBind = 'saddle';   /* remembered across a poster round trip */
+
+  function render(){
+    var fmtKey = valOf('q-format', 'a5');
+    var fmt    = FORMATS[fmtKey] || FORMATS.a5;
+
+    var pagesEl = el('q-pages');
+    var bindEl  = el('q-bind');
+
+    /* poster has no page count and no binding — reflect that in the UI
+       BEFORE reading the values back out. The previous binding is stashed
+       so that switching poster -> booklet does not silently leave the job
+       unbound (and the price quietly lower) after the round trip. */
+    if(fmt.poster){
+      if(pagesEl){ pagesEl.disabled = true; }
+      if(bindEl){
+        if(bindEl.value !== 'none'){ lastBind = bindEl.value; }
+        bindEl.value = 'none';
+        bindEl.disabled = true;
+      }
+    } else {
+      if(pagesEl){ pagesEl.disabled = false; }
+      if(bindEl){
+        if(bindEl.disabled && lastBind){ bindEl.value = lastBind; }
+        bindEl.disabled = false;
+      }
+    }
+
+    var copies = clamp(Math.round(numOf('q-copies', 100)), 25, 500);
+    var inks   = clamp(Math.round(numOf('q-inks', 2)), 1, 2);
+    var stock  = STOCKS[valOf('q-stock', 'white100')] || STOCKS.white100;
+    var bind   = BINDS[valOf('q-bind', 'saddle')]     || BINDS.saddle;
+
+    var pages, sheets, sides;
+    if(fmt.poster){
+      pages  = 0;
+      sheets = 1;
+      sides  = 1;
+      bind   = BINDS.none;
+    } else {
+      pages  = clamp(Math.round(numOf('q-pages', 24)), 4, 64);
+      pages  = Math.ceil(pages / 4) * 4;      // booklets fold in fours
+      sheets = pages / 4;
+      sides  = sheets * 2;
+    }
+
+    var masters     = sides * inks;                 // one per ink, per side
+    var masterCost  = masters * MASTER_FEE;
+    var impressions = sides * inks * copies;
+    var rate        = rateFor(impressions);
+    var printCost   = impressions * rate;
+    var paperSheets = sheets * copies;
+    var paperCost   = paperSheets * stock.price;
+    var bindCost    = bind.setup + bind.per * copies;
+    var total       = SETUP_FEE + masterCost + printCost + paperCost + bindCost;
+
+    var summary = (fmt.poster ? 'A3 poster, one side' : pages + ' pp ' + fmt.label)
+      + ' · ' + grp(copies) + ' copies'
+      + ' · ' + inks + (inks === 1 ? ' ink' : ' inks')
+      + ' · ' + stock.label
+      + ' · ' + bind.label;
+
+    txt('q-summary', summary);
+    txt('q-masters', grp(masters) + ' masters @ ' + money(MASTER_FEE));
+    txt('q-impressions', grp(impressions) + ' @ ' + rateStr(rate));
+    txt('q-paper', grp(paperSheets) + ' sheets @ ' + money(stock.price));
+    txt('q-bindbasis', bind.per === 0 && bind.setup === 0
+      ? 'none'
+      : money(bind.setup) + ' setup + ' + grp(copies) + ' @ ' + money(bind.per));
+    txt('q-sheets', grp(sheets) + (sheets === 1 ? ' sheet' : ' sheets') + ' per copy · ' + grp(sides) + (sides === 1 ? ' side' : ' sides'));
+
+    txt('q-cost-masters', money(masterCost));
+    txt('q-cost-print',   money(printCost));
+    txt('q-cost-paper',   money(paperCost));
+    txt('q-cost-bind',    money(bindCost));
+    txt('q-total',        money(total));
+    txt('q-total-big',    money(total));
+    txt('q-percopy',      money(total / copies) + ' per copy');
+  }
+
+  function initQuote(){
+    var form = el('quote-form');
+    if(!form){ return; }
+    form.addEventListener('input', render);
+    form.addEventListener('change', render);
+    form.addEventListener('submit', function(e){ e.preventDefault(); });
+    render();
+  }
+
+  /* =================================================================
+     3. DEMO CONTACT FORM — never actually posts anywhere
+     ================================================================= */
+  function initContact(){
+    var form = el('contact-form');
+    if(!form){ return; }
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if(typeof form.reportValidity === 'function' && !form.reportValidity()){ return; }
+      var btn = form.querySelector('button[type="submit"]');
+      if(btn){ btn.textContent = 'Demo form — nothing was sent'; }
+    });
+  }
+
+  /* ---------- boot: everything above is defined before this runs ---- */
+  initReveal();
+  initQuote();
+  initContact();
+})();
+</script>
+
+</body>
+</html>

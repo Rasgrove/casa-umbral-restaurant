@@ -1,0 +1,958 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tanyard Lane Games — small games, two colours, one bit</title>
+<meta name="description" content="Fictional demo template for a two-person indie game studio: a real 4x4 ordered-dither plate engine in pure CSS/SVG, a games and tools grid, a devlog, a press kit and a newsletter. Two colours only.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%231A0F00'/%3E%3Cg fill='%23FFB000'%3E%3Crect x='3' y='3' width='10' height='2'/%3E%3Crect x='7' y='5' width='2' height='8'/%3E%3C/g%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&amp;family=Silkscreen:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   TANYARD LANE GAMES — "Arcade dither / 1-bit"
+   Direction: Bayer Dither / 1-Bit Retro (../../aesthetic-directions.md #18)
+   FICTIONAL DEMO BRAND. Every game, tool, person, date and version below
+   is invented for this template.
+
+   THE WHOLE PALETTE IS TWO COLOURS:
+     --dark  #1A0F00   (amber CRT black)
+     --amber #FFB000   (the only other colour on the page)
+   plus their ORDERED-DITHER BLEND, which is not a third colour: it is a
+   4x4 Bayer threshold pattern of those same two values. Everything else
+   on the page is an alpha derivation of --amber. No third hue exists.
+
+   Contrast (computed, sRGB relative luminance, WCAG 2.x formula):
+     #FFB000 on #1A0F00 ............ 10.3:1   body + headings (AAA)
+     rgba(255,176,0,.72) on #1A0F00 . 5.8:1   secondary/meta text (AA)
+     rgba(255,176,0,.50) on #1A0F00 . 3.4:1   CONTROL borders (1.4.11 pass)
+     rgba(255,176,0,.35) on #1A0F00 . 2.3:1   DECORATIVE separator rules
+                                              ONLY — never a control edge,
+                                              never a meaningful boundary
+     #1A0F00 on #FFB000 ............ 10.3:1   inverted buttons / chips
+   On the --wash panel fill (8% amber over --dark, composite 44,28,0 = #2C1C00):
+     #FFB000 on the panel .......... 9.00:1
+     rgba(255,176,0,.72) on it ..... 5.33:1
+       (a translucent foreground composites against the backdrop it is
+        actually painted on: .72 amber over the PANEL is 196,135,0, not the
+        190.9,130.9,0 you get by compositing it over --dark. Compositing
+        against --dark and then comparing to the panel gives 5.07:1 — the
+        wrong backdrop, and the number this comment used to carry.)
+   Those figures are load-bearing: the .35 token appears only on rules that
+   separate rows and carry no information; every input edge, button edge,
+   chip edge and tag edge uses the .50 token so it clears WCAG 1.4.11.
+
+   TYPE NEVER SITS ON A DITHERED PLATE (the direction's own pitfall).
+   Captions live on an opaque --dark slab beside or beneath the plate.
+   ========================================================================== */
+
+/* ---------- the dither engine's animatable threshold ----------
+   Registering --bias as a <number> is what lets the threshold TRANSITION
+   instead of snapping. If @property is unavailable the variable still
+   works and the plate simply jumps between two dithered states — the
+   effect degrades, nothing breaks. (@property reached Baseline "newly
+   available" in mid-2024 per web.dev's own @property Baseline post and
+   should read "widely available" by now — confirm on webstatus.dev /
+   MDN BCD at write time rather than trusting this comment.) */
+@property --bias { syntax:'<number>'; inherits:false; initial-value:1; }
+/* --sweep is the hover/focus threshold offset, and it is a SEPARATE variable
+   from --bias on purpose. Declarations that come from a running CSS animation
+   outrank normal author declarations, so if hover and the hero's ambient
+   breathe both wrote --bias, the breathe would win and hover would be inert
+   on the hero. The filter adds the two, so the animation owns one term and
+   the interaction owns the other and neither can defeat the other. */
+@property --sweep { syntax:'<number>'; inherits:false; initial-value:0; }
+
+:root{
+  /* --- the entire palette. two values. --- */
+  --dark:#1A0F00;
+  --amber:#FFB000;
+
+  /* alpha derivations of --amber. no new hues. ratios stated above. */
+  --amber-dim:rgba(255,176,0,.72);    /* 5.8:1  secondary text          */
+  --line-strong:rgba(255,176,0,.50);  /* 3.4:1  control borders         */
+  --line:rgba(255,176,0,.35);         /* 2.3:1  decorative rules only   */
+  --wash:rgba(255,176,0,.08);         /* panel fill                     */
+  /* the CRT scanline is made of --dark, not a new hue: a scanline that
+     darkens is literally a blend of the two palette colours, and because
+     no type ever sits on a plate it costs nothing in contrast. */
+  --scan:rgba(26,15,0,.35);
+
+  /* the 4x4 Bayer threshold tile, authored at 1px per cell.
+     cell value = 255 - round(255 * (m + 0.5) / 16) for Bayer index m in
+       0  8  2 10
+      12  4 14  6
+       3 11  1  9
+      15  7 13  5
+     so that a 50% overlay of this tile onto a luminance field, crushed
+     with contrast(), reproduces the textbook ordered-dither comparison
+     "luminance > threshold". */
+  --bayer:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Crect x='0' y='0' width='1' height='1' fill='%23F7F7F7'/%3E%3Crect x='1' y='0' width='1' height='1' fill='%23787878'/%3E%3Crect x='2' y='0' width='1' height='1' fill='%23D7D7D7'/%3E%3Crect x='3' y='0' width='1' height='1' fill='%23585858'/%3E%3Crect x='0' y='1' width='1' height='1' fill='%23383838'/%3E%3Crect x='1' y='1' width='1' height='1' fill='%23B7B7B7'/%3E%3Crect x='2' y='1' width='1' height='1' fill='%23181818'/%3E%3Crect x='3' y='1' width='1' height='1' fill='%23979797'/%3E%3Crect x='0' y='2' width='1' height='1' fill='%23C7C7C7'/%3E%3Crect x='1' y='2' width='1' height='1' fill='%23484848'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%23E7E7E7'/%3E%3Crect x='3' y='2' width='1' height='1' fill='%23686868'/%3E%3Crect x='0' y='3' width='1' height='1' fill='%23080808'/%3E%3Crect x='1' y='3' width='1' height='1' fill='%23878787'/%3E%3Crect x='2' y='3' width='1' height='1' fill='%23282828'/%3E%3Crect x='3' y='3' width='1' height='1' fill='%23A7A7A7'/%3E%3C/svg%3E");
+
+  /* dither cell size: the tile is 4 Bayer cells wide, so --cell 8px
+     renders 2px cells. The hero calibration control rewrites this. */
+  --cell:8px;
+
+  --display:"Silkscreen","Courier New",ui-monospace,monospace;
+  --mono:"JetBrains Mono",ui-monospace,"Cascadia Mono","SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+
+  --t--2:clamp(.66rem,.63rem + .12vw,.74rem);
+  --t--1:clamp(.78rem,.74rem + .18vw,.88rem);
+  --t-0 :clamp(.94rem,.90rem + .20vw,1.03rem);
+  --t-1 :clamp(1.08rem,1.00rem + .34vw,1.28rem);
+  --t-2 :clamp(1.3rem,1.10rem + .85vw,1.85rem);
+  /* Silkscreen is a bitmap-lineage face: wide, small x-height, and it goes
+     illegible faster than a grotesque does. The display steps are capped
+     lower than a normal scale would allow, and led looser, for that reason. */
+  --t-3 :clamp(1.45rem,1.10rem + 1.5vw,2.3rem);
+  --t-4 :clamp(1.7rem,1.05rem + 2.9vw,3.5rem);
+
+  --pad:clamp(1.05rem,4.2vw,3.5rem);
+  --band:clamp(3.6rem,2.6rem + 5.4vw,7.5rem);
+  --measure:36em;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+
+*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0 }
+[hidden]{ display:none !important }   /* nothing may out-specify hidden */
+
+html{ -webkit-text-size-adjust:100%; scroll-padding-top:5.5rem }
+@media (prefers-reduced-motion:no-preference){ html{ scroll-behavior:smooth } }
+
+body{
+  background:var(--dark);
+  color:var(--amber);
+  font-family:var(--mono);
+  font-size:var(--t-0);
+  font-weight:400;
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* the calibration control, written in CSS so it survives JS being off */
+body:has(#cal-1:checked){ --cell:4px }
+body:has(#cal-2:checked){ --cell:8px }
+body:has(#cal-3:checked){ --cell:16px }
+
+h1,h2,h3,.display{ font-family:var(--display); font-weight:400; line-height:1.16; letter-spacing:0 }
+h1{ font-size:var(--t-4) }
+h2{ font-size:var(--t-3) }
+h3{ font-size:var(--t-1); line-height:1.28 }
+p{ max-width:var(--measure) }
+a{ color:var(--amber); text-underline-offset:.22em; text-decoration-thickness:1px }
+a:hover{ text-decoration-thickness:2px }
+img,svg{ max-width:100%; display:block }
+
+/* one ring, and outline-offset:3px puts it OUTSIDE the control, which is what
+   keeps it visible on the amber-filled states (.btn/.btn--fill on hover-focus,
+   a pressed .chip, a checked .cal label) — inset, it would be amber on amber.
+   TWO grounds exist under it, not one, and both clear 1.4.11's 3:1:
+     --dark ................ 10.3:1  every control on the page background
+     the --wash panel ...... 9.00:1  #copy-boiler, the one control that lives
+                                     inside a .panel (background:var(--wash)) */
+:focus-visible{ outline:2px solid var(--amber); outline-offset:3px }
+
+.wrap{ width:min(100% - (var(--pad) * 2), 74rem); margin-inline:auto }
+.band{ padding-block:var(--band) }
+.sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap }
+
+.skip{
+  position:absolute; left:.6rem; top:-6rem; z-index:99;
+  background:var(--amber); color:var(--dark); padding:.6rem 1rem;
+  font-family:var(--display); font-size:var(--t--1); text-decoration:none;
+}
+.skip:focus{ top:.6rem }
+
+/* ---------- micro type ---------- */
+.kicker{
+  font-family:var(--display); font-size:var(--t--2);
+  letter-spacing:.14em; text-transform:uppercase; color:var(--amber-dim);
+}
+.meta{ font-size:var(--t--1); color:var(--amber-dim); font-variant-numeric:tabular-nums }
+.idx{ font-family:var(--display); font-size:var(--t--2); color:var(--amber-dim); letter-spacing:.12em }
+.sample{
+  display:inline-block; font-size:var(--t--2); letter-spacing:.1em; text-transform:uppercase;
+  border:1px solid var(--line-strong); padding:.05em .45em; color:var(--amber-dim);
+  vertical-align:.12em;
+}
+
+/* ==========================================================================
+   THE SIGNATURE MOVE — a real 4x4 ordered dither in pure CSS + one SVG filter
+   --------------------------------------------------------------------------
+   .dth paints a full-colour tone field (CSS gradients and/or an inline-SVG
+   data URI). Its ::before lays the Bayer tile over it at opacity .5, so the
+   composited pixel is exactly  0.5*tone + 0.5*(1 - threshold).
+   The filter chain then does the rest:
+     grayscale(1)          -> luminance L
+     brightness(b)         -> shifts the effective threshold, where
+                              b = --bias + --sweep. b scales the mix, so the
+                              comparison becomes L > (1/b - 1) + t. Two terms,
+                              not one: --bias is what the hero's ambient
+                              @keyframes animates, --sweep is what hover and
+                              keyboard focus set. Animated declarations beat
+                              normal ones, so a single variable would leave
+                              hover dead on any plate that also breathes.
+     contrast(100000%)     -> hard step at 0.5, i.e. 1 BIT. The amount has
+                              to be large: a pixel sitting one 8-bit step
+                              from 0.5 is 1/510 away from the threshold, so
+                              anything under ~contrast(25500%) leaves a band
+                              of grey survivors and the page quietly stops
+                              being two colours. 1000x has margin.
+     url(#bit)             -> maps 0 -> --dark and 1 -> --amber
+   Result: a full-colour plate resolves to two colours through a textbook
+   ordered dither. No canvas, no WebGL, no image files.
+   ========================================================================== */
+.plate{ position:relative; overflow:hidden; border:1px solid var(--line-strong); background:var(--dark) }
+.plate > .dth{ position:absolute; inset:0 }
+
+.dth{
+  --bias:1;                           /* ambient term  — animated on the hero */
+  --sweep:0;                          /* interaction term — set by hover/focus */
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:100% 100%;          /* one value: applies to every layer */
+  background-image:var(--tone);
+  filter:grayscale(1) brightness(calc(var(--bias) + var(--sweep))) contrast(100000%) url(#bit);
+  transition:--sweep .55s var(--ease);
+}
+.dth::before{
+  content:"";
+  position:absolute; inset:0;
+  background-image:var(--bayer);
+  background-size:var(--cell) var(--cell);
+  background-repeat:repeat;
+  image-rendering:pixelated;
+  opacity:.5;                          /* the 50% mix IS the comparison */
+}
+/* hover / keyboard focus sweeps the threshold: more cells cross the line
+   in Bayer order, so the plate visibly "develops". This writes --sweep, NOT
+   --bias, so it still lands on the hero while the ambient breathe is running.
+   Effective brightness is --bias + .17: 1.17 on a static plate, and 1.11-1.26
+   on the hero, whose --bias is the 0.94-1.09 breathe rather than a flat 1. */
+.plate:hover .dth,
+.plate:focus-within .dth,
+.card:hover .dth,
+.card:focus-within .dth{ --sweep:.17 }
+
+/* the CRT layer — an alpha derivation of --amber, not a third colour */
+.plate--crt::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:repeating-linear-gradient(to bottom, var(--scan) 0 1px, transparent 1px 4px);
+}
+/* the literal pixel grid, used on the studio portraits */
+.plate--px::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background-image:
+    repeating-linear-gradient(to right,  var(--line) 0 1px, transparent 1px calc(var(--cell) * 2)),
+    repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px calc(var(--cell) * 2));
+}
+
+/* the full-bleed calibration ramp: a pure black-to-white gradient run
+   through the same engine. It is the most legible possible proof that the
+   dither is real and ordered, not a noise texture. */
+.ramp{ height:clamp(46px,7vw,86px); border-block:1px solid var(--line-strong) }
+.ramp .dth{ position:absolute; inset:0; --tone:linear-gradient(90deg,#000 0%,#fff 100%) }
+
+/* ---------- reveal (JS-gated; content is NEVER hidden without JS) ---------- */
+.js .rv{ opacity:0; transform:translateY(10px); transition:opacity .5s var(--ease), transform .5s var(--ease) }
+.js .rv.in{ opacity:1; transform:none }
+
+/* ---------- header ---------- */
+.hdr{
+  position:sticky; top:0; z-index:40;
+  background:var(--dark); border-bottom:1px solid var(--line-strong);
+}
+.hdr .row{ display:flex; align-items:center; gap:1rem; min-height:3.4rem; flex-wrap:wrap }
+.brand{ display:flex; align-items:center; gap:.6rem; text-decoration:none; font-family:var(--display); font-size:var(--t--1); letter-spacing:.06em }
+.brand svg{ width:22px; height:22px; flex:none }
+.nav{ margin-left:auto; display:flex; gap:clamp(.6rem,2vw,1.5rem); flex-wrap:wrap }
+.nav a{ font-size:var(--t--1); text-decoration:none; color:var(--amber-dim); letter-spacing:.06em }
+.nav a:hover,.nav a:focus-visible{ color:var(--amber); text-decoration:underline }
+
+/* ---------- hero ---------- */
+.hero{ min-height:100vh; min-height:100svh; display:flex; flex-direction:column; justify-content:center; padding-block:clamp(2.4rem,7vw,5rem) }
+.hero .grid{ display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:clamp(1.6rem,4vw,3.4rem); align-items:center }
+.hero h1{ margin:.7rem 0 1.1rem; max-width:14ch }
+.lead{ font-size:var(--t-1); color:var(--amber-dim); max-width:44ch }
+.cta{ display:flex; gap:.7rem; flex-wrap:wrap; margin-top:1.7rem }
+.btn{
+  font-family:var(--display); font-size:var(--t--1); letter-spacing:.06em;
+  padding:.72rem 1.15rem; border:1px solid var(--line-strong);
+  background:transparent; color:var(--amber); text-decoration:none;
+  cursor:pointer; transition:background .18s var(--ease), color .18s var(--ease);
+}
+.btn:hover,.btn:focus-visible{ background:var(--amber); color:var(--dark) }
+.btn--fill{ background:var(--amber); color:var(--dark); border-color:var(--amber) }
+.btn--fill:hover,.btn--fill:focus-visible{ background:transparent; color:var(--amber) }
+
+.hero-plate{ aspect-ratio:4 / 3 }
+.stats{ list-style:none; display:flex; flex-wrap:wrap; gap:0; margin-top:2.2rem; border-top:1px solid var(--line) }
+.stats li{ flex:1 1 8rem; padding:.85rem 1rem .85rem 0; border-bottom:1px solid var(--line) }
+.stats b{ display:block; font-family:var(--display); font-size:var(--t-2); font-weight:400; font-variant-numeric:tabular-nums }
+.stats span{ font-size:var(--t--2); color:var(--amber-dim); letter-spacing:.08em; text-transform:uppercase }
+
+/* calibration control (CSS-only — it works with JS disabled) */
+.cal{ border:0; margin-top:1.8rem }
+.cal legend{ display:block; font-size:var(--t--2); letter-spacing:.12em; text-transform:uppercase; color:var(--amber-dim); margin-bottom:.5rem; padding:0 }
+.cal-row{ position:relative; display:flex; align-items:center; gap:.5rem; flex-wrap:wrap }
+.cal input{ position:absolute; left:0; top:0; width:1px; height:1px; opacity:0; pointer-events:none }
+.cal label{
+  font-family:var(--display); font-size:var(--t--2); letter-spacing:.06em;
+  border:1px solid var(--line-strong); padding:.42rem .7rem; cursor:pointer;
+}
+.cal input:checked + label{ background:var(--amber); color:var(--dark); border-color:var(--amber) }
+.cal input:focus-visible + label{ outline:2px solid var(--amber); outline-offset:3px }
+
+/* ---------- section heads ---------- */
+.head{ display:grid; grid-template-columns:5.5rem minmax(0,1fr); gap:1rem; align-items:start; border-top:1px solid var(--line-strong); padding-top:1.1rem; margin-bottom:clamp(1.8rem,4vw,3rem) }
+.head p{ color:var(--amber-dim); margin-top:.7rem }
+
+/* ---------- work grid ---------- */
+.work{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(.9rem,2vw,1.4rem) }
+.card{ display:flex; flex-direction:column; border:1px solid var(--line-strong); background:var(--dark); text-decoration:none; color:var(--amber) }
+.card .shot{ position:relative; aspect-ratio:5 / 4; overflow:hidden; border-bottom:1px solid var(--line-strong) }
+.card .shot > .dth{ position:absolute; inset:0 }
+.card .body{ padding:1rem 1.05rem 1.15rem; background:var(--dark) }  /* opaque: type never on dither */
+.card h3{ margin:.35rem 0 .5rem }
+.card h3 a{ color:inherit; text-decoration:none }
+.card:hover h3 a,.card h3 a:focus-visible{ text-decoration:underline; text-decoration-thickness:2px }
+.card p{ font-size:var(--t--1); color:var(--amber-dim) }
+.card .tags{ margin-top:.8rem; display:flex; gap:.4rem; flex-wrap:wrap }
+.tag{ font-size:var(--t--2); letter-spacing:.08em; text-transform:uppercase; border:1px solid var(--line-strong); padding:.1em .45em; color:var(--amber-dim) }
+.tag--on{ background:var(--amber); color:var(--dark); border-color:var(--amber) }
+.card:hover,.card:focus-within{ border-color:var(--amber) }
+code{ font-family:var(--mono); font-size:.94em; border:1px solid var(--line-strong); padding:.05em .35em }
+
+/* ---------- devlog ---------- */
+.filters{ display:none }
+.js .filters{ display:flex; align-items:center; gap:.5rem; flex-wrap:wrap; margin-bottom:1.4rem }
+.chip{
+  font-family:var(--display); font-size:var(--t--2); letter-spacing:.06em;
+  border:1px solid var(--line-strong); background:transparent; color:var(--amber);
+  padding:.42rem .75rem; cursor:pointer;
+}
+.chip[aria-pressed="true"]{ background:var(--amber); color:var(--dark); border-color:var(--amber) }
+.log-count{ font-size:var(--t--1); color:var(--amber-dim); margin-left:auto }
+.log{ list-style:none; border-top:1px solid var(--line-strong) }
+.log .entry{ border-bottom:1px solid var(--line); padding:1.15rem 0 1.3rem }
+.log .top{ display:flex; gap:.9rem; align-items:baseline; flex-wrap:wrap }
+.log time{ font-size:var(--t--1); color:var(--amber-dim); font-variant-numeric:tabular-nums; letter-spacing:.04em }
+.log h3{ font-size:var(--t-1); flex:1 1 16rem }
+.log p{ margin-top:.5rem; color:var(--amber-dim) }
+.ver{ font-size:var(--t--2); letter-spacing:.06em; border:1px solid var(--line-strong); padding:.1em .45em; font-variant-numeric:tabular-nums }
+
+/* ---------- studio ---------- */
+.studio{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.85fr); gap:clamp(1.6rem,4vw,3.2rem); align-items:start }
+.crew{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(.9rem,2vw,1.3rem) }
+.crew figure{ border:1px solid var(--line-strong) }
+.crew .plate{ border:0; border-bottom:1px solid var(--line-strong); aspect-ratio:3 / 4 }
+.crew figcaption{ padding:.7rem .8rem .8rem; background:var(--dark) }
+.crew strong{ display:block; font-family:var(--display); font-weight:400; font-size:var(--t--1) }
+.crew span{ font-size:var(--t--2); color:var(--amber-dim) }
+.facts{ margin-top:1.6rem; border-top:1px solid var(--line) }
+.facts div{ display:grid; grid-template-columns:9.5rem minmax(0,1fr); gap:1rem; padding:.6rem 0; border-bottom:1px solid var(--line) }
+.facts dt{ font-size:var(--t--2); letter-spacing:.1em; text-transform:uppercase; color:var(--amber-dim) }
+.facts dd{ font-size:var(--t--1) }
+.prose p + p{ margin-top:1rem }
+
+/* ---------- press ---------- */
+.press{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:clamp(1.6rem,4vw,3rem); align-items:start }
+.panel{ border:1px solid var(--line-strong); padding:clamp(1rem,2.6vw,1.7rem); background:var(--wash) }
+.panel h3{ margin-bottom:.8rem }
+.boiler{ font-size:var(--t--1); color:var(--amber); border-left:2px solid var(--line-strong); padding-left:.9rem }
+.assets{ list-style:none; margin-top:.4rem }
+.assets li{ display:flex; gap:.7rem; align-items:baseline; flex-wrap:wrap; padding:.6rem 0; border-bottom:1px solid var(--line) }
+.assets .n{ font-size:var(--t--1) }
+.assets .s{ font-size:var(--t--2); color:var(--amber-dim); margin-left:auto; font-variant-numeric:tabular-nums }
+.status{ font-size:var(--t--1); color:var(--amber-dim); margin-top:.7rem; min-height:1.4em }
+
+/* ---------- newsletter ---------- */
+.news{ border:1px solid var(--line-strong); padding:clamp(1.2rem,3.4vw,2.6rem) }
+.sub{ display:flex; gap:.6rem; flex-wrap:wrap; margin-top:1.2rem; align-items:flex-end }
+.field{ flex:1 1 16rem }
+.field label{ display:block; font-size:var(--t--2); letter-spacing:.1em; text-transform:uppercase; color:var(--amber-dim); margin-bottom:.4rem }
+.field input{
+  width:100%; font:inherit; font-size:var(--t-0); color:var(--amber);
+  background:transparent; border:1px solid var(--line-strong);  /* 3.4:1 */
+  padding:.7rem .8rem;
+}
+.field input::placeholder{ color:var(--amber-dim); opacity:1 }
+.field input:focus-visible{ border-color:var(--amber) }
+
+/* ---------- footer ---------- */
+.ftr{ border-top:1px solid var(--line-strong); padding-block:var(--band) }
+.ftr-grid{ display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); gap:clamp(1.6rem,4vw,3rem) }
+.ftr-nav{ list-style:none; display:flex; flex-direction:column; gap:.45rem }
+.ftr-nav a{ font-size:var(--t--1); text-decoration:none; color:var(--amber-dim) }
+.ftr-nav a:hover{ color:var(--amber); text-decoration:underline }
+.demo-marker{
+  margin-top:2.4rem; border:1px solid var(--line-strong); padding:1rem 1.1rem;
+  font-size:var(--t--1); color:var(--amber-dim); max-width:64ch;
+}
+.demo-marker strong{ color:var(--amber); font-weight:700 }
+
+/* ---------- responsive ---------- */
+@media (max-width:960px){
+  .work{ grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .hero .grid,.studio,.press,.ftr-grid{ grid-template-columns:minmax(0,1fr) }
+  .hero{ min-height:auto }
+  .hero-plate{ aspect-ratio:16 / 9 }
+}
+@media (max-width:640px){
+  .work{ grid-template-columns:minmax(0,1fr) }
+  .head{ grid-template-columns:minmax(0,1fr); gap:.4rem }
+  .facts div{ grid-template-columns:minmax(0,1fr); gap:.1rem }
+  .log-count{ margin-left:0; width:100% }
+}
+@media (max-width:380px){
+  .crew{ grid-template-columns:minmax(0,1fr) }
+  .stats li{ flex:1 1 100% }
+}
+
+/* ---------- reduced motion: a STATIC dithered frame ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{ scroll-behavior:auto }
+  *,*::before,*::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important }
+  /* the plate keeps its dither, it just stops moving: no threshold sweep
+     on hover, no ambient breathe, and the reveals rest visible. */
+  .dth{ transition:none }
+  .plate:hover .dth,.plate:focus-within .dth,
+  .card:hover .dth,.card:focus-within .dth{ --sweep:0 }
+  .plate--hero .dth{ animation:none }   /* --bias falls back to its 1 */
+  .js .rv{ opacity:1 !important; transform:none !important }
+}
+
+/* ---------- ambient threshold breathe (hero plate only) ---------- */
+@keyframes tide{ 0%,100%{ --bias:.94 } 50%{ --bias:1.09 } }
+@media (prefers-reduced-motion:no-preference){
+  .plate--hero .dth{ animation:tide 15s ease-in-out infinite }
+}
+
+/* ---------- print: drop the plates, keep the words ----------
+   REBIND THE TOKENS, not just body{color}. Roughly a third of the body copy
+   (.meta, .lead, .card p, .head p, .log p, .crew span, .facts dt, .assets .s,
+   .ftr-nav a, and the .demo-marker itself) carries an EXPLICIT
+   color:var(--amber-dim). body{color:#000} never reaches those, so on paper
+   they would stay at rgba(255,176,0,.72), composite to 255,198,71 on white
+   and land at 1.56:1 — invisible. The demo marker is the one block that must
+   survive a printout, so this block rebinds the palette itself. */
+@media print{
+  :root{
+    --dark:#FFFFFF;
+    --amber:#000000;        /* 21.00:1 on white */
+    --amber-dim:#333333;    /* 12.63:1 on white */
+    --line-strong:#666666;  /*  5.74:1 on white — borders            */
+    --line:#999999;         /*  2.85:1 on white — decorative rules   */
+    --wash:transparent;
+  }
+  body{ background:#fff; color:#000 }
+  /* .shot is the card cover — a dither plate that does NOT carry .plate, so it
+     has to be named here too, or 6 of the 10 dither surfaces survive print and
+     the "drop the plates, keep the words" claim above is false. Their filter
+     maps to the brand hexes and does not follow the rebound print tokens: with
+     background graphics on they print amber-on-brown, with them off (the UA
+     default) as six empty 5:4 boxes eating half the grid. */
+  .plate,.shot,.ramp,.hdr,.skip,.cal,.filters,.cta{ display:none !important }
+  /* the hero is 100svh on screen; on landscape paper that reserves a whole
+     page of whitespace, since its plate, CTA and calibration control are all
+     hidden above. (The 960px screen breakpoint that relaxes it matches
+     portrait A4/Letter but not landscape.) */
+  .hero{ min-height:auto }
+  a{ color:#000 }
+  /* the amber-filled controls that DO survive the line above (.tag--on in the
+     cards, the copy button, the subscribe submit) would print white-on-white
+     wherever the UA drops background colours, which is the default. Flatten
+     them to outlines. */
+  .btn,.btn--fill,.tag--on{ background:transparent; color:#000; border-color:#000 }
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- the 1-bit duotone map: input 0 -> #1A0F00, input 1 -> #FFB000.
+     tableValues are the sRGB channel values of those two colours, which is
+     why color-interpolation-filters must be sRGB and not the linearRGB default. -->
+<svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden">
+  <filter id="bit" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+    <feComponentTransfer>
+      <feFuncR type="table" tableValues="0.102 1"/>
+      <feFuncG type="table" tableValues="0.059 0.690"/>
+      <feFuncB type="table" tableValues="0 0"/>
+    </feComponentTransfer>
+  </filter>
+</svg>
+
+<header class="hdr">
+  <div class="wrap row">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 16 16" role="img" aria-label="Tanyard Lane Games mark: a 1-bit T">
+        <rect width="16" height="16" fill="none" stroke="currentColor" stroke-width="1"></rect>
+        <g fill="currentColor"><rect x="3" y="4" width="10" height="2"></rect><rect x="7" y="6" width="2" height="7"></rect></g>
+      </svg>
+      Tanyard Lane Games
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#work">Plates</a>
+      <a href="#devlog">Devlog</a>
+      <a href="#studio">Studio</a>
+      <a href="#press">Press</a>
+      <a href="#news">Post</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============================ HERO ============================ -->
+  <section class="hero wrap" id="top" aria-labelledby="h-hero">
+    <div class="grid">
+      <div>
+        <p class="kicker">Two-person studio &middot; one bit &middot; no gradients to hide behind</p>
+        <h1 id="h-hero">Everything we make resolves to two colours.</h1>
+        <p class="lead">We build small, finishable games and the tools we needed to make them. Every plate on this page is a full-colour image put through a 4&times;4 ordered dither in the browser &mdash; no export, no filter app, no image files anywhere in this document.</p>
+
+        <div class="cta">
+          <a class="btn btn--fill" href="#work">See the plates</a>
+          <a class="btn" href="#press">Press kit</a>
+        </div>
+
+        <fieldset class="cal">
+          <legend>Dither cell size</legend>
+          <div class="cal-row">
+            <input type="radio" name="cal" id="cal-1">
+            <label for="cal-1">1&nbsp;px</label>
+            <input type="radio" name="cal" id="cal-2" checked>
+            <label for="cal-2">2&nbsp;px</label>
+            <input type="radio" name="cal" id="cal-3">
+            <label for="cal-3">4&nbsp;px</label>
+          </div>
+        </fieldset>
+
+        <ul class="stats">
+          <li><b>4</b><span>released</span></li>
+          <li><b>1</b><span>in development</span></li>
+          <li><b>2</b><span>people</span></li>
+          <li><b>1</b><span>bit</span></li>
+        </ul>
+      </div>
+
+      <figure class="plate plate--hero plate--crt hero-plate">
+        <div class="dth" style="--tone:
+          url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 240' preserveAspectRatio='none'%3E%3Cpath d='M216 58 L320 20 L320 96 Z' fill='%23FFD98A' fill-opacity='.6'/%3E%3Cpath d='M0 196 L38 178 L74 190 L112 172 L152 188 L192 170 L236 186 L276 168 L320 184 L320 240 L0 240 Z' fill='%23000408'/%3E%3Cpath d='M198 74 h24 l7 108 h-38 z' fill='%23000408'/%3E%3Crect x='195' y='56' width='30' height='18' fill='%23000408'/%3E%3Crect x='203' y='60' width='14' height='10' fill='%23FFF6D0'/%3E%3Crect x='192' y='50' width='36' height='6' fill='%23000408'/%3E%3Cpath d='M0 214 h320 v6 H0 z' fill='%23071528' fill-opacity='.7'/%3E%3C/svg%3E&quot;),
+          radial-gradient(circle at 68% 22%, #FFF8DD 0 3.5%, #FFD583 3.5% 7%, rgba(255,168,64,.55) 7% 24%, rgba(255,140,40,0) 44%),
+          linear-gradient(180deg, #04091C 0 30%, #0C2050 30% 56%, #1B3F74 56% 63%, #030D1C 63% 100%);"></div>
+        <figcaption class="sr">Key art for the fictional game Cathode Harbour: a lighthouse throwing a beam across a night harbour, resolved to two colours by a 4 by 4 ordered dither.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- the calibration ramp: black to white, dithered. -->
+  <div class="plate ramp" role="img" aria-label="A black-to-white gradient rendered through the same 4 by 4 ordered dither, showing the full tone ramp as pure two-colour pattern.">
+    <div class="dth"></div>
+  </div>
+
+  <!-- ============================ WORK ============================ -->
+  <section class="band wrap" id="work" aria-labelledby="h-work">
+    <div class="head">
+      <p class="idx">01 / PLATES</p>
+      <div>
+        <h2 id="h-work">Games and tools</h2>
+        <p>Four released, one in development, one shelved and said so. Each cover below is a full-colour source image &mdash; blues, oranges, whites &mdash; that the page dithers down to the same two values as the text you are reading. Hover or tab to a card to sweep the threshold.</p>
+      </div>
+    </div>
+
+    <div class="work">
+
+      <article class="card rv">
+        <div class="shot">
+          <div class="dth" style="--tone:
+            url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 160' preserveAspectRatio='none'%3E%3Cpath d='M0 104 L28 96 L56 106 L88 94 L120 106 L152 92 L200 104 L200 160 L0 160 Z' fill='%23000408'/%3E%3Cpath d='M92 62 h16 l5 44 h-26 z' fill='%23000408'/%3E%3Crect x='89' y='52' width='22' height='11' fill='%23000408'/%3E%3Crect x='95' y='55' width='10' height='6' fill='%23FFF3C4'/%3E%3Cpath d='M0 126 h200 v4 H0 z' fill='%23081A30' fill-opacity='.8'/%3E%3C/svg%3E&quot;),
+            radial-gradient(circle at 52% 34%, #FFF4CE 0 4%, rgba(255,196,96,.5) 4% 20%, rgba(255,150,50,0) 40%),
+            linear-gradient(180deg, #050C22 0 42%, #123059 42% 64%, #020A18 64% 100%);"></div>
+        </div>
+        <div class="body">
+          <p class="meta">Released &middot; PC, Linux, handheld</p>
+          <h3><a href="#devlog">Cathode Harbour</a></h3>
+          <p>A night-shift game about running a failing lighthouse with a lamp that has only two states. Fourteen hours, no combat, one ending you can miss.</p>
+          <div class="tags"><span class="tag tag--on">Game</span><span class="tag">2026</span><span class="tag">Solo</span></div>
+        </div>
+      </article>
+
+      <article class="card rv">
+        <div class="shot">
+          <div class="dth" style="--tone:
+            url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 160' preserveAspectRatio='none'%3E%3Cpath d='M0 118 L60 104 L120 112 L200 100 L200 160 L0 160 Z' fill='%23000408'/%3E%3Cpath d='M72 112 L72 66 L100 44 L128 66 L128 112 Z' fill='%23000408'/%3E%3Cpath d='M96 44 L104 44 L104 30 L96 30 Z' fill='%23000408'/%3E%3Crect x='92' y='78' width='16' height='22' fill='%23FFEFB8'/%3E%3C/svg%3E&quot;),
+            radial-gradient(ellipse 60% 40% at 50% 74%, rgba(255,190,90,.45) 0 40%, rgba(255,150,40,0) 72%),
+            linear-gradient(180deg, #0B0718 0 38%, #3A2140 38% 58%, #0A0614 58% 100%);"></div>
+        </div>
+        <div class="body">
+          <p class="meta">In development &middot; no date, and we will not invent one</p>
+          <h3><a href="#devlog">Tin Chapel</a></h3>
+          <p>A small survival-horror about maintaining a corrugated-iron chapel on a moor. Currently a vertical slice with one working room and a lot of wrong footsteps.</p>
+          <div class="tags"><span class="tag tag--on">Game</span><span class="tag">WIP</span><span class="tag">Both of us</span></div>
+        </div>
+      </article>
+
+      <article class="card rv">
+        <div class="shot">
+          <div class="dth" style="--tone:
+            url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 160' preserveAspectRatio='none'%3E%3Cg fill='%23000408'%3E%3Crect x='18' y='84' width='3' height='48'/%3E%3Crect x='30' y='92' width='3' height='40'/%3E%3Crect x='44' y='78' width='3' height='54'/%3E%3Crect x='158' y='88' width='3' height='44'/%3E%3Crect x='172' y='80' width='3' height='52'/%3E%3Crect x='184' y='96' width='3' height='36'/%3E%3C/g%3E%3Cpath d='M0 130 h200 v30 H0 z' fill='%23000408'/%3E%3Ccircle cx='104' cy='72' r='9' fill='%23FFF6D4'/%3E%3Crect x='102' y='40' width='4' height='24' fill='%23000408'/%3E%3C/svg%3E&quot;),
+            radial-gradient(circle at 52% 45%, rgba(255,225,150,.75) 0 8%, rgba(255,180,70,.35) 8% 28%, rgba(255,150,40,0) 52%),
+            linear-gradient(180deg, #071612 0 52%, #102A22 52% 78%, #040D0A 78% 100%);"></div>
+        </div>
+        <div class="body">
+          <p class="meta">Released &middot; PC, Linux</p>
+          <h3><a href="#devlog">Mirepath</a></h3>
+          <p>Ninety minutes of walking a marsh with a lantern that dims when you talk. Made for a jam in 2024 and patched ever since, because people kept finishing it.</p>
+          <div class="tags"><span class="tag tag--on">Game</span><span class="tag">2024</span><span class="tag">Jam</span></div>
+        </div>
+      </article>
+
+      <article class="card rv">
+        <div class="shot">
+          <div class="dth" style="--tone:
+            url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 160' preserveAspectRatio='none'%3E%3Cpath d='M0 96 L44 84 L92 94 L140 82 L200 92 L200 116 L0 116 Z' fill='%23120A1E'/%3E%3Cpath d='M0 112 L52 102 L110 112 L160 100 L200 110 L200 160 L0 160 Z' fill='%23000408'/%3E%3Ccircle cx='142' cy='72' r='14' fill='%23FFE9A8'/%3E%3C/svg%3E&quot;),
+            linear-gradient(180deg, #1B0A20 0 34%, #5A2A2E 34% 52%, #C05A28 52% 58%, #100616 58% 100%);"></div>
+        </div>
+        <div class="body">
+          <p class="meta">Shelved &middot; not coming back</p>
+          <h3><a href="#devlog">Saltmoor</a></h3>
+          <p>An open-moor exploration game we worked on for eleven months and could not make finishable. The build is down. We would rather say that than call it &ldquo;on hold&rdquo;.</p>
+          <div class="tags"><span class="tag tag--on">Game</span><span class="tag">Shelved</span></div>
+        </div>
+      </article>
+
+      <article class="card rv">
+        <div class="shot">
+          <div class="dth" style="--tone:
+            linear-gradient(180deg, rgba(255,255,255,0) 0 48%, rgba(0,0,0,.8) 100%),
+            linear-gradient(90deg,#000 0 12.5%, #242424 12.5% 25%, #484848 25% 37.5%, #6C6C6C 37.5% 50%, #909090 50% 62.5%, #B4B4B4 62.5% 75%, #D8D8D8 75% 87.5%, #FFF 87.5% 100%);"></div>
+        </div>
+        <div class="body">
+          <p class="meta">Open source &middot; the tool this page is built on</p>
+          <h3><a href="#devlog">Ordered Dither Toolkit</a></h3>
+          <p>A command-line converter that takes a full-colour sprite sheet and returns a 1-bit one, using the same 4&times;4 and 8&times;8 threshold matrices as the plates above. The cover is its own test wedge: eight flat steps, dithered.</p>
+          <div class="tags"><span class="tag tag--on">Tool</span><span class="tag">CLI</span><span class="tag">Free</span></div>
+        </div>
+      </article>
+
+      <article class="card rv">
+        <div class="shot">
+          <div class="dth" style="--tone:
+            url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 160' preserveAspectRatio='none'%3E%3Cg fill='%23FFF4D2'%3E%3Crect x='56' y='40' width='24' height='12'/%3E%3Crect x='44' y='52' width='12' height='12'/%3E%3Crect x='80' y='52' width='12' height='12'/%3E%3Crect x='44' y='64' width='12' height='12'/%3E%3Crect x='80' y='64' width='12' height='12'/%3E%3Crect x='44' y='76' width='48' height='12'/%3E%3Crect x='44' y='88' width='12' height='12'/%3E%3Crect x='80' y='88' width='12' height='12'/%3E%3Crect x='44' y='100' width='12' height='12'/%3E%3Crect x='80' y='100' width='12' height='12'/%3E%3Crect x='108' y='64' width='24' height='12'/%3E%3Crect x='132' y='76' width='12' height='36'/%3E%3Crect x='108' y='76' width='12' height='12'/%3E%3Crect x='108' y='88' width='24' height='12'/%3E%3Crect x='108' y='100' width='24' height='12'/%3E%3C/g%3E%3C/svg%3E&quot;),
+            linear-gradient(135deg, #0A1030 0%, #2A1440 55%, #060A1E 100%);"></div>
+        </div>
+        <div class="body">
+          <p class="meta">Open source &middot; typeface</p>
+          <h3><a href="#devlog">Tanyard 6&times;8</a></h3>
+          <p>The bitmap face from our own HUDs, redrawn on a 6&times;8 cell with a full diacritic set so it can be used outside English. Free for any project, including commercial ones.</p>
+          <div class="tags"><span class="tag tag--on">Tool</span><span class="tag">Type</span><span class="tag">Free</span></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============================ DEVLOG ============================ -->
+  <section class="band wrap" id="devlog" aria-labelledby="h-log">
+    <div class="head">
+      <p class="idx">02 / DEVLOG</p>
+      <div>
+        <h2 id="h-log">What changed, and when</h2>
+        <p>One list, oldest at the bottom, no marketing posts mixed in. Patch notes, tool releases and the occasional studio note. It is written first as plain HTML and is fully readable with scripts disabled &mdash; the filter below is an upgrade, not the content.</p>
+      </div>
+    </div>
+
+    <div class="filters" role="group" aria-labelledby="flt-label">
+      <span class="idx" id="flt-label">Filter</span>
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-filter="game" aria-pressed="false">Games</button>
+      <button type="button" class="chip" data-filter="tool" aria-pressed="false">Tools</button>
+      <button type="button" class="chip" data-filter="studio" aria-pressed="false">Studio</button>
+      <p class="log-count" id="log-count" role="status">Showing all 7 entries.</p>
+    </div>
+
+    <ul class="log" id="log">
+      <li class="entry" data-tag="game">
+        <div class="top"><time datetime="2026-07-14">2026-07-14</time><h3>Cathode Harbour &mdash; fog now dithers on the UI grid</h3><span class="ver">0.9.2</span></div>
+        <p>The volumetric fog was dithering on its own cell size, so it crawled against the HUD whenever the camera moved. It now snaps to the same 4&times;4 grid as everything else. Also: the lamp no longer counts as a light source for the fog, which was making the harbour brighter the further you walked from it.</p>
+      </li>
+      <li class="entry" data-tag="tool">
+        <div class="top"><time datetime="2026-06-30">2026-06-30</time><h3>Ordered Dither Toolkit &mdash; 8&times;8 matrices, and a gamma flag</h3><span class="ver">0.4.0</span></div>
+        <p>Added the 8&times;8 Bayer matrix alongside the 4&times;4, plus <code>--linear</code> for people whose source art is already in linear light. Thresholding in the wrong space was the single most common bug report, so the tool now prints which space it used.</p>
+      </li>
+      <li class="entry" data-tag="studio">
+        <div class="top"><time datetime="2026-06-11">2026-06-11</time><h3>We are two people again</h3></div>
+        <p>Our third contractor finished her run on Tin Chapel and went back to her own project. We are not hiring; we are not raising. The studio is deliberately the size of the room it is in.</p>
+      </li>
+      <li class="entry" data-tag="game">
+        <div class="top"><time datetime="2026-05-28">2026-05-28</time><h3>Tin Chapel &mdash; the vertical slice runs end to end</h3></div>
+        <p>Twelve minutes, one room, one loop, and it holds. No date. We have shipped enough games to know that the gap between &ldquo;a slice that holds&rdquo; and &ldquo;a game&rdquo; is measured in seasons, not weeks.</p>
+      </li>
+      <li class="entry" data-tag="tool">
+        <div class="top"><time datetime="2026-05-02">2026-05-02</time><h3>Ordered Dither Toolkit &mdash; fixed the off-by-half threshold</h3><span class="ver">0.3.1</span></div>
+        <p>Threshold values were computed as <code>m / 16</code> rather than <code>(m + 0.5) / 16</code>, which meant pure black never dithered and pure white sometimes did. Everything is one sixteenth crisper now.</p>
+      </li>
+      <li class="entry" data-tag="game">
+        <div class="top"><time datetime="2026-04-19">2026-04-19</time><h3>Mirepath &mdash; full keyboard remapping and a hold-to-walk option</h3><span class="ver">1.1.0</span></div>
+        <p>Two years after release, because two people asked and both were right. Remapping covers every action including the lantern, and hold-to-walk can be swapped for toggle-to-walk in the same menu.</p>
+      </li>
+      <li class="entry" data-tag="studio">
+        <div class="top"><time datetime="2026-03-30">2026-03-30</time><h3>Saltmoor is shelved</h3></div>
+        <p>Eleven months, no finishable shape. We took the traversal code into Tin Chapel and took the build down. Calling it &ldquo;paused&rdquo; would have been kinder to us and less honest to the people who wishlisted it.</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============================ STUDIO ============================ -->
+  <section class="band wrap" id="studio" aria-labelledby="h-studio">
+    <div class="head">
+      <p class="idx">03 / STUDIO</p>
+      <div>
+        <h2 id="h-studio">Two people, one room, one constraint</h2>
+      </div>
+    </div>
+
+    <div class="studio">
+      <div class="prose">
+        <p>Tanyard Lane Games works out of the upper floor of a converted tannery. There are two of us: one who writes the systems and one who draws everything and does the sound when nobody is listening.</p>
+        <p>The two-colour rule started as a way to stop arguing about art direction and turned into the studio. When a scene has to survive being reduced to a single bit, you find out very quickly whether its silhouettes read, whether its lighting means anything, and whether the player can tell the floor from the wall. Most of our design reviews are now just: <em>render it at one bit and look again.</em></p>
+        <p>We ship small. Nothing we have made took more than fourteen months, and the one thing that did is on the shelf. We would rather publish four finished small games than one unfinished large one, and we would rather say a project is dead than leave it listed as &ldquo;in progress&rdquo; for three years.</p>
+
+        <dl class="facts">
+          <div><dt>Founded</dt><dd>2019 <span class="sample">sample</span></dd></div>
+          <div><dt>Size</dt><dd>Two, permanently</dd></div>
+          <div><dt>Location</dt><dd>Upper floor, the old tannery <span class="sample">sample</span></dd></div>
+          <div><dt>Engine</dt><dd>Our own C renderer, SDL for the platform layer</dd></div>
+          <div><dt>Platforms</dt><dd>PC, Linux, one handheld we can name once the paperwork lands</dd></div>
+          <div><dt>Funding</dt><dd>Sales of the previous game, every time</dd></div>
+        </dl>
+      </div>
+
+      <div class="crew">
+        <figure>
+          <div class="plate plate--px" role="img" aria-label="A portrait plate of a studio member, rendered as a 1-bit ordered-dither bust behind a visible pixel grid.">
+            <div class="dth" style="--tone:
+              radial-gradient(ellipse 19% 15% at 50% 32%, #F6E6C4 0 99%, rgba(246,230,196,0) 100%),
+              radial-gradient(ellipse 34% 26% at 50% 100%, #E8D3AA 0 99%, rgba(232,211,170,0) 100%),
+              radial-gradient(ellipse 40% 34% at 26% 18%, rgba(255,214,140,.5) 0 60%, rgba(255,190,90,0) 100%),
+              linear-gradient(180deg, #09131F 0 55%, #17242F 100%);"></div>
+          </div>
+          <figcaption><strong>R. Ashworth</strong><span>Systems, tools, the renderer</span></figcaption>
+        </figure>
+        <figure>
+          <div class="plate plate--px" role="img" aria-label="A second portrait plate of a studio member, rendered as a 1-bit ordered-dither bust behind a visible pixel grid.">
+            <div class="dth" style="--tone:
+              radial-gradient(ellipse 20% 16% at 50% 30%, #F4E2BC 0 99%, rgba(244,226,188,0) 100%),
+              radial-gradient(ellipse 36% 27% at 50% 100%, #DCC69B 0 99%, rgba(220,198,155,0) 100%),
+              radial-gradient(ellipse 38% 32% at 76% 22%, rgba(255,206,124,.5) 0 60%, rgba(255,180,80,0) 100%),
+              linear-gradient(180deg, #0D1119 0 55%, #1E2430 100%);"></div>
+          </div>
+          <figcaption><strong>M. Okonjo</strong><span>Art, animation, sound</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ PRESS ============================ -->
+  <section class="band wrap" id="press" aria-labelledby="h-press">
+    <div class="head">
+      <p class="idx">04 / PRESS</p>
+      <div>
+        <h2 id="h-press">Press kit</h2>
+        <p>Everything a writer needs in one screen, and nothing they have to email us for. If something is missing, ask &mdash; we will add it here rather than send it to one person.</p>
+      </div>
+    </div>
+
+    <div class="press">
+      <div>
+        <div class="panel">
+          <h3>Boilerplate</h3>
+          <p class="boiler" id="boilerplate">Tanyard Lane Games is a two-person independent studio working from a converted tannery. It makes small, finishable games rendered entirely in two colours through an ordered dither, and releases the tools it builds along the way. Its games include Cathode Harbour, Mirepath and the forthcoming Tin Chapel.</p>
+          <button type="button" class="btn" id="copy-boiler" hidden>Copy boilerplate</button>
+          <p class="status" id="copy-status" role="status"></p>
+        </div>
+
+        <div class="panel" style="margin-top:1.2rem">
+          <h3>What you may do with this</h3>
+          <p>Use any asset here in coverage, video, or a storefront feature, without asking. Recolour the logo if your layout needs it &mdash; it is a 1-bit mark and it is meant to survive that. Please do not use the studio name to imply we endorse a product, an event or a storefront.</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel">
+          <h3>Fact sheet</h3>
+          <dl class="facts" style="margin-top:.2rem">
+            <div><dt>Studio</dt><dd>Tanyard Lane Games <span class="sample">fictional</span></dd></div>
+            <div><dt>Contact</dt><dd>press@example.com <span class="sample">sample</span></dd></div>
+            <div><dt>Latest</dt><dd>Cathode Harbour, 0.9.2</dd></div>
+            <div><dt>Next</dt><dd>Tin Chapel, no announced date</dd></div>
+            <div><dt>Coverage</dt><dd>None listed. We will not invent any, and neither should the site you clone this into.</dd></div>
+          </dl>
+        </div>
+
+        <div class="panel" style="margin-top:1.2rem">
+          <h3>Assets</h3>
+          <ul class="assets">
+            <li><span class="n">Logo pack &mdash; SVG and PNG</span><span class="s">sample link</span></li>
+            <li><span class="n">Cathode Harbour &mdash; 12 screenshots</span><span class="s">sample link</span></li>
+            <li><span class="n">Tin Chapel &mdash; slice capture, 40&nbsp;s</span><span class="s">sample link</span></li>
+            <li><span class="n">Tanyard 6&times;8 &mdash; typeface</span><span class="s">sample link</span></li>
+          </ul>
+          <p class="status">Wire these four rows to your real files before this page goes anywhere near a journalist.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ NEWSLETTER ============================ -->
+  <section class="band wrap" id="news" aria-labelledby="h-news">
+    <div class="news">
+      <p class="idx">05 / POST</p>
+      <h2 id="h-news" style="margin-top:.6rem">One post per release. Nothing else.</h2>
+      <p style="margin-top:.9rem; color:var(--amber-dim)">We send an email when a game or a tool ships, and never otherwise &mdash; no wishlist reminders, no anniversary mails, no &ldquo;we noticed you didn&rsquo;t open&rdquo;. Roughly four a year, which is exactly how often we finish something.</p>
+
+      <form class="sub" id="subscribe" action="#news">
+        <div class="field">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email" inputmode="email">
+        </div>
+        <button type="submit" class="btn btn--fill">Subscribe</button>
+      </form>
+      <p class="status" id="sub-status" role="status">This demo form does not transmit anything. Wire it to your own list before you ship it.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ftr">
+  <div class="wrap ftr-grid">
+    <div>
+      <p class="display" style="font-size:var(--t-2)">Tanyard Lane Games</p>
+      <p style="margin-top:.8rem; color:var(--amber-dim)">Small games, two colours, one bit. Upper floor of the old tannery, and there is no bell &mdash; ring the number instead.</p>
+      <p class="meta" style="margin-top:1rem">press@example.com <span class="sample">sample</span></p>
+    </div>
+    <nav aria-label="Footer">
+      <ul class="ftr-nav">
+        <li><a href="#work">Games and tools</a></li>
+        <li><a href="#devlog">Devlog</a></li>
+        <li><a href="#studio">Studio</a></li>
+        <li><a href="#press">Press kit</a></li>
+        <li><a href="#news">Post</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="wrap">
+    <p class="demo-marker">
+      <strong>Fictional demo.</strong> Tanyard Lane Games is an invented studio, built to demonstrate a template. Every game, tool, typeface, version number, date, person, address and email address on this page is made up. Nothing here is a company registration, an award, a certification, a storefront listing or a press mention, and none of it may be presented as one. Replace all of it before this page is published anywhere.
+    </p>
+    <p class="meta" style="margin-top:1.2rem">
+      One self-contained HTML file. No CDN scripts, no image files: every plate is CSS gradients and inline SVG put through a 4&times;4 ordered dither in the browser. Type: Silkscreen and JetBrains Mono.
+    </p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- 1. reveals (content is visible without JS; .js gates the hide) ---------- */
+  var rv = document.querySelectorAll('.rv');
+  if (reduce || !('IntersectionObserver' in window)) {
+    Array.prototype.forEach.call(rv, function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+    Array.prototype.forEach.call(rv, function (el) { io.observe(el); });
+  }
+
+  /* ---------- 2. devlog filter (an upgrade over fully-rendered HTML) ---------- */
+  var log = document.getElementById('log');
+  var countEl = document.getElementById('log-count');
+  var chips = document.querySelectorAll('.chip[data-filter]');
+
+  if (log && countEl && chips.length) {
+    var entries = Array.prototype.slice.call(log.querySelectorAll('.entry'));
+    var total = entries.length;
+
+    var apply = function (tag) {
+      var shown = 0;
+      entries.forEach(function (li) {
+        var match = (tag === 'all') || (li.getAttribute('data-tag') === tag);
+        li.hidden = !match;                 /* [hidden]{display:none!important} */
+        if (match) { shown++; }
+      });
+      countEl.textContent = (tag === 'all')
+        ? 'Showing all ' + total + ' entries.'
+        : 'Showing ' + shown + ' of ' + total + ' entries.';
+    };
+
+    Array.prototype.forEach.call(chips, function (chip) {
+      chip.addEventListener('click', function () {
+        Array.prototype.forEach.call(chips, function (c) {
+          c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
+        });
+        apply(chip.getAttribute('data-filter'));
+      });
+    });
+
+    apply('all');
+  }
+
+  /* ---------- 3. copy the press boilerplate (button ships hidden) ---------- */
+  var copyBtn = document.getElementById('copy-boiler');
+  var boiler = document.getElementById('boilerplate');
+  var copyStatus = document.getElementById('copy-status');
+
+  if (copyBtn && boiler && copyStatus) {
+    copyBtn.hidden = false;
+    copyBtn.addEventListener('click', function () {
+      var text = boiler.textContent.replace(/\s+/g, ' ').trim();
+      var say = function (ok) {
+        copyStatus.textContent = ok
+          ? 'Boilerplate copied to your clipboard.'
+          : 'Copy is unavailable here — select the paragraph above and copy it manually.';
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { say(true); }, function () { say(false); });
+      } else {
+        say(false);
+      }
+    });
+  }
+
+  /* ---------- 4. newsletter (native validation runs first; this only confirms) ---------- */
+  var form = document.getElementById('subscribe');
+  var subStatus = document.getElementById('sub-status');
+
+  if (form && subStatus) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var input = document.getElementById('email');
+      var value = input ? input.value.trim() : '';
+      if (!value) {
+        subStatus.textContent = 'Enter an email address first.';
+        if (input) { input.focus(); }
+        return;
+      }
+      subStatus.textContent = 'Nothing was sent — this demo form has no back end. Wire it to your own list, then say something honest here.';
+      form.reset();
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

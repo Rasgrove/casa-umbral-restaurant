@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Two Counties Haulage cut cross-dock dwell from 206 to 118 minutes &mdash; DOCK &amp; DEPOT case study</title>
+<meta name="description" content="Demo template: a logistics case-study DETAIL page. Every headline figure is printed with the baseline it was measured against, the window it was measured over, and the method. Fictional demo brands, invented figures throughout.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F4F5F2'/%3E%3Cpath d='M5 11h22' stroke='%235C6265' stroke-width='2'/%3E%3Cpath d='M5 21h13' stroke='%230D5A6A' stroke-width='5'/%3E%3Cpath d='M27 6v20' stroke='%2316181A' stroke-width='1.6'/%3E%3C/svg%3E">
+<!-- THE NO-JS GATE, in <head> and BEFORE any stylesheet — the house pattern in
+     references/svg-plates.md §5.3 ("in <head>, before the stylesheet: the no-JS
+     gate"). It has to sit here rather than at the end of <body>: the metric strip
+     is the second section on the page, so a gate class added after first paint
+     would let the bars paint at full length and THEN collapse to zero and redraw
+     — the page's one effect playing backwards, for the reader most likely to be
+     looking at it. Before the font stylesheet, too, because a script after a
+     <link rel=stylesheet> waits for that sheet to load before it runs.
+     Order inside this script is deliberate and unchanged: the failsafe is armed
+     FIRST, and only then is the class that permits anything to be hidden added.
+     The failsafe is anchored to DOMContentLoaded because a <head> script runs
+     before any .metric exists; DOMContentLoaded is guaranteed to fire once this
+     script has run, so a throw anywhere in the observer at the end of <body>
+     cannot strand a bar at zero length.
+     No JS, or no IntersectionObserver: .js-draw is never added, the hidden state
+     in the stylesheet never matches, and every bar renders at its full authored
+     length. If a clone deletes the strip entirely the class is still added and
+     simply matches nothing. -->
+<script>
+(function(){
+  if(!('IntersectionObserver' in window)) return;
+  document.addEventListener('DOMContentLoaded', function(){
+    setTimeout(function(){
+      var m = document.querySelectorAll('.metric[data-draw]');
+      for(var i=0;i<m.length;i++){ m[i].classList.add('drawn'); }
+    }, 1600);
+  });
+  document.documentElement.classList.add('js-draw');
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;family=Martian+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+/* ==================================================================
+   DOCK & DEPOT  ·  case-study DETAIL page  ·  "evidence plate"
+   ------------------------------------------------------------------
+   Direction: measured editorial. A near-white ground, ink, and ONE
+   measurement accent, which appears ONLY on a measured quantity or the
+   line that plots one. Five declarations, six occurrences:
+     .metric__delta      the delta figure, as text
+     .plot--now          the measured bar in a metric plate
+     .plate .seg--dock   the measured block in figure 1 (fill + stroke)
+     .plate .trend       the plotted line in figure 2
+     .plate .dot         its first and last readings
+   Plus exactly two hardcoded instances outside the stylesheet — the
+   header wordmark and the favicon — which are the same metric plate
+   drawn at 24px, and are the one sanctioned exception.
+   The accent never touches body copy, a heading, a link, a rule, a
+   border, a focus ring or a CTA. If it ever does, the page has stopped
+   saying "this is a measured quantity" and started decorating.
+   (TEMPLATE.md prints the greps that reproduce both counts. They are
+   deliberately not quoted here, or they would match themselves.)
+
+   Every contrast figure in this file was computed from the COMPOSITED
+   hex pair (no rgba() over an unknown backdrop anywhere in the
+   palette). Re-measure if you retune a token.
+
+   ================================================================== */
+
+/* The metric plate's geometry is driven by these three numbers, declared
+   once per figure in a style="" attribute. Registering them means a
+   FORGOTTEN baseline computes to 0 — a zero-length reference bar and a
+   baseline mark pinned at the origin — instead of silently inheriting a
+   full-length bar from an ancestor and drawing a lie.
+   @property is Baseline "Newly available" (MDN, checked 2026-07-27 via
+   references/svg-plates.md §4) — re-check MDN BCD at write time. Where
+   it is unsupported the values still substitute as plain tokens and the
+   three plates on this page render identically; only the missing-value
+   guarantee is lost. */
+@property --now{ syntax:'<number>'; inherits:true; initial-value:0; }
+@property --was{ syntax:'<number>'; inherits:true; initial-value:0; }
+@property --max{ syntax:'<number>'; inherits:true; initial-value:100; }
+
+:root{
+  --paper:#F4F5F2;      /* ground */
+  --paper-2:#E8EAE4;    /* sunken band: metric strip, at-a-glance, CTA */
+  --plate:#FCFCFA;      /* raised plate ground */
+
+  --ink:#16181A;        /* body ink — 16.27:1 paper · 14.68:1 paper-2 · 17.33:1 plate */
+  --ink-2:#474C4E;      /* secondary —  7.96:1 paper ·  7.18:1 paper-2 ·  8.48:1 plate */
+  --ink-3:#5C6265;      /* mono labels AND every control boundary — 5.66 · 5.11 · 6.03 */
+  --rule:#D3D6CF;       /* decorative hairline — 1.34:1, never a control border */
+  --rule-2:#ADB2AA;     /* structural hairline — 1.97:1, never a control border */
+  --tint:#DDE0DA;       /* the ONE plate tint (held blocks) — ink on it 13.35:1 */
+
+  /* THE measurement accent — see the header comment for the five places
+     it is allowed. 7.14:1 on paper, 6.44:1 on paper-2, 7.61:1 on plate,
+     5.86:1 on --tint: clears 4.5:1 AS TEXT on every ground it lands on,
+     and 3:1 as a graphic by a wide margin. White on it is 7.81:1, which
+     is what .lbl--inv relies on inside figure 1. */
+  --accent:#0D5A6A;
+
+  --font-sans:'Archivo','Helvetica Neue',Arial,system-ui,sans-serif;
+  --font-mono:'Martian Mono',ui-monospace,'SF Mono',Consolas,'Liberation Mono',monospace;
+
+  --step--2:clamp(.68rem,.65rem + .10vw,.75rem);
+  --step--1:clamp(.82rem,.79rem + .12vw,.90rem);
+  --step-0:clamp(.96rem,.92rem + .18vw,1.05rem);
+  --step-1:clamp(1.08rem,1.01rem + .30vw,1.28rem);
+  --step-2:clamp(1.24rem,1.10rem + .62vw,1.72rem);
+  --step-3:clamp(1.5rem,1.26rem + 1.05vw,2.3rem);
+  --step-4:clamp(1.9rem,1.35rem + 2.4vw,3.4rem);   /* the metric figures */
+  --step-hero:clamp(2rem,1.32rem + 2.9vw,3.7rem);
+
+  --pad:clamp(1rem,3.6vw,3rem);
+  --maxw:1240px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+
+html{ -webkit-text-size-adjust:100%; }
+@media (prefers-reduced-motion: no-preference){ html{ scroll-behavior:smooth; } }
+
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:var(--font-sans); font-size:var(--step-0); line-height:1.6;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+svg{ display:block; max-width:100%; }
+img,svg{ height:auto; }
+
+/* Tabular figures everywhere a number can appear, so the metric strip
+   stays optically aligned at every breakpoint and no figure jitters. */
+.mono,.fig,table,th,td,time,.metric__now,.metric__delta{
+  font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1;
+}
+.mono{ font-family:var(--font-mono); }
+
+h1,h2,h3{ font-weight:600; line-height:1.13; letter-spacing:-.02em; text-wrap:balance; }
+h1{ font-size:var(--step-hero); letter-spacing:-.032em; }
+h2{ font-size:var(--step-3); }
+h3{ font-size:var(--step-1); letter-spacing:-.012em; }
+p{ text-wrap:pretty; }
+p + p{ margin-top:.85rem; }
+
+a{ color:inherit; text-underline-offset:.18em; text-decoration-thickness:1px; }
+a:hover{ text-decoration-thickness:2px; }
+::selection{ background:var(--rule); }
+
+/* ONE focus ring: 2px --ink at 2px offset. Grounds it can land on and the
+   ratio of the ring against each — paper 16.27:1 · paper-2 14.68:1 ·
+   plate 17.33:1. The 2px offset is what keeps it OFF the two ink-filled
+   surfaces that can take focus — .btn and the .skip link — where an ink
+   ring would be 1:1 and invisible; on both it sits instead on whichever
+   of the three grounds the control stands on (.btn on paper in section
+   09, .skip on the header's paper). No band on this page inverts its
+   ground, so this is the complete list. */
+:focus-visible{ outline:2px solid var(--ink); outline-offset:2px; }
+
+.skip{ position:absolute; left:-9999px; top:0; z-index:200; background:var(--ink); color:var(--paper); padding:.7rem 1rem; font-weight:600; text-decoration:none; }
+.skip:focus{ left:.5rem; top:.5rem; }
+
+.wrap{ width:100%; max-width:var(--maxw); margin-inline:auto; padding-inline:var(--pad); }
+.sec{ padding-block:clamp(2rem,4.6vw,3.6rem); border-top:1px solid var(--rule-2); }
+.sec--tint{ background:var(--paper-2); }
+
+.folio{
+  display:flex; flex-wrap:wrap; gap:.3rem 1rem; align-items:baseline;
+  font-family:var(--font-mono); font-size:var(--step--2); letter-spacing:.08em;
+  text-transform:uppercase; color:var(--ink-3); margin-bottom:1rem;
+}
+.folio .n{ color:var(--ink); font-weight:600; }
+.lede{ max-width:64ch; color:var(--ink-2); font-size:var(--step-1); margin-top:.8rem; }
+.note{ font-size:var(--step--1); color:var(--ink-2); max-width:74ch; }
+.sample{
+  font-family:var(--font-mono); font-size:var(--step--2); letter-spacing:.06em;
+  text-transform:uppercase; color:var(--ink-3); border:1px solid var(--rule-2);
+  padding:.1em .45em; white-space:nowrap;
+}
+
+/* ------------------------------------------------ header + crumb ---- */
+.hdr{ position:sticky; top:0; z-index:60; background:var(--paper); border-bottom:1px solid var(--rule-2); }
+.hdr__in{ display:flex; flex-wrap:wrap; gap:.4rem 1.4rem; align-items:center; justify-content:space-between; padding-block:.65rem; }
+.mark{ display:flex; align-items:center; gap:.55rem; font-weight:600; letter-spacing:-.02em; text-decoration:none; }
+.mark svg{ width:24px; height:24px; flex:none; }
+.nav{ display:flex; flex-wrap:wrap; gap:.2rem 1.15rem; font-size:var(--step--1); }
+.nav a{ text-decoration:none; color:var(--ink-2); padding-block:.4rem; }
+.nav a:hover{ color:var(--ink); text-decoration:underline; }
+.nav a[aria-current="page"]{ color:var(--ink); font-weight:600; box-shadow:inset 0 -2px 0 var(--ink); }
+
+.crumb{ border-bottom:1px solid var(--rule); background:var(--paper); }
+.crumb ol{ display:flex; flex-wrap:wrap; align-items:center; gap:.3rem .55rem; list-style:none; padding-block:.7rem; font-size:var(--step--1); color:var(--ink-2); }
+.crumb li + li::before{ content:"/"; margin-right:.55rem; color:var(--ink-3); }
+.crumb a{ color:var(--ink-2); }
+.crumb [aria-current="page"]{ color:var(--ink); }
+
+/* ------------------------------------------------ 01 head ----------- */
+.head{ padding-block:clamp(2rem,5.2vw,4.2rem) clamp(1.6rem,3.6vw,2.6rem); }
+.head h1{ max-width:24ch; }
+.h-small{ font-size:var(--step-1); font-weight:500; color:var(--ink-2); }
+.head__meta{ display:flex; flex-wrap:wrap; gap:.35rem 1.4rem; margin-top:1.4rem; font-family:var(--font-mono); font-size:var(--step--2); letter-spacing:.06em; text-transform:uppercase; color:var(--ink-3); }
+.back{ display:inline-block; margin-top:1.6rem; font-size:var(--step--1); color:var(--ink-2); }
+
+/* ------------------------------------------------ 02 metric strip --- */
+.strip{ display:grid; gap:0; grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:1.6rem; border-top:1px solid var(--ink); }
+.metric{ padding:1.35rem 1.2rem 1.5rem; border-right:1px solid var(--rule-2); }
+.metric:last-child{ border-right:0; }
+.metric__label{ font-family:var(--font-mono); font-size:var(--step--2); letter-spacing:.06em; text-transform:uppercase; color:var(--ink-3); min-height:2.6em; }
+.metric__value{ display:flex; align-items:baseline; gap:.35rem; margin-top:.55rem; }
+.metric__now{ font-family:var(--font-mono); font-weight:600; font-size:var(--step-4); line-height:.95; letter-spacing:-.04em; }
+.metric__unit{ font-size:var(--step-0); color:var(--ink-2); }
+.metric__plate{ width:100%; max-width:250px; margin:.9rem 0 .85rem; }
+.metric__plate line{ stroke-linecap:butt; fill:none; }
+
+/* The three bar states. Lengths are NOT authored here — they are read
+   from the same --now/--was/--max the figure declares, so a bar cannot
+   drift away from the number printed above it. */
+.plot--base{ stroke:var(--ink-3); stroke-width:4;  stroke-dasharray:calc(var(--was) / var(--max) * 100px) 200px; }
+.plot--now { stroke:var(--accent); stroke-width:11; stroke-dasharray:calc(var(--now) / var(--max) * 100px) 200px; }
+.plot--mark{ stroke:var(--ink); stroke-width:1.5; transform:translateX(calc(var(--was) / var(--max) * 100px)); }
+
+.metric__cap{ display:grid; gap:.4rem; font-size:var(--step--1); color:var(--ink-2); }
+.metric__delta{ color:var(--accent); font-family:var(--font-mono); font-weight:600; font-size:var(--step-0); letter-spacing:-.01em; }
+.metric__base b{ color:var(--ink); font-weight:600; }
+
+/* THE PALETTE LAW, ENFORCED IN CSS. The accent is granted only to a
+   figure that ships the baseline it was measured against. Delete the
+   .metric__base line and the delta drops to ordinary ink and the figure
+   prints why — it never hides anything, it adds a sentence. All three
+   metrics below carry a baseline, so this rule is dormant in the shipped
+   file; delete one to watch it fire. :has() support: check MDN BCD at
+   write time — where it is missing the rule's selector is invalid and
+   the whole rule is dropped, which is a cosmetic loss only. */
+.metric:not(:has(.metric__base)) .metric__delta{ color:var(--ink-2); }
+.metric:not(:has(.metric__base))::after{
+  /* Literal em dash, NOT "\2014 ": CSS eats the single space that terminates a
+     hex escape, so that form renders "recorded —this". Verified in-browser. */
+  content:"Baseline not recorded — this figure is a number, not a measurement.";
+  display:block; margin-top:.6rem; padding:.5rem .6rem; border:1px solid var(--ink-3);
+  font-size:var(--step--1); color:var(--ink);
+}
+
+@media (max-width:900px){
+  .strip{ grid-template-columns:minmax(0,1fr); }
+  .metric{ border-right:0; border-bottom:1px solid var(--rule-2); }
+  .metric:last-child{ border-bottom:0; }
+  .metric__label{ min-height:0; }
+}
+
+/* ------------------------------------------------ shell + glance ---- */
+.shell{ display:grid; gap:clamp(1.6rem,3.4vw,3rem); grid-template-columns:minmax(0,19rem) minmax(0,1fr); align-items:start; padding-block:clamp(2rem,4.6vw,3.6rem); border-top:1px solid var(--rule-2); }
+.glance{
+  position:sticky; top:5rem; align-self:start;
+  max-height:calc(100svh - 7rem); overflow:auto; overscroll-behavior:contain;
+  background:var(--paper-2); border:1px solid var(--rule-2); padding:1.1rem 1.1rem 1.3rem;
+}
+.glance h2{ font-size:var(--step-1); }
+.glance dl{ margin-top:.9rem; }
+.glance dt{ font-family:var(--font-mono); font-size:var(--step--2); letter-spacing:.06em; text-transform:uppercase; color:var(--ink-3); margin-top:.95rem; }
+.glance dt:first-of-type{ margin-top:0; }
+.glance dd{ font-size:var(--step--1); margin-top:.18rem; }
+.glance dd a{ color:var(--ink); }
+.glance .axis{ font-family:var(--font-mono); font-size:var(--step--2); color:var(--ink-3); }
+.glance__foot{ margin-top:1.2rem; padding-top:.9rem; border-top:1px solid var(--rule-2); font-size:var(--step--2); color:var(--ink-2); }
+/* min-width:0 is load-bearing, not tidy-up: a grid item's automatic minimum
+   size is its min-content size, and the widest plate inside .story is 720px.
+   Without this (and with minmax(0,1fr) rather than a bare 1fr below) the
+   single-column layout is pushed past the viewport and the whole PAGE scrolls
+   sideways at 375px instead of just the plate. */
+.story{ min-width:0; }
+.story > section + section{ margin-top:clamp(2rem,4.4vw,3.4rem); padding-top:clamp(1.6rem,3.4vw,2.6rem); border-top:1px solid var(--rule); }
+.story p,.story li{ max-width:70ch; }
+
+@media (max-width:960px){
+  .shell{ grid-template-columns:minmax(0,1fr); }
+  .glance{ position:static; max-height:none; overflow:visible; }
+}
+
+/* ------------------------------------------------ plates ------------ */
+.plate-scroll{ overflow-x:auto; margin-top:1.2rem; border:1px solid var(--rule-2); background:var(--plate); }
+.plate{ min-width:640px; padding:1rem; }
+.plate--wide{ min-width:720px; }
+.plate .seg{ stroke:var(--ink-3); stroke-width:1; }
+.plate .seg--hold{ fill:var(--tint); }     /* ink on it 13.35:1 */
+.plate .seg--move{ fill:var(--plate); }    /* ink on it 17.33:1 */
+.plate .seg--dock{ fill:var(--accent); stroke:var(--accent); }
+/* Plate labels are SANS, not mono: Martian Mono is an extended monospace
+   and a ten-character label at 12px overruns a 60-minute segment. The
+   mono is kept for the row headings, which sit outside the bars. */
+.plate .lbl{ font-family:var(--font-sans); font-size:12px; fill:var(--ink); }
+.plate .lbl--q{ fill:var(--ink-2); }       /* on plate 8.48:1 · on tint 6.53:1 */
+.plate .lbl--inv{ fill:#FFFFFF; }          /* on --accent fill: 7.81:1 */
+.plate .row{ font-family:var(--font-mono); font-size:12px; font-weight:600; fill:var(--ink); }
+.plate .axis{ stroke:var(--rule-2); stroke-width:1; }
+.plate .trend{ stroke:var(--accent); stroke-width:2.5; fill:none; stroke-linejoin:round; }
+.plate .base{ stroke:var(--ink-3); stroke-width:1.5; fill:none; }
+.plate .dot{ fill:var(--accent); }
+.figcap{ font-size:var(--step--1); color:var(--ink-2); margin-top:.6rem; max-width:74ch; }
+
+/* ------------------------------------------------ tables ------------ */
+.tbl-scroll{ overflow-x:auto; margin-top:1.1rem; }
+table{ border-collapse:collapse; width:100%; min-width:420px; font-size:var(--step--1); }
+caption{ text-align:left; font-family:var(--font-mono); font-size:var(--step--2); letter-spacing:.06em; text-transform:uppercase; color:var(--ink-3); padding-bottom:.55rem; }
+th,td{ text-align:left; padding:.55rem .7rem .55rem 0; border-bottom:1px solid var(--rule); }
+thead th{ border-bottom:1px solid var(--ink); font-weight:600; }
+td.num,th.num{ text-align:right; padding-right:0; font-family:var(--font-mono); }
+
+/* ------------------------------------------------ lists ------------- */
+.moves{ list-style:none; margin-top:1.3rem; }
+.moves > li{ display:grid; grid-template-columns:3.2rem minmax(0,1fr); gap:.9rem; padding-block:1.1rem; border-bottom:1px solid var(--rule); }
+.moves > li::before{ content:attr(data-n); font-family:var(--font-mono); font-weight:600; color:var(--ink-3); }
+.plain{ padding-left:1.15rem; margin-top:.7rem; color:var(--ink-2); }
+.plain li{ padding-block:.22rem; max-width:70ch; }
+.plain b{ color:var(--ink); }
+
+/* ------------------------------------------------ 06 quote ---------- */
+/* figcaption must be a DIRECT child of <figure> to be its caption, so the
+   portrait spans two rows rather than the quote living in a wrapper div. */
+.quote{ display:grid; gap:.9rem clamp(1.2rem,3vw,2.4rem); grid-template-columns:auto minmax(0,1fr); align-items:start; margin-top:1.4rem; }
+.portrait{ width:104px; grid-row:1 / span 2; }
+.portrait .frame{ fill:var(--plate); stroke:var(--ink); stroke-width:1.5; }
+.portrait .hatch{ stroke:var(--rule-2); stroke-width:1; }
+.portrait .mono-i{ font-family:var(--font-mono); font-size:34px; font-weight:600; fill:var(--ink); }
+.quote blockquote{ grid-column:2; font-size:var(--step-2); line-height:1.32; letter-spacing:-.015em; max-width:34ch; }
+.quote figcaption{ grid-column:2; font-size:var(--step--1); color:var(--ink-2); }
+.quote figcaption b{ color:var(--ink); }
+@media (max-width:640px){
+  .quote{ grid-template-columns:minmax(0,1fr); }
+  .portrait{ grid-row:auto; }
+  .quote blockquote,.quote figcaption{ grid-column:1; }
+}
+
+/* ------------------------------------------------ 07 chips ---------- */
+.chips{ display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1.2rem; list-style:none; }
+.chips a{
+  display:inline-flex; align-items:center; min-height:44px; padding:.5rem .95rem;
+  border:1px solid var(--ink-3); text-decoration:none; font-size:var(--step--1);
+  background:var(--plate);
+}
+.chips a:hover{ background:var(--paper-2); border-color:var(--ink); }
+.chips .role{ font-family:var(--font-mono); font-size:var(--step--2); color:var(--ink-3); margin-left:.5rem; }
+
+/* ------------------------------------------------ 08 related -------- */
+.rel{ display:grid; gap:1px; grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:1.3rem; background:var(--rule-2); border:1px solid var(--rule-2); }
+.rel > li{ list-style:none; background:var(--paper); }
+.rel a{ display:block; height:100%; padding:1.15rem 1.1rem 1.35rem; text-decoration:none; }
+.rel a:hover{ background:var(--plate); }
+.rel .why{ font-family:var(--font-mono); font-size:var(--step--2); letter-spacing:.06em; text-transform:uppercase; color:var(--ink-3); }
+.rel h3{ margin-top:.5rem; text-decoration:underline; text-underline-offset:.18em; }
+.rel p{ font-size:var(--step--1); color:var(--ink-2); margin-top:.5rem; }
+.rel .fig{ font-family:var(--font-mono); font-weight:600; margin-top:.7rem; display:block; font-size:var(--step--1); }
+@media (max-width:860px){ .rel{ grid-template-columns:minmax(0,1fr); } }
+
+/* ------------------------------------------------ 09 CTA + footer --- */
+.cta{ display:flex; flex-wrap:wrap; gap:.7rem; margin-top:1.4rem; }
+.btn{
+  display:inline-flex; align-items:center; min-height:44px; padding:.65rem 1.15rem;
+  background:var(--ink); color:var(--paper); text-decoration:none; font-weight:600;
+  font-size:var(--step--1); border:1px solid var(--ink);
+}
+.btn:hover{ background:#000000; }
+/* a control boundary is --ink-3 (5.66:1), never --rule-2 (1.97:1) */
+.btn--quiet{ background:transparent; color:var(--ink); border-color:var(--ink-3); }
+.btn--quiet:hover{ background:var(--plate); border-color:var(--ink); }
+
+.two{ display:grid; gap:clamp(1.4rem,3.6vw,2.8rem); grid-template-columns:repeat(2,minmax(0,1fr)); }
+@media (max-width:820px){ .two{ grid-template-columns:minmax(0,1fr); } }
+
+.ftr{ border-top:1px solid var(--ink); padding-block:2rem 3rem; font-size:var(--step--1); color:var(--ink-2); }
+.ftr .demo{ border:1px solid var(--rule-2); padding:.95rem 1rem; max-width:82ch; margin-top:1rem; }
+.ftr .demo strong{ color:var(--ink); }
+
+/* ==================================================================
+   MOTION — the page ships exactly ONE effect and ZERO @keyframes.
+   The measured bar draws from zero to its length once, on first view.
+   The BASELINE bar and the baseline mark never animate: the reference
+   is present from first paint and only the measurement travels.
+
+   The hidden state below is gated three ways and can never strand a
+   reader: (1) it lives inside (prefers-reduced-motion: no-preference),
+   (2) it requires .js-draw, which the inline <head> script adds only
+   AFTER it has confirmed IntersectionObserver exists and armed the
+   failsafe that marks every metric drawn regardless, and (3) the number
+   the bar represents is real DOM text 20px above it and is never hidden.
+   Specificity ladder — base (0,1,0) < hide (0,4,0) < reveal (0,5,0) —
+   so every step wins on specificity, not on source order. Count the
+   attribute selector: [data-draw] sits in the CLASS column, which is why
+   hide is (0,4,0) and not (0,3,0) — .js-draw + .metric + [data-draw] +
+   .plot--now. Same ladder shape as svg-plates.md §5.3, one column lower
+   at the base because the base selector here is one class, not two.
+   ================================================================== */
+@media (prefers-reduced-motion: no-preference){
+  .js-draw .metric[data-draw] .plot--now{ stroke-dasharray:0 200px; }
+  .js-draw .metric[data-draw].drawn .plot--now{
+    stroke-dasharray:calc(var(--now) / var(--max) * 100px) 200px;
+    transition:stroke-dasharray .8s var(--ease);
+  }
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{ transition-duration:.001ms !important; }
+  html{ scroll-behavior:auto; }
+  /* Per-effect fallback, not a blanket snap: the draw gate above lives
+     inside a (no-preference) query, so under reduce it never applies at
+     all. The bars are at their authored full length from first paint —
+     the finished state IS the state, with nothing to complete. */
+}
+
+@media (prefers-contrast: more){
+  :root{ --rule:#ADB2AA; --rule-2:#5C6265; --ink-3:#474C4E; }
+}
+@media (forced-colors: active){
+  .plot--base{ stroke:CanvasText; }
+  .plot--now{ stroke:Highlight; }
+  .plot--mark{ stroke:CanvasText; }
+  .plate .seg--dock{ fill:Highlight; stroke:Highlight; }
+  .plate .lbl--inv{ fill:HighlightText; }
+  .btn{ border:2px solid ButtonText; }
+  .glance,.chips a,.rel{ border:1px solid CanvasText; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a class="mark" href="../../">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path d="M4 11h24" fill="none" stroke="#5C6265" stroke-width="2"/>
+        <path d="M4 21h14" fill="none" stroke="#0D5A6A" stroke-width="5"/>
+        <path d="M28 5v22" fill="none" stroke="#16181A" stroke-width="1.6"/>
+      </svg>
+      <span>DOCK &amp; DEPOT</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../../services/">Services</a>
+      <a href="../" aria-current="page">Case studies</a>
+      <a href="../../method/">How we measure</a>
+      <a href="../../about/">About</a>
+      <a href="#talk">Talk to someone</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="crumb" aria-label="Breadcrumb">
+  <div class="wrap">
+    <ol>
+      <li><a href="../../">DOCK &amp; DEPOT</a></li>
+      <li><a href="../">Case studies</a></li>
+      <li><a href="../?industry=road-haulage">Road haulage</a></li>
+      <li><span aria-current="page">Two Counties Haulage</span></li>
+    </ol>
+  </div>
+</nav>
+
+<main id="main">
+
+  <!-- ==================== 01 · the outcome, with the client named ==== -->
+  <section class="head" aria-labelledby="h1">
+    <div class="wrap">
+      <p class="folio"><span class="n">01</span> <span>Case study &middot; Road haulage</span> <span class="sample">fictional demo</span></p>
+
+      <h1 id="h1">Two Counties Haulage cut the median dwell at its Midlands cross-dock from 206 minutes to 118.</h1>
+
+      <p class="lede">
+        Pallets were being sorted twice &mdash; once at the sending depot and again at the hub &mdash; because the night
+        trunk left on a clock rather than on a completed load. We rewrote the load-plan rules and the trunk departure
+        trigger, and the second sort stopped existing. The figures below are printed with the baseline each was measured
+        against, because a percentage on its own is a decoration.
+      </p>
+
+      <!-- DURATIONS ARE IN DAYS ON PURPOSE. The HTML duration microsyntax has no
+           week component in the "P" form, so a value of P12W — which looks right,
+           and is legal ISO 8601 — is not a CONFORMING HTML duration. (The parse
+           algorithm does accept a `W` unit, so it is not rejected outright; it
+           is simply not valid, and no validator accepts it.) Weeks exist
+           only in the alternative component form ("12w"), which in turn is not ISO
+           8601. P84D is valid under both, and 84 days IS the printed window:
+           1 Sep–23 Nov 2025 inclusive = 30 + 31 + 23 = 84 days = 12 whole weeks
+           (both endpoints fall on a week boundary — 1 Sep 2025 is a Monday and
+           23 Nov 2025 a Sunday). Recompute the day count from the two dates you
+           print whenever you change either of them. -->
+      <p class="head__meta">
+        <span>Engagement <time datetime="2025-05-10">10 May</time>&ndash;<time datetime="2025-08-29">29 Aug 2025</time></span>
+        <span>Go-live <time datetime="2025-09-01">1 Sep 2025</time></span>
+        <span>Measured <time datetime="P84D">12 weeks</time></span>
+        <span>Published <time datetime="2026-01-19">19 Jan 2026</time></span>
+      </p>
+
+      <p><a class="back" href="../">&larr; All case studies</a></p>
+    </div>
+  </section>
+
+  <!-- ==================== 02 · the metric strip (SIGNATURE) ========== -->
+  <section class="sec sec--tint" id="figures" aria-labelledby="figures-h">
+    <div class="wrap">
+      <p class="folio"><span class="n">02</span> <span>Three figures, three baselines</span> <span class="sample">demo figures</span></p>
+      <h2 id="figures-h">What moved, and what it moved from</h2>
+      <p class="lede">
+        Each figure below is the measurement, the unit, the window it was measured over, and the baseline it is measured
+        against. The short bar is the measurement; the thin bar and the upright mark are the baseline. Nothing here is a
+        picture of a number &mdash; every figure is selectable text.
+      </p>
+
+      <div class="strip">
+
+        <figure class="metric" data-draw style="--now:118; --was:206; --max:206;">
+          <p class="metric__label">Median dwell at the cross-dock, weeks 9&ndash;12</p>
+          <p class="metric__value"><span class="metric__now">118</span><span class="metric__unit">minutes</span></p>
+          <svg class="metric__plate" viewBox="0 0 120 40" aria-hidden="true" focusable="false">
+            <line class="plot--base" x1="10" y1="12" x2="110" y2="12"/>
+            <line class="plot--now"  x1="10" y1="28" x2="110" y2="28"/>
+            <line class="plot--mark" x1="10" y1="4"  x2="10"  y2="36"/>
+          </svg>
+          <figcaption class="metric__cap">
+            <span class="metric__delta">&minus;88 minutes &middot; &minus;42.7%</span>
+            <span class="metric__base">against a baseline of <b>206 minutes</b>, the 8 weeks before go-live
+              (<time datetime="2025-07-07">7 Jul</time>&ndash;<time datetime="2025-08-31">31 Aug 2025</time>), same lanes,
+              same measurement point.</span>
+            <span>Measured <time datetime="P84D">12 weeks</time>, <time datetime="2025-09-01">1 Sep</time>&ndash;<time datetime="2025-11-23">23 Nov 2025</time>.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="metric" data-draw style="--now:4.2; --was:11.6; --max:11.6;">
+          <p class="metric__label">Pallets handled more than once</p>
+          <p class="metric__value"><span class="metric__now">4.2</span><span class="metric__unit">% of pallets</span></p>
+          <svg class="metric__plate" viewBox="0 0 120 40" aria-hidden="true" focusable="false">
+            <line class="plot--base" x1="10" y1="12" x2="110" y2="12"/>
+            <line class="plot--now"  x1="10" y1="28" x2="110" y2="28"/>
+            <line class="plot--mark" x1="10" y1="4"  x2="10"  y2="36"/>
+          </svg>
+          <figcaption class="metric__cap">
+            <span class="metric__delta">&minus;7.4 percentage points &middot; &minus;63.8%</span>
+            <span class="metric__base">against a baseline of <b>11.6%</b>, the same 8 weeks before go-live, counted from
+              scan events rather than from the plan.</span>
+            <span>Measured <time datetime="P84D">12 weeks</time>, <time datetime="2025-09-01">1 Sep</time>&ndash;<time datetime="2025-11-23">23 Nov 2025</time>.</span>
+          </figcaption>
+        </figure>
+
+        <figure class="metric" data-draw style="--now:14.8; --was:22.3; --max:22.3;">
+          <p class="metric__label">Trunk kilometres run empty</p>
+          <p class="metric__value"><span class="metric__now">14.8</span><span class="metric__unit">% of trunk km</span></p>
+          <svg class="metric__plate" viewBox="0 0 120 40" aria-hidden="true" focusable="false">
+            <line class="plot--base" x1="10" y1="12" x2="110" y2="12"/>
+            <line class="plot--now"  x1="10" y1="28" x2="110" y2="28"/>
+            <line class="plot--mark" x1="10" y1="4"  x2="10"  y2="36"/>
+          </svg>
+          <figcaption class="metric__cap">
+            <span class="metric__delta">&minus;7.5 percentage points &middot; &minus;33.6%</span>
+            <span class="metric__base">against a baseline of <b>22.3%</b>, the same 8 weeks before go-live, tachograph
+              distance minus laden distance.</span>
+            <span>Measured <time datetime="P84D">12 weeks</time>, <time datetime="2025-09-01">1 Sep</time>&ndash;<time datetime="2025-11-23">23 Nov 2025</time>.</span>
+          </figcaption>
+        </figure>
+
+      </div>
+
+      <p class="note" style="margin-top:1.2rem">
+        Two of these three are stated in <b>percentage points</b>, not percent, because the underlying quantity is
+        already a percentage. Where a relative change is also given it is labelled as such. The three baselines share one
+        window on purpose: a figure measured against a different period than its neighbours is not comparable, and this
+        page would rather print one window than three flattering ones.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== the narrative shell ======================== -->
+  <div class="wrap shell">
+
+    <!-- ---------- sticky at-a-glance: the index's filter axes -------- -->
+    <aside class="glance" aria-labelledby="glance-h">
+      <h2 id="glance-h">At a glance</h2>
+      <dl>
+        <dt>Industry <span class="axis">industry</span></dt>
+        <dd><a href="../?industry=road-haulage">Road haulage &amp; palletised distribution</a></dd>
+
+        <dt>Region <span class="axis">region</span></dt>
+        <dd><a href="../?region=uk-midlands">Midlands &amp; North West, United Kingdom</a></dd>
+
+        <dt>Company size <span class="axis">size</span></dt>
+        <dd><a href="../?size=50-250">62 vehicles &middot; 148 people</a></dd>
+
+        <dt>Services used <span class="axis">solution</span></dt>
+        <dd>
+          <a href="../?solution=depot-flow">Depot flow design</a>,
+          <a href="../?solution=trunk-planning">night trunk planning</a>,
+          <a href="../?solution=load-rules">load-plan rules</a>
+        </dd>
+
+        <dt>Content type <span class="axis">type</span></dt>
+        <dd><a href="../?type=case-study">Case study &mdash; measured</a></dd>
+
+        <dt>Engagement length</dt>
+        <dd><time datetime="P112D">16 weeks</time>, <time datetime="2025-05-10">10 May</time>&ndash;<time datetime="2025-08-29">29 Aug 2025</time></dd>
+      </dl>
+      <p class="glance__foot">
+        The five labelled fields are the five filter axes on the
+        <a href="../">case-study index</a>. Every value here is a link into that index pre-filtered on the axis it
+        belongs to &mdash; the detail page was designed backwards from the index, not the other way round.
+      </p>
+    </aside>
+
+    <div class="story">
+
+      <!-- ---------- 03 challenge -------------------------------------- -->
+      <section id="challenge" aria-labelledby="challenge-h">
+        <p class="folio"><span class="n">03</span> <span>Challenge</span></p>
+        <h2 id="challenge-h">The night trunk left at 21:00 whether or not the load was ready</h2>
+        <p>
+          Two Counties Haulage runs palletised distribution across the Midlands and the North West: collections during
+          the day, a night trunk into a single Midlands hub, and a morning delivery leg. On paper the pallet is touched
+          twice. In practice it was touched three times, because the trunk departed on a fixed clock and anything that
+          missed it was held at the sending depot, re-sorted the next morning, and put on a second vehicle.
+        </p>
+        <p>
+          The visible symptom was hub dwell. Trailers arrived in a 40-minute cluster around 22:30 &mdash; the 21:00
+          departure plus the 90-minute trunk leg figure 1 plots &mdash; the floor filled, and
+          the last pallet off the last trailer waited more than three hours for a delivery slot that had already been
+          allocated to something else. Nobody inside the business believed the dwell figure the transport system
+          reported, because it measured from the scan at the door rather than from the trailer arriving on the yard.
+        </p>
+        <p>
+          Two Counties Haulage had already tried the obvious fix &mdash; more agency staff on the night shift. It moved
+          the dwell figure by about eleven minutes and added a cost line, which is roughly what you would expect when the
+          constraint is a departure rule rather than a pair of hands.
+        </p>
+      </section>
+
+      <!-- ---------- 04 approach — the proof lives here ---------------- -->
+      <section id="approach" aria-labelledby="approach-h">
+        <p class="folio"><span class="n">04</span> <span>Approach</span></p>
+        <h2 id="approach-h">Three changes, in the order they had to happen</h2>
+
+        <ol class="moves">
+          <li data-n="01">
+            <div>
+              <h3>Measure the dwell from the yard, not from the door</h3>
+              <p>
+                Before anything changed we moved the measurement point to the gate camera timestamp and re-ran the
+                previous eight weeks against it. That is the 206-minute baseline every figure on this page is measured
+                against &mdash; it is deliberately the <em>worse</em> of the two available numbers, because the old
+                door-scan measure would have handed us a 41-minute head start we had not earned.
+              </p>
+            </div>
+          </li>
+          <li data-n="02">
+            <div>
+              <h3>Let the trunk leave when the lane is complete</h3>
+              <p>
+                The departure trigger moved from a time to a condition: the trunk leaves when every collection assigned
+                to its lane is loaded, or at 22:40, whichever comes first. Three lanes were re-cut so that condition is
+                reachable on an ordinary Tuesday rather than only on a light one.
+              </p>
+            </div>
+          </li>
+          <li data-n="03">
+            <div>
+              <h3>Sort once, at the sending depot, against the delivery run</h3>
+              <p>
+                Pallets are now loaded in reverse delivery order for the receiving run, so the hub is a cross-dock rather
+                than a sortation centre. This is the change that removed the second handling, and it is why the pallet's
+                day is shorter by more than the dwell saving alone.
+              </p>
+            </div>
+          </li>
+        </ol>
+
+        <!-- ----- plate 1: the pallet's day, before and after ---------- -->
+        <figure>
+          <div class="plate-scroll">
+            <svg class="plate plate--wide" viewBox="0 0 760 262" role="img"
+                 aria-label="Diagram comparing a pallet's day before and after the change, drawn to a single time scale. Before go-live: 60 minutes collection, 90 minutes trunk, a 206-minute hold at the hub, a 44-minute second sort, then 120 minutes of delivery — 520 minutes in total. After go-live: the same 60-minute collection and 90-minute trunk, a 118-minute cross-dock, then the same 120 minutes of delivery — 388 minutes in total. The hold shrinks and the second sort disappears.">
+              <text class="row" x="20" y="42">BEFORE &middot; to 31 Aug 2025 &middot; 520 min</text>
+              <rect class="seg seg--move" x="20"  y="56" width="83"  height="36"/>
+              <rect class="seg seg--move" x="103" y="56" width="124" height="36"/>
+              <rect class="seg seg--hold" x="227" y="56" width="284" height="36"/>
+              <rect class="seg seg--hold" x="511" y="56" width="61"  height="36"/>
+              <rect class="seg seg--move" x="572" y="56" width="166" height="36"/>
+              <text class="lbl" x="26"  y="79">Collect 60</text>
+              <text class="lbl" x="109" y="79">Trunk 90</text>
+              <text class="lbl" x="233" y="79">Hold at hub 206 min</text>
+              <text class="lbl" x="517" y="79">Sort 44</text>
+              <text class="lbl" x="578" y="79">Deliver 120</text>
+
+              <text class="row" x="20" y="142">AFTER &middot; from 1 Sep 2025 &middot; 388 min</text>
+              <rect class="seg seg--move" x="20"  y="156" width="83"  height="36"/>
+              <rect class="seg seg--move" x="103" y="156" width="124" height="36"/>
+              <rect class="seg seg--dock" x="227" y="156" width="163" height="36"/>
+              <rect class="seg seg--move" x="390" y="156" width="166" height="36"/>
+              <text class="lbl" x="26"  y="179">Collect 60</text>
+              <text class="lbl" x="109" y="179">Trunk 90</text>
+              <text class="lbl lbl--inv" x="233" y="179">Cross-dock 118</text>
+              <text class="lbl" x="396" y="179">Deliver 120</text>
+
+              <line class="axis" x1="20" y1="212" x2="738" y2="212"/>
+              <line class="axis" x1="20" y1="212" x2="20" y2="219"/>
+              <line class="axis" x1="379" y1="212" x2="379" y2="219"/>
+              <line class="axis" x1="738" y1="212" x2="738" y2="219"/>
+              <text class="lbl lbl--q" x="20"  y="234">0 min</text>
+              <text class="lbl lbl--q" x="365" y="234">260</text>
+              <text class="lbl lbl--q" x="716" y="234">520</text>
+              <text class="lbl" x="20" y="254">Both rows share one scale. Difference: &minus;132 min in total &mdash; &minus;88 min of dwell and &minus;44 min of second sort.</text>
+            </svg>
+          </div>
+          <figcaption class="figcap">
+            <b>Figure 1.</b> The pallet's day, before and after. The dwell saving is &minus;88 minutes; removing the
+            second sort takes another &minus;44, so the whole journey is <b>520 &rarr; 388 minutes, a reduction of 132
+            minutes</b>. The two figures are separate on purpose &mdash; only the first one is what the headline metric
+            claims.
+          </figcaption>
+        </figure>
+
+        <!-- ----- plate 2: twelve weekly medians against the baseline -- -->
+        <figure style="margin-top:1.8rem">
+          <div class="plate-scroll">
+            <svg class="plate" viewBox="0 0 700 214" role="img"
+                 aria-label="Line chart of weekly median dwell in minutes across the twelve measured weeks, falling from 191 minutes in week 1 to 112 minutes in week 12, plotted below a horizontal reference line at the 206-minute pre-go-live baseline. The line falls steeply through the first five weeks and then flattens.">
+              <line class="axis" x1="60" y1="170" x2="670" y2="170"/>
+              <line class="axis" x1="60" y1="30"  x2="60"  y2="170"/>
+              <line class="base" x1="60" y1="46"  x2="670" y2="46"/>
+              <text class="lbl lbl--q" x="60" y="40">Baseline 206 min &middot; the 8 weeks to 31 Aug</text>
+              <polyline class="trend" points="90,55 142,63 194,70 246,75 298,81 350,85 402,88 454,93 506,96 558,99 610,100 662,103"/>
+              <circle class="dot" cx="90"  cy="55"  r="3.5"/>
+              <circle class="dot" cx="662" cy="103" r="3.5"/>
+              <text class="lbl" x="100" y="60">191</text>
+              <text class="lbl" x="622" y="98">112</text>
+              <text class="lbl lbl--q" x="22"  y="42">220</text>
+              <text class="lbl lbl--q" x="44"  y="174">0</text>
+              <text class="lbl lbl--q" x="60"  y="188">Week 1</text>
+              <text class="lbl lbl--q" x="328" y="188">Week 6</text>
+              <text class="lbl lbl--q" x="612" y="188">Week 12</text>
+              <text class="lbl" x="60" y="208">Weekly median dwell, minutes. Week 1 191 min, week 12 112 min: &minus;79 min (&minus;41.4%).</text>
+            </svg>
+          </div>
+          <figcaption class="figcap">
+            <b>Figure 2.</b> Weekly median dwell across the measured window. The line is the measurement; the thin
+            horizontal rule is the pre-go-live baseline. Both the direction and the size of every change are printed as
+            text inside the drawing and in the table below, so nothing here is encoded in colour alone.
+          </figcaption>
+        </figure>
+
+        <div class="tbl-scroll">
+          <table>
+            <caption>The same figures, as numbers &middot; median dwell in minutes</caption>
+            <thead>
+              <tr><th scope="col">Checkpoint</th><th scope="col" class="num">Median dwell</th><th scope="col" class="num">Against baseline</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Baseline &middot; 8 weeks to <time datetime="2025-08-31">31 Aug 2025</time></th><td class="num">206</td><td class="num">&mdash;</td></tr>
+              <tr><th scope="row">Week 1</th><td class="num">191</td><td class="num">&minus;15</td></tr>
+              <tr><th scope="row">Week 4</th><td class="num">158</td><td class="num">&minus;48</td></tr>
+              <tr><th scope="row">Week 8</th><td class="num">129</td><td class="num">&minus;77</td></tr>
+              <tr><th scope="row">Week 12</th><td class="num">112</td><td class="num">&minus;94</td></tr>
+              <tr><th scope="row">Weeks 9&ndash;12, pooled median</th><td class="num">118</td><td class="num">&minus;88</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top:1.8rem">The five load-plan rules, in full</h3>
+        <p class="note" style="margin-top:.5rem">They are short on purpose &mdash; a rule a shift manager cannot recite at 22:30 is not a rule.</p>
+        <ol class="plain">
+          <li><b>One lane, one trailer.</b> A lane is never split across two vehicles unless it is over-length on the manifest.</li>
+          <li><b>Reverse delivery order.</b> Last drop loads first, so the hub never opens a trailer to re-order it.</li>
+          <li><b>Complete or 22:40.</b> The trunk departs on lane completion, or at 22:40 with whatever is loaded.</li>
+          <li><b>Nothing is held for tomorrow</b> without a named person recording why, on the manifest, that night.</li>
+          <li><b>A pallet scanned twice raises an exception</b> the same shift, not in the weekly report.</li>
+        </ol>
+      </section>
+
+      <!-- ---------- 05 result ---------------------------------------- -->
+      <section id="result" aria-labelledby="result-h">
+        <p class="folio"><span class="n">05</span> <span>Result</span></p>
+        <h2 id="result-h">The hub became a cross-dock, and the second sort stopped existing</h2>
+        <p>
+          Across the twelve measured weeks the median dwell fell to 118 minutes in the last four, double-handling fell
+          from 11.6% to 4.2% of pallets, and empty trunk kilometres fell from 22.3% to 14.8%. Two Counties Haulage
+          absorbed a 6% volume increase in October on the same vehicle count &mdash; that was not the goal, and it is the
+          least reliable of the numbers here, because volume mix changed at the same time.
+        </p>
+
+        <h3 style="margin-top:1.4rem">What did not move</h3>
+        <ul class="plain">
+          <li><b>Damage rate.</b> Customer-reported damage stayed flat at 0.31% of pallets. We changed neither packaging nor handling training, so a change would have been a coincidence rather than a result.</li>
+          <li><b>Night-shift headcount.</b> Unchanged at 14. The agency uplift trialled before the engagement was withdrawn; the saving from that is real but is not counted in any figure above, because it predates the baseline window.</li>
+          <li><b>Delivery-leg time.</b> Unchanged at roughly 120 minutes. Nothing we did touches the morning run.</li>
+        </ul>
+
+        <h3 style="margin-top:1.4rem">How these figures were produced</h3>
+        <ul class="plain">
+          <li><b>Source.</b> Gate camera timestamps and pallet scan events from the client's own transport system, exported weekly.</li>
+          <li><b>Who measured.</b> The client's transport office produced the export; we agreed the definitions in writing before go-live and did not touch the extract.</li>
+          <li><b>Excluded.</b> Two nights lost to a hub power failure (<time datetime="2025-10-14">14</time>&ndash;<time datetime="2025-10-15">15 Oct 2025</time>) are excluded from both windows, and the exclusion is applied to the baseline as well as to the measured period.</li>
+          <li><b>Not claimed.</b> No revenue, margin or cost-per-pallet figure appears on this page. We did not have access to the numbers that would make one honest.</li>
+        </ul>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ==================== 06 · attributed quote ====================== -->
+  <section class="sec" id="quote" aria-labelledby="quote-h">
+    <div class="wrap">
+      <p class="folio"><span class="n">06</span> <span>In the client's words</span> <span class="sample">invented person</span></p>
+      <h2 id="quote-h" class="h-small">Attributed, because an unattributed quote is worth nothing</h2>
+
+      <figure class="quote">
+        <svg class="portrait" viewBox="0 0 120 150" aria-hidden="true" focusable="false">
+          <rect class="frame" x="4" y="4" width="112" height="142"/>
+          <g class="hatch">
+            <path d="M4 118h112M4 126h112M4 134h112M4 142h112"/>
+          </g>
+          <line class="hatch" x1="4" y1="110" x2="116" y2="110"/>
+          <text class="mono-i" x="26" y="76">PN</text>
+        </svg>
+        <blockquote>
+          &ldquo;The number I care about is how long a pallet sits still. We had been arguing about it for two years
+          because two systems reported it differently. Agreeing where to measure from took a fortnight and settled the
+          argument for good.&rdquo;
+        </blockquote>
+        <figcaption>
+          <b>Priya Nair</b>, Transport Manager, Two Counties Haulage &middot; interviewed
+          <time datetime="2025-12-08">8 December 2025</time>, fifteen days after the measured window closed
+          on <time datetime="2025-11-23">23 November 2025</time>.
+          <span class="sample">invented person</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ==================== 07 · services used ======================== -->
+  <section class="sec" id="services" aria-labelledby="services-h">
+    <div class="wrap">
+      <p class="folio"><span class="n">07</span> <span>Services used</span></p>
+      <h2 id="services-h">The three things we were actually engaged to do</h2>
+      <p class="note" style="margin-top:.7rem">
+        Each links to the service it belongs to. This is the page's internal-linking job: a case study that links only to
+        the contact form leaves the reader with nowhere to go but out.
+      </p>
+      <ul class="chips">
+        <li><a href="../../services/depot-flow-design/">Depot flow design <span class="role">4 weeks</span></a></li>
+        <li><a href="../../services/night-trunk-planning/">Night trunk planning <span class="role">6 weeks</span></a></li>
+        <li><a href="../../services/load-plan-rules/">Load-plan rules &amp; exceptions <span class="role">6 weeks</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ==================== 08 · related, by industry and size ======== -->
+  <section class="sec sec--tint" id="related" aria-labelledby="related-h">
+    <div class="wrap">
+      <p class="folio"><span class="n">08</span> <span>Related work</span></p>
+      <h2 id="related-h">Chosen by industry and fleet size, not by publication date</h2>
+      <p class="note" style="margin-top:.7rem">
+        Every card says why it is here. &ldquo;Most recent&rdquo; is not a reason, and a reader deciding whether you have
+        done this before cannot use it.
+      </p>
+
+      <ul class="rel">
+        <li>
+          <a href="../regional-chilled-carrier-lane-recut/">
+            <p class="why">Same industry &middot; road haulage</p>
+            <h3>A chilled carrier re-cut nine lanes and stopped running two of them</h3>
+            <p>Lane profitability rebuilt from tachograph and fuel data rather than from the rate card.</p>
+            <span class="fig">&minus;9.1 percentage points empty running, against 24.6%</span>
+          </a>
+        </li>
+        <li>
+          <a href="../pallet-network-member-inbound-window/">
+            <p class="why">Same size &middot; 50&ndash;250 people</p>
+            <h3>A pallet-network member moved its inbound window by 70 minutes</h3>
+            <p>Same constraint, opposite end of the day: the problem was arrival clustering, not departure timing.</p>
+            <span class="fig">&minus;70 minutes inbound window, against 195 minutes</span>
+          </a>
+        </li>
+        <li>
+          <a href="../builders-merchant-yard-sequencing/">
+            <p class="why">Same region &middot; Midlands</p>
+            <h3>A builders' merchant sequenced its yard and lost a shift's worth of waiting</h3>
+            <p>Cross-dock thinking applied to a trade counter, where the vehicle is the customer's own.</p>
+            <span class="fig">&minus;38 minutes median yard time, against 96 minutes</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ==================== 09 · stage-matched CTA ==================== -->
+  <section class="sec" id="talk" aria-labelledby="talk-h">
+    <div class="wrap two">
+      <div>
+        <p class="folio"><span class="n">09</span> <span>Next step</span></p>
+        <h2 id="talk-h">Talk to someone about a similar move</h2>
+        <p class="lede">
+          You have just read a measurement, not an advert, so the next step is a conversation about whether your
+          constraint is the same one &mdash; not a sign-up, a trial, or a download. Half an hour, with someone who has
+          stood on a night shift.
+        </p>
+        <p class="cta">
+          <a class="btn" href="mailto:hello@example.com?subject=Similar%20to%20the%20Two%20Counties%20case%20study">Send us the shape of it</a>
+          <a class="btn btn--quiet" href="../../method/">Read how we measure first</a>
+        </p>
+      </div>
+      <div>
+        <h3>Bring three things and we can skip the discovery call</h3>
+        <ul class="plain">
+          <li>Your last eight weeks of arrival and departure times, however messy.</li>
+          <li>The lane list, with volumes, even if it is a spreadsheet somebody maintains by hand.</li>
+          <li>Whoever actually owns the trunk schedule. Not their manager.</li>
+        </ul>
+        <p class="note" style="margin-top:1rem">
+          If your constraint turns out to be vehicle availability or driver hours rather than sortation, we will say so
+          and name someone else. That has happened twice this year.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <p><strong>DOCK &amp; DEPOT</strong> &middot; <a href="../">Case studies</a> &middot; <a href="../../services/">Services</a> &middot; <a href="../../method/">How we measure</a></p>
+    <p class="demo">
+      <strong>Fictional demo page.</strong> &ldquo;DOCK &amp; DEPOT&rdquo; and &ldquo;Two Counties Haulage&rdquo; are
+      invented brands used to make this template concrete, and &ldquo;Priya Nair&rdquo; is an invented person who said
+      none of this. Every figure, baseline, date, measurement window, exclusion, rule and quotation on this page is
+      invented. <strong>No client, engagement, award, certification, accreditation, membership, registration or press
+      mention is claimed anywhere</strong>, and none should be added until it can be evidenced by a named source. The
+      e-mail address is on the reserved <span class="mono">example.com</span> domain and does not receive mail; the
+      service, index and related-story links point at paths that do not exist in this demo. This page deliberately emits
+      <strong>no JSON-LD or other machine-readable structured data</strong> &mdash; publishing schema.org claims about an
+      invented company and an invented person is exactly the kind of assertion a demo must not make.
+    </p>
+  </div>
+</footer>
+
+<script>
+/* The second half of the page's only effect: draw each measured bar from
+   zero to its length once, on first view. The gate class and the failsafe
+   are NOT here — they are in the <head> script, which is what keeps the
+   hidden state in place from first paint (read the comment there).
+
+   All this script does is observe. It bails out if there is nothing to
+   draw or if IntersectionObserver is missing — and it cannot strand a
+   bar either way, because the failsafe armed in <head> marks every metric
+   drawn 1.6s after DOMContentLoaded whatever happens below, and because
+   the same IntersectionObserver test gates the class in the first place.
+   The figures themselves are DOM text and are never touched by this
+   script. */
+(function(){
+  var metrics = Array.prototype.slice.call(document.querySelectorAll('.metric[data-draw]'));
+  if(!metrics.length) return;
+  if(!('IntersectionObserver' in window)) return;
+
+  var io = new IntersectionObserver(function(entries){
+    for(var i=0;i<entries.length;i++){
+      if(entries[i].isIntersecting){
+        entries[i].target.classList.add('drawn');
+        io.unobserve(entries[i].target);
+      }
+    }
+  }, { rootMargin:'0px 0px -12% 0px', threshold:0.2 });
+
+  for(var i=0;i<metrics.length;i++){ io.observe(metrics[i]); }
+})();
+</script>
+</body>
+</html>

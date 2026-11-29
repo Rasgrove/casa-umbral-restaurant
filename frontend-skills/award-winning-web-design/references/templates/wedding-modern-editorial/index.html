@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Fernwood — Restored-Mill Wedding &amp; Events Venue</title>
+<meta name="description" content="The Fernwood is a restored 1840s water mill for weddings and celebrations — four spaces across the river meadow. Check your date, then enquire." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Manrope:wght@300..700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root{
+    /* Moody-modern editorial romance: ink-plum base, bone type, ONE blush-coral accent.
+       Deliberately NOT champagne-gold (jewelry-dark/finedining own it), NOT pastel
+       (beauty-salon-soft's register), NOT cream+serif+terracotta (the AI default). */
+    --ink:#150E1B;       /* deep ink-plum near-black canvas */
+    --plum:#1D1427;      /* raised panel */
+    --plum-2:#271934;    /* card / deeper plate */
+    --plum-3:#33223F;    /* hover / open-date fill */
+    --line:#3C2A4B;      /* plum hairline */
+    --coral:#FF7A5C;     /* luminous blush-coral — the one accent */
+    --coral-2:#FFA98F;   /* soft coral, light text on dark */
+    --coral-ink:#C9482E; /* deep coral for small text ≥4.5:1 where needed */
+    --bone:#F3EBE2;      /* primary type, warm bone */
+    --bone-2:#D8C9BF;    /* secondary type */
+    --mauve:#A390B0;     /* muted meta / mauve-grey */
+    --booked:#5B4A63;    /* booked-date ink */
+    --ease:cubic-bezier(.19,1,.22,1);
+    --ease-2:cubic-bezier(.16,.84,.44,1);
+    --shell:min(1200px,92vw);
+    --serif:"Bodoni Moda",Georgia,"Times New Roman",serif;
+    --sans:"Manrope",system-ui,"Segoe UI",Roboto,sans-serif;
+    --mono:"Space Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+    /* fluid type — rem term preserved for zoom (WCAG 1.4.4) */
+    --step--1:clamp(.78rem,.74rem + .18vw,.9rem);
+    --step-0:clamp(1rem,.95rem + .3vw,1.14rem);
+    --step-1:clamp(1.2rem,1.06rem + .6vw,1.55rem);
+    --step-2:clamp(1.5rem,1.22rem + 1.2vw,2.25rem);
+    --step-3:clamp(2rem,1.5rem + 2.3vw,3.5rem);
+    --step-5:clamp(2.8rem,1.2rem + 7vw,7.2rem);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--ink);color:var(--bone);
+    font-family:var(--sans);font-size:var(--step-0);font-weight:350;
+    line-height:1.6;-webkit-font-smoothing:antialiased;
+    overflow-x:hidden;letter-spacing:.006em;
+  }
+  h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.02;
+    letter-spacing:-.012em;text-wrap:balance;margin:0;font-optical-sizing:auto}
+  p{margin:0;text-wrap:pretty}
+  a{color:inherit;text-decoration:none}
+  img,svg{display:block;max-width:100%}
+  ::selection{background:var(--coral);color:var(--ink)}
+
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,
+  textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{
+    outline:2px solid var(--coral-2);outline-offset:3px;border-radius:3px;
+  }
+
+  .shell{width:var(--shell);margin-inline:auto}
+  .eyebrow{font-family:var(--mono);font-size:var(--step--1);letter-spacing:.28em;
+    text-transform:uppercase;color:var(--coral-2);font-weight:400}
+  .muted{color:var(--mauve)}
+  .visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;
+    overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+  /* faint plum grain — kills banding, reads materially designed */
+  .grain{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.045;
+    mix-blend-mode:overlay;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+  .skip{position:fixed;top:-100px;left:16px;z-index:200;background:var(--coral);
+    color:var(--ink);padding:.7em 1.1em;font-family:var(--sans);font-weight:600;
+    letter-spacing:.06em;transition:top .3s var(--ease)}
+  .skip:focus{top:16px}
+
+  /* ---------- header ---------- */
+  header.site{position:fixed;inset:0 0 auto;z-index:80;
+    transition:background .5s var(--ease),backdrop-filter .5s var(--ease),
+      border-color .5s var(--ease),padding .5s var(--ease);
+    border-bottom:1px solid transparent;padding:24px 0}
+  header.site.stuck{background:rgba(21,14,27,.74);backdrop-filter:blur(14px) saturate(130%);
+    border-bottom-color:var(--line);padding:14px 0}
+  @media (prefers-reduced-transparency:reduce){
+    header.site.stuck{background:var(--ink)}
+  }
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .brand{display:flex;align-items:center;gap:12px;font-family:var(--serif);
+    font-size:1.28rem;letter-spacing:.01em;font-weight:600}
+  .brand svg{width:30px;height:30px;flex:none}
+  .brand .the{font-family:var(--mono);font-size:.6rem;letter-spacing:.32em;
+    text-transform:uppercase;color:var(--coral-2);display:block;line-height:1;margin-bottom:2px}
+  .nav{display:flex;gap:32px;align-items:center;font-family:var(--mono);font-size:.74rem;
+    letter-spacing:.18em;text-transform:uppercase}
+  .nav a{position:relative;color:var(--bone-2);padding:4px 0;transition:color .3s}
+  .nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-2px;height:1px;
+    background:var(--coral);transition:right .45s var(--ease)}
+  .nav a:hover,.nav a:focus-visible{color:var(--bone)}
+  .nav a:hover::after,.nav a:focus-visible::after{right:0}
+  .btn{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink);background:var(--coral);border:1px solid var(--coral);
+    padding:.85em 1.5em;cursor:pointer;font-weight:700;position:relative;overflow:hidden;
+    transition:background .35s var(--ease),color .35s var(--ease),transform .3s var(--ease);
+    display:inline-flex;align-items:center;gap:.6em}
+  .btn:hover{background:transparent;color:var(--coral-2)}
+  .btn.ghost{background:transparent;color:var(--coral-2)}
+  .btn.ghost:hover{background:var(--coral);color:var(--ink)}
+  .burger{display:none;background:none;border:0;cursor:pointer;padding:8px;width:44px;height:44px}
+  .burger span{display:block;width:26px;height:1.6px;background:var(--bone);margin:6px auto;
+    transition:transform .4s var(--ease),opacity .3s}
+  .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7.6px) rotate(45deg)}
+  .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7.6px) rotate(-45deg)}
+
+  .overlay{position:fixed;inset:0;z-index:70;background:var(--ink);
+    display:flex;flex-direction:column;justify-content:center;gap:2px;padding:0 8vw;
+    clip-path:inset(0 0 100% 0);transition:clip-path .6s var(--ease);pointer-events:none}
+  .overlay.open{clip-path:inset(0 0 0 0);pointer-events:auto}
+  .overlay a{font-family:var(--serif);font-size:clamp(2rem,9vw,3.4rem);color:var(--bone);
+    padding:.14em 0;border-bottom:1px solid var(--line)}
+  .overlay a .n{font-family:var(--mono);font-size:.8rem;color:var(--coral);
+    letter-spacing:.2em;vertical-align:super;margin-right:.6em}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:center;
+    padding:132px 0 72px;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+  .bloom{position:absolute;border-radius:50%;filter:blur(80px);opacity:.5;
+    mix-blend-mode:screen;will-change:transform}
+  .bloom.b1{width:54vmax;height:54vmax;left:-10vmax;top:-18vmax;
+    background:radial-gradient(circle,rgba(255,122,92,.36),transparent 62%)}
+  .bloom.b2{width:44vmax;height:44vmax;right:-12vmax;bottom:-16vmax;
+    background:radial-gradient(circle,rgba(163,144,176,.4),transparent 64%)}
+  .vignette{position:absolute;inset:0;
+    background:radial-gradient(120% 90% at 68% 30%,transparent 42%,rgba(21,14,27,.78) 100%)}
+  .hero .shell{position:relative;z-index:2;display:grid;
+    grid-template-columns:1.08fr .92fr;gap:clamp(28px,5vw,72px);align-items:center}
+  .hero-copy{max-width:44ch}
+  .hero .eyebrow{display:block;margin-bottom:22px}
+  .hero h1{font-size:var(--step-5);font-weight:500;margin:0}
+  .hero h1 em{font-style:italic;color:var(--coral-2);font-weight:500}
+  .hero .lede{font-size:var(--step-1);color:var(--bone-2);font-weight:300;
+    line-height:1.5;margin:24px 0 32px;max-width:38ch}
+  .hero .lede b{color:var(--bone);font-weight:500}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+
+  /* hero "check your date" teaser — a compact live prompt into the signature section */
+  .date-teaser{margin-top:34px;display:inline-flex;align-items:center;gap:16px;
+    background:var(--plum);border:1px solid var(--line);padding:14px 18px 14px 16px;
+    max-width:100%}
+  .date-teaser .pip{width:38px;height:38px;flex:none;border-radius:50%;
+    display:grid;place-items:center;background:var(--plum-2);border:1px solid var(--line)}
+  .date-teaser .pip svg{width:20px;height:20px}
+  .date-teaser .tx{font-family:var(--mono);font-size:.76rem;letter-spacing:.04em;
+    color:var(--bone-2);line-height:1.4}
+  .date-teaser .tx b{color:var(--coral-2);display:block;letter-spacing:.14em;
+    text-transform:uppercase;font-size:.66rem;margin-bottom:3px}
+  .date-teaser a.mini{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--coral);white-space:nowrap;
+    border-bottom:1px solid var(--line);padding-bottom:2px;transition:border-color .3s,color .3s}
+  .date-teaser a.mini:hover,.date-teaser a.mini:focus-visible{color:var(--coral-2);border-color:var(--coral)}
+
+  /* hero plate — a restored mill, inline SVG, moonlit */
+  .hero-art{position:relative;justify-self:center;width:min(100%,460px)}
+  .hero-art svg{width:100%;height:auto;filter:drop-shadow(0 34px 64px rgba(0,0,0,.6))}
+  .wheel-turn{transform-origin:118px 300px;animation:spin 26s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .twinkle{animation:tw 4s ease-in-out infinite}
+  .twinkle.b{animation-duration:5.4s;animation-delay:-1.2s}
+  .twinkle.c{animation-duration:6.1s;animation-delay:-2.6s}
+  @keyframes tw{0%,100%{opacity:.35}50%{opacity:1}}
+
+  .scrollcue{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:3;
+    display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--mauve);
+    font-family:var(--mono);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase}
+  .scrollcue .track{width:1px;height:44px;background:linear-gradient(var(--coral),transparent);
+    position:relative;overflow:hidden}
+  .scrollcue .track::after{content:"";position:absolute;top:-44px;left:0;width:1px;height:44px;
+    background:var(--coral-2);animation:cue 2.4s var(--ease) infinite}
+  @keyframes cue{0%{top:-44px}55%,100%{top:44px}}
+
+  /* ---------- marquee ---------- */
+  .strip{border-block:1px solid var(--line);overflow:hidden;background:var(--plum);padding:15px 0}
+  .marquee{display:flex;gap:0;white-space:nowrap;width:max-content;animation:march 38s linear infinite}
+  .marquee span{font-family:var(--serif);font-style:italic;font-size:var(--step-1);
+    color:var(--bone-2);padding:0 34px;display:flex;align-items:center;gap:34px}
+  .marquee span::after{content:"❋";color:var(--coral);font-style:normal;font-size:.62em}
+  @keyframes march{to{transform:translateX(-50%)}}
+
+  /* ---------- section frame ---------- */
+  section{position:relative}
+  .band{padding:clamp(78px,11vw,150px) 0}
+  .band.alt{background:var(--plum)}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;
+    margin-bottom:clamp(40px,6vw,72px);flex-wrap:wrap}
+  .sec-head .num{font-family:var(--mono);color:var(--coral);font-size:.8rem;letter-spacing:.2em;
+    margin-bottom:14px;display:block}
+  .sec-head h2{font-size:var(--step-3);font-weight:500;max-width:18ch}
+  .sec-head h2 em{font-style:italic;color:var(--coral-2)}
+  .sec-head .lede{max-width:36ch;color:var(--bone-2);font-size:var(--step-0)}
+
+  .rule{position:relative;height:1px;background:var(--line);overflow:hidden}
+  .rule::after{content:"";position:absolute;inset:0;transform-origin:left;transform:scaleX(0);
+    background:linear-gradient(90deg,transparent,var(--coral) 12%,var(--coral-2) 50%,var(--coral) 88%,transparent);
+    transition:transform 1.5s var(--ease)}
+  .rule.in::after{transform:scaleX(1)}
+
+  /* ---------- the spaces (large-plate gallery) ---------- */
+  .spaces{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+  .space{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--plum-2);
+    min-height:300px;display:flex;flex-direction:column;justify-content:flex-end}
+  .space.big{grid-column:span 7;min-height:clamp(340px,44vw,520px)}
+  .space.tall{grid-column:span 5;min-height:clamp(340px,44vw,520px)}
+  .space.wide{grid-column:span 5}
+  .space.reg{grid-column:span 7}
+  .space .art{position:absolute;inset:0;z-index:0}
+  .space .art svg{width:100%;height:100%}
+  .space .art::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,transparent 30%,rgba(21,14,27,.86) 96%)}
+  .space .cap{position:relative;z-index:1;padding:clamp(22px,3vw,34px)}
+  .space .cap .k{font-family:var(--mono);font-size:.68rem;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--coral-2);margin-bottom:10px;display:flex;gap:14px}
+  .space .cap h3{font-size:var(--step-2);font-weight:500}
+  .space .cap p{color:var(--bone-2);font-size:var(--step--1);margin-top:8px;max-width:40ch}
+  .space .seats{position:absolute;top:0;right:0;z-index:1;margin:clamp(18px,2.4vw,26px);
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;color:var(--bone);
+    background:rgba(21,14,27,.6);border:1px solid var(--line);padding:7px 12px}
+  .space .art{transition:transform 1s var(--ease)}
+  .space:hover .art,.space:focus-within .art{transform:scale(1.045)}
+
+  /* ---------- packages / tiers ---------- */
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+  .tier{border:1px solid var(--line);background:var(--plum-2);padding:clamp(26px,3vw,38px);
+    display:flex;flex-direction:column;position:relative;overflow:hidden}
+  .tier.feat{background:var(--plum-3);border-color:var(--coral)}
+  .tier .badge{position:absolute;top:0;right:0;font-family:var(--mono);font-size:.6rem;
+    letter-spacing:.2em;text-transform:uppercase;color:var(--ink);background:var(--coral);
+    padding:6px 14px}
+  .tier .tn{font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--coral-2);margin-bottom:18px}
+  .tier h3{font-size:var(--step-2);font-weight:500;margin-bottom:6px}
+  .tier .price{font-family:var(--serif);font-size:clamp(2rem,4vw,2.8rem);font-weight:500;
+    color:var(--bone);line-height:1;margin:16px 0 4px}
+  .tier .price sup{font-size:.5em;color:var(--mauve);font-family:var(--mono);vertical-align:super;
+    margin-right:4px}
+  .tier .per{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;color:var(--mauve);
+    text-transform:uppercase;margin-bottom:22px}
+  .tier ul{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:12px}
+  .tier li{display:flex;gap:12px;align-items:flex-start;color:var(--bone-2);font-size:var(--step--1)}
+  .tier li svg{width:16px;height:16px;flex:none;margin-top:3px;color:var(--coral)}
+  .tier .btn{margin-top:auto;justify-content:center;width:100%}
+  .tier .btn.line{background:transparent;color:var(--coral-2);border-color:var(--line)}
+  .tier .btn.line:hover{background:var(--coral);color:var(--ink);border-color:var(--coral)}
+
+  /* ---------- SIGNATURE: availability month-grid ---------- */
+  #dates{background:
+    radial-gradient(80% 60% at 82% 0%,rgba(255,122,92,.07),transparent 58%),var(--ink)}
+  .cal-wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(34px,5vw,68px);align-items:start}
+  .cal-intro h2{font-size:var(--step-3);font-weight:500;margin-bottom:20px;max-width:15ch}
+  .cal-intro h2 em{font-style:italic;color:var(--coral-2)}
+  .cal-intro .lede{color:var(--bone-2);max-width:40ch;margin-bottom:30px}
+  .legend{display:flex;flex-wrap:wrap;gap:20px;font-family:var(--mono);font-size:.72rem;
+    letter-spacing:.06em;color:var(--bone-2)}
+  .legend span{display:flex;align-items:center;gap:9px}
+  .legend i{width:16px;height:16px;flex:none;border:1px solid var(--line);display:block}
+  .legend i.open{background:var(--plum-3);border-color:var(--coral)}
+  .legend i.booked{background:var(--booked);border-color:var(--booked)}
+  .legend i.past{background:transparent;opacity:.5}
+  .picked-note{margin-top:26px;font-family:var(--mono);font-size:.78rem;color:var(--coral-2);
+    min-height:1.4em;border-left:2px solid var(--coral);padding-left:14px}
+
+  .cal-panels{display:grid;gap:22px}
+  .cal{border:1px solid var(--line);background:var(--plum);padding:clamp(18px,2.4vw,26px)}
+  .cal-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:18px}
+  .cal-head h3{font-family:var(--serif);font-size:var(--step-1);font-weight:500}
+  .cal-head .yr{font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;color:var(--mauve)}
+  .dow{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:8px}
+  .dow span{font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--mauve);text-align:center;padding:4px 0}
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .grid .cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;
+    font-family:var(--mono);font-size:.82rem;position:relative}
+  .grid .cell.empty{visibility:hidden}
+  /* open date = an interactive button (keyboard reachable, works without JS as a labelled cell) */
+  .grid button.day{width:100%;height:100%;border:1px solid var(--coral);background:var(--plum-3);
+    color:var(--bone);font-family:var(--mono);font-size:.82rem;cursor:pointer;
+    transition:background .3s var(--ease),transform .3s var(--ease),color .3s var(--ease);
+    position:relative}
+  .grid button.day::after{content:"";position:absolute;left:50%;bottom:5px;width:4px;height:4px;
+    border-radius:50%;background:var(--coral);transform:translateX(-50%);transition:transform .3s var(--ease)}
+  .grid button.day:hover,.grid button.day:focus-visible{background:var(--coral);color:var(--ink);transform:translateY(-2px)}
+  .grid button.day:hover::after,.grid button.day:focus-visible::after{background:var(--ink);transform:translateX(-50%) scale(1.6)}
+  .grid button.day[aria-pressed="true"]{background:var(--coral);color:var(--ink);
+    box-shadow:0 0 0 2px var(--coral-2),0 8px 22px -8px rgba(255,122,92,.7)}
+  .grid .day.booked{border:1px solid transparent;background:var(--booked);color:#C9B9D0;
+    text-decoration:line-through;text-decoration-thickness:1px}
+  .grid .day.past{color:var(--mauve);opacity:.45}
+  .cal-foot{margin-top:16px;font-family:var(--mono);font-size:.66rem;letter-spacing:.04em;
+    color:var(--mauve);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .cal-foot b{color:var(--coral-2);font-weight:400}
+
+  /* ---------- testimonials ---------- */
+  .voices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .voice{border:1px solid var(--line);background:var(--plum-2);padding:clamp(26px,3vw,36px);
+    display:flex;flex-direction:column}
+  .voice.off{margin-top:clamp(0px,3vw,44px)}
+  .voice .mk{font-family:var(--serif);font-size:3.2rem;line-height:.6;color:var(--coral);
+    font-style:italic;margin-bottom:14px}
+  .voice blockquote{margin:0;font-family:var(--serif);font-size:var(--step-1);font-weight:400;
+    line-height:1.42;color:var(--bone)}
+  .voice blockquote em{font-style:italic;color:var(--coral-2)}
+  .voice figcaption{margin-top:auto;padding-top:22px;font-family:var(--mono);font-size:.72rem;
+    letter-spacing:.06em;color:var(--mauve);display:flex;gap:12px;align-items:center}
+  .voice figcaption b{color:var(--bone-2);font-weight:400;letter-spacing:.1em;text-transform:uppercase}
+  .voice figcaption .avatar{width:34px;height:34px;border-radius:50%;flex:none;border:1px solid var(--line)}
+
+  /* ---------- FAQ ---------- */
+  .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,5vw,64px);align-items:start}
+  .faq-list{border-top:1px solid var(--line)}
+  details.q{border-bottom:1px solid var(--line)}
+  details.q summary{list-style:none;cursor:pointer;padding:24px 0;display:flex;
+    align-items:baseline;gap:18px;font-family:var(--serif);font-size:var(--step-1);
+    font-weight:400;color:var(--bone)}
+  details.q summary::-webkit-details-marker{display:none}
+  details.q summary .qn{font-family:var(--mono);font-size:.72rem;color:var(--coral);
+    letter-spacing:.1em;flex:none;margin-top:.4em}
+  details.q summary .ico{margin-left:auto;flex:none;width:22px;height:22px;position:relative;
+    transition:transform .4s var(--ease)}
+  details.q summary .ico::before,details.q summary .ico::after{content:"";position:absolute;
+    background:var(--coral);top:50%;left:50%;transform:translate(-50%,-50%)}
+  details.q summary .ico::before{width:14px;height:1.5px}
+  details.q summary .ico::after{width:1.5px;height:14px;transition:transform .4s var(--ease)}
+  details.q[open] summary .ico::after{transform:translate(-50%,-50%) scaleY(0)}
+  details.q .a{padding:0 0 26px 0;color:var(--bone-2);max-width:60ch;font-size:var(--step-0)}
+  details.q .a p+p{margin-top:12px}
+
+  /* ---------- enquire form ---------- */
+  #enquire{background:var(--plum)}
+  .enq-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(38px,6vw,80px);align-items:start}
+  .enq-intro h2{font-size:var(--step-3);font-weight:500;margin-bottom:20px;max-width:14ch}
+  .enq-intro h2 em{font-style:italic;color:var(--coral-2)}
+  .enq-intro .lede{color:var(--bone-2);max-width:38ch;margin-bottom:32px}
+  .info{display:grid;gap:0}
+  .info-row{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start;
+    padding:20px 0;border-top:1px solid var(--line)}
+  .info-row .k{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--coral-2);min-width:9ch}
+  .info-row .val{color:var(--bone)}
+  .info-row .val .sub{color:var(--mauve);font-size:var(--step--1);display:block;margin-top:4px}
+  .info-row a:hover{color:var(--coral-2)}
+
+  .enq-card{background:var(--plum-2);border:1px solid var(--line);padding:clamp(26px,4vw,42px);
+    position:relative}
+  .enq-card h3{font-size:var(--step-2);font-weight:500;margin-bottom:6px}
+  .enq-card h3 em{font-style:italic;color:var(--coral-2)}
+  .enq-card .sub{color:var(--mauve);font-size:var(--step--1);margin-bottom:26px}
+  .field{margin-bottom:18px}
+  .field label{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--mauve);margin-bottom:8px}
+  .field label .req{color:var(--coral)}
+  .field input,.field select,.field textarea{width:100%;background:var(--ink);border:1px solid var(--line);
+    color:var(--bone);font-family:var(--sans);font-size:var(--step-0);padding:.82em 1em;
+    transition:border-color .3s,box-shadow .3s;font-weight:350;border-radius:0}
+  .field textarea{resize:vertical;min-height:96px;line-height:1.5}
+  .field input::placeholder,.field textarea::placeholder{color:var(--mauve)}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--coral);
+    box-shadow:0 0 0 1px var(--coral),0 0 26px -10px rgba(255,122,92,.7)}
+  /* the date field glows when the calendar has pre-filled it */
+  .field.prefilled input{border-color:var(--coral);box-shadow:0 0 0 1px var(--coral)}
+  .field select{appearance:none;cursor:pointer;
+    background-image:linear-gradient(45deg,transparent 50%,var(--coral) 50%),linear-gradient(135deg,var(--coral) 50%,transparent 50%);
+    background-position:calc(100% - 20px) center,calc(100% - 14px) center;
+    background-size:6px 6px,6px 6px;background-repeat:no-repeat}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .enq-card .btn{width:100%;margin-top:8px;justify-content:center}
+  .status{margin-top:16px;font-family:var(--mono);font-size:var(--step--1);color:var(--coral-2);
+    min-height:1.4em}
+
+  /* ---------- footer ---------- */
+  footer.site{padding:clamp(70px,9vw,120px) 0 40px;position:relative;overflow:hidden}
+  .foot-top{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:40px;padding-bottom:52px;
+    border-bottom:1px solid var(--line)}
+  .foot-brand .brand{font-size:1.6rem;margin-bottom:18px}
+  .foot-brand p{color:var(--mauve);max-width:34ch;font-size:var(--step--1)}
+  .foot-col h4{font-family:var(--mono);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--coral-2);font-weight:400;margin:0 0 18px}
+  .foot-col a,.foot-col p{display:block;color:var(--bone-2);font-size:var(--step--1);margin-bottom:10px}
+  .foot-col a:hover{color:var(--coral-2)}
+  .wordmark{font-family:var(--serif);font-weight:500;font-size:clamp(3rem,17vw,14rem);
+    line-height:.9;letter-spacing:-.02em;margin:44px 0 28px;color:transparent;
+    -webkit-text-stroke:1px var(--line);text-stroke:1px var(--line);text-align:center}
+  .wordmark em{font-style:italic;-webkit-text-stroke:1px var(--coral-ink);color:transparent}
+  .foot-legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+    color:var(--mauve);font-family:var(--mono);font-size:.66rem;letter-spacing:.06em}
+
+  /* ---------- reveals (visible without JS: only .js scopes the hidden state) ---------- */
+  .js .reveal{opacity:0;transform:translateY(26px);
+    transition:opacity 1s var(--ease-2),transform 1s var(--ease-2);transition-delay:var(--d,0s)}
+  .reveal.in{opacity:1;transform:none}
+  .line-mask{display:block;overflow:hidden}
+  .line-mask>span{display:block;
+    transition:transform 1.05s var(--ease);transition-delay:var(--d,0s)}
+  .js .line-mask>span{transform:translateY(106%)}
+  .line-mask.in>span{transform:none}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:980px){
+    .nav,.bar>.btn{display:none}
+    .burger{display:block}
+    .hero .shell{grid-template-columns:1fr}
+    .hero-art{grid-row:1;max-width:320px;margin-bottom:6px}
+    .hero-copy{max-width:46ch}
+    .cal-wrap,.enq-grid,.faq-grid{grid-template-columns:1fr}
+    .tiers{grid-template-columns:1fr;max-width:460px}
+    .voices{grid-template-columns:1fr}
+    .voice.off{margin-top:0}
+    .spaces .space{grid-column:1/-1!important;min-height:300px}
+    .foot-top{grid-template-columns:1fr 1fr}
+    .foot-brand{grid-column:1/-1}
+  }
+  @media (max-width:560px){
+    .place{gap:14px 20px}
+    .two{grid-template-columns:1fr}
+    .foot-top{grid-template-columns:1fr}
+    .sec-head{align-items:flex-start}
+    .date-teaser{flex-wrap:wrap}
+  }
+
+  /* reduced motion — universal reset + real per-effect fallbacks */
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
+      transition-duration:.001ms!important}
+    html{scroll-behavior:auto}
+    .reveal{opacity:1!important;transform:none!important}
+    .line-mask>span{transform:none!important}
+    .rule::after{transform:scaleX(1)!important}
+    .marquee{animation:none;transform:none}
+    .bloom,.wheel-turn,.twinkle{animation:none}
+    .space:hover .art,.space:focus-within .art{transform:none}
+    .grid button.day:hover,.grid button.day:focus-visible{transform:none}
+    .scrollcue{display:none}
+  }
+  @media (prefers-contrast:more){
+    .grain{opacity:0}
+    :root{--mauve:#c4b3cf;--bone-2:#f0e6dc;--line:#5c476b}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#dates">Skip to date availability</a>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ================= HEADER ================= -->
+<header class="site" id="top">
+  <div class="shell bar">
+    <a class="brand" href="#top" aria-label="The Fernwood, home">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18.5" fill="none" stroke="var(--coral)" stroke-width="1"/>
+        <path d="M20 8v24M20 15l-7-5M20 15l7-5M20 22l-8-4M20 22l8-4M20 29l-6-3M20 29l6-3"
+          stroke="var(--coral-2)" stroke-width="1.1" stroke-linecap="round" fill="none"/>
+      </svg>
+      <span><span class="the">The</span>Fernwood</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#spaces">Spaces</a>
+      <a href="#packages">Packages</a>
+      <a href="#dates">Check a date</a>
+      <a href="#voices">Real days</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn" href="#enquire">Enquire</a>
+    <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="ovl">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="overlay" id="ovl" aria-hidden="true">
+  <a href="#spaces"><span class="n">01</span>Spaces</a>
+  <a href="#packages"><span class="n">02</span>Packages</a>
+  <a href="#dates"><span class="n">03</span>Check a date</a>
+  <a href="#voices"><span class="n">04</span>Real days</a>
+  <a href="#faq"><span class="n">05</span>FAQ</a>
+  <a href="#enquire"><span class="n">06</span>Enquire</a>
+</div>
+
+<main id="main">
+<!-- ================= HERO ================= -->
+<section class="hero" aria-labelledby="hero-h">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="bloom b1"></div>
+    <div class="bloom b2"></div>
+    <div class="vignette"></div>
+  </div>
+  <div class="shell">
+    <div class="hero-copy">
+      <span class="eyebrow reveal">A restored 1840s water mill · Wychford Valley</span>
+      <h1 id="hero-h">
+        <span class="line-mask"><span>Marry by the</span></span>
+        <span class="line-mask" style="--d:.09s"><span><em>old wheel,</em></span></span>
+        <span class="line-mask" style="--d:.18s"><span>where the river</span></span>
+        <span class="line-mask" style="--d:.27s"><span><em>still runs.</em></span></span>
+      </h1>
+      <p class="lede reveal" style="--d:.4s">
+        Four spaces across the mill and its meadow — <b>stone, water and long light</b> —
+        for weddings of twenty or two hundred. One couple a day, the whole place yours.
+      </p>
+      <div class="hero-actions reveal" style="--d:.5s">
+        <a class="btn" href="#dates">Check your date</a>
+        <a class="btn ghost" href="#spaces">See the spaces</a>
+      </div>
+      <div class="date-teaser reveal" style="--d:.6s">
+        <span class="pip" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="1.5">
+            <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>
+            <circle cx="12" cy="15" r="1.6" fill="var(--coral)" stroke="none"/>
+          </svg>
+        </span>
+        <span class="tx"><b>2026 dates opening</b>Spring &amp; early summer Saturdays go first</span>
+        <a class="mini" href="#dates">See the calendar →</a>
+      </div>
+    </div>
+
+    <div class="hero-art reveal" style="--d:.35s">
+      <svg viewBox="0 0 460 480" role="img" aria-labelledby="art-t">
+        <title id="art-t">The restored Fernwood water mill at dusk, its wheel beside the river under a rising moon</title>
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2a1c38"/><stop offset="1" stop-color="#150e1b"/>
+          </linearGradient>
+          <radialGradient id="moon" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#ffd9c9"/><stop offset="70%" stop-color="#ffb59c"/>
+            <stop offset="100%" stop-color="#ffb59c" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#33223f"/><stop offset="1" stop-color="#221631"/>
+          </linearGradient>
+          <linearGradient id="river" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3c2a4b"/><stop offset="1" stop-color="#1d1427"/>
+          </linearGradient>
+        </defs>
+        <rect width="460" height="480" fill="url(#sky)"/>
+        <!-- moon + stars -->
+        <circle cx="342" cy="112" r="96" fill="url(#moon)" opacity=".55"/>
+        <circle cx="342" cy="112" r="42" fill="#ffe3d6"/>
+        <circle cx="332" cy="104" r="42" fill="#150e1b" opacity=".28"/>
+        <g fill="#ffb59c">
+          <circle class="twinkle" cx="90" cy="80" r="1.6"/>
+          <circle class="twinkle b" cx="150" cy="52" r="1.3"/>
+          <circle class="twinkle c" cx="228" cy="96" r="1.5"/>
+          <circle class="twinkle b" cx="60" cy="150" r="1.2"/>
+          <circle class="twinkle" cx="410" cy="196" r="1.4"/>
+        </g>
+        <!-- mill house -->
+        <g>
+          <rect x="150" y="196" width="176" height="176" fill="url(#stone)" stroke="#4a3557" stroke-width="1"/>
+          <!-- roof -->
+          <path d="M138 196 238 128 338 196z" fill="#271934" stroke="#4a3557" stroke-width="1"/>
+          <!-- stone courses -->
+          <g stroke="#3c2a4b" stroke-width="1" opacity=".7">
+            <path d="M150 232h176M150 268h176M150 304h176M150 340h176"/>
+          </g>
+          <!-- lit windows -->
+          <g>
+            <rect x="176" y="232" width="30" height="38" fill="#ffcdb8"/>
+            <rect x="270" y="232" width="30" height="38" fill="#ffcdb8"/>
+            <rect x="222" y="300" width="34" height="72" fill="#ffb59c"/>
+            <rect x="176" y="312" width="24" height="30" fill="#ffcdb8" opacity=".85"/>
+            <rect x="278" y="312" width="24" height="30" fill="#ffcdb8" opacity=".85"/>
+          </g>
+          <g stroke="#150e1b" stroke-width="2">
+            <path d="M191 232v38M176 251h30M285 232v38M270 251h30M239 300v72M222 336h34"/>
+          </g>
+          <!-- chimney -->
+          <rect x="292" y="150" width="18" height="46" fill="#271934" stroke="#4a3557"/>
+        </g>
+        <!-- water wheel -->
+        <g transform="translate(0,0)">
+          <circle cx="118" cy="300" r="66" fill="#1d1427" stroke="#4a3557" stroke-width="1.5"/>
+          <g class="wheel-turn">
+            <circle cx="118" cy="300" r="66" fill="none" stroke="#5a4468" stroke-width="2"/>
+            <circle cx="118" cy="300" r="40" fill="none" stroke="#4a3557" stroke-width="1.5"/>
+            <g stroke="#6a5279" stroke-width="3">
+              <path d="M118 234v132M52 300h132M71 253l94 94M165 253l-94 94"/>
+            </g>
+            <g stroke="#3c2a4b" stroke-width="6">
+              <path d="M118 234v18M118 348v18M52 300h18M166 300h18M71 253l13 13M152 334l13 13M165 253l-13 13M84 334l-13 13"/>
+            </g>
+          </g>
+          <circle cx="118" cy="300" r="7" fill="#ffb59c"/>
+        </g>
+        <!-- river -->
+        <rect x="0" y="372" width="460" height="108" fill="url(#river)"/>
+        <g stroke="#5a4468" stroke-width="1.2" fill="none" opacity=".6">
+          <path d="M20 396c40-10 80 10 120 0s80-10 120 0 80 10 120 0 60-8 60-8"/>
+          <path d="M0 424c50 8 90-8 140 0s90 8 140 0 90-6 180 0"/>
+          <path d="M30 452c60-8 100 8 150 0s100-8 160 0 80 6 120 0"/>
+        </g>
+        <!-- moon reflection -->
+        <ellipse cx="342" cy="410" rx="26" ry="6" fill="#ffb59c" opacity=".4"/>
+      </svg>
+    </div>
+  </div>
+  <div class="scrollcue" aria-hidden="true"><span class="track"></span>Scroll</div>
+</section>
+
+<!-- ================= MARQUEE ================= -->
+<div class="strip" aria-hidden="true">
+  <div class="marquee">
+    <span>Ceremonies</span><span>River meadow</span><span>The Mill Room</span><span>Long tables</span><span>One couple a day</span><span>Golden hour</span>
+    <span>Ceremonies</span><span>River meadow</span><span>The Mill Room</span><span>Long tables</span><span>One couple a day</span><span>Golden hour</span>
+  </div>
+</div>
+
+<!-- ================= THE SPACES ================= -->
+<section class="band" id="spaces" aria-labelledby="spaces-h">
+  <div class="shell">
+    <div class="sec-head">
+      <div>
+        <span class="num reveal">01 — The spaces</span>
+        <h2 class="line-mask" id="spaces-h"><span>Four rooms, one <em>river</em>.</span></h2>
+      </div>
+      <p class="lede reveal" style="--d:.1s">Move through the day as the light does — vows by the water,
+        dinner under the beams, dancing where the grain was once milled.</p>
+    </div>
+    <div class="rule reveal" style="margin-bottom:44px"></div>
+
+    <div class="spaces">
+      <figure class="space big reveal" tabindex="0">
+        <div class="art" aria-hidden="true"><svg viewBox="0 0 700 520" preserveAspectRatio="xMidYMid slice">
+          <rect width="700" height="520" fill="#221631"/>
+          <path d="M0 360 700 360 700 520 0 520z" fill="#1d1427"/>
+          <g stroke="#3c2a4b" stroke-width="2" fill="none" opacity=".8">
+            <path d="M80 360V150M180 360V120M280 360V150M420 360V150M520 360V120M620 360V150"/>
+            <path d="M60 150h580M60 120h580"/>
+          </g>
+          <path d="M40 150 350 40 660 150z" fill="#271934" stroke="#3c2a4b" stroke-width="2"/>
+          <g fill="#ffb59c" opacity=".9">
+            <rect x="150" y="200" width="60" height="120" rx="30"/>
+            <rect x="490" y="200" width="60" height="120" rx="30"/>
+            <circle cx="350" cy="150" r="34"/>
+          </g>
+          <g stroke="#150e1b" stroke-width="3"><path d="M180 200v120M520 200v120M350 116v68M316 150h68"/></g>
+          <g fill="#ff7a5c" opacity=".85"><circle cx="250" cy="410" r="6"/><circle cx="350" cy="420" r="6"/><circle cx="450" cy="410" r="6"/></g>
+        </svg></div>
+        <span class="seats">Seats 200</span>
+        <figcaption class="cap">
+          <span class="k">Reception</span>
+          <h3>The Mill Room</h3>
+          <p>The original grinding floor — thirty-foot oak trusses, a wall of arched
+            windows over the weir, and room for two hundred at long tables.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="space tall reveal" style="--d:.08s" tabindex="0">
+        <div class="art" aria-hidden="true"><svg viewBox="0 0 500 520" preserveAspectRatio="xMidYMid slice">
+          <rect width="500" height="520" fill="#1d1427"/>
+          <ellipse cx="250" cy="300" rx="230" ry="150" fill="#271934"/>
+          <g stroke="#3c2a4b" stroke-width="2" fill="none"><ellipse cx="250" cy="300" rx="160" ry="98"/></g>
+          <path d="M250 120c40 60 40 120 0 180-40-60-40-120 0-180z" fill="#33223f" stroke="#4a3557"/>
+          <path d="M250 150c26 40 26 80 0 120-26-40-26-80 0-120z" fill="#ffb59c" opacity=".7"/>
+          <g fill="#ff7a5c" opacity=".8"><circle cx="150" cy="330" r="7"/><circle cx="350" cy="330" r="7"/><circle cx="250" cy="380" r="7"/></g>
+          <g stroke="#5a4468" stroke-width="2" fill="none" opacity=".7"><path d="M40 440h420M60 470h380"/></g>
+        </svg></div>
+        <span class="seats">Up to 120</span>
+        <figcaption class="cap">
+          <span class="k">Ceremony</span>
+          <h3>The Water Garden</h3>
+          <p>An amphitheatre of lawn stepping down to the millpond — vows against
+            the sound of the wheel, sheltered by a single copper beech.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="space wide reveal" style="--d:.12s" tabindex="0">
+        <div class="art" aria-hidden="true"><svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice">
+          <rect width="500" height="400" fill="#271934"/>
+          <g stroke="#3c2a4b" stroke-width="2" fill="none"><path d="M0 120h500M0 240h500M120 0v400M380 0v400"/></g>
+          <path d="M60 240 250 90 440 240z" fill="#33223f" stroke="#4a3557" stroke-width="2"/>
+          <rect x="200" y="150" width="100" height="90" fill="#ffcdb8" opacity=".85"/>
+          <g stroke="#150e1b" stroke-width="3"><path d="M250 150v90M200 195h100"/></g>
+        </svg></div>
+        <span class="seats">Seats 40</span>
+        <figcaption class="cap">
+          <span class="k">Small &amp; intimate</span>
+          <h3>The Granary Loft</h3>
+          <p>Whitewashed rafters and a single long table for elopements
+            and dinners of forty — candlelight and nothing else.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="space reg reveal" style="--d:.16s" tabindex="0">
+        <div class="art" aria-hidden="true"><svg viewBox="0 0 700 400" preserveAspectRatio="xMidYMid slice">
+          <rect width="700" height="400" fill="#1d1427"/>
+          <rect x="0" y="250" width="700" height="150" fill="#221631"/>
+          <g stroke="#5a4468" stroke-width="1.4" fill="none" opacity=".6">
+            <path d="M0 300c80-14 140 14 220 0s140-14 260 0 140 8 220 0"/>
+            <path d="M0 340c100 10 160-10 260 0s140 10 220 0 120-6 220 0"/>
+          </g>
+          <g stroke="#3c2a4b" stroke-width="3"><path d="M120 250V120M580 250V120"/></g>
+          <path d="M90 120h540l-40 40H130z" fill="#271934" stroke="#4a3557" stroke-width="2"/>
+          <g fill="#ff7a5c" opacity=".85"><circle cx="200" cy="90" r="5"/><circle cx="350" cy="70" r="5"/><circle cx="500" cy="90" r="5"/></g>
+          <path d="M160 120c20-40 60-40 80 0M460 120c20-40 60-40 80 0" stroke="#ffb59c" stroke-width="2" fill="none" opacity=".6"/>
+        </svg></div>
+        <span class="seats">Any weather</span>
+        <figcaption class="cap">
+          <span class="k">Cocktails &amp; dancing</span>
+          <h3>The Weir Terrace</h3>
+          <p>A covered stone deck stretched over the water — where drinks are poured
+            at dusk and the band plays until the lanterns burn down.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PACKAGES ================= -->
+<section class="band alt" id="packages" aria-labelledby="pk-h">
+  <div class="shell">
+    <div class="sec-head">
+      <div>
+        <span class="num reveal">02 — Packages</span>
+        <h2 class="line-mask" id="pk-h"><span>Three ways to <em>have the day</em>.</span></h2>
+      </div>
+      <p class="lede reveal" style="--d:.1s">Every booking is exclusive use — one wedding a day, dawn to
+        midnight. Prices are venue hire; catering and drinks are quoted to your plan.</p>
+    </div>
+    <div class="rule reveal" style="margin-bottom:44px"></div>
+
+    <div class="tiers">
+      <div class="tier reveal">
+        <span class="tn">The Elopement</span>
+        <h3>Just the two</h3>
+        <div class="price"><sup>from</sup>2,400</div>
+        <div class="per">Weekday · up to 20 guests</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>The Granary Loft for the ceremony &amp; dinner</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Six-hour hire, 2pm–8pm</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Registrar liaison &amp; a planning call</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Use of the water garden for photographs</li>
+        </ul>
+        <a class="btn line" href="#enquire">Enquire</a>
+      </div>
+
+      <div class="tier feat reveal" style="--d:.08s">
+        <span class="badge">Most booked</span>
+        <span class="tn">The Full Day</span>
+        <h3>The whole mill</h3>
+        <div class="price"><sup>from</sup>8,900</div>
+        <div class="per">Saturday · up to 200 guests</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Exclusive use of all four spaces, dawn–midnight</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Ceremony, wet-weather plan &amp; dance floor</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>A dedicated day coordinator</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>The Miller's Cottage for the night before &amp; after</li>
+        </ul>
+        <a class="btn" href="#enquire">Enquire</a>
+      </div>
+
+      <div class="tier reveal" style="--d:.16s">
+        <span class="tn">The Long Weekend</span>
+        <h3>Take your time</h3>
+        <div class="price"><sup>from</sup>13,500</div>
+        <div class="per">Fri–Sun · up to 200 guests</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Everything in the Full Day, across three days</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Welcome supper &amp; a next-morning riverside brunch</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Sleeps 14 on site across cottage &amp; loft</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>No rushed pack-down — collect on Monday</li>
+        </ul>
+        <a class="btn line" href="#enquire">Enquire</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SIGNATURE: AVAILABILITY MONTH-GRID ================= -->
+<section class="band" id="dates" aria-labelledby="dates-h">
+  <div class="shell cal-wrap">
+    <div class="cal-intro">
+      <span class="eyebrow reveal">03 — Check your date</span>
+      <h2 class="reveal" style="--d:.05s" id="dates-h">Is your <em>date</em> still open?</h2>
+      <p class="lede reveal" style="--d:.1s">We only ever hold one wedding a day. Pick an open Saturday or
+        weekday below and we'll carry it straight to your enquiry — no forms to hunt through.</p>
+      <div class="legend reveal" style="--d:.14s">
+        <span><i class="open" aria-hidden="true"></i> Open — click to hold</span>
+        <span><i class="booked" aria-hidden="true"></i> Already taken</span>
+        <span><i class="past" aria-hidden="true"></i> Past</span>
+      </div>
+      <p class="picked-note" id="pickedNote" role="status" aria-live="polite">
+        No date chosen yet — the calendar works with a tap or the keyboard.</p>
+    </div>
+
+    <!-- Calendars are rendered statically so they read as a plain, legible calendar with
+         no JavaScript; JS only upgrades the open days into buttons that pre-fill the form. -->
+    <div class="cal-panels reveal" style="--d:.1s">
+      <div class="cal" data-month="May" data-year="2026" data-first="5" data-days="31">
+        <div class="cal-head"><h3>May</h3><span class="yr">2026</span></div>
+        <div class="dow" aria-hidden="true"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
+        <div class="grid" role="group" aria-label="May 2026 availability">
+          <!-- May 1 2026 is a Friday -> 4 leading blanks (Mon..Thu) -->
+          <span class="cell empty" aria-hidden="true"></span>
+          <span class="cell empty" aria-hidden="true"></span>
+          <span class="cell empty" aria-hidden="true"></span>
+          <span class="cell empty" aria-hidden="true"></span>
+          <span class="cell"><span class="day booked" aria-label="Friday 1 May 2026 — already booked">1</span></span>
+          <span class="cell"><span class="day open" data-date="2026-05-02" aria-label="Saturday 2 May 2026 — open">2</span></span>
+          <span class="cell"><span class="day open" data-date="2026-05-03" aria-label="Sunday 3 May 2026 — open">3</span></span>
+          <span class="cell"><span class="day open" data-date="2026-05-04" aria-label="Monday 4 May 2026 — open">4</span></span>
+          <span class="cell"><span class="day open" data-date="2026-05-05" aria-label="Tuesday 5 May 2026 — open">5</span></span>
+          <span class="cell"><span class="day open" data-date="2026-05-06" aria-label="Wednesday 6 May 2026 — open">6</span></span>
+          <span class="cell"><span class="day open" data-date="2026-05-07" aria-label="Thursday 7 May 2026 — open">7</span></span>
+          <span class="cell"><span class="day open" data-date="2026-05-08" aria-label="Friday 8 May 2026 — open">8</span></span>
+          <span class="cell"><span class="day booked" aria-label="Saturday 9 May 2026 — already booked">9</span></span>
+          <span class="cell"><span class="day open" data-date="2026-05-10" aria-label="Sunday 10 May 2026 — open">10</span></span>
+          <span class="cell"><span class="day open" data-date="2026-05-11" aria-label="Monday 11 May 2026 — open">11</span></span>
+          <span class="cell"><span class="day open" data-date="2026-05-12" aria-label="Tuesday 12 May 2026 — open">12</span></span>
+          <span class="cell"><span class="day open" data-date="2026-05-13" aria-label="Wednesday 13 May 2026 — open">13</span></span>
+          <span class="cell"><span class="day open" data-date="2026-05-14" aria-label="Thursday 14 May 2026 — open">14</span></span>
+          <span class="cell"><span class="day open" data-date="2026-05-15" aria-label="Friday 15 May 2026 — open">15</span></span>
+          <span class="cell"><span class="day booked" aria-label="Saturday 16 May 2026 — already booked">16</span></span>
+          <span class="cell"><span class="day open" data-date="2026-05-17" aria-label="Sunday 17 May 2026 — open">17</span></span>
+          <span class="cell"><span class="day open" data-date="2026-05-18" aria-label="Monday 18 May 2026 — open">18</span></span>
+          <span class="cell"><span class="day open" data-date="2026-05-19" aria-label="Tuesday 19 May 2026 — open">19</span></span>
+          <span class="cell"><span class="day open" data-date="2026-05-20" aria-label="Wednesday 20 May 2026 — open">20</span></span>
+          <span class="cell"><span class="day open" data-date="2026-05-21" aria-label="Thursday 21 May 2026 — open">21</span></span>
+          <span class="cell"><span class="day open" data-date="2026-05-22" aria-label="Friday 22 May 2026 — open">22</span></span>
+          <span class="cell"><span class="day booked" aria-label="Saturday 23 May 2026 — already booked">23</span></span>
+          <span class="cell"><span class="day open" data-date="2026-05-24" aria-label="Sunday 24 May 2026 — open">24</span></span>
+          <span class="cell"><span class="day open" data-date="2026-05-25" aria-label="Monday 25 May 2026 — open">25</span></span>
+          <span class="cell"><span class="day open" data-date="2026-05-26" aria-label="Tuesday 26 May 2026 — open">26</span></span>
+          <span class="cell"><span class="day open" data-date="2026-05-27" aria-label="Wednesday 27 May 2026 — open">27</span></span>
+          <span class="cell"><span class="day open" data-date="2026-05-28" aria-label="Thursday 28 May 2026 — open">28</span></span>
+          <span class="cell"><span class="day open" data-date="2026-05-29" aria-label="Friday 29 May 2026 — open">29</span></span>
+          <span class="cell"><span class="day booked" aria-label="Saturday 30 May 2026 — already booked">30</span></span>
+          <span class="cell"><span class="day open" data-date="2026-05-31" aria-label="Sunday 31 May 2026 — open">31</span></span>
+        </div>
+        <div class="cal-foot"><span>Saturdays <b>1 open</b> of 5</span><span>Weekdays wide open</span></div>
+      </div>
+
+      <div class="cal" data-month="June" data-year="2026" data-first="1" data-days="30">
+        <div class="cal-head"><h3>June</h3><span class="yr">2026</span></div>
+        <div class="dow" aria-hidden="true"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
+        <div class="grid" role="group" aria-label="June 2026 availability">
+          <!-- June 1 2026 is a Monday -> 0 leading blanks -->
+          <span class="cell"><span class="day open" data-date="2026-06-01" aria-label="Monday 1 June 2026 — open">1</span></span>
+          <span class="cell"><span class="day open" data-date="2026-06-02" aria-label="Tuesday 2 June 2026 — open">2</span></span>
+          <span class="cell"><span class="day open" data-date="2026-06-03" aria-label="Wednesday 3 June 2026 — open">3</span></span>
+          <span class="cell"><span class="day open" data-date="2026-06-04" aria-label="Thursday 4 June 2026 — open">4</span></span>
+          <span class="cell"><span class="day open" data-date="2026-06-05" aria-label="Friday 5 June 2026 — open">5</span></span>
+          <span class="cell"><span class="day booked" aria-label="Saturday 6 June 2026 — already booked">6</span></span>
+          <span class="cell"><span class="day open" data-date="2026-06-07" aria-label="Sunday 7 June 2026 — open">7</span></span>
+          <span class="cell"><span class="day open" data-date="2026-06-08" aria-label="Monday 8 June 2026 — open">8</span></span>
+          <span class="cell"><span class="day open" data-date="2026-06-09" aria-label="Tuesday 9 June 2026 — open">9</span></span>
+          <span class="cell"><span class="day open" data-date="2026-06-10" aria-label="Wednesday 10 June 2026 — open">10</span></span>
+          <span class="cell"><span class="day open" data-date="2026-06-11" aria-label="Thursday 11 June 2026 — open">11</span></span>
+          <span class="cell"><span class="day open" data-date="2026-06-12" aria-label="Friday 12 June 2026 — open">12</span></span>
+          <span class="cell"><span class="day booked" aria-label="Saturday 13 June 2026 — already booked">13</span></span>
+          <span class="cell"><span class="day open" data-date="2026-06-14" aria-label="Sunday 14 June 2026 — open">14</span></span>
+          <span class="cell"><span class="day open" data-date="2026-06-15" aria-label="Monday 15 June 2026 — open">15</span></span>
+          <span class="cell"><span class="day open" data-date="2026-06-16" aria-label="Tuesday 16 June 2026 — open">16</span></span>
+          <span class="cell"><span class="day open" data-date="2026-06-17" aria-label="Wednesday 17 June 2026 — open">17</span></span>
+          <span class="cell"><span class="day open" data-date="2026-06-18" aria-label="Thursday 18 June 2026 — open">18</span></span>
+          <span class="cell"><span class="day open" data-date="2026-06-19" aria-label="Friday 19 June 2026 — open">19</span></span>
+          <span class="cell"><span class="day booked" aria-label="Saturday 20 June 2026 — already booked">20</span></span>
+          <span class="cell"><span class="day open" data-date="2026-06-21" aria-label="Sunday 21 June 2026 — open">21</span></span>
+          <span class="cell"><span class="day open" data-date="2026-06-22" aria-label="Monday 22 June 2026 — open">22</span></span>
+          <span class="cell"><span class="day open" data-date="2026-06-23" aria-label="Tuesday 23 June 2026 — open">23</span></span>
+          <span class="cell"><span class="day open" data-date="2026-06-24" aria-label="Wednesday 24 June 2026 — open">24</span></span>
+          <span class="cell"><span class="day open" data-date="2026-06-25" aria-label="Thursday 25 June 2026 — open">25</span></span>
+          <span class="cell"><span class="day open" data-date="2026-06-26" aria-label="Friday 26 June 2026 — open">26</span></span>
+          <span class="cell"><span class="day booked" aria-label="Saturday 27 June 2026 — already booked">27</span></span>
+          <span class="cell"><span class="day open" data-date="2026-06-28" aria-label="Sunday 28 June 2026 — open">28</span></span>
+          <span class="cell"><span class="day open" data-date="2026-06-29" aria-label="Monday 29 June 2026 — open">29</span></span>
+          <span class="cell"><span class="day open" data-date="2026-06-30" aria-label="Tuesday 30 June 2026 — open">30</span></span>
+        </div>
+        <div class="cal-foot"><span>Saturdays <b>fully booked</b></span><span>Book weekdays for 2026</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="band alt" id="voices" aria-labelledby="voices-h">
+  <div class="shell">
+    <div class="sec-head">
+      <div>
+        <span class="num reveal">04 — Real days</span>
+        <h2 class="line-mask" id="voices-h"><span>Couples who <em>said yes</em> here.</span></h2>
+      </div>
+      <p class="lede reveal" style="--d:.1s">A hundred and forty weddings since we re-opened the mill in 2019.
+        A few of the notes left in the guestbook by the door.</p>
+    </div>
+    <div class="rule reveal" style="margin-bottom:44px"></div>
+
+    <div class="voices">
+      <figure class="voice reveal">
+        <div class="mk" aria-hidden="true">“</div>
+        <blockquote>The wheel was still turning as we said our vows and it made the whole thing feel
+          <em>older than us</em> — like the river had been waiting to marry someone.</blockquote>
+        <figcaption>
+          <svg class="avatar" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#33223f"/><circle cx="20" cy="16" r="8" fill="#ffb59c"/><path d="M6 40c0-9 6-14 14-14s14 5 14 14z" fill="#ff7a5c"/></svg>
+          <b>Priya &amp; Tom · June 2024</b>
+        </figcaption>
+      </figure>
+
+      <figure class="voice off reveal" style="--d:.08s">
+        <div class="mk" aria-hidden="true">“</div>
+        <blockquote>We had forty people in the Granary Loft by candlelight and it was <em>perfect</em>.
+          One day, one couple — nobody else's confetti on the floor.</blockquote>
+        <figcaption>
+          <svg class="avatar" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#271934"/><circle cx="20" cy="16" r="8" fill="#ffcdb8"/><path d="M6 40c0-9 6-14 14-14s14 5 14 14z" fill="#a390b0"/></svg>
+          <b>Elena &amp; Sofia · Sept 2023</b>
+        </figcaption>
+      </figure>
+
+      <figure class="voice reveal" style="--d:.16s">
+        <div class="mk" aria-hidden="true">“</div>
+        <blockquote>The long weekend was the best decision we made. Friday supper, married Saturday,
+          brunch by the weir on Sunday — <em>nobody wanted to leave</em>.</blockquote>
+        <figcaption>
+          <svg class="avatar" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#33223f"/><circle cx="20" cy="16" r="8" fill="#ffb59c"/><path d="M6 40c0-9 6-14 14-14s14 5 14 14z" fill="#5a4468"/></svg>
+          <b>The Ashworths · May 2024</b>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="band" id="faq" aria-labelledby="faq-h">
+  <div class="shell faq-grid">
+    <div>
+      <span class="num reveal">05 — Good to know</span>
+      <h2 class="reveal" id="faq-h" style="--d:.05s;font-size:var(--step-3);font-weight:500;max-width:12ch">The things couples <em style="font-style:italic;color:var(--coral-2)">always ask</em>.</h2>
+      <p class="lede reveal" style="--d:.1s;margin-top:20px;color:var(--bone-2);max-width:34ch">
+        Can't see your question? Every enquiry gets a real reply from a person — usually within a day.</p>
+    </div>
+    <div class="faq-list reveal" style="--d:.1s">
+      <details class="q" open>
+        <summary><span class="qn">Q1</span> Do you only take one wedding a day? <span class="ico" aria-hidden="true"></span></summary>
+        <div class="a"><p>Always. Every booking is exclusive use of the whole mill and its meadow from the
+          morning until midnight. You will never share the Fernwood with another couple, and there is
+          no earlier ceremony to work around.</p></div>
+      </details>
+      <details class="q">
+        <summary><span class="qn">Q2</span> What happens if it rains? <span class="ico" aria-hidden="true"></span></summary>
+        <div class="a"><p>The Mill Room seats your full party under cover, and the Weir Terrace is roofed,
+          so the ceremony, dinner and dancing all have a dry home. We confirm the wet-weather plan with
+          you at your final walk-through — no decisions on the morning.</p></div>
+      </details>
+      <details class="q">
+        <summary><span class="qn">Q3</span> Can we bring our own caterer? <span class="ico" aria-hidden="true"></span></summary>
+        <div class="a"><p>Yes. We have a short list of caterers who know the kitchen well, but you're free to
+          bring your own once they've done a site visit. Bar and drinks are run in-house so we can keep
+          the licence and the late finish.</p></div>
+      </details>
+      <details class="q">
+        <summary><span class="qn">Q4</span> How do we hold a date? <span class="ico" aria-hidden="true"></span></summary>
+        <div class="a"><p>Pick an open date on the calendar above and send the enquiry — that places a
+          no-obligation soft hold for seven days. We'll invite you for a viewing, and a signed
+          agreement with a 25% deposit confirms it.</p></div>
+      </details>
+      <details class="q">
+        <summary><span class="qn">Q5</span> Is there somewhere to stay? <span class="ico" aria-hidden="true"></span></summary>
+        <div class="a"><p>The Miller's Cottage sleeps eight and the Granary Loft another six, so up to
+          fourteen of your party can stay on site. There are three more inns within a ten-minute drive
+          for larger groups.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ENQUIRE ================= -->
+<section class="band alt" id="enquire" aria-labelledby="enq-h">
+  <div class="shell enq-grid">
+    <div class="enq-intro">
+      <span class="eyebrow reveal">06 — Enquire</span>
+      <h2 class="reveal" style="--d:.05s" id="enq-h">Tell us about your <em>day</em>.</h2>
+      <p class="lede reveal" style="--d:.1s">If you chose a date on the calendar it's already carried down here.
+        Send us the shape of your day and we'll reply with real availability and a quote.</p>
+      <div class="info reveal" style="--d:.14s">
+        <div class="info-row">
+          <span class="k">Find us</span>
+          <span class="val"><b>The Fernwood Mill, Wychford Valley</b>
+            <span class="sub">Off the Wychford lane, past the ford — 12 min from the market town</span></span>
+        </div>
+        <div class="info-row">
+          <span class="k">Viewings</span>
+          <span class="val"><b>By appointment, Tue–Sat</b>
+            <span class="sub">We keep them one couple at a time, so the place is quiet for you</span></span>
+        </div>
+        <div class="info-row">
+          <span class="k">Talk to us</span>
+          <span class="val">
+            <a href="tel:+441000000000"><b>+44 1000 000 000</b></a>
+            <span class="sub"><a href="mailto:hello@thefernwood.example">hello@thefernwood.example</a></span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="enq-card reveal" style="--d:.12s">
+      <h3>Start your <em>enquiry</em></h3>
+      <p class="sub">A demo form — nothing is sent. We reply to real enquiries within a day.</p>
+      <form id="enqForm" novalidate>
+        <div class="two">
+          <div class="field">
+            <label for="fn">Name <span class="req" aria-hidden="true">*</span></label>
+            <input id="fn" name="name" type="text" placeholder="You &amp; your partner" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="fe">Email <span class="req" aria-hidden="true">*</span></label>
+            <input id="fe" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+          </div>
+        </div>
+        <div class="two">
+          <div class="field" id="dateField">
+            <label for="fd">Your date <span class="req" aria-hidden="true">*</span></label>
+            <input id="fd" name="date" type="date" required aria-describedby="dateHint" />
+          </div>
+          <div class="field">
+            <label for="fg">Guests</label>
+            <select id="fg" name="guests">
+              <option value="Up to 20">Up to 20 (elopement)</option>
+              <option value="20–60">20–60</option>
+              <option value="60–120" selected>60–120</option>
+              <option value="120–200">120–200</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fp">Which package interests you?</label>
+          <select id="fp" name="package">
+            <option value="Not sure yet" selected>Not sure yet — help us choose</option>
+            <option value="The Elopement">The Elopement</option>
+            <option value="The Full Day">The Full Day</option>
+            <option value="The Long Weekend">The Long Weekend</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fm">Tell us about the day you're imagining</label>
+          <textarea id="fm" name="message" placeholder="Season, style, anything that matters to you…"></textarea>
+        </div>
+        <button class="btn" type="submit">Send enquiry</button>
+        <p class="status" id="enqStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site" aria-labelledby="foot-h">
+  <div class="shell">
+    <h2 id="foot-h" class="visually-hidden">The Fernwood</h2>
+    <div class="foot-top">
+      <div class="foot-brand">
+        <span class="brand" style="display:inline-flex">
+          <svg viewBox="0 0 40 40" aria-hidden="true" style="width:28px;height:28px">
+            <circle cx="20" cy="20" r="18.5" fill="none" stroke="var(--coral)" stroke-width="1"/>
+            <path d="M20 8v24M20 15l-7-5M20 15l7-5M20 22l-8-4M20 22l8-4" stroke="var(--coral-2)" stroke-width="1.1" stroke-linecap="round" fill="none"/>
+          </svg>
+          The Fernwood</span>
+        <p>A restored 1840s water mill for weddings and celebrations in the Wychford Valley.
+          One couple a day, the whole place yours.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Visit</h4>
+        <p>The Fernwood Mill</p>
+        <p>Wychford Valley</p>
+        <p>Viewings Tue–Sat</p>
+        <a href="#enquire">Enquire</a>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="#spaces">The spaces</a>
+        <a href="#packages">Packages</a>
+        <a href="#dates">Check a date</a>
+        <a href="mailto:hello@thefernwood.example">Press &amp; suppliers</a>
+      </div>
+    </div>
+    <div class="wordmark" aria-hidden="true">Fern<em>wood</em></div>
+    <div class="foot-legal">
+      <span>© 2019–2026 The Fernwood. An invented venue, for demonstration.</span>
+      <span>Made by the weir · Wychford Valley</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- sticky header ---- */
+  var header = document.querySelector("header.site");
+  function onScroll(){ header.classList.toggle("stuck", window.scrollY > 40); }
+  onScroll();
+  window.addEventListener("scroll", onScroll, {passive:true});
+
+  /* ---- mobile overlay ---- */
+  var burger = document.querySelector(".burger");
+  var overlay = document.getElementById("ovl");
+  function setMenu(open){
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    overlay.classList.toggle("open", open);
+    overlay.setAttribute("aria-hidden", open ? "false" : "true");
+    document.body.style.overflow = open ? "hidden" : "";
+  }
+  burger.addEventListener("click", function(){ setMenu(!overlay.classList.contains("open")); });
+  overlay.addEventListener("click", function(e){ if (e.target.tagName === "A") setMenu(false); });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && overlay.classList.contains("open")) setMenu(false);
+  });
+
+  /* ---- reveals ---- */
+  var revealEls = [].slice.call(document.querySelectorAll(".reveal, .line-mask, .rule"));
+  function show(el){ el.classList.add("in"); }
+  function inView(el){
+    var r = el.getBoundingClientRect();
+    return r.top < (window.innerHeight || 0) && r.bottom > 0;
+  }
+  if (reduce || !("IntersectionObserver" in window)){
+    revealEls.forEach(show);
+  } else {
+    var pending = revealEls.slice();
+    function sweep(){
+      pending = pending.filter(function(el){
+        if (inView(el)){ show(el); return false; }
+        return true;
+      });
+      if (!pending.length){
+        window.removeEventListener("scroll", onSweep);
+        window.removeEventListener("resize", onSweep);
+      }
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){
+          show(en.target); io.unobserve(en.target);
+          var i = pending.indexOf(en.target); if (i > -1) pending.splice(i,1);
+        }
+      });
+    }, {threshold:0.14, rootMargin:"0px 0px -8% 0px"});
+    revealEls.forEach(function(el){ io.observe(el); });
+    var ticking = false;
+    function onSweep(){
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(function(){ ticking = false; sweep(); });
+    }
+    window.addEventListener("scroll", onSweep, {passive:true});
+    window.addEventListener("resize", onSweep, {passive:true});
+    requestAnimationFrame(sweep);
+    window.addEventListener("load", function(){ setTimeout(sweep, 200); });
+  }
+
+  /* ---- SIGNATURE: availability calendar -> pre-fills the enquiry date ---- */
+  var dateInput = document.getElementById("fd");
+  var dateField = document.getElementById("dateField");
+  var pickedNote = document.getElementById("pickedNote");
+  var openDays = [].slice.call(document.querySelectorAll(".grid .day.open"));
+  var current = null;
+
+  function prettyDate(iso){
+    var parts = iso.split("-");
+    var d = new Date(+parts[0], +parts[1]-1, +parts[2]);
+    if (isNaN(d)) return iso;
+    return d.toLocaleDateString(undefined, {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+  }
+
+  function selectDate(el){
+    if (current && current !== el){ current.setAttribute("aria-pressed","false"); }
+    current = el;
+    el.setAttribute("aria-pressed","true");
+    var iso = el.getAttribute("data-date");
+    if (dateInput){ dateInput.value = iso; }
+    if (dateField){ dateField.classList.add("prefilled"); }
+    pickedNote.textContent = "Holding " + prettyDate(iso) + " — it's carried down to your enquiry below.";
+  }
+
+  /* Upgrade each open cell (a plain <span> without JS) into a real button so it is
+     keyboard-focusable and announces its pressed state. */
+  openDays.forEach(function(span){
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "day open";
+    btn.textContent = span.textContent;
+    btn.setAttribute("data-date", span.getAttribute("data-date"));
+    btn.setAttribute("aria-label", span.getAttribute("aria-label") + " — choose this date");
+    btn.setAttribute("aria-pressed", "false");
+    span.parentNode.replaceChild(btn, span);
+    btn.addEventListener("click", function(){
+      selectDate(btn);
+      var enq = document.getElementById("enquire");
+      if (enq && enq.scrollIntoView){
+        enq.scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"start"});
+      }
+      // move focus to the date field so keyboard users land on their choice
+      setTimeout(function(){ if (dateInput) dateInput.focus({preventScroll:true}); }, reduce ? 0 : 480);
+    });
+  });
+
+  /* Arrow-key roving across open dates for quick keyboard scanning */
+  var allBtns = [].slice.call(document.querySelectorAll(".grid button.day"));
+  document.querySelector("#dates").addEventListener("keydown", function(e){
+    var idx = allBtns.indexOf(document.activeElement);
+    if (idx === -1) return;
+    var next = null;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") next = allBtns[idx+1];
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = allBtns[idx-1];
+    else if (e.key === "Home") next = allBtns[0];
+    else if (e.key === "End") next = allBtns[allBtns.length-1];
+    if (next){ e.preventDefault(); next.focus(); }
+  });
+
+  /* ---- enquiry form (demo) ---- */
+  var form = document.getElementById("enqForm");
+  var status = document.getElementById("enqStatus");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = form.name.value.trim();
+    var email = form.email.value.trim();
+    var date = form.date.value;
+    if (!name || !email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !date){
+      status.style.color = "var(--coral-2)";
+      status.textContent = "Please add your name, a valid email and your date.";
+      return;
+    }
+    status.style.color = "var(--coral-2)";
+    status.textContent = "Thank you, " + name + " — we'll check " + prettyDate(date) +
+      " and reply by email within a day.";
+    form.reset();
+    if (dateField){ dateField.classList.remove("prefilled"); }
+    if (current){ current.setAttribute("aria-pressed","false"); current = null; }
+  });
+})();
+</script>
+</body>
+</html>

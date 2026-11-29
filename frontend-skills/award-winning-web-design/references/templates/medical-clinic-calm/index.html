@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rowan &amp; Vale — Calm, careful dental care</title>
+<meta name="description" content="Rowan &amp; Vale is a modern dental practice built around calm, unhurried, genuinely accessible care. Book a first visit online in under two minutes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     ROWAN & VALE — Medical Clinic · Calm Accessible
+     Direction: Calm clinical / soft-brutalism / WCAG-forward.
+     Signature: exceptional clarity, generous rounding, a soft
+     "lift into shadow" on interactive cards, and a booking flow
+     that is the loudest, calmest thing on the page.
+     Palette: soft teal/mint + warm neutral.
+     ============================================================ */
+
+  :root {
+    /* --- warm neutral base --- */
+    --paper:        #f6f3ec;   /* warm off-white page */
+    --paper-2:      #efeadf;   /* slightly deeper warm neutral */
+    --card:         #fffdf8;   /* card surface, warm white */
+    --ink:          #1c2321;   /* near-black, faintly green — 13.6:1 on paper */
+    --ink-soft:     #43514c;   /* secondary text — 7.4:1 on paper (AAA body) */
+    --line:         #d8d1c2;   /* hairline / border on neutral */
+
+    /* --- soft teal / mint accents --- */
+    --teal:         #0f6d63;   /* primary teal — 5.6:1 on paper, AA on white */
+    --teal-deep:    #0a4b44;   /* deep teal for text-on-mint — high contrast */
+    --teal-ink:     #073b35;   /* darkest teal, hero over-mint text */
+    --mint:         #d9efe6;   /* pale mint fill */
+    --mint-2:       #c3e6d9;   /* mint, one step deeper */
+    --sky:          #dbe9ec;   /* cool neutral for alt cards */
+    --amber:        #b8641f;   /* warm signal for the "urgent/after-hours" note — 4.6:1 */
+
+    /* --- radii + shadow (soft-brutalism: rounded + honest offset) --- */
+    --r-lg: 28px;
+    --r-md: 20px;
+    --r-sm: 14px;
+    --shadow: 0 2px 0 var(--line);
+    --shadow-lift: 10px 12px 0 rgba(15,109,99,0.16);
+    --shadow-soft: 0 18px 40px -24px rgba(28,35,33,0.45);
+
+    /* --- fluid type (Utopia-style clamp, rem term kept for zoom) --- */
+    --step--1: clamp(0.86rem, 0.82rem + 0.18vw, 0.95rem);
+    --step-0:  clamp(1rem, 0.94rem + 0.28vw, 1.18rem);
+    --step-1:  clamp(1.2rem, 1.08rem + 0.55vw, 1.55rem);
+    --step-2:  clamp(1.5rem, 1.28rem + 1vw, 2.2rem);
+    --step-3:  clamp(1.9rem, 1.5rem + 1.9vw, 3.1rem);
+    --step-4:  clamp(2.4rem, 1.7rem + 3.2vw, 4.6rem);
+
+    --wrap: 1180px;
+    --gap: clamp(1rem, 0.6rem + 1.6vw, 2rem);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: var(--step-0);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, .display {
+    font-family: "Fraunces", "Iowan Old Style", Georgia, "Times New Roman", serif;
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  p { text-wrap: pretty; }
+  a { color: var(--teal); }
+  img, svg { display: block; max-width: 100%; }
+
+  /* --- accessibility floor: visible focus, skip link --- */
+  :focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  a, button, summary, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+
+  .skip {
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 12px 18px;
+    border-radius: 10px;
+    z-index: 200;
+    transition: top .18s ease;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .skip:focus { top: 12px; }
+
+  .wrap { width: min(var(--wrap), 100% - 2.4rem); margin-inline: auto; }
+  section { padding: clamp(3.2rem, 2rem + 6vw, 6.5rem) 0; }
+  .eyebrow {
+    font-family: "Inter", sans-serif;
+    font-size: var(--step--1);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--teal);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    margin: 0 0 1rem;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 26px; height: 2px;
+    background: var(--teal);
+    border-radius: 2px;
+  }
+  .lede { font-size: var(--step-1); color: var(--ink-soft); max-width: 44ch; }
+
+  /* --- buttons --- */
+  .btn {
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    font-size: var(--step-0);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    padding: 0.95em 1.5em;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .16s cubic-bezier(.2,.7,.3,1), box-shadow .16s, background .16s, color .16s;
+  }
+  .btn svg { width: 1.15em; height: 1.15em; }
+  .btn-primary {
+    background: var(--teal);
+    color: #fff;
+    box-shadow: 6px 6px 0 var(--teal-deep);
+  }
+  .btn-primary:hover, .btn-primary:focus-visible {
+    transform: translate(3px, 3px);
+    box-shadow: 3px 3px 0 var(--teal-deep);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+  .btn-ghost:hover, .btn-ghost:focus-visible {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .btn-light {
+    background: var(--card);
+    color: var(--teal-deep);
+    border-color: var(--line);
+  }
+  .btn-light:hover, .btn-light:focus-visible { transform: translateY(-2px); box-shadow: var(--shadow-soft); }
+
+  /* ============ HEADER ============ */
+  header.site {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: color-mix(in srgb, var(--paper) 86%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s, box-shadow .2s, background .2s;
+  }
+  header.site.stuck {
+    border-bottom-color: var(--line);
+    box-shadow: 0 8px 24px -20px rgba(28,35,33,0.6);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 0.85rem 0;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    color: var(--ink);
+    font-family: "Fraunces", serif;
+    font-weight: 600;
+    font-size: 1.28rem;
+    letter-spacing: -0.01em;
+    margin-right: auto;
+  }
+  .brand .mark {
+    width: 38px; height: 38px;
+    flex: none;
+    background: var(--mint-2);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+  }
+  .brand .mark svg { width: 22px; height: 22px; }
+  .nav-links {
+    display: flex;
+    gap: 0.3rem;
+    align-items: center;
+  }
+  .nav-links a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: var(--step--1);
+    padding: 0.55em 0.8em;
+    border-radius: 10px;
+    transition: background .15s, color .15s;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible { background: var(--paper-2); color: var(--ink); }
+  .nav .btn { padding: 0.7em 1.2em; }
+  .nav-toggle {
+    display: none;
+    background: var(--card);
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+    width: 46px; height: 46px;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .nav-toggle svg { width: 22px; height: 22px; margin: auto; }
+
+  /* ============ HERO ============ */
+  .hero {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: clamp(2rem, 6vh, 5rem);
+    padding-bottom: clamp(2rem, 5vh, 4rem);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: center;
+    width: 100%;
+  }
+  .hero h1 {
+    font-size: var(--step-4);
+    margin-bottom: 1.4rem;
+    max-width: 14ch;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--teal);
+  }
+  .hero .lede { margin-bottom: 2rem; max-width: 46ch; }
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    align-items: center;
+  }
+  .hero-cta .note {
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+  }
+  .hero-cta .note svg { width: 1.1em; height: 1.1em; color: var(--teal); flex: none; }
+
+  /* trust badges strip */
+  .trust {
+    margin-top: 2.6rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem 1.4rem;
+    align-items: center;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--line);
+  }
+  .trust .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55em;
+    font-size: var(--step--1);
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+  .trust .badge svg { width: 1.35em; height: 1.35em; color: var(--teal); flex: none; }
+  .trust strong { color: var(--ink); font-weight: 600; }
+
+  /* hero art card */
+  .hero-art {
+    position: relative;
+    aspect-ratio: 4 / 4.4;
+    border-radius: var(--r-lg);
+    background:
+      radial-gradient(120% 90% at 80% 0%, var(--mint) 0%, transparent 60%),
+      linear-gradient(160deg, var(--sky), var(--mint-2));
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-soft);
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+  }
+  .hero-art svg { width: 78%; height: auto; }
+  .hero-float {
+    position: absolute;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 0.75rem 1rem;
+    box-shadow: var(--shadow-lift);
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: var(--step--1);
+    line-height: 1.25;
+    max-width: 62%;
+  }
+  .hero-float .ico {
+    width: 40px; height: 40px; flex: none;
+    border-radius: 10px;
+    display: grid; place-items: center;
+    background: var(--mint);
+    color: var(--teal-deep);
+  }
+  .hero-float .ico svg { width: 22px; height: 22px; }
+  .hero-float strong { display: block; color: var(--ink); font-weight: 600; }
+  .hero-float span { color: var(--ink-soft); }
+  .hero-float.one { top: 6%; left: -6%; }
+  .hero-float.two { bottom: 7%; right: -5%; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-float { animation: bob 6s ease-in-out infinite; }
+    .hero-float.two { animation-delay: -3s; }
+    @keyframes bob { 50% { transform: translateY(-8px); } }
+  }
+
+  /* ============ generic reveal ============ */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.3,1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ============ SECTION HEAD ============ */
+  .sec-head { max-width: 60ch; margin-bottom: clamp(2rem, 4vw, 3.2rem); }
+  .sec-head h2 { font-size: var(--step-3); margin-bottom: 0.8rem; }
+  .sec-head p { color: var(--ink-soft); font-size: var(--step-1); margin: 0; }
+
+  /* ============ SERVICES ============ */
+  .services { background: var(--paper-2); }
+  .svc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--gap);
+  }
+  .svc {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    padding: 1.7rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    transition: transform .18s cubic-bezier(.2,.7,.3,1), box-shadow .18s, border-color .18s;
+  }
+  .svc:hover, .svc:focus-within {
+    transform: translate(-3px, -3px);
+    box-shadow: var(--shadow-lift);
+    border-color: var(--mint-2);
+  }
+  .svc .ico {
+    width: 54px; height: 54px;
+    border-radius: 14px;
+    background: var(--mint);
+    color: var(--teal-deep);
+    display: grid; place-items: center;
+  }
+  .svc .ico svg { width: 28px; height: 28px; }
+  .svc h3 { font-size: var(--step-1); }
+  .svc p { color: var(--ink-soft); margin: 0; font-size: var(--step-0); }
+  .svc .meta {
+    margin-top: auto;
+    padding-top: 0.6rem;
+    font-size: var(--step--1);
+    color: var(--teal-deep);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+  }
+
+  /* ============ TEAM ============ */
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--gap);
+  }
+  .member {
+    text-align: left;
+  }
+  .member .photo {
+    aspect-ratio: 1 / 1.1;
+    border-radius: var(--r-md);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--sky);
+    margin-bottom: 1rem;
+  }
+  .member .photo svg { width: 100%; height: 100%; }
+  .member h3 { font-size: var(--step-1); margin-bottom: 0.2rem; }
+  .member .role { color: var(--teal-deep); font-weight: 600; font-size: var(--step--1); }
+  .member p { color: var(--ink-soft); font-size: var(--step--1); margin: 0.5rem 0 0; }
+
+  /* ============ HOW IT WORKS / FIRST VISIT ============ */
+  .first { background: var(--teal-ink); color: var(--mint); }
+  .first .eyebrow { color: var(--mint-2); }
+  .first .eyebrow::before { background: var(--mint-2); }
+  .first .sec-head h2 { color: #fff; }
+  .first .sec-head p { color: var(--mint); }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--gap);
+    counter-reset: step;
+  }
+  .step {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: var(--r-md);
+    padding: 1.6rem;
+  }
+  .step .num {
+    font-family: "Fraunces", serif;
+    font-size: 2.4rem;
+    color: var(--mint-2);
+    line-height: 1;
+    display: block;
+    margin-bottom: 0.8rem;
+    font-weight: 500;
+  }
+  .step h3 { color: #fff; font-size: var(--step-1); margin-bottom: 0.5rem; }
+  .step p { color: var(--mint); margin: 0; font-size: var(--step-0); }
+  .first .after-note {
+    margin-top: 2.4rem;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-left: 4px solid var(--amber);
+    border-radius: var(--r-sm);
+    padding: 1.1rem 1.3rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    color: #fff;
+    font-size: var(--step-0);
+  }
+  .first .after-note svg { width: 1.5em; height: 1.5em; color: #f0b877; flex: none; margin-top: 2px; }
+  .first .after-note strong { color: #fff; }
+
+  /* ============ TESTIMONIALS ============ */
+  .testimonials { background: var(--paper-2); }
+  .quote-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--gap);
+  }
+  .quote {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    padding: 1.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .quote .stars { display: flex; gap: 2px; color: var(--teal); }
+  .quote .stars svg { width: 1.15em; height: 1.15em; }
+  .quote blockquote {
+    margin: 0;
+    font-family: "Fraunces", serif;
+    font-size: var(--step-1);
+    line-height: 1.35;
+    color: var(--ink);
+  }
+  .quote figcaption {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-top: auto;
+    font-size: var(--step--1);
+  }
+  .quote .avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--mint-2);
+    color: var(--teal-ink);
+    font-weight: 700;
+    flex: none;
+  }
+  .quote figcaption strong { display: block; color: var(--ink); }
+  .quote figcaption span { color: var(--ink-soft); }
+
+  /* ============ HOURS + LOCATION + BOOK ============ */
+  .visit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--gap);
+    align-items: start;
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: clamp(1.6rem, 1rem + 2vw, 2.6rem);
+  }
+  .panel h3 { font-size: var(--step-2); margin-bottom: 1.2rem; }
+  .hours-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: var(--step-0);
+  }
+  .hours-row:last-of-type { border-bottom: none; }
+  .hours-row .day { color: var(--ink-soft); }
+  .hours-row .time { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .hours-row.open-now .time { color: var(--teal-deep); }
+  .hours-row .closed { color: var(--ink-soft); font-weight: 500; }
+  .live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    background: var(--mint);
+    color: var(--teal-deep);
+    font-weight: 600;
+    font-size: var(--step--1);
+    padding: 0.4em 0.9em;
+    border-radius: 999px;
+    margin-bottom: 1.4rem;
+  }
+  .live-badge .dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--teal);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .live-badge .dot { animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(15,109,99,0.5); } 50% { box-shadow: 0 0 0 6px rgba(15,109,99,0); } }
+  }
+  .loc-map {
+    aspect-ratio: 16 / 9;
+    border-radius: var(--r-md);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    margin-bottom: 1.4rem;
+    background: var(--sky);
+  }
+  .loc-map svg { width: 100%; height: 100%; }
+  .loc-line {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 0.6rem 0;
+    color: var(--ink-soft);
+    font-size: var(--step-0);
+  }
+  .loc-line svg { width: 1.3em; height: 1.3em; color: var(--teal); flex: none; margin-top: 3px; }
+  .loc-line strong { color: var(--ink); font-weight: 600; }
+
+  /* booking flow */
+  .book { background: linear-gradient(155deg, var(--mint) 0%, var(--card) 65%); }
+  .book fieldset { border: none; margin: 0; padding: 0; }
+  .book legend {
+    font-weight: 600;
+    font-size: var(--step-0);
+    color: var(--ink);
+    margin-bottom: 0.7rem;
+    padding: 0;
+  }
+  .field { margin-bottom: 1.3rem; }
+  .field label {
+    display: block;
+    font-weight: 600;
+    font-size: var(--step--1);
+    margin-bottom: 0.4rem;
+    color: var(--ink);
+  }
+  .field .hint { font-weight: 400; color: var(--ink-soft); }
+  .field input, .field select {
+    width: 100%;
+    padding: 0.85em 1em;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: var(--card);
+    font: inherit;
+    color: var(--ink);
+    transition: border-color .15s;
+  }
+  .field input:focus, .field select:focus { border-color: var(--teal); outline: none; }
+  .field input:focus-visible, .field select:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .chip {
+    position: relative;
+  }
+  .chip input {
+    position: absolute; opacity: 0; width: 1px; height: 1px;
+  }
+  .chip label {
+    display: inline-block;
+    padding: 0.6em 1.1em;
+    border-radius: 999px;
+    border: 2px solid var(--line);
+    background: var(--card);
+    font-weight: 600;
+    font-size: var(--step--1);
+    cursor: pointer;
+    margin: 0;
+    transition: all .15s;
+    color: var(--ink);
+  }
+  .chip input:checked + label {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #fff;
+  }
+  .chip input:focus-visible + label { outline: 3px solid var(--teal); outline-offset: 2px; }
+  .book .btn-primary { width: 100%; justify-content: center; margin-top: 0.4rem; }
+  .book .form-note {
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+    margin: 1rem 0 0;
+    display: flex; align-items: center; gap: 0.5em;
+  }
+  .book .form-note svg { width: 1.1em; height: 1.1em; color: var(--teal); flex: none; }
+  .book-confirm {
+    display: none;
+    background: var(--card);
+    border: 2px solid var(--teal);
+    border-radius: var(--r-md);
+    padding: 1.4rem;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.2rem;
+  }
+  .book-confirm.show { display: flex; }
+  .book-confirm .ok {
+    width: 46px; height: 46px; flex: none;
+    border-radius: 50%;
+    background: var(--mint);
+    color: var(--teal-deep);
+    display: grid; place-items: center;
+  }
+  .book-confirm .ok svg { width: 26px; height: 26px; }
+  .book-confirm strong { display: block; color: var(--ink); }
+  .book-confirm span { color: var(--ink-soft); font-size: var(--step--1); }
+
+  /* ============ FOOTER ============ */
+  footer.site {
+    background: var(--ink);
+    color: var(--paper-2);
+    padding: clamp(3rem, 2rem + 4vw, 5rem) 0 2rem;
+  }
+  .foot-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+    gap: var(--gap);
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.14);
+  }
+  .foot-grid h4 {
+    font-family: "Inter", sans-serif;
+    font-size: var(--step--1);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mint-2);
+    margin: 0 0 1rem;
+  }
+  footer .brand { color: #fff; margin-bottom: 1rem; }
+  footer .brand .mark { background: var(--teal); }
+  footer .brand .mark svg { color: #fff; }
+  footer p { color: #c7c2b6; font-size: var(--step--1); max-width: 34ch; }
+  .foot-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+  .foot-links a { color: #d7d2c6; text-decoration: none; font-size: var(--step--1); }
+  .foot-links a:hover, .foot-links a:focus-visible { color: #fff; text-decoration: underline; }
+  .foot-cta .btn { width: 100%; justify-content: center; margin-bottom: 0.9rem; }
+  .foot-bottom {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-top: 1.6rem;
+    font-size: var(--step--1);
+    color: #9d998e;
+  }
+  .foot-bottom a { color: #9d998e; }
+
+  /* ============ CUSTOM CURSOR (gated, desktop + fine pointer only) ============ */
+  .cursor-dot { display: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .cursor-dot {
+      display: block;
+      position: fixed;
+      top: 0; left: 0;
+      width: 34px; height: 34px;
+      margin: -17px 0 0 -17px;
+      border: 2px solid var(--teal);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 300;
+      transition: width .2s, height .2s, margin .2s, background .2s, border-color .2s;
+      mix-blend-mode: normal;
+    }
+    .cursor-dot.hot {
+      width: 52px; height: 52px;
+      margin: -26px 0 0 -26px;
+      background: rgba(15,109,99,0.12);
+    }
+    body.has-cursor { cursor: none; }
+    body.has-cursor a, body.has-cursor button, body.has-cursor input,
+    body.has-cursor select, body.has-cursor label, body.has-cursor summary { cursor: none; }
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 940px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-art { max-width: 460px; margin: 0 auto; order: -1; }
+    .hero-float { max-width: 55%; }
+    .svc-grid { grid-template-columns: repeat(2, 1fr); }
+    .team-grid { grid-template-columns: repeat(2, 1fr); }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    .quote-grid { grid-template-columns: 1fr; }
+    .visit-grid { grid-template-columns: 1fr; }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .nav-toggle { display: grid; place-items: center; }
+    .nav .nav-cta { display: none; }
+    .nav-links.open {
+      display: flex;
+      position: absolute;
+      top: 100%; left: 0; right: 0;
+      flex-direction: column;
+      align-items: stretch;
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+      padding: 1rem 1.2rem 1.4rem;
+      gap: 0.2rem;
+      box-shadow: var(--shadow-soft);
+    }
+    .nav-links.open a { padding: 0.9em 0.8em; font-size: var(--step-0); }
+    .nav-links.open .btn { margin-top: 0.6rem; justify-content: center; }
+  }
+  @media (max-width: 560px) {
+    .svc-grid, .team-grid, .steps { grid-template-columns: 1fr; }
+    .foot-grid { grid-template-columns: 1fr; }
+    .hero-cta { flex-direction: column; align-items: stretch; }
+    .hero-cta .btn { justify-content: center; }
+    .hero-float { max-width: 66%; }
+  }
+
+  /* ============ REDUCED MOTION: universal reset + fallbacks ============ */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .001ms !important;
+      scroll-behavior: auto !important;
+    }
+    .reveal { opacity: 1 !important; transform: none !important; }
+    .hero-float { animation: none; }
+    .cursor-dot { display: none !important; }
+    body.has-cursor { cursor: auto !important; }
+  }
+
+  /* high-contrast users: step texture back, thicken lines */
+  @media (prefers-contrast: more) {
+    :root { --ink-soft: #34413c; --line: #a9a091; }
+    .svc, .quote, .panel, .step { border-width: 2px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="cursor-dot" aria-hidden="true"></div>
+
+<!-- ============ HEADER ============ -->
+<header class="site" id="top">
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="Rowan and Vale Dental, home">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0a4b44" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3c-2.5 0-3.5 1.4-5 1.4S4 3.8 3.2 5.2C2 7.4 3 12 4.4 16c.8 2.2 1.2 4 2.2 4 1.2 0 1-3 2.4-3s1.4 3 2.6 3 .8-2.4 2-2.4"/>
+          <path d="M12 3c2.5 0 3.5 1.4 5 1.4S20 3.8 20.8 5.2C22 7.4 21 12 19.6 16"/>
+        </svg>
+      </span>
+      Rowan&nbsp;&amp;&nbsp;Vale
+    </a>
+    <nav class="nav-links" id="navlinks" aria-label="Primary">
+      <a href="#services">Services</a>
+      <a href="#team">Our team</a>
+      <a href="#first">First visit</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Hours &amp; location</a>
+      <a href="#book" class="btn btn-primary" style="display:none;">Book</a>
+    </nav>
+    <a href="#book" class="btn btn-primary nav-cta">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      Book appointment
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navlinks" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Dental care, without the dread</p>
+        <h1 id="hero-h">Careful, calm dentistry you can actually <em>look forward to</em>.</h1>
+        <p class="lede">Rowan &amp; Vale is a neighbourhood practice built for unhurried appointments, plain-language answers, and genuinely accessible care — for every mouth, every body, every budget.</p>
+        <div class="hero-cta">
+          <a href="#book" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            Book appointment
+          </a>
+          <span class="note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            Online booking takes about 2 minutes
+          </span>
+        </div>
+        <div class="trust">
+          <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 5 5.6.6-4.2 3.7 1.3 5.5L12 19.8 6.9 22.8l1.3-5.5L4 13.6l5.6-.6z"/></svg><strong>4.9/5</strong>&nbsp;from 1,200+ visits</span>
+          <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 5-3.6 7.4-8.3 8.8a2 2 0 0 1-1.4 0C6.6 19.4 3 17 3 12V6l9-3 9 3z"/></svg>Wheelchair &amp; sensory friendly</span>
+          <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7h-9M14 17H5M17 3v8M7 13v8"/><circle cx="17" cy="14" r="3"/><circle cx="7" cy="10" r="3"/></svg>Transparent, upfront pricing</span>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <!-- inline SVG: calm clinical scene, molar + shield -->
+        <svg viewBox="0 0 320 340" role="img" aria-label="Illustration of a healthy tooth resting inside a soft protective shield">
+          <defs>
+            <linearGradient id="tg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffffff"/>
+              <stop offset="1" stop-color="#eef8f3"/>
+            </linearGradient>
+          </defs>
+          <path d="M160 34c40 0 66 24 66 68 0 46-22 66-34 108-8 28-14 52-32 52s-16-40-30-40-14 40-32 40-24-24-32-52C22 220 0 200 0 154 0 110 26 86 66 86" transform="translate(47 26) scale(0.72)" fill="url(#tg)" stroke="#0f6d63" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M118 150c14-10 30-10 44 0" fill="none" stroke="#0f6d63" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="196" cy="120" r="30" fill="#d9efe6" stroke="#0a4b44" stroke-width="5"/>
+          <path d="M184 120l8 8 16-16" fill="none" stroke="#0a4b44" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+
+        <div class="hero-float one">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+          <span><strong>Same-week visits</strong><span>New patients welcome</span></span>
+        </div>
+        <div class="hero-float two">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21C12 21 4 13.5 4 8.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 8 2.5C20 13.5 12 21 12 21z"/></svg></span>
+          <span><strong>Gentle, no-judgement</strong><span>Anxious patients welcome</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section class="services" id="services" aria-labelledby="svc-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">What we do</p>
+        <h2 id="svc-h">Everything for a healthy mouth, in one calm place.</h2>
+        <p>From routine check-ups to careful restorative work — every treatment explained clearly before we begin, so nothing is a surprise.</p>
+      </div>
+      <div class="svc-grid">
+        <article class="svc reveal">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 22V12h6v10"/><path d="M2 10.5 12 3l10 7.5"/><path d="M4 10v11h16V10"/></svg></span>
+          <h3>Check-ups &amp; hygiene</h3>
+          <p>Thorough exams, professional cleaning, and a written care plan you keep — every six months, or whenever suits you.</p>
+          <span class="meta">From £45 &nbsp;→</span>
+        </article>
+        <article class="svc reveal">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="9"/></svg></span>
+          <h3>Fillings &amp; restoration</h3>
+          <p>Tooth-coloured fillings, crowns and repairs, done gently with numbing you'll barely notice and clear aftercare.</p>
+          <span class="meta">From £120 &nbsp;→</span>
+        </article>
+        <article class="svc reveal">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 5 5.6.6-4.2 3.7 1.3 5.5L12 20.5 6.9 17.8l1.3-5.5L4 8.6l5.6-.6z"/></svg></span>
+          <h3>Cosmetic &amp; whitening</h3>
+          <p>Subtle, natural whitening and aligners with an honest conversation about what will — and won't — make a difference.</p>
+          <span class="meta">From £190 &nbsp;→</span>
+        </article>
+        <article class="svc reveal">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v6a8 8 0 0 1-16 0z"/><path d="M12 18v3M8 21h8"/></svg></span>
+          <h3>Children's dentistry</h3>
+          <p>First visits made fun, not frightening — playful check-ups that build good habits and zero fear of the chair.</p>
+          <span class="meta">Free under 5s &nbsp;→</span>
+        </article>
+        <article class="svc reveal">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21C12 21 4 13.5 4 8.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 8 2.5C20 13.5 12 21 12 21z"/><path d="M12 12v-2"/></svg></span>
+          <h3>Nervous patient care</h3>
+          <p>Longer appointments, a quiet room, headphones, and sedation options — at your pace, with stop signals you control.</p>
+          <span class="meta">Included &nbsp;→</span>
+        </article>
+        <article class="svc reveal">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg></span>
+          <h3>Urgent &amp; emergency</h3>
+          <p>Toothache doesn't wait — same-day emergency slots kept open every weekday, with clear pricing before we start.</p>
+          <span class="meta">Same-day &nbsp;→</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TEAM ============ -->
+  <section id="team" aria-labelledby="team-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Meet the team</p>
+        <h2 id="team-h">Familiar faces who remember yours.</h2>
+        <p>You'll see the same clinicians each visit — people who take the time to know your history, your worries, and your name.</p>
+      </div>
+      <div class="team-grid">
+        <article class="member reveal">
+          <div class="photo"><svg viewBox="0 0 200 220" role="img" aria-label="Portrait illustration of Dr Elowen Rowan"><rect width="200" height="220" fill="#d9efe6"/><circle cx="100" cy="86" r="42" fill="#0f6d63"/><path d="M30 220c0-42 32-64 70-64s70 22 70 64" fill="#0a4b44"/><circle cx="100" cy="86" r="42" fill="none" stroke="#fffdf8" stroke-width="4"/></svg></div>
+          <h3>Dr Elowen Rowan</h3>
+          <span class="role">Principal Dentist</span>
+          <p>Founder. Twenty years in gentle general practice and a soft spot for nervous first-timers.</p>
+        </article>
+        <article class="member reveal">
+          <div class="photo"><svg viewBox="0 0 200 220" role="img" aria-label="Portrait illustration of Dr Marcus Vale"><rect width="200" height="220" fill="#dbe9ec"/><circle cx="100" cy="86" r="42" fill="#0a4b44"/><path d="M30 220c0-42 32-64 70-64s70 22 70 64" fill="#0f6d63"/><circle cx="100" cy="86" r="42" fill="none" stroke="#fffdf8" stroke-width="4"/></svg></div>
+          <h3>Dr Marcus Vale</h3>
+          <span class="role">Restorative Lead</span>
+          <p>Crowns, bridges and careful repairs — known for making complex work feel completely routine.</p>
+        </article>
+        <article class="member reveal">
+          <div class="photo"><svg viewBox="0 0 200 220" role="img" aria-label="Portrait illustration of Priya Ashworth"><rect width="200" height="220" fill="#c3e6d9"/><circle cx="100" cy="86" r="42" fill="#0f6d63"/><path d="M30 220c0-42 32-64 70-64s70 22 70 64" fill="#0a4b44"/><circle cx="100" cy="86" r="42" fill="none" stroke="#fffdf8" stroke-width="4"/></svg></div>
+          <h3>Priya Ashworth</h3>
+          <span class="role">Dental Hygienist</span>
+          <p>Makes cleaning appointments the calmest half hour of your month. Coffee-stain whisperer.</p>
+        </article>
+        <article class="member reveal">
+          <div class="photo"><svg viewBox="0 0 200 220" role="img" aria-label="Portrait illustration of Sam Okafor"><rect width="200" height="220" fill="#dbe9ec"/><circle cx="100" cy="86" r="42" fill="#0a4b44"/><path d="M30 220c0-42 32-64 70-64s70 22 70 64" fill="#0f6d63"/><circle cx="100" cy="86" r="42" fill="none" stroke="#fffdf8" stroke-width="4"/></svg></div>
+          <h3>Sam Okafor</h3>
+          <span class="role">Patient Care Coordinator</span>
+          <p>The friendly voice on the phone. Books, reminds, reassures, and sorts out access needs before you arrive.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FIRST VISIT / HOW IT WORKS ============ -->
+  <section class="first" id="first" aria-labelledby="first-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Your first visit</p>
+        <h2 id="first-h">Four calm steps — no surprises, ever.</h2>
+        <p>We designed the whole first visit to be predictable. Here's exactly what happens, start to finish.</p>
+      </div>
+      <div class="steps">
+        <article class="step reveal">
+          <span class="num" aria-hidden="true">01</span>
+          <h3>Book online</h3>
+          <p>Pick a time that suits you and tell us any access or anxiety needs. Two minutes, no phone tag.</p>
+        </article>
+        <article class="step reveal">
+          <span class="num" aria-hidden="true">02</span>
+          <h3>Arrive &amp; settle</h3>
+          <p>Step-free entry, a quiet waiting room, and a friendly welcome. Bring headphones if they help.</p>
+        </article>
+        <article class="step reveal">
+          <span class="num" aria-hidden="true">03</span>
+          <h3>Gentle check-up</h3>
+          <p>An unhurried exam. We explain what we see in plain words and hand you a written plan — no pressure.</p>
+        </article>
+        <article class="step reveal">
+          <span class="num" aria-hidden="true">04</span>
+          <h3>Clear next steps</h3>
+          <p>Upfront costs, no jargon, and only the treatment you actually need. You decide what happens next.</p>
+        </article>
+      </div>
+      <div class="after-note reveal" role="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+        <span><strong>Dental emergency after hours?</strong> Call our 24/7 line on <a href="tel:+441632960111" style="color:#f0b877;font-weight:600;">01632 960 111</a> — a real clinician answers, day or night.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="testimonials" id="reviews" aria-labelledby="rev-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">In their words</p>
+        <h2 id="rev-h">People who used to dread the dentist.</h2>
+        <p>Real reviews from the Rowan &amp; Vale community — verified after each appointment.</p>
+      </div>
+      <div class="quote-grid">
+        <figure class="quote reveal">
+          <div class="stars" role="img" aria-label="Rated 5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 5 5.6.6-4.2 3.7 1.3 5.5L12 19.8 6.9 22.8l1.3-5.5L4 13.6l5.6-.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 5 5.6.6-4.2 3.7 1.3 5.5L12 19.8 6.9 22.8l1.3-5.5L4 13.6l5.6-.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 5 5.6.6-4.2 3.7 1.3 5.5L12 19.8 6.9 22.8l1.3-5.5L4 13.6l5.6-.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 5 5.6.6-4.2 3.7 1.3 5.5L12 19.8 6.9 22.8l1.3-5.5L4 13.6l5.6-.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 5 5.6.6-4.2 3.7 1.3 5.5L12 19.8 6.9 22.8l1.3-5.5L4 13.6l5.6-.6z"/></svg></div>
+          <blockquote>"I hadn't seen a dentist in nine years out of pure fear. They let me stop whenever I needed to. I actually booked my next visit before I left."</blockquote>
+          <figcaption><span class="avatar" aria-hidden="true">HD</span><span><strong>Hannah D.</strong><span>Patient since 2023</span></span></figcaption>
+        </figure>
+        <figure class="quote reveal">
+          <div class="stars" role="img" aria-label="Rated 5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 5 5.6.6-4.2 3.7 1.3 5.5L12 19.8 6.9 22.8l1.3-5.5L4 13.6l5.6-.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 5 5.6.6-4.2 3.7 1.3 5.5L12 19.8 6.9 22.8l1.3-5.5L4 13.6l5.6-.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 5 5.6.6-4.2 3.7 1.3 5.5L12 19.8 6.9 22.8l1.3-5.5L4 13.6l5.6-.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 5 5.6.6-4.2 3.7 1.3 5.5L12 19.8 6.9 22.8l1.3-5.5L4 13.6l5.6-.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 5 5.6.6-4.2 3.7 1.3 5.5L12 19.8 6.9 22.8l1.3-5.5L4 13.6l5.6-.6z"/></svg></div>
+          <blockquote>"They told me exactly what everything would cost before touching a thing. My son now asks when we're going back to the tooth castle."</blockquote>
+          <figcaption><span class="avatar" aria-hidden="true">TO</span><span><strong>Tomás O.</strong><span>Parent of two</span></span></figcaption>
+        </figure>
+        <figure class="quote reveal">
+          <div class="stars" role="img" aria-label="Rated 5 out of 5 stars"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 5 5.6.6-4.2 3.7 1.3 5.5L12 19.8 6.9 22.8l1.3-5.5L4 13.6l5.6-.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 5 5.6.6-4.2 3.7 1.3 5.5L12 19.8 6.9 22.8l1.3-5.5L4 13.6l5.6-.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 5 5.6.6-4.2 3.7 1.3 5.5L12 19.8 6.9 22.8l1.3-5.5L4 13.6l5.6-.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 5 5.6.6-4.2 3.7 1.3 5.5L12 19.8 6.9 22.8l1.3-5.5L4 13.6l5.6-.6z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 5 5.6.6-4.2 3.7 1.3 5.5L12 19.8 6.9 22.8l1.3-5.5L4 13.6l5.6-.6z"/></svg></div>
+          <blockquote>"As a wheelchair user I've been turned away before. Here everything is step-free and nobody made it awkward. Just good, careful care."</blockquote>
+          <figcaption><span class="avatar" aria-hidden="true">RK</span><span><strong>Rae K.</strong><span>Patient since 2022</span></span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOURS + LOCATION + BOOKING ============ -->
+  <section id="visit" aria-labelledby="visit-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Hours &amp; location</p>
+        <h2 id="visit-h">Come see us — or book right now.</h2>
+        <p>We're on the corner of Maple Row, two minutes from Elmgate station, with step-free access throughout.</p>
+      </div>
+      <div class="visit-grid">
+        <!-- hours + location panel -->
+        <div class="panel reveal">
+          <span class="live-badge" id="liveBadge"><span class="dot" aria-hidden="true"></span><span id="liveText">Checking today's hours…</span></span>
+          <h3>Opening hours</h3>
+          <div class="hours-row" data-day="1"><span class="day">Monday</span><span class="time">8:00 – 18:00</span></div>
+          <div class="hours-row" data-day="2"><span class="day">Tuesday</span><span class="time">8:00 – 18:00</span></div>
+          <div class="hours-row" data-day="3"><span class="day">Wednesday</span><span class="time">8:00 – 20:00</span></div>
+          <div class="hours-row" data-day="4"><span class="day">Thursday</span><span class="time">8:00 – 18:00</span></div>
+          <div class="hours-row" data-day="5"><span class="day">Friday</span><span class="time">8:00 – 17:00</span></div>
+          <div class="hours-row" data-day="6"><span class="day">Saturday</span><span class="time">9:00 – 13:00</span></div>
+          <div class="hours-row" data-day="0"><span class="day">Sunday</span><span class="closed">Closed — 24/7 emergency line open</span></div>
+
+          <div class="loc-map" style="margin-top:1.6rem;">
+            <svg viewBox="0 0 400 225" role="img" aria-label="Stylised map showing Rowan and Vale on the corner of Maple Row near Elmgate station">
+              <rect width="400" height="225" fill="#dbe9ec"/>
+              <path d="M0 150h400M150 0v225" stroke="#c3d3d6" stroke-width="14"/>
+              <path d="M0 60h400M60 0v225" stroke="#eef4f2" stroke-width="8"/>
+              <rect x="20" y="20" width="90" height="70" rx="6" fill="#c3e6d9"/>
+              <rect x="230" y="90" width="120" height="80" rx="6" fill="#cfe4ea"/>
+              <circle cx="150" cy="150" r="16" fill="#0f6d63"/>
+              <circle cx="150" cy="150" r="6" fill="#fffdf8"/>
+              <text x="168" y="145" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#0a4b44">Rowan &amp; Vale</text>
+              <text x="168" y="182" font-family="Inter,sans-serif" font-size="11" fill="#43514c">Elmgate stn.</text>
+            </svg>
+          </div>
+          <p class="loc-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21C12 21 4 13.5 4 8.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 8 2.5C20 13.5 12 21 12 21z"/><circle cx="12" cy="9" r="2.5"/></svg><span><strong>14 Maple Row</strong><br>Elmgate, Northshire EG1 4RV</span></p>
+          <p class="loc-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span><strong>Reception:</strong> <a href="tel:+441632960100">01632 960 100</a></span></p>
+        </div>
+
+        <!-- booking panel -->
+        <div class="panel book reveal" id="book">
+          <h3>Book your appointment</h3>
+          <form id="bookForm" novalidate>
+            <fieldset>
+              <legend>What do you need?</legend>
+              <div class="chip-row" role="radiogroup" aria-label="Appointment type">
+                <span class="chip"><input type="radio" name="appt" id="a1" value="Check-up" checked><label for="a1">Check-up</label></span>
+                <span class="chip"><input type="radio" name="appt" id="a2" value="Hygiene"><label for="a2">Hygiene</label></span>
+                <span class="chip"><input type="radio" name="appt" id="a3" value="Emergency"><label for="a3">Emergency</label></span>
+                <span class="chip"><input type="radio" name="appt" id="a4" value="Cosmetic"><label for="a4">Cosmetic</label></span>
+                <span class="chip"><input type="radio" name="appt" id="a5" value="Child"><label for="a5">Child</label></span>
+              </div>
+            </fieldset>
+
+            <div class="field" style="margin-top:1.3rem;">
+              <label for="fname">Full name</label>
+              <input type="text" id="fname" name="fname" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="femail">Email <span class="hint">— for your confirmation</span></label>
+              <input type="email" id="femail" name="femail" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="fdate">Preferred day</label>
+              <input type="date" id="fdate" name="fdate" required>
+            </div>
+            <div class="field">
+              <label for="fneeds">Access or anxiety needs <span class="hint">— optional, we read every note</span></label>
+              <select id="fneeds" name="fneeds">
+                <option value="">No specific needs</option>
+                <option>Step-free / wheelchair access</option>
+                <option>Quiet room / sensory sensitivity</option>
+                <option>Extra time — dental anxiety</option>
+                <option>Interpreter or communication support</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+              Request this appointment
+            </button>
+            <p class="form-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> No card needed. We'll confirm within one working hour.</p>
+          </form>
+          <div class="book-confirm" id="confirm" role="status" aria-live="polite">
+            <span class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>
+            <span><strong id="confirmMsg">Request received.</strong><span>Check your inbox — we'll confirm the exact time shortly.</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="brand" aria-label="Rowan and Vale Dental, home">
+          <span class="mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="color:#fff">
+              <path d="M12 3c-2.5 0-3.5 1.4-5 1.4S4 3.8 3.2 5.2C2 7.4 3 12 4.4 16c.8 2.2 1.2 4 2.2 4 1.2 0 1-3 2.4-3s1.4 3 2.6 3 .8-2.4 2-2.4"/>
+              <path d="M12 3c2.5 0 3.5 1.4 5 1.4S20 3.8 20.8 5.2C22 7.4 21 12 19.6 16"/>
+            </svg>
+          </span>
+          Rowan&nbsp;&amp;&nbsp;Vale
+        </a>
+        <p>Calm, careful, genuinely accessible dentistry for everyone in Elmgate and beyond.</p>
+      </div>
+      <div>
+        <h4>Care</h4>
+        <ul class="foot-links">
+          <li><a href="#services">Check-ups</a></li>
+          <li><a href="#services">Restoration</a></li>
+          <li><a href="#services">Cosmetic</a></li>
+          <li><a href="#services">Children</a></li>
+          <li><a href="#services">Emergencies</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Practice</h4>
+        <ul class="foot-links">
+          <li><a href="#team">Our team</a></li>
+          <li><a href="#first">First visit</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#visit">Hours &amp; location</a></li>
+          <li><a href="#visit">Accessibility</a></li>
+        </ul>
+      </div>
+      <div class="foot-cta">
+        <h4>Ready when you are</h4>
+        <a href="#book" class="btn btn-primary">Book appointment</a>
+        <a href="tel:+441632960111" class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.4);">24/7 emergency line</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Rowan &amp; Vale Dental Practice. A fictional demo brand.</span>
+      <span><a href="#top">Privacy</a> · <a href="#top">Accessibility statement</a> · <a href="#top">Complaints</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- sticky header shadow ---- */
+  var header = document.querySelector("header.site");
+  function onScroll() {
+    if (window.scrollY > 12) header.classList.add("stuck");
+    else header.classList.remove("stuck");
+  }
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  /* ---- mobile menu ---- */
+  var toggle = document.getElementById("navToggle");
+  var links = document.getElementById("navlinks");
+  toggle.addEventListener("click", function () {
+    var open = links.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  });
+  links.addEventListener("click", function (e) {
+    if (e.target.closest("a") && links.classList.contains("open")) {
+      links.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Open menu");
+    }
+  });
+
+  /* ---- reveal on scroll ----
+     Layered fallbacks so content can NEVER stay invisible:
+       1. reduced-motion / no-IO  → reveal everything immediately (also the CSS reduced-motion reset)
+       2. anything already in the first viewport reveals on load (no scroll needed)
+       3. IntersectionObserver handles the rest as you scroll
+       4. a safety timeout reveals anything still hidden after 3s (guards odd/headless envs) */
+  var revealEls = document.querySelectorAll(".reveal");
+  function show(el) { el.classList.add("in"); }
+  if (reduce || !("IntersectionObserver" in window)) {
+    revealEls.forEach(show);
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { show(en.target); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.14, rootMargin: "0px 0px -8% 0px" });
+    revealEls.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.92) { show(el); }  /* already in view on load */
+      else { io.observe(el); }
+    });
+    /* safety net: never leave anything permanently hidden */
+    window.setTimeout(function () { revealEls.forEach(show); }, 3000);
+  }
+
+  /* ---- live "open now" badge ---- */
+  var HOURS = { 0: null, 1: [8,18], 2: [8,18], 3: [8,20], 4: [8,18], 5: [8,17], 6: [9,13] };
+  (function liveHours() {
+    var now = new Date();
+    var day = now.getDay();
+    var hour = now.getHours() + now.getMinutes() / 60;
+    var badge = document.getElementById("liveBadge");
+    var text = document.getElementById("liveText");
+    var todayRow = document.querySelector('.hours-row[data-day="' + day + '"]');
+    if (todayRow) todayRow.classList.add("open-now");
+    var span = HOURS[day];
+    var isOpen = span && hour >= span[0] && hour < span[1];
+    if (isOpen) {
+      text.textContent = "Open now — until " + span[1] + ":00";
+    } else {
+      badge.style.background = "var(--sky)";
+      badge.querySelector(".dot").style.background = "var(--ink-soft)";
+      text.textContent = "Closed now — 24/7 emergency line open";
+    }
+  })();
+
+  /* ---- booking form (client-side confirm only) ---- */
+  var form = document.getElementById("bookForm");
+  var confirm = document.getElementById("confirm");
+  var confirmMsg = document.getElementById("confirmMsg");
+  // sensible default: 3 days out
+  var d = new Date(); d.setDate(d.getDate() + 3);
+  document.getElementById("fdate").value = d.toISOString().slice(0, 10);
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    var appt = (form.querySelector('input[name="appt"]:checked') || {}).value || "appointment";
+    var name = document.getElementById("fname").value.trim().split(" ")[0] || "there";
+    confirmMsg.textContent = "Thanks, " + name + " — your " + appt.toLowerCase() + " request is in.";
+    confirm.classList.add("show");
+    form.style.display = "none";
+    confirm.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
+  });
+
+  /* ---- custom cursor (gated: fine pointer + hover + no reduced-motion) ---- */
+  var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (fine && !reduce) {
+    var dot = document.querySelector(".cursor-dot");
+    document.body.classList.add("has-cursor");
+    var x = window.innerWidth / 2, y = window.innerHeight / 2, tx = x, ty = y;
+    window.addEventListener("pointermove", function (e) { tx = e.clientX; ty = e.clientY; }, { passive: true });
+    (function loop() {
+      x += (tx - x) * 0.2; y += (ty - y) * 0.2;
+      dot.style.transform = "translate(" + x + "px," + y + "px)";
+      requestAnimationFrame(loop);
+    })();
+    var hot = "a,button,input,select,label,summary,.chip";
+    document.addEventListener("pointerover", function (e) {
+      if (e.target.closest(hot)) dot.classList.add("hot");
+    });
+    document.addEventListener("pointerout", function (e) {
+      if (e.target.closest(hot)) dot.classList.remove("hot");
+    });
+  }
+})();
+</script>
+</body>
+</html>

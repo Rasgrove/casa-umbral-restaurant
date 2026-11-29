@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PIMENTO — All-Day Mediterranean Kitchen &amp; Café</title>
+<meta name="description" content="PIMENTO, a bright all-day Mediterranean kitchen and café on Saltmarket Lane. Brunch, mezze and wood-oven plates from morning to late. Walk in or book a table." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root{
+    /* Bright appetite-forward light editorial — the light OPPOSITE of finedining-dark.
+       Base is a warm APRICOT WASH (deliberately NOT cream #F4F1EA), ink is espresso-plum,
+       ONE saturated true-poppy RED accent (NOT muted terracotta), leaf-green as a functional
+       secondary tint only. Display is a rounded grotesque (Fredoka), never a serif. */
+    --wash:#FFEBD6;      /* apricot-wash canvas */
+    --wash-2:#FFF6EE;    /* raised panel / card back */
+    --peach:#FFDCBB;     /* warmer card fill */
+    --peach-deep:#FFCEA1;/* deep apricot for chips/edges */
+    --ink:#331327;       /* espresso-plum, primary text */
+    --ink-2:#754B60;     /* muted plum, secondary text */
+    --ink-3:#9A7385;     /* faint plum, meta */
+    --poppy:#EE2C14;     /* THE accent — true poppy / paprika red */
+    --poppy-deep:#C11F0A;/* AA-safe poppy for text on light */
+    --leaf:#1F9E5E;      /* fresh green, functional secondary tint */
+    --leaf-deep:#127A44; /* AA-safe leaf for text */
+    --line:rgba(51,19,39,.14);
+    --line-2:rgba(51,19,39,.28);
+    --ease:cubic-bezier(.19,1,.22,1);
+    --ease-2:cubic-bezier(.16,.84,.44,1);
+    --spring:cubic-bezier(.34,1.56,.64,1);
+    --shell:min(1180px,92vw);
+    --disp:"Fredoka",system-ui,"Segoe UI",sans-serif;
+    --sans:"Hanken Grotesk",system-ui,"Segoe UI",Roboto,sans-serif;
+    --mono:"Space Mono",ui-monospace,"Cascadia Mono",monospace;
+    /* Fluid type — keeps a rem term for zoom (WCAG 1.4.4) */
+    --step--1:clamp(.8rem,.76rem + .18vw,.92rem);
+    --step-0:clamp(1rem,.95rem + .28vw,1.15rem);
+    --step-1:clamp(1.2rem,1.08rem + .55vw,1.5rem);
+    --step-2:clamp(1.5rem,1.28rem + 1vw,2.15rem);
+    --step-3:clamp(2rem,1.55rem + 2.1vw,3.3rem);
+    --step-5:clamp(2.9rem,1.5rem + 6.4vw,6.4rem);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--wash);color:var(--ink);
+    font-family:var(--sans);font-size:var(--step-0);font-weight:400;
+    line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:var(--disp);font-weight:600;line-height:1.02;
+    letter-spacing:-.015em;text-wrap:balance;margin:0}
+  p{margin:0;text-wrap:pretty}
+  a{color:inherit;text-decoration:none}
+  img,svg{display:block;max-width:100%}
+  ul{margin:0;padding:0;list-style:none}
+  button{font:inherit}
+  ::selection{background:var(--poppy);color:#fff}
+
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,
+  [tabindex]:focus-visible,summary:focus-visible{
+    outline:3px solid var(--poppy);outline-offset:3px;border-radius:6px;
+  }
+
+  .shell{width:var(--shell);margin-inline:auto}
+  .eyebrow{font-family:var(--mono);font-size:var(--step--1);letter-spacing:.28em;
+    text-transform:uppercase;color:var(--poppy-deep);font-weight:700}
+  .muted{color:var(--ink-2)}
+
+  /* very faint warm grain — kills banding on the flat apricot without dulling it */
+  .grain{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.045;
+    mix-blend-mode:multiply;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+  .skip{position:fixed;top:-100px;left:16px;z-index:200;background:var(--poppy);
+    color:#fff;padding:.7em 1.1em;font-weight:700;letter-spacing:.04em;border-radius:999px;
+    transition:top .3s var(--ease)}
+  .skip:focus{top:16px}
+
+  /* ---------- open-now badge (recurs in header + hero) ---------- */
+  .open-badge{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);
+    font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;
+    background:var(--wash-2);border:1.5px solid var(--line-2);border-radius:999px;
+    padding:.5em 1em;color:var(--ink);white-space:nowrap}
+  .open-badge .pip{width:9px;height:9px;border-radius:50%;background:var(--leaf);
+    box-shadow:0 0 0 0 rgba(31,158,94,.5);animation:pulse 2.4s var(--ease) infinite;flex:none}
+  .open-badge.shut .pip{background:var(--ink-3);animation:none}
+  .open-badge.shut{color:var(--ink-2)}
+  /* neutral state shipped in the markup: no open/closed claim until JS computes it */
+  .open-badge.pending .pip{background:var(--ink-3);animation:none}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,158,94,.5)}
+    70%{box-shadow:0 0 0 8px rgba(31,158,94,0)}100%{box-shadow:0 0 0 0 rgba(31,158,94,0)}}
+
+  /* ---------- buttons ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;
+    font-family:var(--sans);font-size:var(--step-0);font-weight:700;letter-spacing:.01em;
+    color:#fff;background:var(--poppy);border:2px solid var(--poppy);border-radius:999px;
+    padding:.8em 1.6em;cursor:pointer;transition:transform .3s var(--spring),
+      background .3s var(--ease),box-shadow .3s var(--ease);box-shadow:0 6px 0 var(--poppy-deep)}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--poppy-deep)}
+  .btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--poppy-deep)}
+  .btn.ghost{background:transparent;color:var(--poppy-deep);box-shadow:0 6px 0 transparent;
+    border-color:var(--line-2)}
+  .btn.ghost:hover{border-color:var(--poppy);color:var(--poppy-deep);box-shadow:0 8px 0 transparent}
+
+  /* ---------- header ---------- */
+  header.site{position:fixed;inset:0 0 auto;z-index:80;padding:20px 0;
+    transition:background .5s var(--ease),backdrop-filter .5s var(--ease),
+      border-color .5s var(--ease),padding .5s var(--ease);
+    border-bottom:1.5px solid transparent}
+  header.site.stuck{background:rgba(255,235,214,.82);backdrop-filter:blur(14px) saturate(140%);
+    border-bottom-color:var(--line);padding:12px 0}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:22px}
+  .brand{display:flex;align-items:center;gap:11px;font-family:var(--disp);
+    font-size:1.5rem;font-weight:700;letter-spacing:-.02em}
+  .brand svg{width:34px;height:34px;flex:none}
+  .brand .n{color:var(--poppy)}
+  .nav{display:flex;gap:30px;align-items:center;font-weight:600;font-size:var(--step-0)}
+  .nav a{position:relative;color:var(--ink);padding:4px 0}
+  .nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-1px;height:2px;
+    background:var(--poppy);border-radius:2px;transition:right .4s var(--ease)}
+  .nav a:hover::after,.nav a:focus-visible::after{right:0}
+  .head-right{display:flex;align-items:center;gap:16px}
+  .burger{display:none;background:none;border:0;cursor:pointer;padding:8px;width:46px;height:46px}
+  .burger span{display:block;width:26px;height:2.5px;background:var(--ink);margin:5px auto;
+    border-radius:2px;transition:transform .4s var(--ease),opacity .3s}
+  .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+  .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+
+  .overlay{position:fixed;inset:0;z-index:70;background:var(--poppy);color:#fff;
+    display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 8vw;
+    clip-path:inset(0 0 100% 0);transition:clip-path .6s var(--ease),visibility .6s var(--ease);
+    pointer-events:none;visibility:hidden}
+  .overlay.open{clip-path:inset(0 0 0 0);pointer-events:auto;visibility:visible}
+  .overlay a{font-family:var(--disp);font-weight:600;font-size:clamp(2rem,10vw,3.4rem);
+    color:#fff;padding:.1em 0;border-bottom:2px solid rgba(255,255,255,.3)}
+  .overlay a .num{font-family:var(--mono);font-size:.9rem;vertical-align:super;
+    margin-right:.5em;opacity:.7}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:center;
+    padding:130px 0 70px;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+  .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.6;will-change:transform}
+  .blob.b1{width:46vmax;height:46vmax;right:-10vmax;top:-14vmax;
+    background:radial-gradient(circle,rgba(238,44,20,.28),transparent 62%)}
+  .blob.b2{width:34vmax;height:34vmax;left:-10vmax;bottom:-12vmax;
+    background:radial-gradient(circle,rgba(31,158,94,.24),transparent 64%)}
+  .hero .shell{position:relative;z-index:2;display:grid;grid-template-columns:1.08fr .92fr;
+    gap:clamp(28px,5vw,72px);align-items:center}
+  .hero-copy{max-width:44ch}
+  .hero .open-badge{margin-bottom:22px}
+  .hero h1{font-size:var(--step-5);font-weight:700;margin:0 0 20px;letter-spacing:-.03em}
+  .hero h1 .pop{color:var(--poppy);display:inline-block}
+  .hero .lede{font-size:var(--step-1);color:var(--ink-2);font-weight:500;max-width:34ch;
+    margin-bottom:30px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .hero-meta{margin-top:34px;display:flex;gap:14px 30px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--ink-2)}
+  .hero-meta span{display:flex;align-items:center;gap:8px}
+  .hero-meta b{color:var(--ink);font-weight:700}
+  .hero-meta .dot{width:6px;height:6px;border-radius:50%;background:var(--poppy);flex:none}
+
+  /* hero dish composition — inline SVG on a CSS plate */
+  .hero-art{position:relative;justify-self:center;width:min(100%,440px);aspect-ratio:1}
+  .hero-art .platter{position:absolute;inset:0;border-radius:50%;
+    background:radial-gradient(120% 120% at 34% 26%,var(--wash-2),var(--peach) 62%,var(--peach-deep));
+    box-shadow:0 40px 70px -30px rgba(51,19,39,.5),inset 0 2px 12px rgba(255,255,255,.6)}
+  .hero-art .platter::after{content:"";position:absolute;inset:9%;border-radius:50%;
+    border:2px dashed rgba(51,19,39,.14)}
+  .hero-art svg{position:absolute;inset:0;width:100%;height:100%}
+  .steam{transform-origin:center bottom;animation:steam 4s ease-in-out infinite}
+  .steam.s2{animation-delay:.9s}.steam.s3{animation-delay:1.8s}
+  @keyframes steam{0%,100%{opacity:.15;transform:translateY(2px) scaleX(1)}
+    50%{opacity:.5;transform:translateY(-6px) scaleX(1.1)}}
+  .spin-slow{transform-origin:220px 232px;animation:spin 60s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  /* floating sticker chips around the plate */
+  .chip-float{position:absolute;font-family:var(--mono);font-size:.68rem;font-weight:700;
+    letter-spacing:.08em;text-transform:uppercase;background:var(--wash-2);color:var(--ink);
+    border:2px solid var(--ink);border-radius:999px;padding:.4em .8em;
+    box-shadow:0 6px 0 rgba(51,19,39,.9);animation:bob 5s var(--ease) infinite}
+  .chip-float.c1{top:6%;left:-4%;color:var(--leaf-deep);border-color:var(--leaf-deep);
+    box-shadow:0 6px 0 var(--leaf-deep)}
+  .chip-float.c2{bottom:10%;right:-6%;color:var(--poppy-deep);border-color:var(--poppy-deep);
+    box-shadow:0 6px 0 var(--poppy-deep);animation-delay:1.4s}
+  .chip-float.c3{bottom:-2%;left:8%;animation-delay:2.6s}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+
+  .scrollcue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;
+    display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ink-2);
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.28em;text-transform:uppercase}
+  .scrollcue .track{width:2px;height:42px;background:var(--line);border-radius:2px;
+    position:relative;overflow:hidden}
+  .scrollcue .track::after{content:"";position:absolute;top:-42px;left:0;width:2px;height:42px;
+    background:var(--poppy);animation:cue 2.4s var(--ease) infinite}
+  @keyframes cue{0%{top:-42px}55%,100%{top:42px}}
+
+  /* ---------- marquee ---------- */
+  .strip{border-block:2px solid var(--ink);overflow:hidden;background:var(--poppy);
+    color:#fff;padding:12px 0}
+  .marquee{display:flex;width:max-content;white-space:nowrap;animation:march 32s linear infinite}
+  .marquee span{font-family:var(--disp);font-weight:600;font-size:var(--step-1);
+    padding:0 26px;display:flex;align-items:center;gap:26px}
+  .marquee span::after{content:"●";font-size:.4em;opacity:.7}
+  @keyframes march{to{transform:translateX(-50%)}}
+
+  /* ---------- section frame ---------- */
+  section{position:relative}
+  .band{padding:clamp(70px,10vw,130px) 0}
+  .band.tint{background:var(--wash-2)}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;
+    margin-bottom:clamp(34px,5vw,60px);flex-wrap:wrap}
+  .sec-head .num{font-family:var(--mono);color:var(--poppy-deep);font-size:var(--step--1);
+    font-weight:700;letter-spacing:.2em;display:block;margin-bottom:12px}
+  .sec-head h2{font-size:var(--step-3);font-weight:700;max-width:16ch}
+  .sec-head p{max-width:36ch;color:var(--ink-2);font-size:var(--step-0);font-weight:500}
+
+  /* ================= MENU — the signature ================= */
+  #menu{background:
+    radial-gradient(80% 50% at 88% 0%,rgba(238,44,20,.07),transparent 60%),var(--wash)}
+  .filterbar{position:sticky;top:70px;z-index:40;background:rgba(255,235,214,.9);
+    backdrop-filter:blur(10px);border:2px solid var(--ink);border-radius:20px;
+    padding:16px 18px;margin-bottom:44px;
+    display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap;
+    box-shadow:0 10px 0 -4px rgba(51,19,39,.12)}
+  .filterbar .lbl{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;
+    text-transform:uppercase;font-weight:700;color:var(--ink-2)}
+  .chips{display:flex;gap:9px;flex-wrap:wrap}
+  .chip{display:inline-flex;align-items:center;gap:7px;font-family:var(--sans);font-weight:600;
+    font-size:var(--step--1);color:var(--ink);background:var(--wash-2);
+    border:2px solid var(--line-2);border-radius:999px;padding:.5em 1em;cursor:pointer;
+    transition:background .25s var(--ease),color .25s var(--ease),
+      border-color .25s var(--ease),transform .2s var(--spring)}
+  .chip .ico{width:15px;height:15px;flex:none}
+  .chip:hover{transform:translateY(-2px);border-color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--poppy);border-color:var(--poppy);color:#fff}
+  .chip[data-tag="veg"][aria-pressed="true"],
+  .chip[data-tag="vegan"][aria-pressed="true"]{background:var(--leaf);border-color:var(--leaf)}
+  .chip .ct{font-family:var(--mono);font-size:.72em;opacity:.7}
+  .chip[aria-pressed="true"] .ct{opacity:.85}
+  .filter-count{margin-left:auto;font-family:var(--mono);font-size:.76rem;font-weight:700;
+    letter-spacing:.06em;color:var(--ink-2);white-space:nowrap}
+  .filter-count b{color:var(--poppy-deep)}
+  .filter-count .clear{color:var(--ink);text-decoration:underline;text-underline-offset:3px;
+    margin-left:12px;cursor:pointer;background:none;border:0;font:inherit;font-weight:700}
+  .filter-count .clear[hidden]{display:none}
+
+  .menu-cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,64px)}
+  .course{margin-bottom:40px}
+  .course-head{display:flex;align-items:baseline;gap:12px;margin-bottom:20px;
+    padding-bottom:12px;border-bottom:2px solid var(--ink)}
+  .course-head h3{font-size:var(--step-2);font-weight:700}
+  .course-head .tag-line{margin-left:auto;font-family:var(--mono);font-size:.72rem;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+  .dish{padding:14px 16px;border-radius:14px;margin:0 -4px 6px;
+    transition:background .3s var(--ease),transform .3s var(--spring),box-shadow .3s var(--ease)}
+  .dish:hover{background:var(--wash-2);transform:translateY(-2px);
+    box-shadow:0 10px 24px -14px rgba(51,19,39,.55)}
+  .dish.hide{display:none}
+  .dish-line{display:flex;align-items:baseline;gap:10px}
+  .dish-name{font-family:var(--disp);font-size:var(--step-1);font-weight:600;color:var(--ink)}
+  .leader{flex:1;border-bottom:2px dotted var(--line-2);transform:translateY(-5px);min-width:20px}
+  .dish-price{font-family:var(--mono);font-size:var(--step-0);font-weight:700;color:var(--poppy-deep);
+    white-space:nowrap;font-variant-numeric:tabular-nums}
+  .dish-desc{color:var(--ink-2);font-size:var(--step--1);margin-top:5px;max-width:46ch;font-weight:500}
+  .dish-tags{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+  .tg{font-family:var(--mono);font-size:.62rem;font-weight:700;letter-spacing:.08em;
+    text-transform:uppercase;padding:.28em .6em;border-radius:999px;border:1.5px solid;line-height:1}
+  .tg.veg{color:var(--leaf-deep);border-color:var(--leaf-deep);background:rgba(31,158,94,.1)}
+  .tg.vegan{color:#fff;background:var(--leaf);border-color:var(--leaf)}
+  .tg.spicy{color:var(--poppy-deep);border-color:var(--poppy-deep);background:rgba(238,44,20,.1)}
+  .tg.gf{color:var(--ink);border-color:var(--line-2);background:var(--peach)}
+  .noresults{grid-column:1/-1;text-align:center;padding:40px;font-family:var(--disp);
+    font-size:var(--step-2);color:var(--ink-2);font-weight:600}
+  .noresults[hidden]{display:none}
+  .menu-note{margin-top:20px;font-family:var(--mono);font-size:.74rem;color:var(--ink-2);
+    letter-spacing:.04em;display:flex;gap:8px 18px;flex-wrap:wrap;justify-content:center;
+    border-top:2px dotted var(--line-2);padding-top:22px}
+
+  /* ---------- today's special (rotating) ---------- */
+  #special{overflow:hidden}
+  .special-card{background:var(--ink);color:var(--wash);border-radius:28px;
+    padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:auto 1fr auto;
+    gap:clamp(20px,3vw,44px);align-items:center;position:relative;overflow:hidden}
+  .special-card::before{content:"";position:absolute;right:-8%;top:-40%;width:44%;height:180%;
+    background:radial-gradient(circle,rgba(238,44,20,.4),transparent 68%);pointer-events:none}
+  .special-emblem{width:clamp(84px,11vw,128px);height:clamp(84px,11vw,128px);flex:none;
+    position:relative;z-index:1}
+  .special-body{position:relative;z-index:1;min-width:0}
+  .special-kicker{font-family:var(--mono);font-size:.74rem;letter-spacing:.2em;
+    text-transform:uppercase;color:#FFB4A6;font-weight:700;margin-bottom:12px;
+    display:flex;align-items:center;gap:10px}
+  .special-kicker .day{background:var(--poppy);color:#fff;padding:.2em .7em;border-radius:999px}
+  .special-name{font-family:var(--disp);font-size:var(--step-3);font-weight:700;
+    color:var(--wash);margin-bottom:10px;line-height:1.04}
+  .special-desc{color:#E7CFC0;max-width:46ch;font-weight:500}
+  .special-side{position:relative;z-index:1;text-align:right}
+  .special-price{font-family:var(--mono);font-size:var(--step-2);font-weight:700;color:#fff}
+  .special-price s{color:#B98;font-size:.6em;font-weight:400;margin-right:.3em}
+  .special-dots{display:flex;gap:8px;justify-content:center;margin-top:26px}
+  .special-dots button{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink);
+    background:transparent;cursor:pointer;padding:0;transition:background .3s,transform .3s}
+  .special-dots button[aria-current="true"]{background:var(--poppy);border-color:var(--poppy);
+    transform:scale(1.15)}
+
+  /* ---------- plates gallery ---------- */
+  .plates{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .plate{position:relative;aspect-ratio:1;border-radius:22px;overflow:hidden;
+    border:2px solid var(--ink);background:var(--wash-2);
+    transition:transform .4s var(--spring),box-shadow .4s var(--ease)}
+  .plate:hover,.plate:focus-within{transform:translateY(-6px) rotate(-1deg);
+    box-shadow:0 20px 40px -18px rgba(51,19,39,.6)}
+  .plate svg{width:100%;height:100%}
+  .plate figcaption{position:absolute;left:12px;bottom:12px;right:12px;
+    display:flex;justify-content:space-between;align-items:flex-end;gap:10px;
+    background:var(--wash-2);border:2px solid var(--ink);border-radius:14px;padding:9px 13px;
+    transform:translateY(calc(100% + 16px));opacity:0;
+    transition:transform .4s var(--spring),opacity .3s var(--ease)}
+  .plate:hover figcaption,.plate:focus-within figcaption{transform:none;opacity:1}
+  .plate figcaption .t{font-family:var(--disp);font-weight:600;font-size:var(--step-0);color:var(--ink)}
+  .plate figcaption .p{font-family:var(--mono);font-size:.68rem;font-weight:700;color:var(--poppy-deep)}
+
+  /* ---------- story ---------- */
+  .story-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);
+    align-items:center}
+  .story h2{font-size:var(--step-3);font-weight:700;margin-bottom:22px;max-width:16ch}
+  .story h2 em{font-style:normal;color:var(--poppy)}
+  .story .lede{font-size:var(--step-1);color:var(--ink);font-weight:600;margin-bottom:18px}
+  .story p+p{margin-top:16px;color:var(--ink-2);font-weight:500}
+  .story .sign{margin-top:26px;font-family:var(--disp);font-size:var(--step-2);
+    font-weight:600;color:var(--poppy)}
+  .story .sign small{display:block;font-family:var(--mono);font-size:.74rem;font-weight:700;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}
+  .story-art{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;
+    border:2px solid var(--ink);background:var(--peach);
+    box-shadow:12px 12px 0 var(--poppy)}
+  .story-art svg{width:100%;height:100%}
+  .story-facts{margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .fact{background:var(--wash-2);border:2px solid var(--ink);border-radius:16px;padding:16px}
+  .fact b{font-family:var(--disp);font-size:var(--step-2);font-weight:700;color:var(--poppy);
+    display:block;line-height:1}
+  .fact span{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--ink-2);margin-top:6px;display:block}
+
+  /* ---------- reviews ---------- */
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .review{background:var(--wash-2);border:2px solid var(--ink);border-radius:22px;
+    padding:26px;display:flex;flex-direction:column;gap:14px}
+  .stars{display:flex;gap:3px}
+  .stars svg{width:19px;height:19px}
+  .review p{font-family:var(--disp);font-size:var(--step-1);font-weight:500;color:var(--ink);
+    line-height:1.28;flex:1}
+  .review .who{display:flex;align-items:center;gap:11px}
+  .review .av{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;
+    font-family:var(--disp);font-weight:700;color:#fff;font-size:.95rem}
+  .review .who b{font-weight:700;font-size:var(--step--1)}
+  .review .who span{display:block;font-family:var(--mono);font-size:.66rem;color:var(--ink-2);
+    text-transform:uppercase;letter-spacing:.08em}
+  .rev-agg{display:flex;align-items:center;gap:12px;justify-content:center;margin-top:30px;
+    font-family:var(--mono);font-size:.8rem;color:var(--ink-2);flex-wrap:wrap}
+  .rev-agg b{color:var(--ink);font-size:1rem}
+
+  /* ---------- location + reservation ---------- */
+  #visit{background:var(--wash-2)}
+  .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,4vw,56px);align-items:start}
+  .info-list{display:grid;gap:0;margin-bottom:26px}
+  .info-row{display:grid;grid-template-columns:8ch 1fr;gap:18px;align-items:start;
+    padding:18px 0;border-top:2px solid var(--line)}
+  .info-row:first-child{border-top:0}
+  .info-row .k{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--poppy-deep);font-weight:700}
+  .info-row .v{color:var(--ink);font-weight:600}
+  .info-row .v .sub{display:block;color:var(--ink-2);font-weight:500;font-size:var(--step--1);margin-top:3px}
+  .info-row a:hover{color:var(--poppy-deep);text-decoration:underline;text-underline-offset:3px}
+  /* inline "map" — CSS + SVG, no external tiles */
+  .map{position:relative;aspect-ratio:16/11;border-radius:22px;overflow:hidden;
+    border:2px solid var(--ink);background:#FBE6CE}
+  .map svg{width:100%;height:100%}
+  .map .pin{position:absolute;left:52%;top:46%;transform:translate(-50%,-100%);z-index:2;
+    display:flex;flex-direction:column;align-items:center}
+  .map .pin .lab{font-family:var(--mono);font-size:.66rem;font-weight:700;background:var(--ink);
+    color:var(--wash);padding:.3em .7em;border-radius:999px;white-space:nowrap;margin-bottom:6px}
+  .map .pin .drop{width:26px;height:26px;border-radius:50% 50% 50% 0;background:var(--poppy);
+    border:2px solid var(--ink);transform:rotate(-45deg);position:relative}
+  .map .pin .drop::after{content:"";position:absolute;inset:7px;background:var(--wash-2);border-radius:50%}
+  .map .pin .drop{animation:drop 2.6s var(--ease) infinite}
+  @keyframes drop{0%,100%{transform:rotate(-45deg) translateY(0)}50%{transform:rotate(-45deg) translateY(-6px)}}
+
+  .res-card{background:var(--wash);border:2px solid var(--ink);border-radius:26px;
+    padding:clamp(24px,3.5vw,40px);box-shadow:10px 10px 0 var(--poppy)}
+  .res-card h3{font-size:var(--step-2);font-weight:700;margin-bottom:6px}
+  .res-card .sub{color:var(--ink-2);font-size:var(--step--1);margin-bottom:24px;font-weight:500}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--ink-2);margin-bottom:7px;font-weight:700}
+  .field input,.field select{width:100%;background:var(--wash-2);border:2px solid var(--line-2);
+    color:var(--ink);font-family:var(--sans);font-size:var(--step-0);padding:.75em .9em;
+    border-radius:12px;transition:border-color .25s,box-shadow .25s;font-weight:500}
+  .field input::placeholder{color:var(--ink-3)}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--poppy);
+    box-shadow:0 0 0 3px rgba(238,44,20,.18)}
+  .field select{appearance:none;cursor:pointer;
+    background-image:linear-gradient(45deg,transparent 50%,var(--poppy) 50%),
+      linear-gradient(135deg,var(--poppy) 50%,transparent 50%);
+    background-position:calc(100% - 19px) center,calc(100% - 13px) center;
+    background-size:6px 6px,6px 6px;background-repeat:no-repeat}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+  .res-card .btn{width:100%;margin-top:8px}
+  .status{margin-top:14px;font-size:var(--step--1);min-height:1.4em;font-weight:600}
+  .status.ok{color:var(--leaf-deep)}.status.err{color:var(--poppy-deep)}
+
+  /* ---------- footer ---------- */
+  footer.site{padding:clamp(60px,8vw,110px) 0 34px;background:var(--ink);color:var(--wash)}
+  .foot-top{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:38px;padding-bottom:44px;
+    border-bottom:2px solid rgba(255,246,238,.15)}
+  .foot-brand .brand{color:var(--wash);font-size:1.7rem;margin-bottom:16px}
+  .foot-brand .brand .n{color:#FF8A76}
+  .foot-brand p{color:#C7A9B8;max-width:34ch;font-size:var(--step--1);font-weight:500}
+  .foot-brand .open-badge{margin-top:18px;background:transparent;border-color:rgba(255,246,238,.3);
+    color:var(--wash)}
+  .foot-col h4{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;
+    color:#FF8A76;font-weight:700;margin:0 0 16px}
+  .foot-col a,.foot-col p{display:block;color:#E7CFC0;font-size:var(--step--1);margin-bottom:9px;font-weight:500}
+  .foot-col a:hover{color:#fff}
+  .wordmark{font-family:var(--disp);font-weight:700;font-size:clamp(3.4rem,20vw,15rem);
+    line-height:.86;letter-spacing:-.04em;text-align:center;margin:40px 0 26px;
+    color:transparent;-webkit-text-stroke:2px rgba(255,246,238,.22)}
+  .foot-legal{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+    color:#A98598;font-family:var(--mono);font-size:.7rem;letter-spacing:.04em}
+
+  /* ---------- reveals (visible without JS: only .js scopes them hidden) ---------- */
+  .js .reveal{opacity:0;transform:translateY(24px);
+    transition:opacity .9s var(--ease-2),transform .9s var(--ease-2);transition-delay:var(--d,0s)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:920px){
+    .nav,.head-right>.btn,.head-right>.open-badge{display:none}
+    .burger{display:block}
+    .hero .shell{grid-template-columns:1fr}
+    .hero-art{grid-row:1;max-width:320px;margin-bottom:8px}
+    .menu-cols{grid-template-columns:1fr;gap:0}
+    .story-grid,.visit-grid{grid-template-columns:1fr}
+    .story-art{max-width:440px;order:-1}
+    .plates{grid-template-columns:1fr 1fr}
+    .reviews{grid-template-columns:1fr}
+    .special-card{grid-template-columns:1fr;text-align:center;gap:18px}
+    .special-emblem{justify-self:center}
+    .special-side{text-align:center}
+    .foot-top{grid-template-columns:1fr 1fr}
+    .foot-brand{grid-column:1/-1}
+    .filterbar{top:64px}
+  }
+  @media (max-width:520px){
+    .plates{grid-template-columns:1fr}
+    .story-facts{grid-template-columns:1fr}
+    .two{grid-template-columns:1fr}
+    .foot-top{grid-template-columns:1fr}
+    .filterbar{position:static;top:auto}
+    .filter-count{margin-left:0;width:100%}
+  }
+
+  /* ---------- reduced motion — universal reset + real per-effect fallbacks ---------- */
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
+      transition-duration:.001ms!important;scroll-behavior:auto!important}
+    html{scroll-behavior:auto}
+    .reveal{opacity:1!important;transform:none!important}
+    .marquee{animation:none;transform:none}
+    .blob,.steam,.spin-slow,.chip-float,.open-badge .pip,.map .pin .drop{animation:none!important}
+    .scrollcue{display:none}
+    /* hover transforms still work (user-initiated), but no springy bob/drop loops */
+  }
+  @media (prefers-contrast:more){
+    .grain{opacity:0}
+    :root{--ink-2:#4d2b3e;--ink-3:#5f3a4f;--line:rgba(51,19,39,.35);--line-2:rgba(51,19,39,.55)}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#menu">Skip to the menu</a>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ================= HEADER ================= -->
+<header class="site" id="top">
+  <div class="shell bar">
+    <a class="brand" href="#top" aria-label="PIMENTO, home">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="var(--poppy)"/>
+        <path d="M20 9c-1 4-1 6 0 8" stroke="var(--wash)" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        <path d="M20 17c-6 0-11 3-11 9 0 4 3 6 6 6 2 0 3-1 5-1s3 1 5 1c3 0 6-2 6-6 0-6-5-9-11-9z" fill="var(--wash)"/>
+        <path d="M15 24c0-2 2-3 5-3s5 1 5 3" stroke="var(--poppy)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <circle cx="24" cy="12" r="2.4" fill="var(--leaf)"/>
+      </svg>
+      <span>PIMENT<span class="n">O</span></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#menu">Menu</a>
+      <a href="#special">Today</a>
+      <a href="#story">Our story</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <div class="head-right">
+      <span class="open-badge pending" id="badgeHead"><span class="pip"></span>Today's hours</span>
+      <a class="btn" href="#visit">Reserve</a>
+      <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="ovl">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="overlay" id="ovl" aria-hidden="true">
+  <a href="#menu"><span class="num">01</span>Menu</a>
+  <a href="#special"><span class="num">02</span>Today's special</a>
+  <a href="#story"><span class="num">03</span>Our story</a>
+  <a href="#visit"><span class="num">04</span>Visit &amp; reserve</a>
+</div>
+
+<main id="main">
+<!-- ================= HERO ================= -->
+<section class="hero" aria-labelledby="hero-h">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+  </div>
+  <div class="shell">
+    <div class="hero-copy">
+      <span class="open-badge pending reveal" id="badgeHero"><span class="pip"></span>Today's hours</span>
+      <h1 id="hero-h">Bright food,<br>from <span class="pop">first light</span><br>to last light.</h1>
+      <p class="lede reveal" style="--d:.1s">An all-day Mediterranean kitchen and café on Saltmarket Lane —
+        stone-fruit brunch, sharing mezze, wood-oven mains and very good coffee.</p>
+      <div class="hero-actions reveal" style="--d:.18s">
+        <a class="btn" href="#menu">Browse the menu</a>
+        <a class="btn ghost" href="#visit">Book a table</a>
+      </div>
+      <div class="hero-meta reveal" style="--d:.26s">
+        <span><span class="dot"></span><b>Saltmarket Lane 12</b> · Old Quay</span>
+        <span><span class="dot"></span>Breakfast <b>8am</b> · Kitchen till <b>10pm</b></span>
+        <span><span class="dot"></span>Walk-ins &amp; dogs welcome</span>
+      </div>
+    </div>
+
+    <div class="hero-art reveal" style="--d:.14s" role="img"
+      aria-label="A warm sharing platter — flatbread, roasted tomatoes, olives, herbs and a soft egg, with rising steam">
+      <div class="platter"></div>
+      <svg viewBox="0 0 440 440" aria-hidden="true">
+        <defs>
+          <radialGradient id="tom" cx="40%" cy="34%" r="70%">
+            <stop offset="0" stop-color="#FF6A4D"/><stop offset="70%" stop-color="#EE2C14"/>
+            <stop offset="100%" stop-color="#C11F0A"/>
+          </radialGradient>
+          <radialGradient id="yolk" cx="42%" cy="36%" r="70%">
+            <stop offset="0" stop-color="#FFD46A"/><stop offset="100%" stop-color="#F5A623"/>
+          </radialGradient>
+          <linearGradient id="bread" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#F6C98A"/><stop offset="100%" stop-color="#E4A65C"/>
+          </linearGradient>
+        </defs>
+        <!-- steam -->
+        <g stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".7">
+          <path class="steam s1" d="M180 150c-10-16 10-24 0-42"/>
+          <path class="steam s2" d="M220 140c-10-16 10-24 0-42"/>
+          <path class="steam s3" d="M260 150c-10-16 10-24 0-42"/>
+        </g>
+        <g class="spin-slow">
+          <!-- flatbread base -->
+          <ellipse cx="220" cy="240" rx="150" ry="132" fill="url(#bread)" stroke="#C98A4A" stroke-width="3"/>
+          <ellipse cx="220" cy="240" rx="120" ry="104" fill="#EFB877" opacity=".6"/>
+          <!-- char spots -->
+          <g fill="#B9773A" opacity=".55">
+            <circle cx="150" cy="210" r="7"/><circle cx="300" cy="220" r="6"/>
+            <circle cx="250" cy="310" r="8"/><circle cx="180" cy="300" r="5"/>
+          </g>
+          <!-- soft egg -->
+          <ellipse cx="205" cy="228" rx="52" ry="46" fill="#FFF6EC"/>
+          <circle cx="205" cy="228" r="24" fill="url(#yolk)"/>
+          <circle cx="197" cy="220" r="8" fill="#FFE7A6" opacity=".8"/>
+          <!-- roasted tomatoes -->
+          <circle cx="286" cy="204" r="26" fill="url(#tom)"/>
+          <circle cx="278" cy="196" r="7" fill="#FF8A70" opacity=".7"/>
+          <circle cx="150" cy="264" r="22" fill="url(#tom)"/>
+          <circle cx="262" cy="300" r="19" fill="url(#tom)"/>
+          <!-- olives -->
+          <g fill="#3A5A2E"><ellipse cx="180" cy="180" rx="11" ry="9"/><ellipse cx="322" cy="270" rx="11" ry="9"/>
+            <ellipse cx="210" cy="316" rx="10" ry="8"/></g>
+          <!-- herbs -->
+          <g stroke="#1F9E5E" stroke-width="4" stroke-linecap="round" fill="none">
+            <path d="M240 250c8-8 18-8 26-2M244 258c6-3 14-2 20 3"/>
+            <path d="M160 226c8-6 16-4 22 2"/>
+          </g>
+          <!-- lemon wedge -->
+          <path d="M330 300a34 34 0 0 1-30 18l4-34z" fill="#FFD84D" stroke="#E0B21F" stroke-width="2"/>
+          <path d="M304 302l16-6M306 308l14-2" stroke="#FFF3C4" stroke-width="2" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <span class="chip-float c1" aria-hidden="true">● Wood oven</span>
+      <span class="chip-float c2" aria-hidden="true">Since 2018</span>
+      <span class="chip-float c3" aria-hidden="true">All day</span>
+    </div>
+  </div>
+  <div class="scrollcue" aria-hidden="true"><span class="track"></span>Menu</div>
+</section>
+
+<!-- ================= MARQUEE ================= -->
+<div class="strip" aria-hidden="true">
+  <div class="marquee">
+    <span>Brunch till 3</span><span>Wood-oven flatbreads</span><span>Small-batch coffee</span>
+    <span>Sharing mezze</span><span>Natural wine</span><span>Weekend bakes</span>
+    <span>Brunch till 3</span><span>Wood-oven flatbreads</span><span>Small-batch coffee</span>
+    <span>Sharing mezze</span><span>Natural wine</span><span>Weekend bakes</span>
+  </div>
+</div>
+
+<!-- ================= MENU (SIGNATURE: filterable dish list) ================= -->
+<section class="band" id="menu" aria-labelledby="menu-h">
+  <div class="shell">
+    <div class="sec-head">
+      <div>
+        <span class="num reveal">01 / The menu</span>
+        <h2 class="reveal" style="--d:.05s" id="menu-h">Browse the whole kitchen</h2>
+      </div>
+      <p class="reveal" style="--d:.1s">Tap a chip to narrow it to what you fancy — everything stays right here,
+        no menu-flipping. Prices in house currency, service is optional and never added.</p>
+    </div>
+
+    <!-- filter chips: real buttons, degrade to an inert-but-visible bar without JS -->
+    <div class="filterbar reveal" role="group" aria-label="Filter the menu by dietary preference">
+      <span class="lbl" aria-hidden="true">Filter</span>
+      <div class="chips">
+        <button class="chip" type="button" data-tag="veg" aria-pressed="false">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21c-5-3-8-7-8-12a6 6 0 0 1 12 0c4 0 4 5 0 7-2 1-4 3-4 5z" fill="currentColor" opacity=".2"/><path d="M12 21c0-5 4-9 8-10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 21c-5-3-8-7-8-12a6 6 0 0 1 8-1" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+          Veg <span class="ct" data-count>0</span>
+        </button>
+        <button class="chip" type="button" data-tag="vegan" aria-pressed="false">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 14c0-6 5-10 16-10 0 11-4 16-10 16-4 0-6-3-6-6z" fill="currentColor" opacity=".2"/><path d="M4 20c0-8 6-14 16-16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Vegan <span class="ct" data-count>0</span>
+        </button>
+        <button class="chip" type="button" data-tag="spicy" aria-pressed="false">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 20c8 0 14-5 14-12-4 0-6 2-7 4-1-3-4-4-7-3 1 2 3 3 3 5-2 1-4 3-3 6z" fill="currentColor" opacity=".2"/><path d="M6 20c8 0 14-5 14-12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M14 6c1-2 3-3 5-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Spicy <span class="ct" data-count>0</span>
+        </button>
+        <button class="chip" type="button" data-tag="gf" aria-pressed="false">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M8 8l8 8M8 12l4 4M12 8l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Gluten-free <span class="ct" data-count>0</span>
+        </button>
+      </div>
+      <p class="filter-count" id="filterCount" role="status" aria-live="polite">
+        Showing <b id="shownNum">all</b> dishes
+        <button class="clear" id="clearFilters" type="button" hidden>Clear</button>
+      </p>
+    </div>
+
+    <div class="menu-cols" id="menuList">
+      <!-- LEFT COLUMN -->
+      <div>
+        <div class="course" data-course>
+          <div class="course-head"><h3>Morning &amp; brunch</h3><span class="tag-line">Served till 3pm</span></div>
+          <article class="dish" data-tags="veg gf">
+            <div class="dish-line"><span class="dish-name">Whipped feta, honey &amp; charred peach</span>
+              <span class="leader" aria-hidden="true"></span><span class="dish-price">9.50</span></div>
+            <p class="dish-desc">Griddled stone-fruit, thyme honey, dukkah, sourdough toast.</p>
+            <div class="dish-tags"><span class="tg veg">Veg</span><span class="tg gf">GF bread on ask</span></div>
+          </article>
+          <article class="dish" data-tags="veg">
+            <div class="dish-line"><span class="dish-name">Shakshuka, two ways</span>
+              <span class="leader" aria-hidden="true"></span><span class="dish-price">12.00</span></div>
+            <p class="dish-desc">Baked eggs in a red-pepper &amp; tomato ragù, or a green herb version.</p>
+            <div class="dish-tags"><span class="tg veg">Veg</span><span class="tg spicy">Mild heat</span></div>
+          </article>
+          <article class="dish" data-tags="vegan veg">
+            <div class="dish-line"><span class="dish-name">Smashed avocado &amp; tomato seeds</span>
+              <span class="leader" aria-hidden="true"></span><span class="dish-price">10.50</span></div>
+            <p class="dish-desc">Preserved-lemon oil, aleppo chilli, pistachio, grilled rye.</p>
+            <div class="dish-tags"><span class="tg vegan">Vegan</span></div>
+          </article>
+        </div>
+
+        <div class="course" data-course>
+          <div class="course-head"><h3>Mezze &amp; small plates</h3><span class="tag-line">All day</span></div>
+          <article class="dish" data-tags="vegan veg gf">
+            <div class="dish-line"><span class="dish-name">Hummus, confit garlic, olive oil</span>
+              <span class="leader" aria-hidden="true"></span><span class="dish-price">7.00</span></div>
+            <p class="dish-desc">Slow-cooked chickpeas, tahini, warm flatbread on the side.</p>
+            <div class="dish-tags"><span class="tg vegan">Vegan</span><span class="tg gf">GF with crudité</span></div>
+          </article>
+          <article class="dish" data-tags="spicy vegan veg gf">
+            <div class="dish-line"><span class="dish-name">Muhammara &amp; walnut</span>
+              <span class="leader" aria-hidden="true"></span><span class="dish-price">7.50</span></div>
+            <p class="dish-desc">Roasted red pepper, chilli, pomegranate molasses, toasted walnut.</p>
+            <div class="dish-tags"><span class="tg vegan">Vegan</span><span class="tg spicy">Spicy</span><span class="tg gf">GF</span></div>
+          </article>
+          <article class="dish" data-tags="veg gf">
+            <div class="dish-line"><span class="dish-name">Halloumi, honey &amp; oregano</span>
+              <span class="leader" aria-hidden="true"></span><span class="dish-price">8.00</span></div>
+            <p class="dish-desc">Griddled till squeaky, hot honey, dried oregano, lemon.</p>
+            <div class="dish-tags"><span class="tg veg">Veg</span><span class="tg gf">GF</span></div>
+          </article>
+          <article class="dish" data-tags="">
+            <div class="dish-line"><span class="dish-name">Spiced lamb &amp; pine-nut kofta</span>
+              <span class="leader" aria-hidden="true"></span><span class="dish-price">9.50</span></div>
+            <p class="dish-desc">Charcoal-grilled, cool yoghurt, sumac onions, mint.</p>
+            <div class="dish-tags"><span class="tg spicy">Warm spice</span></div>
+          </article>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div>
+        <div class="course" data-course>
+          <div class="course-head"><h3>Wood-oven mains</h3><span class="tag-line">From noon</span></div>
+          <article class="dish" data-tags="veg">
+            <div class="dish-line"><span class="dish-name">Flatbread, roast tomato &amp; stracciatella</span>
+              <span class="leader" aria-hidden="true"></span><span class="dish-price">13.50</span></div>
+            <p class="dish-desc">Blistered in the wood oven, basil oil, torn stracciatella.</p>
+            <div class="dish-tags"><span class="tg veg">Veg</span></div>
+          </article>
+          <article class="dish" data-tags="spicy">
+            <div class="dish-line"><span class="dish-name">Harissa half-chicken</span>
+              <span class="leader" aria-hidden="true"></span><span class="dish-price">17.00</span></div>
+            <p class="dish-desc">Rose-harissa marinade, burnt-lemon, charred spring onion.</p>
+            <div class="dish-tags"><span class="tg spicy">Spicy</span><span class="tg gf">GF</span></div>
+          </article>
+          <article class="dish" data-tags="gf">
+            <div class="dish-line"><span class="dish-name">Whole sea bream, salsa verde</span>
+              <span class="leader" aria-hidden="true"></span><span class="dish-price">19.50</span></div>
+            <p class="dish-desc">Oven-roasted on the bone, caper &amp; herb salsa, lemon.</p>
+            <div class="dish-tags"><span class="tg gf">GF</span></div>
+          </article>
+          <article class="dish" data-tags="vegan veg gf">
+            <div class="dish-line"><span class="dish-name">Charred aubergine, tahini &amp; date</span>
+              <span class="leader" aria-hidden="true"></span><span class="dish-price">14.00</span></div>
+            <p class="dish-desc">Whole roasted aubergine, tahini, date molasses, pine nuts.</p>
+            <div class="dish-tags"><span class="tg vegan">Vegan</span><span class="tg gf">GF</span></div>
+          </article>
+        </div>
+
+        <div class="course" data-course>
+          <div class="course-head"><h3>Sweet &amp; coffee</h3><span class="tag-line">Till close</span></div>
+          <article class="dish" data-tags="veg gf">
+            <div class="dish-line"><span class="dish-name">Pistachio &amp; orange-blossom cake</span>
+              <span class="leader" aria-hidden="true"></span><span class="dish-price">6.50</span></div>
+            <p class="dish-desc">Flourless, syrup-soaked, labneh, candied orange.</p>
+            <div class="dish-tags"><span class="tg veg">Veg</span><span class="tg gf">GF</span></div>
+          </article>
+          <article class="dish" data-tags="vegan veg">
+            <div class="dish-line"><span class="dish-name">Dark chocolate &amp; olive-oil mousse</span>
+              <span class="leader" aria-hidden="true"></span><span class="dish-price">6.00</span></div>
+            <p class="dish-desc">Whipped aquafaba, sea salt, toasted almond.</p>
+            <div class="dish-tags"><span class="tg vegan">Vegan</span></div>
+          </article>
+          <article class="dish" data-tags="veg vegan gf">
+            <div class="dish-line"><span class="dish-name">House filter or cardamom espresso</span>
+              <span class="leader" aria-hidden="true"></span><span class="dish-price">3.20</span></div>
+            <p class="dish-desc">Small-batch beans, oat or whole milk, no extra charge.</p>
+            <div class="dish-tags"><span class="tg vegan">Vegan opt.</span><span class="tg gf">GF</span></div>
+          </article>
+        </div>
+      </div>
+
+      <p class="noresults" id="noResults" hidden>No dishes match all of those — try fewer chips. 🍋</p>
+    </div>
+
+    <p class="menu-note">
+      <span>🌱 Veg &amp; vegan marked per dish</span>
+      <span>🌾 Gluten-free swaps where you see GF</span>
+      <span>🌶 Heat built to order</span>
+      <span>Tell us your allergies — the kitchen writes around them</span>
+    </p>
+  </div>
+</section>
+
+<!-- ================= TODAY'S SPECIAL (rotating) ================= -->
+<section class="band tint" id="special" aria-labelledby="special-h">
+  <div class="shell">
+    <div class="sec-head">
+      <div>
+        <span class="num reveal">02 / On today</span>
+        <h2 class="reveal" style="--d:.05s" id="special-h">The chalkboard special</h2>
+      </div>
+      <p class="reveal" style="--d:.1s">One plate the kitchen is excited about, changed daily with the market.
+        Here's a taste of the week.</p>
+    </div>
+
+    <div class="special-card reveal" aria-live="polite">
+      <svg class="special-emblem" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="56" fill="none" stroke="var(--poppy)" stroke-width="3"/>
+        <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(255,246,238,.25)" stroke-width="1.5" stroke-dasharray="3 5"/>
+        <path id="special-arc" d="M60 60 m-38 0 a38 38 0 1 1 76 0" fill="none"/>
+        <text fill="#FFB4A6" font-family="Space Mono, monospace" font-size="11" font-weight="700" letter-spacing="3">
+          <textPath href="#special-arc" startOffset="4%">FROM THE WOOD OVEN · DAILY</textPath>
+        </text>
+        <path d="M60 44c-8 0-15 5-15 13 0 5 4 8 8 8 2 0 4-1 7-1s5 1 7 1c4 0 8-3 8-8 0-8-7-13-15-13z" fill="var(--wash)"/>
+        <path d="M50 57c0-3 4-5 10-5s10 2 10 5" stroke="var(--ink)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M60 36c-1 3-1 5 0 7" stroke="var(--leaf)" stroke-width="3" stroke-linecap="round" fill="none"/>
+      </svg>
+      <div class="special-body">
+        <p class="special-kicker"><span class="day" id="specialDay">Today</span><span id="specialTag">Chef's pick</span></p>
+        <h3 class="special-name" id="specialName">Slow-roast lamb shoulder, apricot &amp; almond</h3>
+        <p class="special-desc" id="specialDesc">Six hours over embers, sticky apricot glaze, toasted almond,
+          herbed flatbread and a bright shepherd's salad to share.</p>
+      </div>
+      <div class="special-side">
+        <p class="special-price" id="specialPrice"><s>24</s>21</p>
+      </div>
+    </div>
+    <div class="special-dots" id="specialDots" role="tablist" aria-label="Choose a day"></div>
+  </div>
+</section>
+
+<!-- ================= PLATES GALLERY ================= -->
+<section class="band" id="gallery" aria-labelledby="gal-h">
+  <div class="shell">
+    <div class="sec-head">
+      <div>
+        <span class="num reveal">03 / From the pass</span>
+        <h2 class="reveal" style="--d:.05s" id="gal-h">A few of our regulars</h2>
+      </div>
+      <p class="reveal" style="--d:.1s">Colour first, always. Hover a plate for what it is.</p>
+    </div>
+    <div class="plates">
+      <figure class="plate reveal" tabindex="0">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <rect width="200" height="200" fill="#FFF1DE"/><circle cx="100" cy="100" r="74" fill="#FFE2BE"/>
+          <circle cx="100" cy="100" r="52" fill="#FFF6EC"/>
+          <circle cx="100" cy="100" r="20" fill="#F5A623"/><circle cx="92" cy="92" r="6" fill="#FFD46A"/>
+          <circle cx="132" cy="82" r="15" fill="#EE2C14"/><circle cx="70" cy="118" r="13" fill="#EE2C14"/>
+          <g stroke="#1F9E5E" stroke-width="4" stroke-linecap="round" fill="none"><path d="M108 118c6-6 14-6 20-2"/></g>
+        </svg>
+        <figcaption><span class="t">Soft-egg shakshuka</span><span class="p">Brunch</span></figcaption>
+      </figure>
+      <figure class="plate reveal" style="--d:.05s" tabindex="0">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <rect width="200" height="200" fill="#FFE9CE"/><circle cx="100" cy="100" r="76" fill="#F6C98A"/>
+          <circle cx="100" cy="100" r="76" fill="none" stroke="#C98A4A" stroke-width="3"/>
+          <g fill="#EE2C14"><circle cx="86" cy="88" r="14"/><circle cx="120" cy="104" r="12"/></g>
+          <path d="M96 116c8 4 18 4 26-2" stroke="#1F9E5E" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <g fill="#FFF6EC" opacity=".85"><circle cx="110" cy="86" r="9"/><circle cx="84" cy="112" r="8"/></g>
+        </svg>
+        <figcaption><span class="t">Tomato flatbread</span><span class="p">Wood oven</span></figcaption>
+      </figure>
+      <figure class="plate reveal" style="--d:.1s" tabindex="0">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <rect width="200" height="200" fill="#FFF1DE"/><circle cx="100" cy="100" r="74" fill="#FFF6EC"/>
+          <path d="M60 108c0-22 18-38 40-38s40 16 40 38z" fill="#EED9A0"/>
+          <circle cx="100" cy="92" r="10" fill="#1F9E5E"/><circle cx="82" cy="100" r="7" fill="#EE2C14"/>
+          <circle cx="120" cy="100" r="7" fill="#EE2C14"/>
+          <path d="M74 112h52" stroke="#C98A4A" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <figcaption><span class="t">Hummus &amp; garlic</span><span class="p">Mezze</span></figcaption>
+      </figure>
+      <figure class="plate reveal" style="--d:.04s" tabindex="0">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <rect width="200" height="200" fill="#FFE9CE"/><circle cx="100" cy="100" r="74" fill="#FFE2BE"/>
+          <path d="M72 76c16-8 40-8 56 0l-8 48c-12 8-28 8-40 0z" fill="#B5651D"/>
+          <path d="M80 118c12 6 28 6 40 0" stroke="#F5A623" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M120 70l6-14" stroke="#EE2C14" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <figcaption><span class="t">Harissa chicken</span><span class="p">Main</span></figcaption>
+      </figure>
+      <figure class="plate reveal" style="--d:.08s" tabindex="0">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <rect width="200" height="200" fill="#FFF1DE"/><circle cx="100" cy="100" r="74" fill="#FFF6EC"/>
+          <path d="M64 96c0-18 16-30 36-30s36 12 36 30c-8 22-24 34-36 34s-28-12-36-34z" fill="#7B4B8A"/>
+          <path d="M78 100c8 12 36 12 44 0" stroke="#FFD46A" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <g fill="#1F9E5E"><circle cx="96" cy="76" r="5"/><circle cx="108" cy="78" r="5"/></g>
+        </svg>
+        <figcaption><span class="t">Charred aubergine</span><span class="p">Vegan</span></figcaption>
+      </figure>
+      <figure class="plate reveal" style="--d:.12s" tabindex="0">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <rect width="200" height="200" fill="#FFE9CE"/><circle cx="100" cy="100" r="74" fill="#FFF6EC"/>
+          <circle cx="100" cy="104" r="40" fill="#9FC85A"/><circle cx="100" cy="104" r="40" fill="none" stroke="#1F9E5E" stroke-width="3"/>
+          <g fill="#F5A623"><circle cx="88" cy="98" r="6"/><circle cx="112" cy="98" r="6"/><circle cx="100" cy="116" r="6"/></g>
+          <path d="M100 64c-2 4-2 8 0 12" stroke="#1F9E5E" stroke-width="4" stroke-linecap="round" fill="none"/>
+        </svg>
+        <figcaption><span class="t">Pistachio cake</span><span class="p">Sweet</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STORY ================= -->
+<section class="band tint" id="story" aria-labelledby="story-h">
+  <div class="shell story-grid">
+    <div class="story">
+      <span class="num reveal" style="color:var(--poppy-deep);font-family:var(--mono);font-weight:700;letter-spacing:.2em;display:block;margin-bottom:12px">04 / Our story</span>
+      <h2 class="reveal" style="--d:.05s" id="story-h">A corner café that never really <em>closes</em> the kitchen.</h2>
+      <p class="lede reveal" style="--d:.1s">PIMENTO started in 2018 as a six-table breakfast spot with one
+        second-hand wood oven and a very long list of ideas.</p>
+      <p class="reveal" style="--d:.16s">We cook the food of the whole Mediterranean rim — a little Levantine, a
+        little Andalusian, a lot of whatever's ripe at the Saltmarket stalls that morning. Breakfast rolls
+        into brunch, brunch into mezze, mezze into a proper dinner, and the coffee machine stays on the
+        whole time.</p>
+      <p class="reveal" style="--d:.22s">No dress code, no minimum spend, high chairs by the window and a water
+        bowl at the door. Come for a flat white and a cake, or stay for the full table — both are the point.</p>
+      <p class="sign reveal" style="--d:.28s">Yara &amp; Tomas
+        <small>Owners &amp; cooks — Saltmarket Lane since 2018</small></p>
+      <div class="story-facts reveal" style="--d:.32s">
+        <div class="fact"><b>8am</b><span>Doors open</span></div>
+        <div class="fact"><b>14hr</b><span>Kitchen a day</span></div>
+        <div class="fact"><b>40+</b><span>Small producers</span></div>
+      </div>
+    </div>
+    <div class="story-art reveal" style="--d:.12s" role="img"
+      aria-label="Illustration of the PIMENTO corner café — big windows, striped awning, a wood oven glowing inside">
+      <svg viewBox="0 0 400 500" aria-hidden="true">
+        <rect width="400" height="500" fill="#FFE2BE"/>
+        <!-- sky wash -->
+        <rect width="400" height="230" fill="#FFEEDA"/>
+        <circle cx="320" cy="70" r="40" fill="#FFD84D" opacity=".8"/>
+        <!-- building -->
+        <rect x="40" y="150" width="320" height="300" fill="#FFF6EC" stroke="#331327" stroke-width="4"/>
+        <!-- awning stripes -->
+        <g>
+          <rect x="30" y="150" width="340" height="46" fill="#EE2C14" stroke="#331327" stroke-width="4"/>
+          <g fill="#FFF6EC"><rect x="60" y="150" width="28" height="46"/><rect x="116" y="150" width="28" height="46"/>
+            <rect x="172" y="150" width="28" height="46"/><rect x="228" y="150" width="28" height="46"/>
+            <rect x="284" y="150" width="28" height="46"/></g>
+        </g>
+        <!-- sign -->
+        <rect x="120" y="112" width="160" height="34" rx="8" fill="#331327"/>
+        <text x="200" y="136" text-anchor="middle" fill="#FFF6EC" font-family="Fredoka, sans-serif" font-weight="700" font-size="22" letter-spacing="2">PIMENTO</text>
+        <!-- big window -->
+        <rect x="70" y="220" width="180" height="200" fill="#FFEEDA" stroke="#331327" stroke-width="4"/>
+        <line x1="160" y1="220" x2="160" y2="420" stroke="#331327" stroke-width="3"/>
+        <line x1="70" y1="320" x2="250" y2="320" stroke="#331327" stroke-width="3"/>
+        <!-- glowing oven inside -->
+        <circle cx="205" cy="365" r="26" fill="#331327"/>
+        <path d="M190 372a15 12 0 0 0 30 0z" fill="#EE2C14"/>
+        <path d="M198 368a7 8 0 0 0 14 0z" fill="#F5A623"/>
+        <!-- door -->
+        <rect x="270" y="270" width="70" height="150" fill="#1F9E5E" stroke="#331327" stroke-width="4"/>
+        <circle cx="282" cy="345" r="4" fill="#FFF6EC"/>
+        <!-- planter -->
+        <rect x="70" y="424" width="180" height="18" fill="#331327"/>
+        <g fill="#1F9E5E"><circle cx="96" cy="418" r="12"/><circle cx="120" cy="414" r="14"/><circle cx="146" cy="418" r="11"/></g>
+        <!-- pavement -->
+        <rect x="0" y="450" width="400" height="50" fill="#F6C98A"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REVIEWS ================= -->
+<section class="band" id="reviews" aria-labelledby="rev-h">
+  <div class="shell">
+    <div class="sec-head">
+      <div>
+        <span class="num reveal">05 / The regulars say</span>
+        <h2 class="reveal" style="--d:.05s" id="rev-h">People keep coming back</h2>
+      </div>
+    </div>
+    <div class="reviews">
+      <figure class="review reveal">
+        <div class="stars" role="img" aria-label="Five out of five stars">
+          <svg viewBox="0 0 24 24" fill="#F5A623" aria-hidden="true"><path d="M12 2l2.9 6.2 6.8.7-5 4.6 1.4 6.7L12 17.8 5.9 20.2 7.3 13.5l-5-4.6 6.8-.7z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#F5A623" aria-hidden="true"><path d="M12 2l2.9 6.2 6.8.7-5 4.6 1.4 6.7L12 17.8 5.9 20.2 7.3 13.5l-5-4.6 6.8-.7z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#F5A623" aria-hidden="true"><path d="M12 2l2.9 6.2 6.8.7-5 4.6 1.4 6.7L12 17.8 5.9 20.2 7.3 13.5l-5-4.6 6.8-.7z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#F5A623" aria-hidden="true"><path d="M12 2l2.9 6.2 6.8.7-5 4.6 1.4 6.7L12 17.8 5.9 20.2 7.3 13.5l-5-4.6 6.8-.7z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#F5A623" aria-hidden="true"><path d="M12 2l2.9 6.2 6.8.7-5 4.6 1.4 6.7L12 17.8 5.9 20.2 7.3 13.5l-5-4.6 6.8-.7z"/></svg>
+        </div>
+        <p>“The shakshuka ruined me for every other brunch in the city. That flatbread comes out of the oven blistered and singing.”</p>
+        <figcaption class="who"><span class="av" style="background:var(--poppy)">R</span>
+          <span><b>Rina M.</b><span>Saturday regular</span></span></figcaption>
+      </figure>
+      <figure class="review reveal" style="--d:.06s">
+        <div class="stars" role="img" aria-label="Five out of five stars">
+          <svg viewBox="0 0 24 24" fill="#F5A623" aria-hidden="true"><path d="M12 2l2.9 6.2 6.8.7-5 4.6 1.4 6.7L12 17.8 5.9 20.2 7.3 13.5l-5-4.6 6.8-.7z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#F5A623" aria-hidden="true"><path d="M12 2l2.9 6.2 6.8.7-5 4.6 1.4 6.7L12 17.8 5.9 20.2 7.3 13.5l-5-4.6 6.8-.7z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#F5A623" aria-hidden="true"><path d="M12 2l2.9 6.2 6.8.7-5 4.6 1.4 6.7L12 17.8 5.9 20.2 7.3 13.5l-5-4.6 6.8-.7z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#F5A623" aria-hidden="true"><path d="M12 2l2.9 6.2 6.8.7-5 4.6 1.4 6.7L12 17.8 5.9 20.2 7.3 13.5l-5-4.6 6.8-.7z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#F5A623" aria-hidden="true"><path d="M12 2l2.9 6.2 6.8.7-5 4.6 1.4 6.7L12 17.8 5.9 20.2 7.3 13.5l-5-4.6 6.8-.7z"/></svg>
+        </div>
+        <p>“Half the menu is vegan and none of it feels like an afterthought. The muhammara alone is worth the walk.”</p>
+        <figcaption class="who"><span class="av" style="background:var(--leaf)">D</span>
+          <span><b>Deniz K.</b><span>Weekday lunch</span></span></figcaption>
+      </figure>
+      <figure class="review reveal" style="--d:.12s">
+        <div class="stars" role="img" aria-label="Five out of five stars">
+          <svg viewBox="0 0 24 24" fill="#F5A623" aria-hidden="true"><path d="M12 2l2.9 6.2 6.8.7-5 4.6 1.4 6.7L12 17.8 5.9 20.2 7.3 13.5l-5-4.6 6.8-.7z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#F5A623" aria-hidden="true"><path d="M12 2l2.9 6.2 6.8.7-5 4.6 1.4 6.7L12 17.8 5.9 20.2 7.3 13.5l-5-4.6 6.8-.7z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#F5A623" aria-hidden="true"><path d="M12 2l2.9 6.2 6.8.7-5 4.6 1.4 6.7L12 17.8 5.9 20.2 7.3 13.5l-5-4.6 6.8-.7z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#F5A623" aria-hidden="true"><path d="M12 2l2.9 6.2 6.8.7-5 4.6 1.4 6.7L12 17.8 5.9 20.2 7.3 13.5l-5-4.6 6.8-.7z"/></svg>
+          <svg viewBox="0 0 24 24" fill="#F5A623" aria-hidden="true"><path d="M12 2l2.9 6.2 6.8.7-5 4.6 1.4 6.7L12 17.8 5.9 20.2 7.3 13.5l-5-4.6 6.8-.7z"/></svg>
+        </div>
+        <p>“Brought the dog and the toddler and nobody blinked. Great coffee, sunny room, staff who actually smile.”</p>
+        <figcaption class="who"><span class="av" style="background:#7B4B8A">O</span>
+          <span><b>Omar &amp; Lily</b><span>Sunday mornings</span></span></figcaption>
+      </figure>
+    </div>
+    <p class="rev-agg reveal"><b>4.8</b> average · <b>1,240+</b> reviews across the usual places · Booking not required, but it helps at weekends.</p>
+  </div>
+</section>
+
+<!-- ================= VISIT + RESERVE ================= -->
+<section class="band" id="visit" aria-labelledby="visit-h">
+  <div class="shell">
+    <div class="sec-head">
+      <div>
+        <span class="num reveal">06 / Visit</span>
+        <h2 class="reveal" style="--d:.05s" id="visit-h">Find us on the corner</h2>
+      </div>
+      <p class="reveal" style="--d:.1s">Two minutes from the Old Quay tram, next to the flower stall. Walk in
+        any time — or hold a table below.</p>
+    </div>
+    <div class="visit-grid">
+      <div>
+        <div class="info-list reveal">
+          <div class="info-row"><span class="k">Hours</span>
+            <span class="v">Mon–Fri 8:00–22:00 · Sat–Sun 9:00–23:00
+              <span class="sub">Brunch served till 3pm · kitchen closes one hour before doors</span></span></div>
+          <div class="info-row"><span class="k">Where</span>
+            <span class="v">Saltmarket Lane 12, Old Quay
+              <span class="sub">On the corner with Anchor Street — look for the red awning</span></span></div>
+          <div class="info-row"><span class="k">Contact</span>
+            <span class="v"><a href="tel:+10000000000">+1 000 000 0000</a>
+              <span class="sub"><a href="mailto:hello@pimento.example">hello@pimento.example</a></span></span></div>
+          <div class="info-row"><span class="k">Good to know</span>
+            <span class="v">Walk-ins, dogs, prams &amp; laptops all welcome
+              <span class="sub">Step-free entrance · outdoor tables in summer</span></span></div>
+        </div>
+        <div class="map reveal" style="--d:.08s" role="img" aria-label="Stylised map showing PIMENTO on the corner of Saltmarket Lane and Anchor Street, near the Old Quay">
+          <svg viewBox="0 0 400 275" aria-hidden="true">
+            <rect width="400" height="275" fill="#FBE6CE"/>
+            <!-- water -->
+            <rect x="0" y="0" width="400" height="52" fill="#BFE3D6"/>
+            <path d="M0 52h400" stroke="#8Fc9b6" stroke-width="2"/>
+            <text x="14" y="30" fill="#5a8f7d" font-family="Space Mono, monospace" font-size="11" font-weight="700">OLD QUAY</text>
+            <!-- roads -->
+            <rect x="0" y="120" width="400" height="34" fill="#FFF6EC"/>
+            <rect x="180" y="52" width="30" height="223" fill="#FFF6EC"/>
+            <line x1="0" y1="137" x2="400" y2="137" stroke="#E0B884" stroke-width="2" stroke-dasharray="12 10"/>
+            <line x1="195" y1="52" x2="195" y2="275" stroke="#E0B884" stroke-width="2" stroke-dasharray="12 10"/>
+            <!-- blocks -->
+            <g fill="#F3D8B0"><rect x="20" y="168" width="140" height="80" rx="6"/>
+              <rect x="230" y="168" width="150" height="80" rx="6"/>
+              <rect x="20" y="66" width="140" height="42" rx="6"/>
+              <rect x="230" y="66" width="150" height="42" rx="6"/></g>
+            <!-- labels -->
+            <text x="26" y="262" fill="#a9895f" font-family="Space Mono, monospace" font-size="10" font-weight="700">SALTMARKET LN</text>
+            <text x="205" y="248" fill="#a9885f" font-family="Space Mono, monospace" font-size="10" font-weight="700" transform="rotate(90 205 248)">ANCHOR ST</text>
+          </svg>
+          <div class="pin"><span class="lab">PIMENTO</span><span class="drop"></span></div>
+        </div>
+      </div>
+
+      <div class="res-card reveal" style="--d:.1s">
+        <h3>Hold a table</h3>
+        <p class="sub">A demo form — no booking is actually made. We reply within the day.</p>
+        <form id="resForm" novalidate>
+          <div class="field">
+            <label for="rn">Name</label>
+            <input id="rn" name="name" type="text" placeholder="Your name" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="re">Email</label>
+            <input id="re" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+          </div>
+          <div class="two">
+            <div class="field">
+              <label for="rd">Date</label>
+              <input id="rd" name="date" type="date" required />
+            </div>
+            <div class="field">
+              <label for="rt">Time</label>
+              <select id="rt" name="time" required>
+                <option value="09:00">9:00 — breakfast</option>
+                <option value="12:30" selected>12:30 — lunch</option>
+                <option value="15:00">15:00 — coffee &amp; cake</option>
+                <option value="19:00">19:00 — dinner</option>
+                <option value="20:30">20:30 — late</option>
+              </select>
+            </div>
+          </div>
+          <div class="two">
+            <div class="field">
+              <label for="rp">Guests</label>
+              <select id="rp" name="party" required>
+                <option>1</option><option selected>2</option><option>3</option><option>4</option>
+                <option>5</option><option>6</option><option>7+ (call us)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="rnote">Notes</label>
+              <input id="rnote" name="note" type="text" placeholder="Allergies, high chair…" />
+            </div>
+          </div>
+          <button class="btn" type="submit">Request table</button>
+          <p class="status" id="resStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site" aria-labelledby="foot-h">
+  <div class="shell">
+    <h2 id="foot-h" style="position:absolute;left:-9999px">PIMENTO</h2>
+    <div class="foot-top">
+      <div class="foot-brand">
+        <span class="brand" style="display:inline-flex">PIMENT<span class="n">O</span></span>
+        <p>A bright all-day Mediterranean kitchen and café on Saltmarket Lane. Breakfast to late,
+          wood oven always on.</p>
+        <span class="open-badge pending" id="badgeFoot"><span class="pip"></span>Today's hours</span>
+      </div>
+      <div class="foot-col">
+        <h4>Visit</h4>
+        <p>Saltmarket Lane 12</p>
+        <p>Old Quay</p>
+        <p>Mon–Sun · from 8am</p>
+        <a href="#visit">Reserve a table</a>
+      </div>
+      <div class="foot-col">
+        <h4>More</h4>
+        <a href="#menu">Full menu</a>
+        <a href="#special">Today's special</a>
+        <a href="#story">Our story</a>
+        <a href="mailto:hello@pimento.example">Press &amp; hire</a>
+      </div>
+    </div>
+    <div class="wordmark" aria-hidden="true">PIMENTO</div>
+    <div class="foot-legal">
+      <span>© 2018–2026 PIMENTO. An invented café, for demonstration.</span>
+      <span>Made bright on Saltmarket Lane</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- sticky header ---- */
+  var header = document.querySelector("header.site");
+  function onScroll(){ header.classList.toggle("stuck", window.scrollY > 40); }
+  onScroll();
+  window.addEventListener("scroll", onScroll, {passive:true});
+
+  /* ---- mobile overlay ---- */
+  var burger = document.querySelector(".burger");
+  var overlay = document.getElementById("ovl");
+  function setMenu(open){
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    overlay.classList.toggle("open", open);
+    overlay.setAttribute("aria-hidden", open ? "false" : "true");
+    document.body.style.overflow = open ? "hidden" : "";
+  }
+  burger.addEventListener("click", function(){ setMenu(!overlay.classList.contains("open")); });
+  overlay.addEventListener("click", function(e){ if (e.target.tagName === "A") setMenu(false); });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && overlay.classList.contains("open")) setMenu(false);
+  });
+
+  /* ---- reveals (JS enhances; without JS everything is visible) ---- */
+  var revealEls = [].slice.call(document.querySelectorAll(".reveal"));
+  function show(el){ el.classList.add("in"); }
+  if (reduce || !("IntersectionObserver" in window)){
+    revealEls.forEach(show);
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting){ show(en.target); io.unobserve(en.target); } });
+    }, {threshold:0.14, rootMargin:"0px 0px -8% 0px"});
+    revealEls.forEach(function(el){ io.observe(el); });
+    // Belt-and-suspenders: guarantee anything already in view is shown even if the
+    // observer's first callback is deferred, so nothing is ever stuck invisible.
+    requestAnimationFrame(function(){
+      revealEls.forEach(function(el){
+        var r = el.getBoundingClientRect();
+        if (r.top < (window.innerHeight||0) && r.bottom > 0) show(el);
+      });
+    });
+  }
+
+  /* ---- live "Open now" badge (opening hours) ---- */
+  var badges = [document.getElementById("badgeHead"),
+    document.getElementById("badgeHero"), document.getElementById("badgeFoot")];
+  // [openMinutes, closeMinutes] per weekday, index 0 = Sunday
+  var HOURS = [[540,1380],[480,1320],[480,1320],[480,1320],[480,1320],[480,1320],[540,1380]];
+  function fmt(mins){ var h=Math.floor(mins/60), m=mins%60; return (h<10?"0":"")+h+":"+(m<10?"0":"")+m; }
+  function updateBadge(){
+    var now = new Date();
+    var mins = now.getHours()*60 + now.getMinutes();
+    var today = HOURS[now.getDay()];
+    var open = mins >= today[0] && mins < today[1];
+    badges.forEach(function(b){
+      if (!b) return;
+      b.classList.remove("pending");   // markup ships neutral; JS upgrades it to the live state
+      b.classList.toggle("shut", !open);
+      var pip = b.querySelector(".pip");
+      b.textContent = open ? " Open now — kitchen till " + fmt(today[1]-60)
+                           : " Opens " + fmt(today[0]) + " today";
+      if (pip) b.insertBefore(pip, b.firstChild);
+    });
+  }
+  updateBadge();
+  setInterval(updateBadge, 60000);
+
+  /* ================= SIGNATURE: menu filter chips ================= */
+  var dishes = [].slice.call(document.querySelectorAll("#menuList .dish"));
+  var chips = [].slice.call(document.querySelectorAll(".chip"));
+  var courses = [].slice.call(document.querySelectorAll("#menuList [data-course]"));
+  var shownNum = document.getElementById("shownNum");
+  var clearBtn = document.getElementById("clearFilters");
+  var noResults = document.getElementById("noResults");
+  var total = dishes.length;
+  var active = {};
+
+  // seed per-chip counts (how many dishes carry each tag)
+  chips.forEach(function(chip){
+    var tag = chip.getAttribute("data-tag");
+    var n = dishes.filter(function(d){ return d.getAttribute("data-tags").split(" ").indexOf(tag) > -1; }).length;
+    var ct = chip.querySelector("[data-count]");
+    if (ct) ct.textContent = n;
+  });
+
+  function apply(){
+    var tags = Object.keys(active).filter(function(t){ return active[t]; });
+    var shown = 0;
+    dishes.forEach(function(d){
+      var dt = d.getAttribute("data-tags").split(" ");
+      var match = tags.every(function(t){ return dt.indexOf(t) > -1; });
+      d.classList.toggle("hide", !match);
+      if (match) shown++;
+    });
+    // hide a course header if all its dishes are filtered out
+    courses.forEach(function(c){
+      var any = [].slice.call(c.querySelectorAll(".dish")).some(function(d){ return !d.classList.contains("hide"); });
+      c.style.display = any ? "" : "none";
+    });
+    noResults.hidden = shown > 0;
+    if (!tags.length){ shownNum.textContent = "all"; }
+    else { shownNum.textContent = shown + " of " + total; }
+    clearBtn.hidden = !tags.length;
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener("click", function(){
+      var tag = chip.getAttribute("data-tag");
+      var next = chip.getAttribute("aria-pressed") !== "true";
+      chip.setAttribute("aria-pressed", next ? "true" : "false");
+      active[tag] = next;
+      apply();
+    });
+  });
+  clearBtn.addEventListener("click", function(){
+    chips.forEach(function(c){ c.setAttribute("aria-pressed","false"); });
+    active = {};
+    apply();
+  });
+
+  /* ---- rotating today's special ---- */
+  var SPECIALS = [
+    {tag:"Chef's pick", name:"Slow-roast lamb shoulder, apricot & almond",
+     desc:"Six hours over embers, sticky apricot glaze, toasted almond, herbed flatbread and a bright shepherd's salad to share.",
+     was:"24", now:"21"},
+    {tag:"From the sea", name:"Grilled octopus, smoked paprika & white bean",
+     desc:"Charcoal-kissed, warm butter-bean stew, lemon, a pinch of pimentón and a fistful of parsley.",
+     was:"22", now:"19"},
+    {tag:"Garden plate", name:"Roasted squash, whipped tahini & pomegranate",
+     desc:"Honey-roast wedges, herbed tahini, jewelled pomegranate, dukkah and warm flatbread. Fully vegan.",
+     was:"18", now:"15"},
+    {tag:"Weekend feast", name:"Whole wood-oven chicken for the table",
+     desc:"Rose-harissa rubbed, roast lemon potatoes, charred greens and all the sauces. Serves two, happily three.",
+     was:"38", now:"32"},
+    {tag:"Baker's choice", name:"Warm pistachio & orange semolina cake",
+     desc:"Straight from the morning bake, orange-blossom syrup, clotted labneh and a strong little coffee.",
+     was:"11", now:"9"}
+  ];
+  var DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var sName=document.getElementById("specialName"), sDesc=document.getElementById("specialDesc"),
+      sTag=document.getElementById("specialTag"), sPrice=document.getElementById("specialPrice"),
+      sDay=document.getElementById("specialDay"), dots=document.getElementById("specialDots");
+  var cur = new Date().getDay() % SPECIALS.length;
+  function renderSpecial(i){
+    var s = SPECIALS[i]; cur = i;
+    sTag.textContent = s.tag; sName.textContent = s.name; sDesc.textContent = s.desc;
+    sPrice.innerHTML = "<s>"+s.was+"</s>"+s.now;
+    sDay.textContent = (i === (new Date().getDay() % SPECIALS.length)) ? "Today" : DAYS[i % 7];
+    [].slice.call(dots.children).forEach(function(b,bi){
+      b.setAttribute("aria-current", bi===i ? "true":"false");
+    });
+  }
+  SPECIALS.forEach(function(_,i){
+    var b=document.createElement("button");
+    b.type="button"; b.setAttribute("role","tab");
+    b.setAttribute("aria-label","Special "+(i+1));
+    b.addEventListener("click", function(){ renderSpecial(i); });
+    dots.appendChild(b);
+  });
+  renderSpecial(cur);
+  // gentle auto-rotate (never under reduced motion)
+  if (!reduce){
+    var timer = setInterval(function(){ renderSpecial((cur+1) % SPECIALS.length); }, 6000);
+    document.getElementById("special").addEventListener("click", function(e){
+      if (e.target.closest(".special-dots")) { clearInterval(timer); }
+    });
+  }
+
+  /* ---- reservation form (demo, validated) ---- */
+  var form = document.getElementById("resForm");
+  var status = document.getElementById("resStatus");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = form.name.value.trim();
+    var email = form.email.value.trim();
+    var date = form.date.value;
+    if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !date){
+      status.className = "status err";
+      status.textContent = "Please add your name, a valid email and a date.";
+      return;
+    }
+    var d = new Date(date + "T" + form.time.value);
+    var when = isNaN(d) ? date : d.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"});
+    status.className = "status ok";
+    status.textContent = "Thanks, " + name + " — we'll hold a table for " + form.party.value +
+      " on " + when + " at " + form.time.value + " and email to confirm.";
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>

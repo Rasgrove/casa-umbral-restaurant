@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ostrand &amp; Weir LLP — Measured counsel for consequential matters</title>
+<meta name="description" content="Ostrand & Weir is a boutique litigation and advisory practice. Twelve lawyers, no leverage model, partner attention on every matter.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23101A2D'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-style='italic' font-size='40' fill='%23F3EFE6' text-anchor='middle'%3E%26amp;%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   OSTRAND & WEIR — Quiet Authority Editorial
+   Deep ink-navy + bone · high-contrast display serif + precise sans
+   Restraint = credibility. Hairlines used sparingly.
+   ============================================================ */
+
+:root{
+  /* palette — one deep-navy identity, bone paper, one bronze accent */
+  --navy:        #101A2D;   /* primary field */
+  --navy-deep:   #0B1322;   /* footer / darkest */
+  --navy-soft:   #18243C;   /* raised panel on navy */
+  --bone:        #F3EFE6;   /* paper */
+  --bone-2:      #EBE6D9;   /* recessed paper panel */
+  --ink:         #141B2C;   /* text on bone */
+  --ink-soft:    #3E4658;   /* secondary text on bone */
+  --bone-soft:   #C9C4B6;   /* secondary text on navy */
+  --bronze:      #B4915E;   /* accent on navy (rules, eyebrows) */
+  --bronze-deep: #8A6D3E;   /* accent on bone */
+  --hair-on-dark:  rgba(243,239,230,.16);
+  --hair-on-light: rgba(20,27,44,.16);
+
+  /* type */
+  --serif: "Fraunces","Georgia","Times New Roman",serif;
+  --sans:  "Inter Tight","Helvetica Neue",Arial,system-ui,sans-serif;
+
+  /* fluid scale (Utopia-style clamps — rem term keeps zoom working) */
+  --step--1: clamp(.78rem, .74rem + .18vw, .88rem);
+  --step-0:  clamp(.98rem, .93rem + .25vw, 1.12rem);
+  --step-1:  clamp(1.22rem, 1.12rem + .5vw, 1.5rem);
+  --step-2:  clamp(1.6rem, 1.4rem + 1vw, 2.2rem);
+  --step-3:  clamp(2.1rem, 1.7rem + 2vw, 3.4rem);
+  --step-4:  clamp(2.7rem, 1.9rem + 3.8vw, 5.2rem);
+  --step-5:  clamp(3.2rem, 2rem + 6vw, 7rem);
+
+  --space-section: clamp(5.5rem, 4rem + 8vw, 11rem);
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --measure: 34em;
+  --header-h: 76px;
+}
+
+*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+
+html{ -webkit-text-size-adjust:100%; }
+@media (prefers-reduced-motion: no-preference){
+  html{ scroll-behavior:smooth; }
+}
+
+body{
+  font-family:var(--sans);
+  font-size:var(--step-0);
+  line-height:1.65;
+  color:var(--ink);
+  background:var(--bone);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+::selection{ background:var(--bronze); color:var(--navy-deep); }
+
+img,svg{ max-width:100%; display:block; }
+
+h1,h2,h3{
+  font-family:var(--serif);
+  font-weight:400;
+  line-height:1.08;
+  letter-spacing:-.01em;
+  text-wrap:balance;
+  font-optical-sizing:auto;
+}
+p{ text-wrap:pretty; }
+
+a{ color:inherit; }
+button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+
+:focus-visible{
+  outline:2px solid var(--bronze);
+  outline-offset:3px;
+  border-radius:1px;
+}
+
+/* ---- grain — the material layer (3–5%, kills flatness) ---- */
+body::after{
+  content:""; position:fixed; inset:0; z-index:80; pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:.045; mix-blend-mode:overlay;
+}
+@media (prefers-contrast: more){
+  body::after{ display:none; }
+}
+
+/* ---- universal reduced-motion reset ---- */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+    scroll-behavior:auto !important;
+  }
+}
+
+/* ---- skip link ---- */
+.skip-link{
+  position:absolute; left:1rem; top:-4rem; z-index:200;
+  background:var(--navy); color:var(--bone);
+  padding:.65rem 1.1rem; font-size:var(--step--1);
+  letter-spacing:.08em; text-transform:uppercase; text-decoration:none;
+  transition:top .2s ease;
+}
+.skip-link:focus-visible{ top:1rem; }
+
+/* ---- shared shell ---- */
+.wrap{ width:min(1200px, 100% - 2*var(--gutter)); margin-inline:auto; }
+
+.eyebrow{
+  display:flex; align-items:center; gap:.9rem;
+  font-size:.72rem; font-weight:500;
+  letter-spacing:.22em; text-transform:uppercase;
+  color:var(--bronze-deep);
+  font-variant-numeric:tabular-nums;
+}
+.eyebrow::before{
+  content:""; width:2.25rem; height:1px; background:currentColor; flex:none;
+}
+.on-dark .eyebrow{ color:var(--bronze); }
+
+.section{ padding-block:var(--space-section); }
+.section-head{ max-width:46em; margin-bottom:clamp(2.5rem, 2rem + 3vw, 4.5rem); }
+.section-head h2{ font-size:var(--step-3); margin-top:1.1rem; }
+.section-head .deck{
+  margin-top:1.25rem; max-width:var(--measure);
+  color:var(--ink-soft); font-size:var(--step-0);
+}
+.on-dark .section-head .deck{ color:var(--bone-soft); }
+
+em.q{ font-style:italic; font-weight:340; }
+
+/* hairline rule that draws in */
+.rule{ height:1px; background:var(--hair-on-light); width:100%; }
+.on-dark .rule{ background:var(--hair-on-dark); }
+
+/* ---- reveal choreography (only when .anim is set by JS under
+       no-preference; otherwise everything is simply visible) ---- */
+html.anim .reveal{
+  opacity:0; transform:translateY(18px);
+  transition:opacity .8s ease, transform .8s cubic-bezier(.22,.61,.21,1);
+  transition-delay:var(--d, 0s);
+}
+html.anim .reveal.in{ opacity:1; transform:none; }
+html.anim .rule.reveal{
+  opacity:1; transform:scaleX(0); transform-origin:left center;
+  transition:transform 1.1s cubic-bezier(.22,.61,.21,1);
+  transition-delay:var(--d, 0s);
+}
+html.anim .rule.reveal.in{ transform:scaleX(1); }
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.site-header{
+  position:fixed; inset:0 0 auto 0; z-index:100;
+  height:var(--header-h);
+  display:flex; align-items:center;
+  color:var(--bone);
+  transition:background-color .35s ease, border-color .35s ease;
+  border-bottom:1px solid transparent;
+}
+.site-header.scrolled{
+  background:rgba(11,19,34,.92);
+  border-bottom-color:var(--hair-on-dark);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+@media (prefers-reduced-transparency: reduce){
+  .site-header.scrolled{ background:var(--navy-deep); backdrop-filter:none; -webkit-backdrop-filter:none; }
+}
+.site-header .wrap{
+  display:flex; align-items:center; justify-content:space-between; gap:1.5rem;
+}
+.brand{
+  font-family:var(--serif); font-size:1.28rem; letter-spacing:.01em;
+  text-decoration:none; white-space:nowrap;
+}
+.brand .amp{ font-style:italic; color:var(--bronze); padding-inline:.08em; }
+.brand small{
+  font-family:var(--sans); font-size:.6rem; letter-spacing:.24em;
+  vertical-align:.45em; margin-left:.5em; color:var(--bone-soft);
+}
+.primary-nav ul{
+  display:flex; gap:2.2rem; list-style:none;
+}
+.primary-nav a{
+  font-size:.82rem; font-weight:500; letter-spacing:.1em; text-transform:uppercase;
+  text-decoration:none; color:var(--bone-soft);
+  padding-block:.4rem;
+  border-bottom:1px solid transparent;
+  transition:color .25s ease, border-color .25s ease;
+}
+.primary-nav a:hover{ color:var(--bone); border-bottom-color:var(--bronze); }
+
+.header-cta{
+  font-size:.78rem; font-weight:500; letter-spacing:.14em; text-transform:uppercase;
+  text-decoration:none; color:var(--bone);
+  border:1px solid var(--hair-on-dark);
+  padding:.7rem 1.3rem;
+  transition:border-color .25s ease, background-color .25s ease, color .25s ease;
+  white-space:nowrap;
+}
+.header-cta:hover{ background:var(--bone); color:var(--navy); border-color:var(--bone); }
+
+/* menu button (mobile) */
+.menu-btn{
+  display:none; flex-direction:column; justify-content:center; gap:7px;
+  width:44px; height:44px; padding:10px;
+}
+.menu-btn span{
+  display:block; height:1px; background:var(--bone);
+  transition:transform .3s ease, opacity .3s ease;
+}
+.menu-btn[aria-expanded="true"] span:first-child{ transform:translateY(4px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] span:last-child{ transform:translateY(-4px) rotate(-45deg); }
+
+/* mobile overlay */
+.mobile-menu{
+  position:fixed; inset:0; z-index:90;
+  background:var(--navy-deep); color:var(--bone);
+  display:none; flex-direction:column; justify-content:center;
+  padding:var(--header-h) var(--gutter) 3rem;
+}
+.mobile-menu.open{ display:flex; }
+.mobile-menu ul{ list-style:none; display:grid; gap:.4rem; }
+.mobile-menu a{
+  font-family:var(--serif); font-size:var(--step-3);
+  text-decoration:none; display:inline-block; padding-block:.35rem;
+}
+.mobile-menu a:hover{ color:var(--bronze); }
+.mobile-menu .menu-meta{
+  margin-top:3rem; padding-top:1.5rem; border-top:1px solid var(--hair-on-dark);
+  font-size:var(--step--1); color:var(--bone-soft); letter-spacing:.06em;
+}
+body.menu-open{ overflow:hidden; }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  position:relative; overflow:hidden;
+  background:
+    radial-gradient(120% 90% at 78% -10%, var(--navy-soft) 0%, transparent 55%),
+    var(--navy);
+  color:var(--bone);
+  min-height:100vh;   /* fallback */
+  min-height:100svh;
+  display:flex; flex-direction:column;
+}
+.hero .wrap{
+  flex:1; display:flex; flex-direction:column; justify-content:center;
+  padding-top:calc(var(--header-h) + 3rem); padding-bottom:2rem;
+  position:relative; z-index:2;
+}
+/* ghost ampersand — the typographic signature, decorative */
+.hero-amp{
+  position:absolute; z-index:1; right:-4rem; bottom:-9rem;
+  font-family:var(--serif); font-style:italic; font-weight:300;
+  font-size:clamp(22rem, 42vw, 46rem); line-height:1;
+  color:rgba(243,239,230,.045);
+  user-select:none; pointer-events:none;
+}
+.hero-kicker{
+  display:flex; align-items:center; gap:1rem; flex-wrap:wrap;
+  font-size:.74rem; font-weight:500; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--bronze);
+}
+.hero-kicker::before{ content:""; width:2.5rem; height:1px; background:var(--bronze); }
+.hero h1{
+  margin-top:1.6rem;
+  font-size:var(--step-5);
+  font-weight:340;
+  max-width:11.5em;
+  color:var(--bone);
+}
+.hero h1 em{ font-style:italic; font-weight:300; color:var(--bronze); }
+.hero .lede{
+  margin-top:2rem; max-width:34em;
+  font-size:var(--step-1); font-weight:400; line-height:1.55;
+  color:var(--bone-soft);
+}
+.hero-actions{
+  margin-top:2.75rem; display:flex; gap:1rem; flex-wrap:wrap; align-items:center;
+}
+.btn{
+  display:inline-flex; align-items:center; gap:.7rem;
+  font-size:.8rem; font-weight:500; letter-spacing:.14em; text-transform:uppercase;
+  text-decoration:none; padding:1.05rem 1.9rem;
+  transition:background-color .25s ease, color .25s ease, border-color .25s ease, gap .25s ease;
+}
+.btn .arr{ transition:transform .25s ease; }
+.btn:hover .arr{ transform:translateX(4px); }
+.btn-solid{ background:var(--bone); color:var(--navy); }
+.btn-solid:hover{ background:#fff; }
+.btn-ghost{ border:1px solid var(--hair-on-dark); color:var(--bone); }
+.btn-ghost:hover{ border-color:var(--bone); }
+
+.hero-meta{
+  position:relative; z-index:2;
+  border-top:1px solid var(--hair-on-dark);
+}
+.hero-meta .wrap{
+  flex:none; display:flex; justify-content:space-between; gap:1.5rem; flex-wrap:wrap;
+  padding-block:1.35rem;
+  font-size:.74rem; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--bone-soft);
+  font-variant-numeric:tabular-nums;
+}
+
+/* ============================================================
+   PRACTICE AREAS
+   ============================================================ */
+.practice{ background:var(--bone); }
+.practice-grid{
+  display:grid; grid-template-columns:1fr;
+  border-top:1px solid var(--hair-on-light);
+  border-left:1px solid var(--hair-on-light);
+}
+.practice-cell{
+  border-right:1px solid var(--hair-on-light);
+  border-bottom:1px solid var(--hair-on-light);
+  padding:clamp(1.75rem, 1.4rem + 2vw, 3rem);
+  transition:background-color .3s ease;
+}
+.practice-cell:hover{ background:var(--bone-2); }
+.practice-cell .num{
+  font-size:.72rem; font-weight:500; letter-spacing:.2em;
+  color:var(--bronze-deep); font-variant-numeric:tabular-nums;
+}
+.practice-cell h3{
+  margin-top:1.1rem; font-size:var(--step-2); font-weight:380;
+}
+.practice-cell p{
+  margin-top:.9rem; font-size:var(--step--1); line-height:1.7;
+  color:var(--ink-soft); max-width:30em;
+}
+
+/* ============================================================
+   RESULTS / TRACK RECORD
+   ============================================================ */
+.results{ background:var(--navy); color:var(--bone); }
+.results .section-head h2{ color:var(--bone); }
+.stats{
+  display:grid; grid-template-columns:1fr;
+  border-top:1px solid var(--hair-on-dark);
+}
+.stat{
+  border-bottom:1px solid var(--hair-on-dark);
+  padding:clamp(1.9rem, 1.5rem + 2vw, 3rem) 0;
+  display:flex; flex-direction:column;
+}
+.stat .value{
+  font-family:var(--serif); font-weight:320;
+  font-size:var(--step-4); line-height:1;
+  color:var(--bone);
+  font-variant-numeric:tabular-nums;
+}
+.stat .value sup{ font-size:.45em; font-weight:400; color:var(--bronze); margin-left:.06em; }
+.stat .label{
+  margin-top:1rem; font-size:var(--step--1); color:var(--bone-soft);
+  max-width:18em; line-height:1.6;
+}
+.results .footnote{
+  margin-top:2.5rem; font-size:.74rem; letter-spacing:.04em;
+  color:var(--bone-soft); opacity:.75; max-width:44em;
+}
+
+/* ============================================================
+   PARTNERS
+   ============================================================ */
+.people{ background:var(--bone); }
+.people-grid{
+  display:grid; grid-template-columns:1fr; gap:clamp(2rem, 1.5rem + 2.5vw, 3.5rem);
+}
+.partner .plate{
+  position:relative; aspect-ratio:4/5;
+  background:
+    radial-gradient(110% 100% at 50% -20%, var(--navy-soft) 0%, transparent 60%),
+    var(--navy);
+  display:flex; align-items:center; justify-content:center;
+}
+.partner .plate::before{
+  content:""; position:absolute; inset:14px;
+  border:1px solid var(--hair-on-dark); pointer-events:none;
+}
+.partner .plate .initials{
+  font-family:var(--serif); font-style:italic; font-weight:300;
+  font-size:clamp(4rem, 3rem + 5vw, 6.5rem); line-height:1;
+  color:var(--bone); letter-spacing:.02em;
+}
+.partner .plate .plate-num{
+  position:absolute; top:26px; left:28px;
+  font-size:.66rem; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--bronze); font-variant-numeric:tabular-nums;
+}
+.partner .plate .plate-rule{
+  position:absolute; bottom:30px; left:28px; right:28px;
+  display:flex; justify-content:space-between; align-items:center;
+  font-size:.62rem; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--bone-soft);
+}
+.partner .plate .plate-rule::before{
+  content:""; height:1px; background:var(--hair-on-dark); flex:1; margin-right:1rem;
+}
+.partner h3{ margin-top:1.5rem; font-size:var(--step-1); font-weight:420; }
+.partner .role{
+  margin-top:.35rem; font-size:.74rem; font-weight:500;
+  letter-spacing:.18em; text-transform:uppercase; color:var(--bronze-deep);
+}
+.partner .bio{
+  margin-top:.85rem; font-size:var(--step--1); line-height:1.7; color:var(--ink-soft);
+}
+.partner .admitted{
+  margin-top:.85rem; font-size:.72rem; letter-spacing:.08em;
+  color:var(--ink-soft); opacity:.8; font-variant-numeric:tabular-nums;
+}
+
+/* ============================================================
+   APPROACH
+   ============================================================ */
+.approach{ background:var(--bone-2); }
+.approach-cols{ display:grid; grid-template-columns:1fr; gap:3rem; }
+.approach-intro .deck{
+  margin-top:1.25rem; max-width:var(--measure); color:var(--ink-soft);
+}
+.approach-intro h2{ font-size:var(--step-3); margin-top:1.1rem; }
+.principles{ list-style:none; }
+.principle{
+  display:grid; grid-template-columns:auto 1fr; gap:1.5rem;
+  padding-block:clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+  border-top:1px solid var(--hair-on-light);
+}
+.principle:last-child{ border-bottom:1px solid var(--hair-on-light); }
+.principle .numeral{
+  font-family:var(--serif); font-style:italic; font-weight:300;
+  font-size:var(--step-2); line-height:1.15; color:var(--bronze-deep);
+  min-width:2.4em;
+}
+.principle h3{ font-size:var(--step-1); font-weight:420; }
+.principle p{
+  margin-top:.65rem; font-size:var(--step--1); line-height:1.7;
+  color:var(--ink-soft); max-width:32em;
+}
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+.contact{ background:var(--bone); }
+.contact-cols{ display:grid; grid-template-columns:1fr; gap:3.5rem; }
+.contact h2{ font-size:var(--step-3); margin-top:1.1rem; }
+.contact .deck{ margin-top:1.25rem; max-width:var(--measure); color:var(--ink-soft); }
+.offices{ margin-top:2.75rem; display:grid; gap:2rem; }
+.office h3{
+  font-family:var(--sans); font-size:.74rem; font-weight:500;
+  letter-spacing:.2em; text-transform:uppercase; color:var(--bronze-deep);
+}
+.office address{
+  margin-top:.75rem; font-style:normal; font-size:var(--step--1);
+  line-height:1.7; color:var(--ink-soft);
+}
+.contact-lines{
+  margin-top:2.5rem; padding-top:1.75rem; border-top:1px solid var(--hair-on-light);
+  display:grid; gap:.5rem; font-size:var(--step--1);
+}
+.contact-lines a{
+  color:var(--ink); text-decoration:none;
+  border-bottom:1px solid var(--hair-on-light);
+  transition:border-color .25s ease;
+}
+.contact-lines a:hover{ border-bottom-color:var(--bronze-deep); }
+
+.consult-form{
+  background:var(--bone-2); border:1px solid var(--hair-on-light);
+  padding:clamp(1.75rem, 1.4rem + 2vw, 3rem);
+}
+.consult-form h3{
+  font-family:var(--serif); font-size:var(--step-1); font-weight:420;
+}
+.consult-form .form-note{
+  margin-top:.6rem; font-size:.78rem; color:var(--ink-soft); line-height:1.6;
+}
+.field{ margin-top:1.4rem; display:flex; flex-direction:column; gap:.45rem; }
+.field label{
+  font-size:.72rem; font-weight:500; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--ink-soft);
+}
+.field input,
+.field select,
+.field textarea{
+  font:inherit; font-size:var(--step--1); color:var(--ink);
+  background:var(--bone); border:1px solid var(--hair-on-light);
+  padding:.85rem 1rem; border-radius:0; width:100%;
+  transition:border-color .25s ease;
+}
+.field input:hover, .field select:hover, .field textarea:hover{ border-color:rgba(20,27,44,.35); }
+.field textarea{ min-height:8.5rem; resize:vertical; }
+.consult-form .btn{ margin-top:1.75rem; width:100%; justify-content:center; background:var(--navy); color:var(--bone); border:0; }
+.consult-form .btn:hover{ background:var(--navy-deep); }
+.form-status{
+  margin-top:1rem; font-size:.82rem; color:var(--bronze-deep); min-height:1.4em;
+}
+.form-disclaimer{
+  margin-top:1.25rem; font-size:.7rem; line-height:1.6; color:var(--ink-soft); opacity:.8;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer{ background:var(--navy-deep); color:var(--bone-soft); }
+.footer-mark{
+  padding-block:clamp(3.5rem, 3rem + 3vw, 6rem) clamp(2.5rem, 2rem + 2vw, 4rem);
+}
+.footer-mark .brand{ font-size:var(--step-3); color:var(--bone); }
+.footer-mark .brand small{ font-size:.16em; }
+.footer-cols{
+  display:grid; grid-template-columns:1fr; gap:2.5rem;
+  padding-bottom:clamp(2.5rem, 2rem + 2vw, 4rem);
+}
+.footer-col h3{
+  font-family:var(--sans); font-size:.7rem; font-weight:500;
+  letter-spacing:.22em; text-transform:uppercase; color:var(--bronze);
+}
+.footer-col ul{ list-style:none; margin-top:1rem; display:grid; gap:.55rem; }
+.footer-col a{
+  text-decoration:none; font-size:var(--step--1); color:var(--bone-soft);
+  transition:color .25s ease;
+}
+.footer-col a:hover{ color:var(--bone); }
+.footer-col address{ font-style:normal; margin-top:1rem; font-size:var(--step--1); line-height:1.8; }
+.footer-legal{
+  border-top:1px solid var(--hair-on-dark);
+  padding-block:1.6rem;
+  display:flex; flex-wrap:wrap; gap:.75rem 2.5rem;
+  font-size:.7rem; letter-spacing:.05em; line-height:1.6;
+}
+.footer-legal p{ opacity:.75; }
+
+/* ============================================================
+   BREAKPOINTS — mobile-first
+   ============================================================ */
+@media (max-width: 759.98px){
+  .primary-nav, .header-cta{ display:none; }
+  .menu-btn{ display:flex; }
+}
+@media (min-width: 760px){
+  .practice-grid{ grid-template-columns:repeat(2, 1fr); }
+  .stats{ grid-template-columns:repeat(2, 1fr); border-left:1px solid var(--hair-on-dark); }
+  .stat{ border-right:1px solid var(--hair-on-dark); padding-inline:clamp(1.5rem, 1rem + 2vw, 2.75rem); }
+  .people-grid{ grid-template-columns:repeat(2, 1fr); }
+  .offices{ grid-template-columns:1fr 1fr; }
+  .footer-cols{ grid-template-columns:repeat(3, 1fr); }
+  .approach-cols{ grid-template-columns:5fr 7fr; align-items:start; }
+  .approach-intro{ position:sticky; top:calc(var(--header-h) + 2rem); }
+}
+@media (min-width: 1080px){
+  .practice-grid{ grid-template-columns:repeat(3, 1fr); }
+  .stats{ grid-template-columns:repeat(4, 1fr); }
+  .people-grid{ grid-template-columns:repeat(4, 1fr); }
+  .contact-cols{ grid-template-columns:6fr 5fr; align-items:start; }
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header" id="siteHeader">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Ostrand and Weir LLP — home">
+      Ostrand<span class="amp" aria-hidden="true">&amp;</span>Weir<small aria-hidden="true">LLP</small>
+    </a>
+    <nav class="primary-nav" aria-label="Primary">
+      <ul>
+        <li><a href="#practice">Practice</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#people">People</a></li>
+        <li><a href="#approach">Approach</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="header-cta" href="#contact">Request consultation</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- mobile overlay menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <nav aria-label="Mobile">
+    <ul>
+      <li><a href="#practice">Practice</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#people">People</a></li>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <p class="menu-meta">Boston · Washington — by referral and appointment</p>
+</div>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero on-dark" id="top" aria-label="Introduction">
+    <div class="hero-amp" aria-hidden="true">&amp;</div>
+    <div class="wrap">
+      <p class="hero-kicker reveal">Boutique litigation &amp; counsel — est. 2009</p>
+      <h1 class="reveal" style="--d:.08s">Measured counsel for <em>consequential</em> matters.</h1>
+      <p class="lede reveal" style="--d:.16s">
+        Ostrand &amp; Weir is a twelve-lawyer practice built on a simple premise:
+        serious matters deserve partner attention, unhurried judgment, and
+        preparation that assumes trial.
+      </p>
+      <div class="hero-actions reveal" style="--d:.24s">
+        <a class="btn btn-solid" href="#contact">Arrange a consultation <span class="arr" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-ghost" href="#practice">Our practice</a>
+      </div>
+    </div>
+    <div class="hero-meta">
+      <div class="wrap">
+        <span>Boston · Washington</span>
+        <span>Twelve lawyers, no leverage model</span>
+        <span>By referral and appointment</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRACTICE AREAS ================= -->
+  <section class="practice section" id="practice" aria-labelledby="practice-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow reveal">01 — Practice</p>
+        <h2 id="practice-title" class="reveal" style="--d:.08s">A deliberately narrow practice.</h2>
+        <p class="deck reveal" style="--d:.16s">
+          We take six kinds of matters and decline the rest. Depth in a few
+          disciplines, we have found, serves clients better than fluency in many.
+        </p>
+      </div>
+      <div class="practice-grid">
+        <article class="practice-cell reveal">
+          <p class="num">No. 01</p>
+          <h3>Commercial Litigation</h3>
+          <p>Contract, partnership, and fiduciary disputes where the outcome shapes
+          the enterprise. Every matter is prepared as if it will reach a jury;
+          most resolve on the strength of that preparation.</p>
+        </article>
+        <article class="practice-cell reveal" style="--d:.06s">
+          <p class="num">No. 02</p>
+          <h3>Corporate &amp; Governance</h3>
+          <p>Board disputes, shareholder matters, and the quieter counsel that
+          keeps both out of court. We advise directors at the moments minutes
+          are read back years later.</p>
+        </article>
+        <article class="practice-cell reveal" style="--d:.12s">
+          <p class="num">No. 03</p>
+          <h3>Regulatory &amp; White Collar</h3>
+          <p>Government investigations, enforcement defense, and internal reviews
+          conducted with discretion — and, where possible, concluded without
+          public record.</p>
+        </article>
+        <article class="practice-cell reveal" style="--d:.18s">
+          <p class="num">No. 04</p>
+          <h3>Private Client &amp; Estates</h3>
+          <p>Succession, trusts, and family enterprises: matters in which privacy
+          is part of the remedy and the family, not the file, is the client.</p>
+        </article>
+        <article class="practice-cell reveal" style="--d:.24s">
+          <p class="num">No. 05</p>
+          <h3>Employment &amp; Partnerships</h3>
+          <p>Executive separations, restrictive covenants, and partnership
+          dissolutions — negotiated firmly, and documented so they stay resolved.</p>
+        </article>
+        <article class="practice-cell reveal" style="--d:.3s">
+          <p class="num">No. 06</p>
+          <h3>Appellate</h3>
+          <p>Briefing and argument in state and federal courts of appeal.
+          Forty-one reported decisions, each argued by the partner who wrote
+          the brief.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RESULTS ================= -->
+  <section class="results section on-dark" id="results" aria-labelledby="results-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow reveal">02 — Results</p>
+        <h2 id="results-title" class="reveal" style="--d:.08s">A record we state plainly.</h2>
+        <p class="deck reveal" style="--d:.16s">
+          We do not advertise victories. These figures are offered the way we
+          offer advice — without embellishment.
+        </p>
+      </div>
+      <div class="stats" id="stats">
+        <div class="stat reveal">
+          <p class="value"><span class="count" data-count="94" data-decimals="0">94</span><sup>%</sup></p>
+          <p class="label">of matters resolved before trial, on terms our clients accepted in writing.</p>
+        </div>
+        <div class="stat reveal" style="--d:.08s">
+          <p class="value"><sup style="margin:0 .06em 0 0">$</sup><span class="count" data-count="3.1" data-decimals="1">3.1</span><sup>B</sup></p>
+          <p class="label">in disputed value resolved across seventeen years of practice.</p>
+        </div>
+        <div class="stat reveal" style="--d:.16s">
+          <p class="value"><span class="count" data-count="41" data-decimals="0">41</span></p>
+          <p class="label">reported appellate decisions, in nine state and federal circuits.</p>
+        </div>
+        <div class="stat reveal" style="--d:.24s">
+          <p class="value"><span class="count" data-count="12" data-decimals="0">12</span></p>
+          <p class="label">lawyers. No associates billed as partners, no partners you never meet.</p>
+        </div>
+      </div>
+      <p class="footnote reveal">
+        Prior results do not guarantee a similar outcome. Each matter turns on its
+        own facts, forum, and adversary — which is precisely why we prepare each one individually.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= PARTNERS ================= -->
+  <section class="people section" id="people" aria-labelledby="people-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow reveal">03 — People</p>
+        <h2 id="people-title" class="reveal" style="--d:.08s">The partners you retain are the partners who appear.</h2>
+        <p class="deck reveal" style="--d:.16s">
+          Four partners lead the practice. Each carries a full caseload; none has
+          delegated a closing argument in a decade.
+        </p>
+      </div>
+      <div class="people-grid">
+        <article class="partner reveal">
+          <div class="plate" role="img" aria-label="Monogram plate for Eleanor Ostrand">
+            <span class="plate-num" aria-hidden="true">Partner — 01</span>
+            <span class="initials" aria-hidden="true">EO</span>
+            <span class="plate-rule" aria-hidden="true">Boston</span>
+          </div>
+          <h3>Eleanor Ostrand</h3>
+          <p class="role">Managing Partner · Commercial Litigation</p>
+          <p class="bio">Twenty-two years of first-chair trial work in state and
+          federal courts. Known for settling cases the week her trial notebooks arrive.</p>
+          <p class="admitted">Admitted 2004 — Massachusetts, New York</p>
+        </article>
+        <article class="partner reveal" style="--d:.08s">
+          <div class="plate" role="img" aria-label="Monogram plate for Marcus Weir">
+            <span class="plate-num" aria-hidden="true">Partner — 02</span>
+            <span class="initials" aria-hidden="true">MW</span>
+            <span class="plate-rule" aria-hidden="true">Boston</span>
+          </div>
+          <h3>Marcus Weir</h3>
+          <p class="role">Partner · Corporate &amp; Governance</p>
+          <p class="bio">Counsel to boards and founders at moments of transition,
+          dispute, and succession. Prefers the problem solved before it is named.</p>
+          <p class="admitted">Admitted 2006 — Massachusetts, Delaware</p>
+        </article>
+        <article class="partner reveal" style="--d:.16s">
+          <div class="plate" role="img" aria-label="Monogram plate for Priya Ramanathan">
+            <span class="plate-num" aria-hidden="true">Partner — 03</span>
+            <span class="initials" aria-hidden="true">PR</span>
+            <span class="plate-rule" aria-hidden="true">Washington</span>
+          </div>
+          <h3>Priya Ramanathan</h3>
+          <p class="role">Partner · Regulatory &amp; White Collar</p>
+          <p class="bio">A former federal prosecutor who now leads investigations
+          and enforcement defense. Clients describe her counsel as unhurried and exact.</p>
+          <p class="admitted">Admitted 2007 — District of Columbia, Virginia</p>
+        </article>
+        <article class="partner reveal" style="--d:.24s">
+          <div class="plate" role="img" aria-label="Monogram plate for Daniel Okafor">
+            <span class="plate-num" aria-hidden="true">Partner — 04</span>
+            <span class="initials" aria-hidden="true">DO</span>
+            <span class="plate-rule" aria-hidden="true">Washington</span>
+          </div>
+          <h3>Daniel Okafor</h3>
+          <p class="role">Partner · Appellate</p>
+          <p class="bio">Has briefed and argued appeals in nine circuits.
+          Writes the firm's hardest paragraphs, then reads them aloud until they hold.</p>
+          <p class="admitted">Admitted 2008 — District of Columbia, Maryland</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= APPROACH ================= -->
+  <section class="approach section" id="approach" aria-labelledby="approach-title">
+    <div class="wrap">
+      <div class="approach-cols">
+        <div class="approach-intro">
+          <p class="eyebrow reveal">04 — Approach</p>
+          <h2 id="approach-title" class="reveal" style="--d:.08s">Four commitments, kept quietly.</h2>
+          <p class="deck reveal" style="--d:.16s">
+            The firm has no slogan. It has habits — the same four since 2009 —
+            and clients who return because the habits held.
+          </p>
+        </div>
+        <ol class="principles">
+          <li class="principle reveal">
+            <span class="numeral" aria-hidden="true">I.</span>
+            <div>
+              <h3>Preparation is the strategy.</h3>
+              <p>We try fewer matters than most firms and prepare each as if it
+              will be tried. Settlements follow preparation; they rarely precede it.</p>
+            </div>
+          </li>
+          <li class="principle reveal" style="--d:.06s">
+            <span class="numeral" aria-hidden="true">II.</span>
+            <div>
+              <h3>Candor over comfort.</h3>
+              <p>You will hear our honest read of the merits early — including the
+              paragraph you would rather not read. It is the least expensive
+              paragraph we will ever write you.</p>
+            </div>
+          </li>
+          <li class="principle reveal" style="--d:.12s">
+            <span class="numeral" aria-hidden="true">III.</span>
+            <div>
+              <h3>Discretion as default.</h3>
+              <p>Most of our best work never becomes public. We consider that a
+              feature of the work, not a limit on it.</p>
+            </div>
+          </li>
+          <li class="principle reveal" style="--d:.18s">
+            <span class="numeral" aria-hidden="true">IV.</span>
+            <div>
+              <h3>Judgment over volume.</h3>
+              <p>We accept a limited number of matters each year and decline more
+              than we take. A narrow docket is how partner attention stays a
+              promise rather than a phrase.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="contact section" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="contact-cols">
+        <div>
+          <p class="eyebrow reveal">05 — Contact</p>
+          <h2 id="contact-title" class="reveal" style="--d:.08s">Begin with a conversation.</h2>
+          <p class="deck reveal" style="--d:.16s">
+            Initial consultations are held in person or by call, always with a
+            partner, and always in confidence. If your matter is not one we
+            should take, we will say so — and suggest who should.
+          </p>
+          <div class="offices">
+            <div class="office reveal">
+              <h3>Boston</h3>
+              <address>
+                Fourteen Wren Court, Ninth Floor<br>
+                Boston, Massachusetts 02110
+              </address>
+            </div>
+            <div class="office reveal" style="--d:.08s">
+              <h3>Washington</h3>
+              <address>
+                1120 Calloway Square NW, Suite 640<br>
+                Washington, DC 20005
+              </address>
+            </div>
+          </div>
+          <div class="contact-lines reveal">
+            <p><a href="tel:+16175550164">+1 (617) 555-0164</a></p>
+            <p><a href="mailto:inquiries@ostrandweir.com">inquiries@ostrandweir.com</a></p>
+            <p>Weekdays, 8:30–18:00 ET</p>
+          </div>
+        </div>
+        <form class="consult-form reveal" id="consultForm" novalidate>
+          <h3>Request a consultation</h3>
+          <p class="form-note">Briefly describe the matter. A partner responds
+          within two business days.</p>
+          <div class="field">
+            <label for="f-name">Full name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="f-matter">Nature of the matter</label>
+            <select id="f-matter" name="matter">
+              <option>Commercial litigation</option>
+              <option>Corporate &amp; governance</option>
+              <option>Regulatory &amp; white collar</option>
+              <option>Private client &amp; estates</option>
+              <option>Employment &amp; partnerships</option>
+              <option>Appellate</option>
+              <option>Other / not sure</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-message">Summary</label>
+            <textarea id="f-message" name="message" required></textarea>
+          </div>
+          <button class="btn" type="submit">Send inquiry <span class="arr" aria-hidden="true">&rarr;</span></button>
+          <p class="form-status" role="status" aria-live="polite" id="formStatus"></p>
+          <p class="form-disclaimer">Submitting this form does not create an
+          attorney–client relationship. Please do not include privileged or
+          confidential details at this stage.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer on-dark">
+  <div class="wrap">
+    <div class="footer-mark">
+      <p class="brand">Ostrand<span class="amp" aria-hidden="true">&amp;</span>Weir<small aria-hidden="true">LLP</small></p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h3>Firm</h3>
+        <ul>
+          <li><a href="#practice">Practice</a></li>
+          <li><a href="#results">Results</a></li>
+          <li><a href="#people">People</a></li>
+          <li><a href="#approach">Approach</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Boston</h3>
+        <address>
+          Fourteen Wren Court, Ninth Floor<br>
+          Boston, Massachusetts 02110<br>
+          +1 (617) 555-0164
+        </address>
+      </div>
+      <div class="footer-col">
+        <h3>Washington</h3>
+        <address>
+          1120 Calloway Square NW, Suite 640<br>
+          Washington, DC 20005<br>
+          +1 (202) 555-0187
+        </address>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>&copy; <span id="year">2026</span> Ostrand &amp; Weir LLP. Attorney advertising.</p>
+      <p>Prior results do not guarantee a similar outcome.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  var motionOK = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+
+  /* Opt in to reveal choreography ONLY when motion is allowed AND JS runs.
+     Fallback: without this class, every .reveal is fully visible by default. */
+  if (motionOK) document.documentElement.classList.add('anim');
+
+  /* ---------- header state ---------- */
+  var header = document.getElementById('siteHeader');
+  function onScroll(){
+    header.classList.toggle('scrolled', window.scrollY > 24);
+  }
+  window.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+
+  /* ---------- mobile menu ---------- */
+  var menuBtn = document.getElementById('menuBtn');
+  var menu = document.getElementById('mobileMenu');
+  function setMenu(open){
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menu.classList.toggle('open', open);
+    document.body.classList.toggle('menu-open', open);
+  }
+  menuBtn.addEventListener('click', function(){
+    setMenu(menuBtn.getAttribute('aria-expanded') !== 'true');
+  });
+  menu.addEventListener('click', function(e){
+    if (e.target.closest('a')) setMenu(false);
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && menu.classList.contains('open')){
+      setMenu(false); menuBtn.focus();
+    }
+  });
+
+  /* ---------- scroll reveals (skipped entirely under reduced motion) ---------- */
+  if (motionOK && 'IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  }
+
+  /* ---------- stat count-up ----------
+     Markup already contains the final values, so no-JS and
+     reduced-motion users simply read the real numbers. */
+  function animateCount(el){
+    var target = parseFloat(el.getAttribute('data-count'));
+    var decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+    var dur = 1600;
+    var t0 = null;
+    function frame(t){
+      if (t0 === null) t0 = t;
+      var p = Math.min((t - t0) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = (target * eased).toFixed(decimals);
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  var statsEl = document.getElementById('stats');
+  if (motionOK && statsEl && 'IntersectionObserver' in window){
+    var statIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){
+          statsEl.querySelectorAll('.count').forEach(animateCount);
+          statIO.disconnect();
+        }
+      });
+    }, { threshold: 0.3 });
+    statIO.observe(statsEl);
+  }
+
+  /* ---------- demo form ---------- */
+  var form = document.getElementById('consultForm');
+  var status = document.getElementById('formStatus');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!form.checkValidity()){
+      status.textContent = 'Please complete the required fields.';
+      form.reportValidity();
+      return;
+    }
+    status.textContent = 'Received. A partner will respond within two business days.';
+    form.reset();
+  });
+
+  /* ---------- year ---------- */
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+
+</body>
+</html>

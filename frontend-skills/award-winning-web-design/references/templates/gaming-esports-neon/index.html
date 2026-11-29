@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VOLTHEX — Esports Collective</title>
+<meta name="description" content="VOLTHEX is a competitive esports collective. Join the roster, watch matches live, and gear up in the armory." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    /* ---- Palette: near-black + 2 electric neons ---- */
+    --void:#050609;
+    --panel:#0b0e15;
+    --panel-2:#10141f;
+    --line:rgba(0,240,255,.16);
+    --line-soft:rgba(255,255,255,.07);
+    --ink:#e8eef7;
+    --ink-dim:#8a94a8;
+    --ink-faint:#586074;
+    --cyan:#00f0ff;      /* electric neon 1 */
+    --magenta:#ff1f8f;   /* electric neon 2 */
+    --amber:#ffd000;     /* status accent, sparing */
+    --ok:#3dffab;
+    /* wide-gamut punch where supported */
+    --cyan-lit: color-mix(in oklch, var(--cyan) 92%, white);
+    --mag-lit:  color-mix(in oklch, var(--magenta) 90%, white);
+
+    --step--1: clamp(.72rem,.68rem + .18vw,.82rem);
+    --step-0:  clamp(.95rem,.9rem + .28vw,1.08rem);
+    --step-1:  clamp(1.15rem,1.02rem + .6vw,1.5rem);
+    --step-2:  clamp(1.5rem,1.2rem + 1.4vw,2.4rem);
+    --step-3:  clamp(2.1rem,1.3rem + 3.6vw,4.2rem);
+    --step-hero: clamp(3.4rem,1rem + 15vw,12rem);
+
+    --edge:16px; /* HUD clip size */
+    --maxw:1280px;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  @media (color-gamut: p3){
+    :root{ --cyan:oklch(.86 .19 205); --magenta:oklch(.66 .29 355); }
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0; background:var(--void); color:var(--ink);
+    font-family:"Space Grotesk",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    font-size:var(--step-0); line-height:1.5;
+    overflow-x:hidden; -webkit-font-smoothing:antialiased;
+  }
+  /* dot-grid + scanline atmosphere on the void */
+  body::before{
+    content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(1200px 700px at 78% -10%, rgba(255,31,143,.10), transparent 60%),
+      radial-gradient(1100px 680px at 8% 4%, rgba(0,240,255,.10), transparent 58%),
+      radial-gradient(circle at center, rgba(0,240,255,.05) 1px, transparent 1px);
+    background-size:auto,auto,26px 26px;
+  }
+  /* film/scan grain, kills banding */
+  body::after{
+    content:""; position:fixed; inset:0; z-index:1; pointer-events:none; opacity:.05; mix-blend-mode:overlay;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  h1,h2,h3,h4{ margin:0; font-family:"Chakra Petch",system-ui,Impact,sans-serif; font-weight:700; line-height:.95; letter-spacing:.01em; }
+  p{ margin:0; }
+  img,svg{ display:block; }
+  ::selection{ background:var(--magenta); color:#fff; }
+
+  .mono{ font-family:"JetBrains Mono",ui-monospace,Consolas,monospace; }
+  .wrap{ width:min(100% - 2.4rem, var(--maxw)); margin-inline:auto; position:relative; z-index:2; }
+
+  /* HUD angular clip helpers */
+  .clip{ clip-path:polygon(var(--edge) 0,100% 0,100% calc(100% - var(--edge)),calc(100% - var(--edge)) 100%,0 100%,0 var(--edge)); }
+  .clip-r{ clip-path:polygon(0 0,calc(100% - var(--edge)) 0,100% var(--edge),100% 100%,var(--edge) 100%,0 calc(100% - var(--edge))); }
+
+  .kicker{ font-family:"JetBrains Mono",monospace; font-size:var(--step--1); letter-spacing:.34em; text-transform:uppercase; color:var(--cyan); }
+  .kicker.mag{ color:var(--magenta); }
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    --bg:var(--cyan); position:relative; display:inline-flex; align-items:center; gap:.6rem;
+    font-family:"Chakra Petch",sans-serif; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+    font-size:var(--step--1); padding:.95rem 1.6rem; color:var(--void); background:var(--bg);
+    clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+    transition:transform .2s var(--ease), box-shadow .2s var(--ease), filter .2s var(--ease);
+    box-shadow:0 0 0 rgba(0,240,255,0); cursor:pointer; border:0;
+  }
+  .btn:hover{ transform:translateY(-3px); box-shadow:0 10px 30px -6px var(--bg); filter:saturate(1.2) brightness(1.05); }
+  .btn--mag{ --bg:var(--magenta); color:#fff; }
+  .btn--ghost{
+    background:transparent; color:var(--ink); border:1px solid var(--line);
+    box-shadow:inset 0 0 0 rgba(0,240,255,0);
+  }
+  .btn--ghost:hover{ color:var(--cyan); border-color:var(--cyan); box-shadow:inset 0 0 22px rgba(0,240,255,.14),0 0 24px -8px var(--cyan); }
+  a:focus-visible,button:focus-visible,.card:focus-visible{ outline:2px solid var(--amber); outline-offset:3px; }
+
+  .skip{ position:absolute; left:-999px; top:0; z-index:200; background:var(--amber); color:#000; padding:.7rem 1rem; font-weight:700; }
+  .skip:focus{ left:12px; top:12px; }
+
+  /* ---------- Preloader ---------- */
+  #pre{ position:fixed; inset:0; z-index:120; background:var(--void); display:grid; place-items:center; transition:opacity .6s ease,visibility .6s; }
+  #pre.done{ opacity:0; visibility:hidden; }
+  .pre-box{ text-align:center; width:min(88vw,420px); }
+  .pre-logo{ font-family:"Chakra Petch"; font-weight:700; font-size:var(--step-2); letter-spacing:.2em; color:var(--ink); }
+  .pre-logo b{ color:var(--cyan); }
+  .pre-bar{ height:3px; margin:1.1rem 0 .6rem; background:rgba(255,255,255,.08); overflow:hidden; }
+  .pre-bar i{ display:block; height:100%; width:0; background:linear-gradient(90deg,var(--cyan),var(--magenta)); box-shadow:0 0 16px var(--cyan); }
+  .pre-num{ font-family:"JetBrains Mono"; color:var(--ink-dim); font-size:var(--step--1); letter-spacing:.3em; }
+
+  /* ---------- Header ---------- */
+  header.nav{
+    position:fixed; top:0; left:0; right:0; z-index:90; transition:transform .4s var(--ease), background .4s, backdrop-filter .4s, border-color .4s;
+    border-bottom:1px solid transparent;
+  }
+  header.nav.stuck{ background:rgba(5,6,9,.82); backdrop-filter:blur(12px); border-color:var(--line); }
+  header.nav.hide{ transform:translateY(-100%); }
+  .nav-inner{ display:flex; align-items:center; justify-content:space-between; padding:.9rem 0; gap:1rem; }
+  .brand{ display:flex; align-items:center; gap:.7rem; font-family:"Chakra Petch"; font-weight:700; letter-spacing:.16em; font-size:1.05rem; }
+  .brand .mark{ width:30px; height:30px; }
+  .brand b{ color:var(--cyan); }
+  .nav-links{ display:flex; gap:1.6rem; align-items:center; }
+  .nav-links a{ font-family:"JetBrains Mono"; font-size:var(--step--1); letter-spacing:.14em; text-transform:uppercase; color:var(--ink-dim); position:relative; padding:.3rem 0; transition:color .2s; }
+  .nav-links a::after{ content:""; position:absolute; left:0; bottom:-2px; height:1px; width:0; background:var(--cyan); box-shadow:0 0 8px var(--cyan); transition:width .25s var(--ease); }
+  .nav-links a:hover{ color:var(--ink); } .nav-links a:hover::after{ width:100%; }
+  .nav-cta{ display:flex; gap:.6rem; align-items:center; }
+  .burger{ display:none; width:44px; height:44px; background:transparent; border:1px solid var(--line); color:var(--ink); cursor:pointer; }
+  .burger span{ display:block; width:20px; height:2px; background:currentColor; margin:4px auto; transition:.3s; }
+
+  /* mobile menu */
+  #mobile{ position:fixed; inset:0; z-index:95; background:rgba(5,6,9,.97); backdrop-filter:blur(8px); display:grid; place-content:center; gap:1.4rem; transform:translateY(-100%); transition:transform .45s var(--ease); }
+  #mobile.open{ transform:translateY(0); }
+  #mobile a{ font-family:"Chakra Petch"; font-size:var(--step-2); text-transform:uppercase; letter-spacing:.06em; text-align:center; }
+  #mobile a:hover{ color:var(--cyan); }
+  .m-close{ position:absolute; top:1rem; right:1.2rem; width:46px; height:46px; background:transparent; border:1px solid var(--line); color:var(--ink); font-size:1.4rem; cursor:pointer; }
+
+  /* ---------- Ticker ---------- */
+  .ticker{ border-block:1px solid var(--line); background:var(--panel); overflow:hidden; white-space:nowrap; }
+  .ticker__row{ display:inline-flex; gap:2.5rem; padding:.6rem 0; animation:slide 26s linear infinite; will-change:transform; }
+  .ticker span{ font-family:"JetBrains Mono"; font-size:var(--step--1); letter-spacing:.2em; text-transform:uppercase; color:var(--ink-dim); display:inline-flex; align-items:center; gap:2.5rem; }
+  .ticker b{ color:var(--magenta); }
+  .ticker i{ color:var(--cyan); font-style:normal; }
+  @keyframes slide{ to{ transform:translateX(-50%); } }
+
+  /* ---------- Hero ---------- */
+  .hero{ position:relative; min-height:100svh; display:flex; align-items:center; padding:8rem 0 3rem; overflow:hidden; }
+  .hero__grid{ position:absolute; inset:0; z-index:0; pointer-events:none;
+    background:
+      linear-gradient(rgba(0,240,255,.06) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(0,240,255,.06) 1px,transparent 1px);
+    background-size:64px 64px; mask-image:radial-gradient(120% 90% at 50% 30%,#000 40%,transparent 78%);
+    transform:perspective(600px) rotateX(52deg) translateY(24%) scale(1.6); transform-origin:top center; opacity:.5;
+  }
+  .hero__glow{ position:absolute; z-index:0; width:60vmax; aspect-ratio:1; border-radius:50%; filter:blur(90px); pointer-events:none; opacity:.5; }
+  .hero__glow.a{ background:var(--cyan); top:-30%; left:-14%; }
+  .hero__glow.b{ background:var(--magenta); bottom:-40%; right:-18%; }
+  .hero .wrap{ display:grid; grid-template-columns:1.15fr .85fr; gap:2rem; align-items:center; }
+  .hero__tag{ display:inline-flex; align-items:center; gap:.6rem; padding:.4rem .8rem; border:1px solid var(--line); background:rgba(0,240,255,.05); margin-bottom:1.3rem; }
+  .hero__tag .dot{ width:8px; height:8px; border-radius:50%; background:var(--ok); box-shadow:0 0 10px var(--ok); animation:pulse 1.8s infinite; }
+  @keyframes pulse{ 50%{ opacity:.35; } }
+  .hero__tag span{ font-family:"JetBrains Mono"; font-size:var(--step--1); letter-spacing:.18em; text-transform:uppercase; color:var(--ink-dim); }
+  h1.hero__title{ font-size:var(--step-hero); line-height:.82; letter-spacing:-.02em; text-transform:uppercase; }
+  h1.hero__title .l{ display:block; overflow:hidden; }
+  h1.hero__title .l>span{ display:block; transform:translateY(105%); }
+  h1.hero__title em{ font-style:normal; color:transparent; -webkit-text-stroke:2px var(--cyan); text-stroke:2px var(--cyan);
+    filter:drop-shadow(0 0 16px rgba(0,240,255,.45)); }
+  .hero__sub{ margin:1.4rem 0 1.8rem; max-width:44ch; color:var(--ink-dim); font-size:var(--step-1); }
+  .hero__cta{ display:flex; gap:.9rem; flex-wrap:wrap; }
+  .hero__stats{ display:flex; gap:2rem; margin-top:2.4rem; flex-wrap:wrap; }
+  .hero__stats .s b{ font-family:"Chakra Petch"; font-size:var(--step-2); color:var(--ink); display:block; line-height:1; }
+  .hero__stats .s span{ font-family:"JetBrains Mono"; font-size:var(--step--1); letter-spacing:.16em; text-transform:uppercase; color:var(--ink-faint); }
+  .hero__stats .s b i{ color:var(--magenta); font-style:normal; }
+
+  /* hero HUD emblem */
+  .emblem{ position:relative; aspect-ratio:1; max-width:420px; margin-inline:auto; width:100%; }
+  .emblem svg{ width:100%; height:auto; overflow:visible; }
+  .emblem .spin{ transform-origin:center; animation:spin 40s linear infinite; }
+  .emblem .spin.rev{ animation-duration:28s; animation-direction:reverse; }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+
+  /* ---------- Section frame ---------- */
+  section{ position:relative; padding:6rem 0; z-index:2; }
+  .sec-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:1.5rem; margin-bottom:2.6rem; flex-wrap:wrap; }
+  .sec-head h2{ font-size:var(--step-3); text-transform:uppercase; letter-spacing:-.01em; }
+  .sec-head h2 em{ font-style:normal; color:var(--magenta); }
+  .sec-head .idx{ font-family:"JetBrains Mono"; color:var(--ink-faint); font-size:var(--step--1); letter-spacing:.2em; }
+  .sec-head p{ color:var(--ink-dim); max-width:42ch; }
+
+  .reveal{ opacity:0; transform:translateY(30px); transition:opacity .7s var(--ease),transform .7s var(--ease); }
+  .reveal.in{ opacity:1; transform:none; }
+
+  /* ---------- Roster ---------- */
+  .roster{ display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; }
+  .player{
+    position:relative; background:linear-gradient(180deg,var(--panel-2),var(--panel)); border:1px solid var(--line-soft);
+    padding:1.4rem 1.2rem 1.2rem; overflow:hidden; transition:transform .35s var(--ease),border-color .35s;
+    display:block; text-align:left; color:inherit;
+  }
+  .player::before{ content:""; position:absolute; inset:0; background:linear-gradient(160deg,rgba(0,240,255,.14),transparent 45%,rgba(255,31,143,.14)); opacity:0; transition:opacity .35s; }
+  .player:hover,.player:focus-visible{ transform:translateY(-8px); border-color:var(--cyan); }
+  .player:hover::before,.player:focus-visible::before{ opacity:1; }
+  .player .no{ position:absolute; top:.7rem; right:.9rem; font-family:"Chakra Petch"; font-size:2.4rem; color:rgba(255,255,255,.06); }
+  .player:hover .no{ color:rgba(0,240,255,.16); }
+  .player .role{ font-family:"JetBrains Mono"; font-size:.68rem; letter-spacing:.2em; text-transform:uppercase; color:var(--magenta); }
+  .avatar{ width:100%; aspect-ratio:1; margin:.4rem 0 .9rem; position:relative; }
+  .avatar svg{ width:100%; height:auto; }
+  .player h3{ font-family:"Chakra Petch"; font-size:var(--step-1); text-transform:uppercase; letter-spacing:.02em; }
+  .player .handle{ font-family:"JetBrains Mono"; color:var(--ink-faint); font-size:var(--step--1); }
+  .player .kd{ display:flex; gap:1.1rem; margin-top:.9rem; padding-top:.8rem; border-top:1px solid var(--line-soft); }
+  .player .kd div span{ font-family:"JetBrains Mono"; font-size:.62rem; letter-spacing:.12em; color:var(--ink-faint); text-transform:uppercase; display:block; }
+  .player .kd div b{ font-family:"Chakra Petch"; font-size:1.15rem; color:var(--cyan); }
+
+  /* ---------- Schedule ---------- */
+  .matches{ display:flex; flex-direction:column; gap:.7rem; }
+  .match{
+    display:grid; grid-template-columns:auto 1fr auto auto; gap:1.4rem; align-items:center;
+    background:var(--panel); border:1px solid var(--line-soft); padding:1.1rem 1.4rem; position:relative;
+    transition:border-color .3s,background .3s,transform .3s var(--ease);
+  }
+  .match:hover{ border-color:var(--magenta); background:var(--panel-2); transform:translateX(6px); }
+  .match .date{ font-family:"JetBrains Mono"; font-size:var(--step--1); color:var(--ink-dim); letter-spacing:.06em; }
+  .match .date b{ color:var(--cyan); display:block; font-family:"Chakra Petch"; font-size:1.4rem; }
+  .match .vs{ display:flex; align-items:center; gap:1rem; font-family:"Chakra Petch"; text-transform:uppercase; font-size:var(--step-1); }
+  .match .vs .op{ color:var(--ink-dim); }
+  .match .vs .x{ font-family:"JetBrains Mono"; color:var(--magenta); font-size:.9rem; }
+  .match .league{ font-family:"JetBrains Mono"; font-size:.7rem; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-faint); }
+  .match .stat{ font-family:"JetBrains Mono"; font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; padding:.35rem .7rem; border:1px solid var(--line); color:var(--cyan); white-space:nowrap; }
+  .match .stat.live{ color:var(--void); background:var(--magenta); border-color:var(--magenta); animation:pulse 1.6s infinite; }
+  .match .stat.win{ color:var(--ok); border-color:rgba(61,255,171,.4); }
+
+  /* ---------- Achievements ---------- */
+  .trophies{ display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+  .trophy{ background:var(--panel); border:1px solid var(--line-soft); padding:1.6rem; position:relative; overflow:hidden; }
+  .trophy::after{ content:""; position:absolute; top:0; right:0; width:60px; height:60px; background:radial-gradient(circle at top right,rgba(255,208,0,.22),transparent 70%); }
+  .trophy .yr{ font-family:"JetBrains Mono"; font-size:var(--step--1); color:var(--amber); letter-spacing:.2em; }
+  .trophy h3{ font-family:"Chakra Petch"; font-size:var(--step-1); text-transform:uppercase; margin:.4rem 0 .3rem; }
+  .trophy p{ color:var(--ink-dim); font-size:var(--step--1); }
+  .trophy .place{ font-family:"Chakra Petch"; font-size:3rem; color:transparent; -webkit-text-stroke:1.5px var(--magenta); position:absolute; bottom:.4rem; right:1rem; opacity:.5; }
+
+  /* ---------- Sponsors ---------- */
+  .sponsors{ border-block:1px solid var(--line); padding:3rem 0; }
+  .sponsor-grid{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:2.6rem; }
+  .sponsor{ display:flex; align-items:center; gap:.6rem; color:var(--ink-faint); font-family:"Chakra Petch"; font-weight:700; letter-spacing:.1em; text-transform:uppercase; font-size:1.2rem; transition:color .3s,filter .3s; filter:grayscale(1); }
+  .sponsor:hover{ color:var(--ink); filter:grayscale(0) drop-shadow(0 0 10px rgba(0,240,255,.4)); }
+  .sponsor svg{ width:26px; height:26px; }
+
+  /* ---------- Shop teaser ---------- */
+  .shop{ display:grid; grid-template-columns:1.1fr .9fr; gap:1rem; align-items:stretch; }
+  .shop__feat{ position:relative; background:linear-gradient(150deg,var(--panel-2),var(--void)); border:1px solid var(--line); padding:2.4rem; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; min-height:340px; }
+  .shop__feat .glow{ position:absolute; width:24vmax; aspect-ratio:1; border-radius:50%; background:var(--magenta); filter:blur(80px); opacity:.25; bottom:-30%; right:-10%; }
+  .shop__feat .jersey{ position:absolute; right:-2%; top:50%; transform:translateY(-50%); width:52%; opacity:.9; }
+  .shop__feat h3{ font-family:"Chakra Petch"; font-size:var(--step-2); text-transform:uppercase; max-width:12ch; }
+  .shop__side{ display:grid; grid-template-rows:1fr 1fr; gap:1rem; }
+  .merch{ position:relative; background:var(--panel); border:1px solid var(--line-soft); padding:1.4rem; display:flex; align-items:center; gap:1.2rem; overflow:hidden; transition:border-color .3s,transform .3s var(--ease); }
+  .merch:hover{ border-color:var(--cyan); transform:translateY(-4px); }
+  .merch .thumb{ width:84px; height:84px; flex:0 0 auto; background:var(--panel-2); border:1px solid var(--line-soft); display:grid; place-items:center; }
+  .merch .thumb svg{ width:56px; height:56px; }
+  .merch h4{ font-family:"Chakra Petch"; text-transform:uppercase; font-size:var(--step-1); }
+  .merch .price{ font-family:"JetBrains Mono"; color:var(--cyan); font-size:var(--step--1); letter-spacing:.1em; }
+  .merch .tag{ font-family:"JetBrains Mono"; font-size:.6rem; letter-spacing:.16em; text-transform:uppercase; color:var(--magenta); }
+
+  /* ---------- Join CTA ---------- */
+  .join{ position:relative; text-align:center; padding:6rem 0; overflow:hidden; }
+  .join::before{ content:""; position:absolute; inset:0; background:radial-gradient(60% 90% at 50% 50%,rgba(255,31,143,.12),transparent 70%); }
+  .join h2{ font-size:var(--step-3); text-transform:uppercase; letter-spacing:-.01em; }
+  .join h2 em{ font-style:normal; color:transparent; -webkit-text-stroke:1.5px var(--magenta); }
+  .join p{ color:var(--ink-dim); max-width:46ch; margin:1.1rem auto 1.8rem; }
+
+  /* ---------- Footer ---------- */
+  footer{ border-top:1px solid var(--line); padding:4rem 0 2rem; position:relative; z-index:2; }
+  .foot-top{ display:grid; grid-template-columns:1.4fr repeat(3,1fr); gap:2rem; margin-bottom:3rem; }
+  .foot-brand .brand{ font-size:1.4rem; margin-bottom:1rem; }
+  .foot-brand p{ color:var(--ink-dim); max-width:34ch; font-size:var(--step--1); }
+  .foot-col h4{ font-family:"JetBrains Mono"; font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; color:var(--cyan); margin-bottom:1rem; }
+  .foot-col a{ display:block; color:var(--ink-dim); padding:.3rem 0; font-size:var(--step--1); transition:color .2s,padding-left .2s; }
+  .foot-col a:hover{ color:var(--ink); padding-left:.4rem; }
+  .foot-wordmark{ font-family:"Chakra Petch"; font-weight:700; font-size:clamp(3rem,14vw,11rem); line-height:.8; text-transform:uppercase; letter-spacing:-.02em; color:transparent; -webkit-text-stroke:1px rgba(255,255,255,.09); text-align:center; margin:1rem 0; user-select:none; }
+  .foot-bot{ display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; padding-top:1.6rem; border-top:1px solid var(--line-soft); }
+  .foot-bot p,.foot-bot a{ font-family:"JetBrains Mono"; font-size:.7rem; letter-spacing:.1em; color:var(--ink-faint); }
+  .foot-bot a:hover{ color:var(--cyan); }
+
+  /* ---------- Custom cursor ---------- */
+  .cursor,.cursor-dot{ display:none; }
+  @media (hover:hover) and (pointer:fine){
+    .cursor{ display:block; position:fixed; top:0; left:0; width:34px; height:34px; border:1px solid var(--cyan); border-radius:50%; pointer-events:none; z-index:150; transform:translate(-50%,-50%); transition:width .2s,height .2s,background .2s,border-color .2s; mix-blend-mode:screen; }
+    .cursor-dot{ display:block; position:fixed; top:0; left:0; width:5px; height:5px; background:var(--magenta); border-radius:50%; pointer-events:none; z-index:151; transform:translate(-50%,-50%); }
+    .cursor.hot{ width:56px; height:56px; border-color:var(--magenta); background:rgba(255,31,143,.08); }
+    body.cur-on,body.cur-on *{ cursor:none; }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1000px){
+    .roster{ grid-template-columns:repeat(2,1fr); }
+    .trophies{ grid-template-columns:repeat(2,1fr); }
+    .hero .wrap{ grid-template-columns:1fr; }
+    .emblem{ order:-1; max-width:300px; }
+    .foot-top{ grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width:720px){
+    .nav-links{ display:none; }
+    .burger{ display:block; }
+    .shop{ grid-template-columns:1fr; }
+    .shop__feat .jersey{ opacity:.35; }
+    .match{ grid-template-columns:auto 1fr; row-gap:.6rem; }
+    .match .league,.match .stat{ grid-column:2; justify-self:start; }
+    .hero__stats{ gap:1.4rem; }
+    section{ padding:4.4rem 0; }
+  }
+  @media (max-width:520px){
+    .roster{ grid-template-columns:1fr; }
+    .trophies{ grid-template-columns:1fr; }
+    .foot-top{ grid-template-columns:1fr; }
+    .nav-cta .btn--ghost{ display:none; }
+  }
+
+  /* ---------- Reduced motion: universal reset + real fallbacks ---------- */
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important; }
+    .ticker__row{ animation:none; }
+    .hero__grid{ transform:none; opacity:.28; }
+    .reveal{ opacity:1; transform:none; }
+    h1.hero__title .l>span{ transform:none; }
+    #pre{ display:none; }
+    .cursor,.cursor-dot{ display:none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Preloader -->
+<div id="pre" aria-hidden="true">
+  <div class="pre-box">
+    <div class="pre-logo">VOLT<b>HEX</b></div>
+    <div class="pre-bar"><i id="preBar"></i></div>
+    <div class="pre-num mono"><span id="preNum">000</span> // BOOTING RIG</div>
+  </div>
+</div>
+
+<div class="cursor" id="cur" aria-hidden="true"></div>
+<div class="cursor-dot" id="curDot" aria-hidden="true"></div>
+
+<!-- Header -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#" class="brand" aria-label="VOLTHEX home">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+        <polygon points="20,3 35,11.5 35,28.5 20,37 5,28.5 5,11.5" fill="none" stroke="var(--cyan)" stroke-width="2"/>
+        <polygon points="20,11 27.5,15.5 27.5,24.5 20,29 12.5,24.5 12.5,15.5" fill="var(--magenta)" opacity=".85"/>
+        <path d="M20 11 L20 29 M12.5 15.5 L27.5 24.5" stroke="var(--void)" stroke-width="1.4"/>
+      </svg>
+      VOLT<b>HEX</b>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#roster">Roster</a>
+      <a href="#schedule">Matches</a>
+      <a href="#trophies">Titles</a>
+      <a href="#shop">Armory</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#schedule" class="btn btn--ghost" data-cursor>Watch Live</a>
+      <a href="#join" class="btn btn--mag" data-cursor>Join</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile menu -->
+<div id="mobile" aria-hidden="true">
+  <button class="m-close" id="mClose" aria-label="Close menu">&times;</button>
+  <a href="#roster">Roster</a>
+  <a href="#schedule">Matches</a>
+  <a href="#trophies">Titles</a>
+  <a href="#shop">Armory</a>
+  <a href="#join">Join the Squad</a>
+</div>
+
+<main id="main">
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="hero__grid" aria-hidden="true"></div>
+    <div class="hero__glow a" aria-hidden="true"></div>
+    <div class="hero__glow b" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero__copy">
+        <div class="hero__tag"><span class="dot"></span><span>Live · Regional Qualifiers // Bracket A</span></div>
+        <h1 class="hero__title" id="hero-h">
+          <span class="l"><span>Play</span></span>
+          <span class="l"><span>Like the</span></span>
+          <span class="l"><span><em>Grid</em> is</span></span>
+          <span class="l"><span>Watching</span></span>
+        </h1>
+        <p class="hero__sub">VOLTHEX is a competitive collective forged in overtime — five disciplines, one circuit, zero flinch. Lock in with the squad or catch every round live.</p>
+        <div class="hero__cta">
+          <a href="#join" class="btn" data-cursor>Join the Squad</a>
+          <a href="#schedule" class="btn btn--ghost" data-cursor>▶ Watch Next Match</a>
+        </div>
+        <div class="hero__stats">
+          <div class="s"><b>14<i>×</i></b><span>Major Titles</span></div>
+          <div class="s"><b>2.4<i>M</i></b><span>Circuit Fans</span></div>
+          <div class="s"><b>#3</b><span>World Ranking</span></div>
+        </div>
+      </div>
+      <div class="emblem" aria-hidden="true">
+        <svg viewBox="0 0 300 300" role="img" aria-label="VOLTHEX hex emblem">
+          <defs>
+            <linearGradient id="eg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="var(--cyan)"/>
+              <stop offset="1" stop-color="var(--magenta)"/>
+            </linearGradient>
+          </defs>
+          <g class="spin">
+            <polygon points="150,20 262,85 262,215 150,280 38,215 38,85" fill="none" stroke="url(#eg)" stroke-width="1.5" opacity=".5"/>
+            <circle cx="150" cy="20" r="4" fill="var(--cyan)"/>
+            <circle cx="262" cy="215" r="4" fill="var(--magenta)"/>
+            <circle cx="38" cy="85" r="3" fill="var(--cyan)"/>
+          </g>
+          <g class="spin rev">
+            <polygon points="150,58 226,102 226,190 150,234 74,190 74,102" fill="none" stroke="var(--line)" stroke-width="1" stroke-dasharray="6 8"/>
+          </g>
+          <polygon points="150,74 210,108 210,176 150,210 90,176 90,108" fill="url(#eg)" opacity=".14"/>
+          <polygon points="150,74 210,108 210,176 150,210 90,176 90,108" fill="none" stroke="var(--cyan)" stroke-width="2" filter="drop-shadow(0 0 8px var(--cyan))"/>
+          <path d="M150 100 L150 184 M118 128 L182 156" stroke="var(--magenta)" stroke-width="3" stroke-linecap="round" filter="drop-shadow(0 0 6px var(--magenta))"/>
+          <text x="150" y="252" text-anchor="middle" fill="var(--ink-dim)" font-family="JetBrains Mono,monospace" font-size="11" letter-spacing="4">EST. 2019</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ticker -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__row" id="ticker">
+      <span>Now playing <b>VOLTHEX</b> vs <i>Iron Meridian</i> — Map 3 <b>LIVE</b></span>
+      <span>Roster lock <i>closes in 4 days</i></span>
+      <span>New drop: <b>Overtime Jersey</b> // Neon Edition</span>
+      <span>Tryouts open — <i>submit your VOD</i></span>
+    </div>
+  </div>
+
+  <!-- Roster -->
+  <section id="roster" aria-labelledby="roster-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="kicker">// 01 — The Squad</p>
+          <h2 id="roster-h">Active <em>Roster</em></h2>
+        </div>
+        <p>Five signal-callers, one comms channel. Hover a card to pull the operator's live circuit line.</p>
+      </div>
+      <div class="roster" id="rosterGrid">
+        <!-- Players injected -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Schedule -->
+  <section id="schedule" aria-labelledby="sched-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="kicker mag">// 02 — Fixture Board</p>
+          <h2 id="sched-h">Match <em>Schedule</em></h2>
+        </div>
+        <p>All times in circuit-standard UTC. Live rounds stream free on the VOLTHEX channel.</p>
+      </div>
+      <div class="matches" id="matches"></div>
+    </div>
+  </section>
+
+  <!-- Achievements -->
+  <section id="trophies" aria-labelledby="troph-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="kicker">// 03 — Trophy Case</p>
+          <h2 id="troph-h">Silverware <em>& Titles</em></h2>
+        </div>
+        <p>Fourteen majors and counting. The bracket remembers.</p>
+      </div>
+      <div class="trophies" id="trophies"></div>
+    </div>
+  </section>
+
+  <!-- Sponsors -->
+  <section class="sponsors" aria-label="Partners">
+    <div class="wrap">
+      <p class="kicker" style="text-align:center;margin-bottom:1.6rem">// Backed by the grid</p>
+      <div class="sponsor-grid" id="sponsors"></div>
+    </div>
+  </section>
+
+  <!-- Shop teaser -->
+  <section id="shop" aria-labelledby="shop-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="kicker mag">// 04 — The Armory</p>
+          <h2 id="shop-h">Gear <em>Up</em></h2>
+        </div>
+        <p>Match-worn cuts and cold-boot peripherals. Limited neon runs — when they're gone, they're gone.</p>
+      </div>
+      <div class="shop reveal">
+        <div class="shop__feat clip">
+          <div class="glow" aria-hidden="true"></div>
+          <svg class="jersey" viewBox="0 0 200 220" aria-hidden="true">
+            <path d="M60 20 L80 10 Q100 24 120 10 L140 20 L175 45 L160 80 L145 70 L145 200 Q100 210 55 200 L55 70 L40 80 L25 45 Z" fill="var(--panel-2)" stroke="var(--cyan)" stroke-width="2"/>
+            <path d="M80 10 Q100 24 120 10 L112 34 Q100 42 88 34 Z" fill="var(--magenta)" opacity=".8"/>
+            <text x="100" y="130" text-anchor="middle" fill="var(--cyan)" font-family="Chakra Petch,sans-serif" font-size="52" font-weight="700">07</text>
+            <text x="100" y="165" text-anchor="middle" fill="var(--ink-dim)" font-family="JetBrains Mono" font-size="11" letter-spacing="3">VOLTHEX</text>
+          </svg>
+          <div>
+            <p class="kicker">Drop 07 // Overtime</p>
+            <h3>The Neon Kit Is Live</h3>
+          </div>
+          <div>
+            <p style="color:var(--ink-dim);max-width:26ch;margin-bottom:1.2rem;font-size:var(--step--1)">Sublimated pro jersey with reactive-ink sleeve. Ships worldwide from the locker.</p>
+            <a href="#" class="btn" data-cursor>Shop the Drop — $79</a>
+          </div>
+        </div>
+        <div class="shop__side">
+          <div class="merch clip-r">
+            <div class="thumb">
+              <svg viewBox="0 0 60 60" aria-hidden="true">
+                <rect x="8" y="20" width="44" height="24" rx="3" fill="none" stroke="var(--cyan)" stroke-width="2"/>
+                <rect x="14" y="26" width="8" height="6" fill="var(--magenta)"/>
+                <rect x="26" y="26" width="8" height="6" fill="var(--ink-dim)"/>
+                <rect x="38" y="26" width="8" height="6" fill="var(--ink-dim)"/>
+                <rect x="14" y="35" width="32" height="4" fill="var(--cyan)" opacity=".5"/>
+              </svg>
+            </div>
+            <div>
+              <span class="tag">New</span>
+              <h4>Hex60 Keyboard</h4>
+              <p class="price">$129 · low-profile</p>
+            </div>
+          </div>
+          <div class="merch clip-r">
+            <div class="thumb">
+              <svg viewBox="0 0 60 60" aria-hidden="true">
+                <path d="M30 12 Q46 12 46 32 L46 42 Q46 50 38 50 L22 50 Q14 50 14 42 L14 32 Q14 12 30 12" fill="none" stroke="var(--cyan)" stroke-width="2"/>
+                <circle cx="30" cy="30" r="5" fill="var(--magenta)"/>
+                <path d="M14 34 L46 34" stroke="var(--ink-dim)" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <div>
+              <span class="tag">Restock</span>
+              <h4>Voltcap Snapback</h4>
+              <p class="price">$34 · one size</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Join CTA -->
+  <section class="join" id="join" aria-labelledby="join-h">
+    <div class="wrap">
+      <p class="kicker" style="justify-content:center;display:flex">// Enlistment open</p>
+      <h2 id="join-h">Think You Can <em>Hang?</em></h2>
+      <p>Tryouts run every off-season. Drop your VOD, your ranks, and your worst clutch. If the grid likes what it sees, we'll be in your DMs.</p>
+      <div style="display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap">
+        <a href="#" class="btn btn--mag" data-cursor>Submit Your VOD</a>
+        <a href="#roster" class="btn btn--ghost" data-cursor>Meet the Roster</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="brand" style="font-family:'Chakra Petch';font-weight:700;letter-spacing:.16em">VOLT<b style="color:var(--cyan)">HEX</b></div>
+        <p>A competitive esports collective running on caffeine, frame data, and spite since 2019.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Team</h4>
+        <a href="#roster">Roster</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#trophies">Achievements</a>
+        <a href="#join">Tryouts</a>
+      </div>
+      <div class="foot-col">
+        <h4>Watch</h4>
+        <a href="#">Live Stream</a>
+        <a href="#">VOD Archive</a>
+        <a href="#">Highlights</a>
+        <a href="#">Press Kit</a>
+      </div>
+      <div class="foot-col">
+        <h4>Channels</h4>
+        <a href="#">Discord</a>
+        <a href="#">Twitch</a>
+        <a href="#">YouTube</a>
+        <a href="#">X / Twitter</a>
+      </div>
+    </div>
+    <div class="foot-wordmark" aria-hidden="true">VOLTHEX</div>
+    <div class="foot-bot">
+      <p>© 2025 VOLTHEX Collective — a fictional demo brand.</p>
+      <div style="display:flex;gap:1.4rem">
+        <a href="#">Privacy</a>
+        <a href="#">Conduct</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Data ---------- */
+  var players = [
+    {no:'01',role:'IGL // Entry',name:'Kestrel',handle:'@kestrel_v',kd:'1.42',hs:'61%',hue:'var(--cyan)'},
+    {no:'02',role:'Duelist',name:'Nyx',handle:'@nyx.exe',kd:'1.68',hs:'58%',hue:'var(--magenta)'},
+    {no:'03',role:'Controller',name:'Halcyon',handle:'@hal_cyon',kd:'1.21',hs:'49%',hue:'var(--cyan)'},
+    {no:'04',role:'Sentinel',name:'Bastion',handle:'@bastion__',kd:'1.15',hs:'44%',hue:'var(--magenta)'},
+    {no:'05',role:'Flex // Sniper',name:'Vesper',handle:'@vesper.gg',kd:'1.53',hs:'67%',hue:'var(--cyan)'},
+    {no:'06',role:'Sub // Analyst',name:'Cobalt',handle:'@cobalt_ops',kd:'1.09',hs:'52%',hue:'var(--magenta)'}
+  ];
+  var matches = [
+    {d:'12',m:'JUL',op:'Iron Meridian',lg:'Nova Circuit · Grand Final',st:'LIVE',cls:'live'},
+    {d:'18',m:'JUL',op:'Static Vanguard',lg:'Regional Qualifier · UB',st:'19:00 UTC',cls:''},
+    {d:'24',m:'JUL',op:'Null Syndicate',lg:'Nova Circuit · Week 6',st:'21:30 UTC',cls:''},
+    {d:'02',m:'JUL',op:'Ember Protocol',lg:'Invitational · Semi',st:'WON 3–1',cls:'win'},
+    {d:'27',m:'JUN',op:'Glitch Dynasty',lg:'Nova Circuit · Week 5',st:'WON 2–0',cls:'win'}
+  ];
+  var trophies = [
+    {yr:'2024',t:'Nova World Championship',d:'Beat Iron Meridian 3–2 in Berlin.',p:'1ST'},
+    {yr:'2024',t:'Apex Invitational',d:'Undefeated group stage run.',p:'1ST'},
+    {yr:'2023',t:'Continental Masters',d:'Reverse sweep for the ages.',p:'1ST'},
+    {yr:'2023',t:'Overclock Open',d:'Rookie squad, veteran nerves.',p:'2ND'},
+    {yr:'2022',t:'Neon League Split S2',d:'First major on home soil.',p:'1ST'},
+    {yr:'2021',t:'Grid Rising Cup',d:'The one that started it all.',p:'3RD'}
+  ];
+  var sponsors = ['PULSAR','KRYON','NOVA-9','DECIBEL','HEXWARE','ZEROFPS'];
+
+  function h(html){ var t=document.createElement('template'); t.innerHTML=html.trim(); return t.content.firstChild; }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+
+  /* avatar: procedural HUD portrait */
+  function avatar(seed, hue){
+    return '<svg viewBox="0 0 120 120" role="img" aria-label="Operator portrait for '+esc(seed)+'">'
+      +'<rect x="2" y="2" width="116" height="116" fill="var(--void)" stroke="var(--line-soft)"/>'
+      +'<polygon points="60,26 84,40 84,68 60,86 36,68 36,40" fill="none" stroke="'+hue+'" stroke-width="1.5" opacity=".5"/>'
+      +'<circle cx="60" cy="52" r="18" fill="none" stroke="'+hue+'" stroke-width="2"/>'
+      +'<path d="M34 104 Q60 78 86 104" fill="none" stroke="'+hue+'" stroke-width="2"/>'
+      +'<circle cx="60" cy="52" r="7" fill="'+hue+'" opacity=".85"/>'
+      +'<line x1="60" y1="10" x2="60" y2="20" stroke="'+hue+'" stroke-width="1.5"/>'
+      +'<text x="60" y="118" text-anchor="middle" fill="var(--ink-faint)" font-family="JetBrains Mono" font-size="7" letter-spacing="2">'+esc(seed.toUpperCase())+'</text>'
+      +'</svg>';
+  }
+
+  /* ---------- Build roster ---------- */
+  var rg = document.getElementById('rosterGrid');
+  players.forEach(function(p){
+    var el = h(
+      '<a class="player clip" href="#" tabindex="0" aria-label="'+esc(p.name)+', '+esc(p.role)+'" data-cursor>'
+      +'<span class="no" aria-hidden="true">'+p.no+'</span>'
+      +'<span class="role">'+esc(p.role)+'</span>'
+      +'<div class="avatar">'+avatar(p.name,p.hue)+'</div>'
+      +'<h3>'+esc(p.name)+'</h3>'
+      +'<div class="handle">'+esc(p.handle)+'</div>'
+      +'<div class="kd"><div><span>K/D</span><b>'+p.kd+'</b></div><div><span>HS%</span><b>'+p.hs+'</b></div></div>'
+      +'</a>');
+    rg.appendChild(el);
+  });
+
+  /* ---------- Build matches ---------- */
+  var mm = document.getElementById('matches');
+  matches.forEach(function(m){
+    var el = h(
+      '<div class="match">'
+      +'<div class="date"><b>'+m.d+'</b>'+m.m+'</div>'
+      +'<div class="vs"><span>VOLTHEX</span> <span class="x">VS</span> <span class="op">'+esc(m.op)+'</span></div>'
+      +'<div class="league">'+esc(m.lg)+'</div>'
+      +'<div class="stat '+m.cls+'">'+esc(m.st)+'</div>'
+      +'</div>');
+    mm.appendChild(el);
+  });
+
+  /* ---------- Build trophies ---------- */
+  var tw = document.getElementById('trophies');
+  trophies.forEach(function(t){
+    var el = h(
+      '<div class="trophy clip">'
+      +'<div class="yr">'+t.yr+'</div>'
+      +'<h3>'+esc(t.t)+'</h3>'
+      +'<p>'+esc(t.d)+'</p>'
+      +'<span class="place" aria-hidden="true">'+t.p+'</span>'
+      +'</div>');
+    tw.appendChild(el);
+  });
+
+  /* ---------- Build sponsors ---------- */
+  var sp = document.getElementById('sponsors');
+  sponsors.forEach(function(s){
+    var el = h(
+      '<a class="sponsor" href="#" aria-label="Partner '+esc(s)+'" data-cursor>'
+      +'<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg>'
+      +esc(s)+'</a>');
+    sp.appendChild(el);
+  });
+
+  /* ---------- Duplicate ticker for seamless loop ---------- */
+  var tk = document.getElementById('ticker');
+  if(tk && !RM){ tk.innerHTML += tk.innerHTML; }
+
+  /* ---------- Preloader ---------- */
+  var pre = document.getElementById('pre');
+  if(RM){ if(pre) pre.classList.add('done'); document.body.classList.remove('preload'); }
+  else {
+    var bar = document.getElementById('preBar'), num = document.getElementById('preNum');
+    var n = 0;
+    var iv = setInterval(function(){
+      n += Math.random()*16 + 6; if(n>=100){ n=100; clearInterval(iv); setTimeout(finish, 320); }
+      bar.style.width = n+'%';
+      num.textContent = String(Math.floor(n)).padStart(3,'0');
+    }, 130);
+    function finish(){ pre.classList.add('done'); heroIn(); }
+    setTimeout(function(){ if(!pre.classList.contains('done')){ clearInterval(iv); finish(); } }, 3500);
+  }
+
+  /* ---------- Hero line reveal ---------- */
+  function heroIn(){
+    if(RM) return;
+    var lines = document.querySelectorAll('.hero__title .l > span');
+    lines.forEach(function(l,i){
+      l.style.transition = 'transform .9s cubic-bezier(.16,1,.3,1)';
+      l.style.transitionDelay = (0.08*i)+'s';
+      requestAnimationFrame(function(){ l.style.transform='translateY(0)'; });
+    });
+  }
+  // if reduced motion, spans are already at rest via CSS; also reveal on load fallback:
+  if(RM){ document.querySelectorAll('.hero__title .l > span').forEach(function(l){ l.style.transform='none'; }); }
+
+  /* ---------- Scroll reveals ---------- */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.14, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  // stagger player/match/trophy cards
+  function staggerObserve(sel){
+    var items = document.querySelectorAll(sel);
+    var o = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          var idx = Array.prototype.indexOf.call(items, e.target);
+          e.target.style.transition='opacity .6s var(--ease),transform .6s var(--ease)';
+          e.target.style.transitionDelay=(RM?0:(idx%6)*0.06)+'s';
+          e.target.style.opacity='1'; e.target.style.transform='none';
+          o.unobserve(e.target);
+        }
+      });
+    },{threshold:.1});
+    items.forEach(function(el){ if(!RM){ el.style.opacity='0'; el.style.transform='translateY(24px)'; } o.observe(el); });
+  }
+  staggerObserve('.player'); staggerObserve('.match'); staggerObserve('.trophy');
+
+  /* ---------- Sticky header: shrink + hide on scroll down ---------- */
+  var nav = document.getElementById('nav'), lastY = 0;
+  addEventListener('scroll', function(){
+    var y = scrollY;
+    nav.classList.toggle('stuck', y > 40);
+    if(y > lastY && y > 260){ nav.classList.add('hide'); } else { nav.classList.remove('hide'); }
+    lastY = y;
+  }, {passive:true});
+
+  /* ---------- Mobile menu ---------- */
+  var burger = document.getElementById('burger'), mob = document.getElementById('mobile'), mClose = document.getElementById('mClose');
+  function openMenu(){ mob.classList.add('open'); mob.setAttribute('aria-hidden','false'); burger.setAttribute('aria-expanded','true'); }
+  function closeMenu(){ mob.classList.remove('open'); mob.setAttribute('aria-hidden','true'); burger.setAttribute('aria-expanded','false'); }
+  burger.addEventListener('click', openMenu);
+  mClose.addEventListener('click', closeMenu);
+  mob.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeMenu); });
+  addEventListener('keydown', function(e){ if(e.key==='Escape') closeMenu(); });
+
+  /* ---------- Custom cursor (desktop, fine pointer only) ---------- */
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches && !RM){
+    var cur = document.getElementById('cur'), dot = document.getElementById('curDot');
+    document.body.classList.add('cur-on');
+    var cx=innerWidth/2, cy=innerHeight/2, tx=cx, ty=cy;
+    addEventListener('pointermove', function(e){ tx=e.clientX; ty=e.clientY; dot.style.transform='translate('+tx+'px,'+ty+'px) translate(-50%,-50%)'; });
+    (function raf(){ cx+=(tx-cx)*.18; cy+=(ty-cy)*.18; cur.style.transform='translate('+cx+'px,'+cy+'px) translate(-50%,-50%)'; requestAnimationFrame(raf); })();
+    document.addEventListener('mouseover', function(e){ if(e.target.closest('[data-cursor]')) cur.classList.add('hot'); });
+    document.addEventListener('mouseout', function(e){ if(e.target.closest('[data-cursor]')) cur.classList.remove('hot'); });
+  }
+})();
+</script>
+</body>
+</html>

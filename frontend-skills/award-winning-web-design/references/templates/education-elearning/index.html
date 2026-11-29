@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bloomwork — Learn to design & ship real products</title>
+<meta name="description" content="Bloomwork is a friendly 10-week product design & build bootcamp. Live cohorts, a clear curriculum, and a real portfolio you can show." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+<style>
+/* ============================== TOKENS ============================== */
+:root{
+  /* friendly bright + neutral */
+  --paper:#fbf7f0;        /* warm neutral canvas */
+  --paper-2:#f4ecdf;      /* deeper neutral band */
+  --card:#ffffff;
+  --ink:#2a2540;          /* deep indigo-ink, never pure black */
+  --ink-2:#5b5470;        /* muted body */
+  --ink-3:#8b849c;        /* captions */
+  --grape:#7b5cff;        /* dominant friendly hue */
+  --grape-deep:#5a3fd6;
+  --sky:#38bdf8;          /* accent 1 */
+  --coral:#ff7a6b;        /* accent 2 */
+  --sun:#ffcf4d;          /* accent 3 (warm) */
+  --mint:#4fd8a6;         /* success / outcome */
+  --line:#ece3d5;         /* hairline on neutral */
+
+  --r-sm:16px; --r-md:24px; --r-lg:34px; --r-xl:48px;
+  --shadow-clay:
+     18px 18px 40px rgba(64,44,120,.14),
+     -10px -10px 28px rgba(255,255,255,.75);
+  --shadow-press:
+     inset 8px 8px 18px rgba(64,44,120,.16),
+     inset -8px -8px 18px rgba(255,255,255,.8);
+  --spring:cubic-bezier(.34,1.42,.5,1);
+  --disp:sans-serif;
+  --mw:1200px;
+  --gap:clamp(.9rem, .5rem + 1.4vw, 1.35rem);
+
+  --step--1:clamp(.82rem, .78rem + .18vw, .92rem);
+  --step-0:clamp(1rem, .94rem + .3vw, 1.15rem);
+  --step-1:clamp(1.2rem, 1.08rem + .5vw, 1.5rem);
+  --step-2:clamp(1.5rem, 1.25rem + 1vw, 2.1rem);
+  --step-3:clamp(2rem, 1.5rem + 2.2vw, 3.3rem);
+  --step-4:clamp(2.7rem, 1.7rem + 4.5vw, 5.6rem);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:var(--step-0); line-height:1.62; -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4,.disp{
+  font-family:"Baloo 2","Nunito",system-ui,sans-serif;
+  line-height:1.02; letter-spacing:-.01em; margin:0; font-weight:800;
+  text-wrap:balance;
+}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+ul{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+
+/* accessibility */
+:focus-visible{outline:3px solid var(--grape);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:#fff;
+  padding:.7rem 1.1rem;border-radius:12px;z-index:200;transition:top .2s}
+.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.wrap{width:min(100% - 2.4rem,var(--mw));margin-inline:auto}
+.eyebrow{font-family:var(--disp);font-family:"Baloo 2",sans-serif;font-weight:700;
+  font-size:var(--step--1);letter-spacing:.16em;text-transform:uppercase;color:var(--grape-deep)}
+.pill{display:inline-flex;align-items:center;gap:.5rem;border-radius:999px;
+  padding:.42rem .95rem;font-weight:700;font-size:var(--step--1)}
+
+/* grain — the finishing pass */
+.grain::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:120;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:.045;mix-blend-mode:multiply;
+}
+
+/* ============================== BUTTONS ============================== */
+.btn{display:inline-flex;align-items:center;gap:.6rem;font-family:"Baloo 2",sans-serif;
+  font-weight:700;border-radius:999px;padding:.95rem 1.7rem;font-size:var(--step-0);
+  transition:transform .18s var(--spring),box-shadow .18s var(--spring),background .2s}
+.btn--primary{background:var(--grape);color:#fff;
+  box-shadow:0 12px 26px rgba(123,92,255,.4),inset 0 -3px 0 rgba(0,0,0,.12),inset 0 2px 0 rgba(255,255,255,.3)}
+.btn--primary:hover{transform:translateY(-3px);box-shadow:0 18px 34px rgba(123,92,255,.5),inset 0 -3px 0 rgba(0,0,0,.12)}
+.btn--primary:active{transform:translateY(1px)}
+.btn--ghost{background:var(--card);color:var(--ink);box-shadow:var(--shadow-clay)}
+.btn--ghost:hover{transform:translateY(-3px)}
+.btn--sun{background:var(--sun);color:var(--ink);box-shadow:0 12px 24px rgba(255,207,77,.5),inset 0 -3px 0 rgba(0,0,0,.08)}
+.btn--sun:hover{transform:translateY(-3px)}
+
+/* ============================== HEADER ============================== */
+header.site{position:fixed;inset:0 0 auto;z-index:100;transition:padding .3s,background .3s,box-shadow .3s}
+header.site{padding:1.1rem 0}
+header.site.scrolled{padding:.5rem 0;background:rgba(251,247,240,.82);
+  backdrop-filter:blur(14px) saturate(150%);box-shadow:0 6px 24px rgba(64,44,120,.09)}
+@supports not (backdrop-filter:blur(2px)){header.site.scrolled{background:var(--paper)}}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:flex;align-items:center;gap:.6rem;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.35rem}
+.brand .mark{width:38px;height:38px;flex:none}
+.nav-links{display:flex;align-items:center;gap:.3rem}
+.nav-links a{padding:.5rem .85rem;border-radius:999px;font-weight:700;font-size:var(--step--1);
+  color:var(--ink-2);transition:color .2s,background .2s}
+.nav-links a:hover{color:var(--ink);background:rgba(123,92,255,.1)}
+.nav-cta{display:flex;align-items:center;gap:.7rem}
+.nav-cta .btn{padding:.6rem 1.2rem}
+.burger{display:none;width:46px;height:46px;border-radius:14px;background:var(--card);
+  box-shadow:var(--shadow-clay);align-items:center;justify-content:center}
+.burger span,.burger span::before,.burger span::after{content:"";display:block;width:20px;height:2.4px;
+  background:var(--ink);border-radius:2px;position:relative;transition:.25s}
+.burger span::before{position:absolute;top:-6px}.burger span::after{position:absolute;top:6px}
+
+/* mobile menu overlay */
+.mobile{position:fixed;inset:0;z-index:99;background:var(--paper);
+  display:flex;flex-direction:column;justify-content:center;gap:.4rem;padding:2rem;
+  transform:translateY(-100%);transition:transform .4s var(--spring);visibility:hidden}
+.mobile.open{transform:translateY(0);visibility:visible}
+.mobile a{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:2rem;padding:.5rem 0;color:var(--ink)}
+.mobile .btn{margin-top:1rem;justify-content:center}
+
+/* ============================== HERO ============================== */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;
+  padding:8.5rem 0 3rem;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(6px);opacity:.5;z-index:0}
+.blob.b1{width:44vmax;height:44vmax;background:radial-gradient(circle at 30% 30%,#c9b8ff,transparent 70%);top:-16vmax;right:-12vmax}
+.blob.b2{width:38vmax;height:38vmax;background:radial-gradient(circle at 40% 40%,#bfe9ff,transparent 70%);bottom:-16vmax;left:-14vmax}
+.blob.b3{width:24vmax;height:24vmax;background:radial-gradient(circle at 50% 50%,#ffe0a8,transparent 70%);top:20%;left:38%;opacity:.35}
+@media (prefers-reduced-motion:no-preference){
+  .blob.b1{animation:drift 22s ease-in-out infinite alternate}
+  .blob.b2{animation:drift 26s ease-in-out infinite alternate-reverse}
+  .blob.b3{animation:drift 30s ease-in-out infinite alternate}
+}
+@keyframes drift{to{transform:translate(6%,5%) scale(1.12)}}
+
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;
+  gap:clamp(1.5rem, 1rem + 3vw, 4rem);align-items:center;width:100%}
+.hero-copy .rating{display:inline-flex;align-items:center;gap:.6rem;background:var(--card);
+  box-shadow:var(--shadow-clay);border-radius:999px;padding:.5rem .95rem;margin-bottom:1.4rem}
+.stars{display:inline-flex;gap:2px;color:var(--sun)}
+.rating b{font-family:"Baloo 2",sans-serif}
+.rating span{color:var(--ink-3);font-weight:600;font-size:var(--step--1)}
+h1{font-size:var(--step-4);margin-bottom:1.1rem}
+h1 .hl{position:relative;color:var(--grape-deep);white-space:nowrap}
+h1 .hl::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.06em;height:.32em;z-index:-1;
+  background:var(--sun);border-radius:999px;transform:rotate(-1.5deg);opacity:.85}
+.hero-sub{font-size:var(--step-1);color:var(--ink-2);max-width:30ch;margin-bottom:1.7rem;font-weight:600}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center}
+.hero-meta{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:1.9rem}
+.hero-meta div{display:flex;flex-direction:column}
+.hero-meta b{font-family:"Baloo 2",sans-serif;font-size:var(--step-1);color:var(--ink)}
+.hero-meta span{font-size:var(--step--1);color:var(--ink-3);font-weight:700}
+
+/* hero bento card cluster */
+.hero-art{position:relative;display:grid;grid-template-columns:repeat(2,1fr);
+  grid-auto-rows:auto;gap:var(--gap)}
+.hcard{background:var(--card);border-radius:var(--r-lg);box-shadow:var(--shadow-clay);padding:1.3rem}
+.hcard--wide{grid-column:span 2}
+.hcard--lesson{display:flex;flex-direction:column;gap:.9rem}
+.hcard .tag{align-self:flex-start;background:rgba(123,92,255,.12);color:var(--grape-deep)}
+.player{position:relative;border-radius:var(--r-md);aspect-ratio:16/10;overflow:hidden;
+  background:linear-gradient(135deg,#7b5cff,#38bdf8)}
+.player .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;
+  background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.player .play svg{margin-left:4px}
+@media (prefers-reduced-motion:no-preference){
+  .player .play{animation:pulse 2.6s ease-in-out infinite}
+}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.hcard h3{font-size:var(--step-1)}
+.progress-line{height:12px;border-radius:999px;background:var(--paper-2);overflow:hidden}
+.progress-line i{display:block;height:100%;border-radius:999px;
+  background:linear-gradient(90deg,var(--grape),var(--sky));width:0;transition:width 1.3s var(--spring)}
+.hcard--stat{background:linear-gradient(135deg,var(--coral),#ff9d72);color:#fff;
+  display:flex;flex-direction:column;justify-content:center}
+.hcard--stat .num{font-family:"Baloo 2",sans-serif;font-size:clamp(2.2rem,7cqi,3rem);line-height:1}
+.hcard--stat small{font-weight:700;opacity:.92}
+.hcard--mint{background:linear-gradient(135deg,var(--mint),#7de8c0);color:#0d5a41;
+  display:flex;flex-direction:column;justify-content:center}
+.hcard--mint .num{font-family:"Baloo 2",sans-serif;font-size:clamp(2.2rem,7cqi,3rem);line-height:1}
+.avatars{display:flex;margin-top:.4rem}
+.avatars span{width:34px;height:34px;border-radius:50%;border:3px solid #fff;margin-left:-10px;
+  display:grid;place-items:center;font-family:"Baloo 2",sans-serif;font-weight:800;color:#fff;font-size:.9rem}
+.avatars span:first-child{margin-left:0}
+
+/* section scaffolding */
+section{position:relative;padding:clamp(3.5rem, 2rem + 5vw, 7rem) 0}
+.sec-head{max-width:60ch;margin-bottom:clamp(1.8rem, 1rem + 2vw, 3rem)}
+.sec-head h2{font-size:var(--step-3);margin:.5rem 0 .7rem}
+.sec-head p{color:var(--ink-2);font-size:var(--step-1);font-weight:600}
+.sec-head.center{margin-inline:auto;text-align:center}
+
+/* marquee */
+.marquee{background:var(--ink);color:var(--paper);padding:1.1rem 0;overflow:hidden;
+  transform:rotate(-1.4deg);margin:2rem 0;border-radius:22px}
+.marquee .track{display:flex;gap:2.5rem;width:max-content;
+  font-family:"Baloo 2",sans-serif;font-weight:700;font-size:var(--step-1);white-space:nowrap}
+.marquee .track span{display:inline-flex;align-items:center;gap:2.5rem}
+.marquee .track b{color:var(--sun)}
+@media (prefers-reduced-motion:no-preference){
+  .marquee .track{animation:scroll 26s linear infinite}
+}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ============================== CURRICULUM (signature) ============================== */
+.curric{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(1.2rem, .6rem + 2.4vw, 3rem);align-items:start}
+.curric-aside{position:sticky;top:6rem}
+.curric-aside .card{background:var(--card);border-radius:var(--r-lg);box-shadow:var(--shadow-clay);padding:1.6rem}
+.path{display:flex;flex-direction:column;gap:.2rem;margin-top:1rem}
+.path-item{display:flex;gap:.9rem;align-items:flex-start;padding:.55rem 0}
+.path-node{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;
+  font-family:"Baloo 2",sans-serif;font-weight:800;color:#fff;background:var(--grape);font-size:.85rem;
+  box-shadow:0 6px 12px rgba(123,92,255,.35)}
+.path-item.done .path-node{background:var(--mint)}
+.path-item:nth-child(2) .path-node{background:var(--sky)}
+.path-item:nth-child(3) .path-node{background:var(--coral)}
+.path-item:nth-child(4) .path-node{background:var(--sun);color:var(--ink)}
+.path-txt b{font-family:"Baloo 2",sans-serif;display:block;line-height:1.2}
+.path-txt span{font-size:var(--step--1);color:var(--ink-3);font-weight:700}
+
+/* module accordion */
+.modules{display:flex;flex-direction:column;gap:var(--gap)}
+.module{background:var(--card);border-radius:var(--r-lg);box-shadow:var(--shadow-clay);overflow:hidden;
+  transition:transform .2s var(--spring)}
+.module:hover{transform:translateY(-2px)}
+.module summary{list-style:none;display:flex;align-items:center;gap:1rem;
+  padding:1.3rem 1.5rem;cursor:pointer;user-select:none}
+.module summary::-webkit-details-marker{display:none}
+.mod-index{width:52px;height:52px;flex:none;border-radius:18px;display:grid;place-items:center;
+  font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.2rem;color:#fff;
+  background:linear-gradient(135deg,var(--grape),var(--grape-deep))}
+.module:nth-child(2) .mod-index{background:linear-gradient(135deg,var(--sky),#0ea5e9)}
+.module:nth-child(3) .mod-index{background:linear-gradient(135deg,var(--coral),#ff9d72)}
+.module:nth-child(4) .mod-index{background:linear-gradient(135deg,var(--mint),#2fbf8b);color:#08402f}
+.module:nth-child(5) .mod-index{background:linear-gradient(135deg,var(--sun),#f5b100);color:var(--ink)}
+.mod-head{flex:1;min-width:0}
+.mod-head h3{font-size:var(--step-1)}
+.mod-head .meta{display:flex;gap:1rem;flex-wrap:wrap;color:var(--ink-3);font-weight:700;font-size:var(--step--1);margin-top:.15rem}
+.mod-chev{width:34px;height:34px;flex:none;border-radius:50%;background:var(--paper-2);
+  display:grid;place-items:center;transition:transform .3s var(--spring),background .2s}
+.module[open] .mod-chev{transform:rotate(180deg);background:rgba(123,92,255,.15)}
+.mod-body{padding:0 1.5rem 1.4rem 5.4rem}
+.mod-body ul{display:grid;gap:.55rem}
+.mod-body li{display:flex;gap:.6rem;align-items:flex-start;color:var(--ink-2);font-weight:600}
+.mod-body li svg{flex:none;margin-top:3px;color:var(--mint)}
+
+/* ============================== INSTRUCTOR ============================== */
+.instructor{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(1.4rem, .8rem + 2.4vw, 3.4rem);align-items:center}
+.tutor-card{background:var(--card);border-radius:var(--r-xl);box-shadow:var(--shadow-clay);
+  padding:2rem;text-align:center;position:relative}
+.tutor-face{width:150px;height:150px;margin:0 auto 1.1rem;border-radius:50%;
+  background:linear-gradient(135deg,var(--grape),var(--sky));display:grid;place-items:center}
+.tutor-card h3{font-size:var(--step-2)}
+.tutor-card .role{color:var(--grape-deep);font-weight:800;margin-bottom:1rem}
+.tutor-badges{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.tutor-badges .pill{background:var(--paper-2);color:var(--ink-2)}
+.instructor-copy h2{font-size:var(--step-3);margin:.5rem 0 1rem}
+.instructor-copy p{color:var(--ink-2);font-size:var(--step-1);font-weight:600;margin-bottom:1.2rem}
+.tutor-quote{border-left:5px solid var(--sun);padding-left:1.1rem;font-style:italic;
+  font-size:var(--step-1);color:var(--ink);font-weight:700}
+
+/* ============================== OUTCOMES / BENTO ============================== */
+.section--soft{background:var(--paper-2)}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(150px,auto);
+  gap:var(--gap);grid-auto-flow:dense}
+.b-cell{background:var(--card);border-radius:var(--r-lg);box-shadow:var(--shadow-clay);
+  padding:1.6rem;display:flex;flex-direction:column;transition:transform .2s var(--spring)}
+.b-cell:hover{transform:translateY(-4px)}
+.b-hero{grid-column:span 2;grid-row:span 2;
+  background:linear-gradient(150deg,var(--grape),var(--grape-deep));color:#fff;justify-content:space-between}
+.b-wide{grid-column:span 2}
+.b-cell .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;margin-bottom:1rem;
+  background:var(--paper-2);color:var(--grape-deep)}
+.b-hero .ic{background:rgba(255,255,255,.2);color:#fff}
+.b-cell h3{font-size:var(--step-1);margin-bottom:.4rem}
+.b-hero h3{font-size:var(--step-2)}
+.b-cell p{color:var(--ink-2);font-weight:600}
+.b-hero p{color:rgba(255,255,255,.9)}
+.build-shot{margin-top:1.2rem;background:rgba(255,255,255,.14);border-radius:var(--r-md);padding:1rem;
+  display:flex;flex-direction:column;gap:.55rem}
+.build-row{display:flex;align-items:center;gap:.7rem}
+.build-row .dot{width:12px;height:12px;border-radius:50%;flex:none}
+.build-row .bar{height:10px;border-radius:999px;background:rgba(255,255,255,.28);flex:1}
+.build-row .bar i{display:block;height:100%;border-radius:999px;background:#fff;width:0;transition:width 1.1s var(--spring)}
+.b-stat .num{font-family:"Baloo 2",sans-serif;font-size:clamp(2.4rem,8cqi,3.4rem);line-height:1;color:var(--coral)}
+.b-stat.alt .num{color:var(--mint)}
+.b-stat small{color:var(--ink-3);font-weight:700}
+
+/* ============================== TESTIMONIALS ============================== */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.quote{background:var(--card);border-radius:var(--r-lg);box-shadow:var(--shadow-clay);padding:1.7rem;
+  transition:transform .2s var(--spring)}
+.quote:nth-child(1){transform:rotate(-1.3deg)}
+.quote:nth-child(3){transform:rotate(1.3deg)}
+.quote:hover{transform:rotate(0) translateY(-4px)}
+.quote .stars{margin-bottom:.7rem}
+.quote p{font-weight:700;font-size:var(--step-1);margin-bottom:1.1rem;color:var(--ink)}
+.q-person{display:flex;align-items:center;gap:.7rem}
+.q-face{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;
+  font-family:"Baloo 2",sans-serif;font-weight:800;color:#fff}
+.q-person b{font-family:"Baloo 2",sans-serif;display:block;line-height:1.2}
+.q-person span{font-size:var(--step--1);color:var(--ink-3);font-weight:700}
+
+/* ============================== PRICING ============================== */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);align-items:stretch}
+.plan{background:var(--card);border-radius:var(--r-xl);box-shadow:var(--shadow-clay);padding:2rem;
+  display:flex;flex-direction:column;transition:transform .2s var(--spring)}
+.plan:hover{transform:translateY(-5px)}
+.plan.feat{background:linear-gradient(160deg,var(--ink),#3a3358);color:#fff;transform:scale(1.03)}
+.plan.feat:hover{transform:scale(1.03) translateY(-5px)}
+.plan .ptag{align-self:flex-start;margin-bottom:1rem}
+.plan h3{font-size:var(--step-2)}
+.plan .price{font-family:"Baloo 2",sans-serif;font-size:clamp(2.4rem,7cqi,3.2rem);margin:.5rem 0 .2rem;line-height:1}
+.plan .price small{font-size:1rem;color:var(--ink-3);font-weight:700}
+.plan.feat .price small{color:rgba(255,255,255,.7)}
+.plan .blurb{color:var(--ink-2);font-weight:600;margin-bottom:1.2rem}
+.plan.feat .blurb{color:rgba(255,255,255,.85)}
+.plan ul{display:grid;gap:.7rem;margin-bottom:1.5rem;flex:1}
+.plan li{display:flex;gap:.6rem;align-items:flex-start;font-weight:600}
+.plan li svg{flex:none;margin-top:3px;color:var(--mint)}
+.plan.feat li svg{color:var(--sun)}
+.plan .btn{width:100%;justify-content:center}
+
+/* ============================== FAQ ============================== */
+.faq-list{max-width:800px;margin-inline:auto;display:flex;flex-direction:column;gap:.9rem}
+.faq{background:var(--card);border-radius:var(--r-md);box-shadow:var(--shadow-clay);overflow:hidden}
+.faq summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:1.2rem 1.4rem;cursor:pointer;font-family:"Baloo 2",sans-serif;font-weight:700;font-size:var(--step-1)}
+.faq summary::-webkit-details-marker{display:none}
+.faq .fplus{width:30px;height:30px;flex:none;border-radius:50%;background:var(--paper-2);
+  display:grid;place-items:center;transition:transform .3s var(--spring),background .2s;position:relative}
+.faq .fplus::before,.faq .fplus::after{content:"";position:absolute;background:var(--grape-deep);border-radius:2px}
+.faq .fplus::before{width:14px;height:2.6px}.faq .fplus::after{width:2.6px;height:14px;transition:transform .3s var(--spring)}
+.faq[open] .fplus{background:rgba(123,92,255,.15)}
+.faq[open] .fplus::after{transform:rotate(90deg) scaleX(0)}
+.faq .fbody{padding:0 1.4rem 1.3rem;color:var(--ink-2);font-weight:600}
+
+/* ============================== ENROLL CTA ============================== */
+.enroll{background:linear-gradient(150deg,var(--grape),var(--grape-deep));color:#fff;
+  border-radius:var(--r-xl);padding:clamp(2.2rem, 1rem + 4vw, 4rem);text-align:center;position:relative;overflow:hidden}
+.enroll h2{font-size:var(--step-3);margin-bottom:.8rem}
+.enroll p{color:rgba(255,255,255,.9);font-size:var(--step-1);font-weight:600;max-width:48ch;margin:0 auto 1.6rem}
+.enroll .actions{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap;position:relative;z-index:2}
+.enroll .decor{position:absolute;border-radius:50%;filter:blur(4px);opacity:.3}
+.enroll .d1{width:16vmax;height:16vmax;background:#fff;top:-6vmax;left:-4vmax}
+.enroll .d2{width:12vmax;height:12vmax;background:var(--sun);bottom:-5vmax;right:-2vmax;opacity:.5}
+.enroll-status{margin-top:1.1rem;font-weight:700;min-height:1.4em;position:relative;z-index:2}
+
+/* ============================== FOOTER ============================== */
+footer.site{padding:clamp(3rem, 2rem + 3vw, 5rem) 0 2rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:2rem}
+.foot-brand p{color:var(--ink-2);font-weight:600;max-width:32ch;margin-top:.8rem}
+.foot-col h4{font-family:"Baloo 2",sans-serif;font-size:var(--step-0);margin-bottom:.8rem}
+.foot-col a{display:block;color:var(--ink-2);font-weight:600;padding:.28rem 0;transition:color .2s}
+.foot-col a:hover{color:var(--grape-deep)}
+.socials{display:flex;gap:.6rem;margin-top:1.1rem}
+.socials a{width:42px;height:42px;border-radius:14px;background:var(--card);box-shadow:var(--shadow-clay);
+  display:grid;place-items:center;color:var(--ink);transition:transform .2s var(--spring)}
+.socials a:hover{transform:translateY(-3px)}
+.foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+  border-top:1px solid var(--line);margin-top:2.5rem;padding-top:1.5rem;color:var(--ink-3);font-weight:700;font-size:var(--step--1)}
+.foot-word{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(3rem,10vw,9rem);
+  line-height:.9;color:var(--paper-2);text-align:center;margin-top:1.5rem;letter-spacing:-.02em;
+  -webkit-text-stroke:2px var(--line)}
+
+/* ============================== REVEAL ============================== */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s var(--spring)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+
+/* ============================== CUSTOM CURSOR ============================== */
+.cursor{position:fixed;top:0;left:0;width:34px;height:34px;border-radius:50%;
+  border:2.5px solid var(--grape);pointer-events:none;z-index:200;
+  transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s,border-color .2s;mix-blend-mode:multiply}
+.cursor.hot{width:56px;height:56px;background:rgba(123,92,255,.14);border-color:var(--grape-deep)}
+@media (hover:hover) and (pointer:fine){body.cursor-on{cursor:none}}
+@media not all and (hover:hover),(pointer:coarse){.cursor{display:none}}
+
+/* ============================== RESPONSIVE ============================== */
+@media (max-width:960px){
+  .nav-links{display:none}
+  .nav-cta .btn--ghost{display:none}
+  .burger{display:flex}
+  .hero-grid{grid-template-columns:1fr;gap:2.5rem}
+  .hero-sub{max-width:none}
+  .curric{grid-template-columns:1fr}
+  .curric-aside{position:static}
+  .instructor{grid-template-columns:1fr}
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .b-hero{grid-column:span 2;grid-row:span 1}
+  .quotes{grid-template-columns:1fr}
+  .plans{grid-template-columns:1fr}
+  .plan.feat{transform:none}.plan.feat:hover{transform:translateY(-5px)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .foot-brand{grid-column:1/-1}
+}
+@media (max-width:560px){
+  .hero-art{grid-template-columns:1fr}
+  .hcard--wide,.hcard--stat,.hcard--mint,.hcard--lesson{grid-column:span 1}
+  .bento{grid-template-columns:1fr}
+  .b-hero,.b-wide{grid-column:span 1}
+  .foot-grid{grid-template-columns:1fr}
+  .mod-body{padding-left:1.5rem}
+  .hero-meta{gap:1rem}
+}
+
+/* reduced motion universal reset + fallbacks */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;scroll-behavior:auto !important}
+  .reveal{opacity:1 !important;transform:none !important}
+  .cursor{display:none !important}
+  .marquee{transform:rotate(-1.4deg)}
+}
+@media (prefers-reduced-transparency:reduce){
+  header.site.scrolled{background:var(--paper)}
+}
+@media (prefers-contrast:more){
+  body{color:#1c1830}
+  :root{--ink-2:#3d3752;--ink-3:#5a5470}
+  .grain::after{display:none}
+}
+</style>
+</head>
+<body class="grain">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="cursor" aria-hidden="true"></div>
+
+<!-- ============================== HEADER ============================== -->
+<header class="site" id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Bloomwork home">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="2" y="2" width="36" height="36" rx="12" fill="#7b5cff"/>
+        <path d="M20 9c-4 4-4 8 0 12 4-4 4-8 0-12z" fill="#ffcf4d"/>
+        <path d="M20 12c-3 3-3 6 0 9 3-3 3-6 0-9z" fill="#fff"/>
+        <circle cx="14" cy="27" r="3.5" fill="#4fd8a6"/>
+        <circle cx="26" cy="27" r="3.5" fill="#ff7a6b"/>
+      </svg>
+      Bloomwork
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#curriculum">Curriculum</a>
+      <a href="#instructor">Instructor</a>
+      <a href="#outcomes">Outcomes</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn--ghost" href="#curriculum">See syllabus</a>
+      <a class="btn btn--primary" href="#pricing">Enroll now</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile" id="mobile-menu" aria-hidden="true">
+  <a href="#curriculum">Curriculum</a>
+  <a href="#instructor">Instructor</a>
+  <a href="#outcomes">Outcomes</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#faq">FAQ</a>
+  <a class="btn btn--primary" href="#pricing">Enroll now</a>
+</div>
+
+<main id="main">
+
+<!-- ============================== HERO ============================== -->
+<section class="hero" aria-labelledby="hero-h">
+  <div class="blob b1" aria-hidden="true"></div>
+  <div class="blob b2" aria-hidden="true"></div>
+  <div class="blob b3" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="rating">
+        <span class="stars" aria-hidden="true">★★★★★</span>
+        <b>4.9</b><span>from 2,300+ graduates</span>
+      </div>
+      <h1 id="hero-h">Design &amp; ship <span class="hl">real products</span> in 10 friendly weeks.</h1>
+      <p class="hero-sub">A live, cohort-based product design bootcamp. Clear weekly modules, real projects, and a portfolio you can actually show.</p>
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="#pricing">Enroll — next cohort Sept 8</a>
+        <a class="btn btn--ghost" href="#curriculum">Explore the curriculum</a>
+      </div>
+      <div class="hero-meta">
+        <div><b>10 weeks</b><span>Part-time · evenings</span></div>
+        <div><b>Live cohorts</b><span>Max 24 learners</span></div>
+        <div><b>4 projects</b><span>Portfolio-ready</span></div>
+      </div>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="hcard hcard--wide hcard--lesson reveal">
+        <span class="pill tag">Week 3 · Live now</span>
+        <div class="player">
+          <span class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="#7b5cff"><path d="M8 5v14l11-7z"/></svg></span>
+        </div>
+        <h3>Prototyping motion &amp; micro-interactions</h3>
+        <div class="progress-line"><i data-fill="72%"></i></div>
+      </div>
+      <div class="hcard hcard--stat reveal d1">
+        <span class="num" data-count="94">0</span>
+        <small>% completion rate</small>
+      </div>
+      <div class="hcard hcard--mint reveal d2">
+        <span class="num" data-count="120">0</span>
+        <small>hours of live coaching</small>
+      </div>
+      <div class="hcard hcard--wide reveal d3">
+        <h3 style="font-size:var(--step-0);margin-bottom:.6rem">Your cohort</h3>
+        <div class="avatars">
+          <span style="background:#7b5cff">A</span>
+          <span style="background:#38bdf8">M</span>
+          <span style="background:#ff7a6b">J</span>
+          <span style="background:#4fd8a6">K</span>
+          <span style="background:#ffcf4d;color:#2a2540">+</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== MARQUEE ============================== -->
+<div class="wrap">
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>Figma <b>·</b> Design systems <b>·</b> User research <b>·</b> Prototyping <b>·</b> Portfolio <b>·</b> Motion <b>·</b> Handoff <b>·</b> Accessibility <b>·</b> </span>
+      <span>Figma <b>·</b> Design systems <b>·</b> User research <b>·</b> Prototyping <b>·</b> Portfolio <b>·</b> Motion <b>·</b> Handoff <b>·</b> Accessibility <b>·</b> </span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================== CURRICULUM ============================== -->
+<section id="curriculum" aria-labelledby="curric-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">The curriculum</span>
+      <h2 id="curric-h">A clear path from blank canvas to shipped project.</h2>
+      <p>Every week has one focus, one live workshop, and one thing you make. No fluff, no lecture marathons — just steady, friendly progress.</p>
+    </div>
+
+    <div class="curric">
+      <aside class="curric-aside">
+        <div class="card reveal">
+          <span class="eyebrow">Your journey</span>
+          <div class="path">
+            <div class="path-item done">
+              <span class="path-node" aria-hidden="true">✓</span>
+              <span class="path-txt"><b>Foundations</b><span>Weeks 1–2</span></span>
+            </div>
+            <div class="path-item">
+              <span class="path-node" aria-hidden="true">2</span>
+              <span class="path-txt"><b>Research &amp; flows</b><span>Weeks 3–4</span></span>
+            </div>
+            <div class="path-item">
+              <span class="path-node" aria-hidden="true">3</span>
+              <span class="path-txt"><b>Interface &amp; systems</b><span>Weeks 5–7</span></span>
+            </div>
+            <div class="path-item">
+              <span class="path-node" aria-hidden="true">4</span>
+              <span class="path-txt"><b>Ship &amp; portfolio</b><span>Weeks 8–10</span></span>
+            </div>
+          </div>
+          <a class="btn btn--sun" href="#pricing" style="width:100%;justify-content:center;margin-top:1.3rem">Save my seat</a>
+        </div>
+      </aside>
+
+      <div class="modules">
+        <details class="module reveal" open>
+          <summary>
+            <span class="mod-index" aria-hidden="true">01</span>
+            <span class="mod-head">
+              <h3>Design foundations that stick</h3>
+              <span class="meta"><span>5 lessons</span><span>Week 1–2</span><span>Live workshop</span></span>
+            </span>
+            <span class="mod-chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2a2540" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></span>
+          </summary>
+          <div class="mod-body">
+            <ul>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Type, spacing &amp; color that read as intentional</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Layout &amp; grids without the guesswork</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Your first polished screen, critiqued live</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="module reveal">
+          <summary>
+            <span class="mod-index" aria-hidden="true">02</span>
+            <span class="mod-head">
+              <h3>Talk to users, map the flow</h3>
+              <span class="meta"><span>6 lessons</span><span>Week 3–4</span><span>Group project</span></span>
+            </span>
+            <span class="mod-chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2a2540" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></span>
+          </summary>
+          <div class="mod-body">
+            <ul>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Lightweight interviews that surface real needs</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Turning insights into user flows &amp; wireframes</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Prioritise with a simple, honest framework</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="module reveal">
+          <summary>
+            <span class="mod-index" aria-hidden="true">03</span>
+            <span class="mod-head">
+              <h3>Interfaces &amp; design systems</h3>
+              <span class="meta"><span>8 lessons</span><span>Week 5–7</span><span>Solo build</span></span>
+            </span>
+            <span class="mod-chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2a2540" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></span>
+          </summary>
+          <div class="mod-body">
+            <ul>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Reusable components &amp; tokens in Figma</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Prototyping motion &amp; micro-interactions</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Designing for accessibility from day one</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="module reveal">
+          <summary>
+            <span class="mod-index" aria-hidden="true">04</span>
+            <span class="mod-head">
+              <h3>Ship it &amp; build your portfolio</h3>
+              <span class="meta"><span>5 lessons</span><span>Week 8–10</span><span>Capstone</span></span>
+            </span>
+            <span class="mod-chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2a2540" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></span>
+          </summary>
+          <div class="mod-body">
+            <ul>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Developer handoff that engineers love</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Writing case studies that tell the story</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Capstone demo day with hiring partners</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== INSTRUCTOR ============================== -->
+<section id="instructor" class="section--soft" aria-labelledby="inst-h">
+  <div class="wrap instructor">
+    <div class="tutor-card reveal">
+      <div class="tutor-face" aria-hidden="true">
+        <svg width="80" height="80" viewBox="0 0 80 80">
+          <circle cx="40" cy="30" r="16" fill="#fff"/>
+          <path d="M14 72c2-16 14-24 26-24s24 8 26 24z" fill="#fff"/>
+          <circle cx="34" cy="29" r="2.5" fill="#2a2540"/>
+          <circle cx="46" cy="29" r="2.5" fill="#2a2540"/>
+          <path d="M33 37c3 3 11 3 14 0" stroke="#2a2540" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3>Nadia Okonkwo</h3>
+      <p class="role">Lead instructor · ex-Staff Designer</p>
+      <div class="tutor-badges">
+        <span class="pill">12 yrs shipping</span>
+        <span class="pill">Design systems</span>
+        <span class="pill">Mentored 800+</span>
+      </div>
+    </div>
+    <div class="instructor-copy reveal d1">
+      <span class="eyebrow">Meet your instructor</span>
+      <h2 id="inst-h">Learn from someone who has actually shipped.</h2>
+      <p>Nadia has led design on products used by millions and spent the last decade mentoring designers into their first — and best — roles. Every session is live, personal, and small enough that she knows your name and your project.</p>
+      <blockquote class="tutor-quote">"I don't want you to finish with a certificate. I want you to finish with work you're genuinely proud to show."</blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== OUTCOMES / BENTO ============================== -->
+<section id="outcomes" aria-labelledby="out-h">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">What you'll build</span>
+      <h2 id="out-h">Leave with real projects, not just notes.</h2>
+      <p>Four portfolio pieces, a design system of your own, and the confidence to walk into any critique.</p>
+    </div>
+
+    <div class="bento">
+      <div class="b-cell b-hero reveal">
+        <div>
+          <div class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18M9 21V9"/></svg></div>
+          <h3>A complete product case study</h3>
+          <p>From research to polished UI to a written narrative — the flagship piece recruiters actually read.</p>
+        </div>
+        <div class="build-shot" aria-hidden="true">
+          <div class="build-row"><span class="dot" style="background:#ffcf4d"></span><span class="bar"><i data-fill="90%"></i></span></div>
+          <div class="build-row"><span class="dot" style="background:#4fd8a6"></span><span class="bar"><i data-fill="72%"></i></span></div>
+          <div class="build-row"><span class="dot" style="background:#38bdf8"></span><span class="bar"><i data-fill="84%"></i></span></div>
+        </div>
+      </div>
+
+      <div class="b-cell reveal d1">
+        <div class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <h3>A reusable design system</h3>
+        <p>Tokens, components, and docs you can drop into any project.</p>
+      </div>
+
+      <div class="b-cell b-stat reveal d2">
+        <span class="num" data-count="4">0</span>
+        <h3 style="margin:.2rem 0 0">shippable projects</h3>
+        <small>Portfolio-ready by graduation</small>
+      </div>
+
+      <div class="b-cell b-wide reveal">
+        <div class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6 4.4 2.3 7.2L12 16.6 5.7 21l2.3-7.2-6-4.4h7.6z"/></svg></div>
+        <h3>Live feedback every single week</h3>
+        <p>Small-group critiques where real people react to your real work — the fastest way to grow.</p>
+      </div>
+
+      <div class="b-cell b-stat alt reveal d1">
+        <span class="num" data-count="87">0</span><span style="font-family:'Baloo 2';font-size:2rem;color:var(--mint);line-height:1">%</span>
+        <small>land a role within 6 months</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== TESTIMONIALS ============================== -->
+<section class="section--soft" aria-labelledby="test-h">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Graduate stories</span>
+      <h2 id="test-h">People who bloomed here.</h2>
+    </div>
+    <div class="quotes">
+      <figure class="quote reveal">
+        <span class="stars" aria-hidden="true">★★★★★</span>
+        <blockquote><p>"I came in terrified of critique. I left with a portfolio that landed me three interviews in my first week of applying."</p></blockquote>
+        <figcaption class="q-person">
+          <span class="q-face" style="background:#7b5cff" aria-hidden="true">TR</span>
+          <span><b>Tomas Reyes</b><span>Now Product Designer @ a fintech startup</span></span>
+        </figcaption>
+      </figure>
+      <figure class="quote reveal d1">
+        <span class="stars" aria-hidden="true">★★★★★</span>
+        <blockquote><p>"The weekly structure made it impossible to fall behind. Every module built on the last — it just clicked."</p></blockquote>
+        <figcaption class="q-person">
+          <span class="q-face" style="background:#38bdf8" aria-hidden="true">HL</span>
+          <span><b>Hana Lindqvist</b><span>Switched from marketing to UX</span></span>
+        </figcaption>
+      </figure>
+      <figure class="quote reveal d2">
+        <span class="stars" aria-hidden="true">★★★★★</span>
+        <blockquote><p>"Small cohort, real feedback, zero fluff. Nadia genuinely cared whether my work got better. It did."</p></blockquote>
+        <figcaption class="q-person">
+          <span class="q-face" style="background:#ff7a6b" aria-hidden="true">DA</span>
+          <span><b>Deja Adeyemi</b><span>Freelance designer, fully booked</span></span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== PRICING ============================== -->
+<section id="pricing" aria-labelledby="price-h">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Enroll</span>
+      <h2 id="price-h">Pick the way that fits you.</h2>
+      <p>One flat price. No subscriptions, no upsells — pay once and keep everything, forever.</p>
+    </div>
+    <div class="plans">
+      <div class="plan reveal">
+        <span class="pill ptag" style="background:var(--paper-2);color:var(--ink-2)">Self-paced</span>
+        <h3>Explorer</h3>
+        <div class="price">$390 <small>one-time</small></div>
+        <p class="blurb">All lessons, on your own schedule.</p>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>24 recorded lessons</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Project briefs &amp; templates</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Community forum access</li>
+        </ul>
+        <a class="btn btn--ghost" href="#enroll">Choose Explorer</a>
+      </div>
+
+      <div class="plan feat reveal d1">
+        <span class="pill ptag" style="background:var(--sun);color:var(--ink)">★ Most popular</span>
+        <h3>Cohort</h3>
+        <div class="price">$1,290 <small>one-time</small></div>
+        <p class="blurb">The full live experience with your class.</p>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Everything in Explorer</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>10 live workshops + critiques</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Small cohort (max 24)</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Demo day with hiring partners</li>
+        </ul>
+        <a class="btn btn--sun" href="#enroll">Enroll in the cohort</a>
+      </div>
+
+      <div class="plan reveal d2">
+        <span class="pill ptag" style="background:var(--paper-2);color:var(--ink-2)">1-on-1</span>
+        <h3>Mentored</h3>
+        <div class="price">$2,450 <small>one-time</small></div>
+        <p class="blurb">Cohort plus private coaching.</p>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Everything in Cohort</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Weekly 1-on-1 with Nadia</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Portfolio &amp; interview review</li>
+        </ul>
+        <a class="btn btn--ghost" href="#enroll">Choose Mentored</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== FAQ ============================== -->
+<section id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Questions</span>
+      <h2 id="faq-h">Everything you might be wondering.</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq reveal" open>
+        <summary>Do I need any design experience?<span class="fplus" aria-hidden="true"></span></summary>
+        <div class="fbody">Not at all. About half of every cohort is switching careers. Week 1 starts from the true basics, and the pace is friendly and steady — you just need a laptop and a few focused hours each week.</div>
+      </details>
+      <details class="faq reveal">
+        <summary>How much time should I set aside?<span class="fplus" aria-hidden="true"></span></summary>
+        <div class="fbody">Plan for around 6–8 hours a week: two live evening sessions plus project time. Live workshops are recorded, so life happening once in a while is completely fine.</div>
+      </details>
+      <details class="faq reveal">
+        <summary>What if I fall behind?<span class="fplus" aria-hidden="true"></span></summary>
+        <div class="fbody">The clear weekly structure is designed to keep that from happening — but if it does, you keep lifetime access to every recording and can rejoin a future cohort's live sessions for free.</div>
+      </details>
+      <details class="faq reveal">
+        <summary>Is there a refund policy?<span class="fplus" aria-hidden="true"></span></summary>
+        <div class="fbody">Yes. Try the first two weeks, and if it isn't the right fit, email us for a full, no-questions-asked refund. We'd rather you be genuinely happy than locked in.</div>
+      </details>
+      <details class="faq reveal">
+        <summary>Will this help me get hired?<span class="fplus" aria-hidden="true"></span></summary>
+        <div class="fbody">You'll graduate with four real projects, a case study, and interview practice. 87% of our Cohort and Mentored graduates land a design role within six months — and demo day puts your work in front of hiring partners.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== ENROLL CTA ============================== -->
+<section id="enroll" aria-labelledby="enroll-h">
+  <div class="wrap">
+    <div class="enroll reveal">
+      <div class="decor d1" aria-hidden="true"></div>
+      <div class="decor d2" aria-hidden="true"></div>
+      <span class="eyebrow" style="color:var(--sun)">Next cohort starts September 8</span>
+      <h2 id="enroll-h">Ready to bloom? Save your seat.</h2>
+      <p>Only 24 spots per cohort, and they fill fast. Drop your email and we'll hold a place while you decide.</p>
+      <form class="actions" id="enroll-form" novalidate>
+        <label class="sr" for="enroll-email">Email address</label>
+        <input id="enroll-email" type="email" required placeholder="you@email.com"
+          style="border:0;border-radius:999px;padding:.95rem 1.5rem;font:inherit;min-width:min(280px,72vw);box-shadow:inset 0 2px 6px rgba(0,0,0,.15)" />
+        <button class="btn btn--sun" type="submit">Hold my seat</button>
+      </form>
+      <p class="enroll-status" id="enroll-status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================== FOOTER ============================== -->
+<footer class="site" aria-labelledby="foot-h">
+  <div class="wrap">
+    <h2 id="foot-h" class="sr">Site footer</h2>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#top" aria-label="Bloomwork home">
+          <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+            <rect x="2" y="2" width="36" height="36" rx="12" fill="#7b5cff"/>
+            <path d="M20 9c-4 4-4 8 0 12 4-4 4-8 0-12z" fill="#ffcf4d"/>
+            <path d="M20 12c-3 3-3 6 0 9 3-3 3-6 0-9z" fill="#fff"/>
+            <circle cx="14" cy="27" r="3.5" fill="#4fd8a6"/>
+            <circle cx="26" cy="27" r="3.5" fill="#ff7a6b"/>
+          </svg>
+          Bloomwork
+        </a>
+        <p>A friendly, cohort-based bootcamp helping people design and ship products they're proud of.</p>
+        <div class="socials">
+          <a href="#top" aria-label="Bloomwork on Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#top" aria-label="Bloomwork on YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#top" aria-label="Bloomwork on LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v5M8 8v.01M12 16v-3a2 2 0 014 0v3" stroke-linecap="round"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Program</h4>
+        <a href="#curriculum">Curriculum</a>
+        <a href="#instructor">Instructor</a>
+        <a href="#outcomes">Outcomes</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <a href="#top">About</a>
+        <a href="#top">Hiring partners</a>
+        <a href="#top">Scholarships</a>
+        <a href="#top">Blog</a>
+      </div>
+      <div class="foot-col">
+        <h4>Support</h4>
+        <a href="#faq">FAQ</a>
+        <a href="#top">Contact</a>
+        <a href="#top">Refund policy</a>
+        <a href="#top">Accessibility</a>
+      </div>
+    </div>
+    <div class="foot-word" aria-hidden="true">Bloomwork</div>
+    <div class="foot-bottom">
+      <span>© 2026 Bloomwork Learning Co. An invented brand for demonstration.</span>
+      <span>Made with care · Next cohort Sept 8</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- sticky header ---- */
+  var header = document.querySelector("header.site");
+  var onScroll = function(){ header.classList.toggle("scrolled", window.scrollY > 20); };
+  onScroll();
+  window.addEventListener("scroll", onScroll, {passive:true});
+
+  /* ---- mobile menu ---- */
+  var burger = document.getElementById("burger");
+  var menu = document.getElementById("mobile-menu");
+  var setMenu = function(open){
+    menu.classList.toggle("open", open);
+    menu.setAttribute("aria-hidden", open ? "false" : "true");
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    document.body.style.overflow = open ? "hidden" : "";
+  };
+  burger.addEventListener("click", function(){ setMenu(!menu.classList.contains("open")); });
+  menu.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ setMenu(false); }); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") setMenu(false); });
+
+  /* ---- reveal on scroll (fallback: everything visible) ---- */
+  var reveals = document.querySelectorAll(".reveal");
+  var showEl = function(el){
+    if(el.classList.contains("in")) return;
+    el.classList.add("in");
+    fillBars(el);
+    countUp(el);
+  };
+  if (reduce || !("IntersectionObserver" in window)){
+    reveals.forEach(showEl);
+  } else {
+    /* threshold:0 + bottom rootMargin reveals as soon as an element crosses ~92% of the viewport
+       — works for elements taller than the viewport, and never traps content at opacity:0. */
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ showEl(en.target); io.unobserve(en.target); }
+      });
+    }, {threshold:0, rootMargin:"0px 0px -8% 0px"});
+    reveals.forEach(function(el){ io.observe(el); });
+    /* Anchor-jump / instant-scroll safety net: any element already at or above the
+       viewport bottom is revealed on load and on every scroll, so nav jumps that fly
+       past a section never leave it invisible. */
+    var sweep = function(){
+      var mark = window.innerHeight * 0.92;
+      for(var i=0;i<reveals.length;i++){
+        var el = reveals[i];
+        if(!el.classList.contains("in") && el.getBoundingClientRect().top < mark){
+          showEl(el); io.unobserve(el);
+        }
+      }
+    };
+    sweep();
+    window.addEventListener("scroll", sweep, {passive:true});
+    setTimeout(function(){ fillBars(document); }, 400);
+  }
+
+  function fillBars(scope){
+    scope.querySelectorAll("[data-fill]").forEach(function(bar){
+      if(bar.dataset.done) return;
+      bar.dataset.done = "1";
+      var target = bar.getAttribute("data-fill");
+      requestAnimationFrame(function(){ bar.style.width = target; });
+    });
+  }
+
+  function countUp(scope){
+    scope.querySelectorAll("[data-count]").forEach(function(el){
+      if(el.dataset.done) return;
+      el.dataset.done = "1";
+      var target = parseInt(el.getAttribute("data-count"), 10);
+      if(reduce){ el.textContent = target; return; }
+      var start = null, dur = 1200;
+      function step(ts){
+        if(start === null) start = ts;
+        var p = Math.min((ts - start)/dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(eased * target);
+        if(p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+
+  /* ---- module accordion: keep one-open feel optional (allow multiple) ---- */
+  /* native <details> already handles this; nothing needed */
+
+  /* ---- enroll form (no backend, friendly validation) ---- */
+  var form = document.getElementById("enroll-form");
+  var status = document.getElementById("enroll-status");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var email = document.getElementById("enroll-email");
+    var val = (email.value || "").trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+    if(!ok){
+      status.style.color = "#ffe0dc";
+      status.textContent = "Hmm, that email looks off — mind checking it?";
+      email.focus();
+      return;
+    }
+    status.style.color = "#fff";
+    status.textContent = "You're on the list! Check your inbox for the next steps. 🌱";
+    email.value = "";
+  });
+
+  /* ---- custom cursor (desktop + fine pointer only, off under reduced motion) ---- */
+  var fine = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  if(fine && !reduce){
+    var cursor = document.querySelector(".cursor");
+    document.body.classList.add("cursor-on");
+    var cx=0, cy=0, tx=0, ty=0;
+    window.addEventListener("pointermove", function(e){ tx=e.clientX; ty=e.clientY; }, {passive:true});
+    (function raf(){
+      cx += (tx-cx)*0.18; cy += (ty-cy)*0.18;
+      cursor.style.transform = "translate(" + cx + "px," + cy + "px) translate(-50%,-50%)";
+      requestAnimationFrame(raf);
+    })();
+    document.querySelectorAll("a,button,summary,input").forEach(function(el){
+      el.addEventListener("mouseenter", function(){ cursor.classList.add("hot"); });
+      el.addEventListener("mouseleave", function(){ cursor.classList.remove("hot"); });
+    });
+  }
+})();
+</script>
+</body>
+</html>

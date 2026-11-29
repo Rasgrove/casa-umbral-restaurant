@@ -1,0 +1,1104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Solène — botanical skincare that lets your skin breathe</title>
+<meta name="description" content="Solène is a small-batch botanical skincare ritual: cold-pressed oils, fermented actives, and adaptogens, formulated to calm, restore, and glow. Shop the routine." />
+<meta name="theme-color" content="#f6efe4" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+/* ============================ TOKENS ============================ */
+:root{
+  /* palette — warm sand / sage / clay + cream */
+  --cream:#f6efe4;      /* dominant background */
+  --cream-2:#fbf7f0;    /* lifted card surface */
+  --sand:#e8dcc6;       /* warm sand */
+  --sand-deep:#d9c7a8;
+  --sage:#8a9a7b;       /* calm green accent */
+  --sage-deep:#5f6f52;
+  --clay:#c17a5f;       /* warm terracotta clay accent */
+  --clay-soft:#e0a98f;
+  --blush:#eac5b4;      /* soft petal */
+  --ink:#39352d;        /* warm near-black text */
+  --ink-soft:#6a6355;   /* muted body */
+  --white:#ffffff;
+
+  --focus:#5f6f52;
+  --radius:26px;
+  --radius-lg:42px;
+  --container:min(1200px, 92vw);
+
+  /* soft, springy easings */
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --spring:cubic-bezier(.34,1.42,.5,1);
+  --soft:cubic-bezier(.4,0,.2,1);
+
+  /* fluid type scale (rem term kept so zoom works) */
+  --step--1: clamp(.82rem,.79rem + .16vw,.94rem);
+  --step-0:  clamp(1rem,.95rem + .28vw,1.15rem);
+  --step-1:  clamp(1.2rem,1.08rem + .55vw,1.5rem);
+  --step-2:  clamp(1.5rem,1.25rem + 1.1vw,2.1rem);
+  --step-3:  clamp(2rem,1.5rem + 2.2vw,3.2rem);
+  --step-4:  clamp(2.6rem,1.7rem + 4vw,4.6rem);
+  --display: clamp(3.1rem,1.9rem + 6.4vw,6.6rem);
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+body{
+  margin:0; background:var(--cream); color:var(--ink);
+  font-family:"Nunito Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size:var(--step-0); line-height:1.6; overflow-x:hidden;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+h1,h2,h3,h4{
+  font-family:"Fraunces", ui-serif, Georgia, "Times New Roman", serif;
+  font-weight:500; line-height:1.02; letter-spacing:-.015em; margin:0;
+  font-optical-sizing:auto;
+}
+p{ margin:0; text-wrap:pretty; }
+a{ color:inherit; text-decoration:none; }
+img,svg{ display:block; max-width:100%; }
+button{ font:inherit; cursor:pointer; color:inherit; }
+ul{ margin:0; padding:0; list-style:none; }
+
+:focus-visible{ outline:3px solid var(--focus); outline-offset:3px; border-radius:6px; }
+:focus:not(:focus-visible){ outline:none; }
+
+.skip{
+  position:absolute; left:-9999px; top:0; z-index:300;
+  background:var(--sage-deep); color:var(--cream);
+  padding:.7em 1.1em; border-radius:0 0 14px 0; font-weight:700;
+}
+.skip:focus{ left:0; top:0; }
+
+.wrap{ width:var(--container); margin-inline:auto; }
+.eyebrow{
+  font-size:var(--step--1); letter-spacing:.24em; text-transform:uppercase;
+  font-weight:700; color:var(--sage-deep);
+  display:inline-flex; align-items:center; gap:.6em;
+}
+.eyebrow::before{
+  content:""; width:26px; height:2px; border-radius:2px;
+  background:var(--clay); display:inline-block;
+}
+.lead{ color:var(--ink-soft); font-size:var(--step-1); line-height:1.55; }
+
+/* grain overlay — kills banding, reads "materially designed" */
+.grain::after{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:60;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:.05; mix-blend-mode:multiply;
+}
+
+/* ============================ BUTTONS ============================ */
+.btn{
+  --bg:var(--sage-deep); --fg:var(--cream);
+  display:inline-flex; align-items:center; gap:.6em;
+  background:var(--bg); color:var(--fg);
+  border:none; border-radius:100px;
+  padding:.95em 1.8em; font-weight:700; font-size:var(--step-0);
+  position:relative; overflow:hidden;
+  transition:transform .5s var(--spring), box-shadow .5s var(--ease);
+  box-shadow:0 10px 24px -12px color-mix(in oklab, var(--sage-deep) 80%, black);
+}
+.btn span{ position:relative; z-index:1; }
+.btn::after{
+  content:""; position:absolute; inset:0; z-index:0;
+  background:var(--clay); border-radius:100px;
+  transform:scale(0); transform-origin:center;
+  transition:transform .55s var(--spring);
+}
+.btn:hover{ transform:translateY(-3px); }
+.btn:hover::after{ transform:scale(1.05); }
+.btn--clay{ --bg:var(--clay); box-shadow:0 10px 24px -12px color-mix(in oklab, var(--clay) 80%, black); }
+.btn--clay::after{ background:var(--sage-deep); }
+.btn--ghost{
+  --bg:transparent; --fg:var(--ink);
+  border:1.5px solid color-mix(in oklab, var(--ink) 25%, transparent);
+  box-shadow:none;
+}
+.btn--ghost::after{ background:var(--sand); }
+.btn--ghost:hover{ color:var(--ink); }
+.arrow{ transition:transform .5s var(--spring); }
+.btn:hover .arrow{ transform:translateX(4px); }
+
+/* ============================ HEADER ============================ */
+.header{
+  position:fixed; inset:0 0 auto 0; z-index:80;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:1rem; padding:1.1rem clamp(1rem,4vw,2.4rem);
+  transition:padding .5s var(--ease), background .5s var(--ease), box-shadow .5s var(--ease);
+}
+.header.is-stuck{
+  padding-block:.6rem;
+  background:color-mix(in oklab, var(--cream) 82%, transparent);
+  backdrop-filter:blur(14px) saturate(140%);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);
+  box-shadow:0 1px 0 color-mix(in oklab, var(--ink) 8%, transparent);
+}
+.brand{
+  font-family:"Fraunces", serif; font-weight:600; font-size:1.5rem;
+  letter-spacing:-.02em; display:inline-flex; align-items:center; gap:.55em;
+}
+.brand .mark{ width:30px; height:30px; flex:none; }
+.nav{ display:flex; align-items:center; gap:.4rem; }
+.nav a{
+  padding:.5em .9em; border-radius:100px; font-weight:600; font-size:var(--step--1);
+  letter-spacing:.02em; transition:background .35s var(--ease), color .35s var(--ease);
+}
+.nav a:hover{ background:var(--sand); }
+.header-cta{ display:flex; align-items:center; gap:.7rem; }
+.cart{
+  position:relative; display:inline-flex; align-items:center; gap:.5em;
+  background:var(--cream-2); border:1.5px solid color-mix(in oklab, var(--ink) 12%, transparent);
+  border-radius:100px; padding:.55em 1em; font-weight:700; font-size:var(--step--1);
+  transition:transform .5s var(--spring), border-color .35s var(--ease);
+}
+.cart:hover{ transform:translateY(-2px); border-color:var(--sage); }
+.cart .count{
+  min-width:1.4em; height:1.4em; padding:0 .35em; border-radius:100px;
+  background:var(--clay); color:var(--white); font-size:.78em;
+  display:grid; place-items:center; line-height:1;
+}
+.cart.bump{ animation:bump .5s var(--spring); }
+@keyframes bump{ 30%{ transform:scale(1.14); } }
+
+.menu-btn{
+  display:none; width:46px; height:46px; border-radius:50%;
+  border:1.5px solid color-mix(in oklab, var(--ink) 14%, transparent);
+  background:var(--cream-2); align-items:center; justify-content:center;
+}
+.menu-btn svg{ width:22px; height:22px; }
+
+/* ============================ HERO ============================ */
+.hero{
+  position:relative; min-height:100svh;
+  display:grid; align-items:center;
+  padding:8.5rem 0 4rem; overflow:hidden;
+}
+.hero-bg{ position:absolute; inset:0; z-index:0; overflow:hidden; }
+/* breathing blobs — animated 8-value border-radius */
+.blob{
+  position:absolute; border-radius:38% 62% 63% 37% / 41% 44% 56% 59%;
+  filter:blur(6px); opacity:.85; will-change:transform, border-radius;
+}
+.blob--1{ width:46vmax; height:46vmax; top:-16vmax; right:-14vmax; background:radial-gradient(circle at 35% 35%, var(--blush), var(--sand)); }
+.blob--2{ width:34vmax; height:34vmax; bottom:-14vmax; left:-10vmax; background:radial-gradient(circle at 40% 40%, color-mix(in oklab,var(--sage) 70%, var(--cream)), var(--sand-deep)); opacity:.7; }
+.blob--3{ width:20vmax; height:20vmax; top:44%; left:8%; background:radial-gradient(circle at 40% 40%, var(--clay-soft), var(--blush)); opacity:.55; }
+@media (prefers-reduced-motion: no-preference){
+  .blob--1{ animation:morph 16s var(--soft) infinite alternate; }
+  .blob--2{ animation:morph 20s var(--soft) infinite alternate-reverse; }
+  .blob--3{ animation:morph2 13s var(--soft) infinite alternate; }
+}
+@keyframes morph{
+  50%{ border-radius:62% 38% 41% 59% / 55% 62% 38% 45%; transform:translate(3%, 3%) rotate(8deg); }
+}
+@keyframes morph2{
+  50%{ border-radius:55% 45% 38% 62% / 62% 41% 59% 38%; transform:translate(-6%, 4%) scale(1.08); }
+}
+
+.hero-inner{
+  position:relative; z-index:2;
+  display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(2rem,5vw,4.5rem);
+  align-items:center; width:var(--container); margin-inline:auto;
+}
+.hero-copy .eyebrow{ margin-bottom:1.3rem; }
+.hero h1{
+  font-size:var(--display); font-weight:500;
+  margin-bottom:1.5rem;
+}
+.hero h1 em{ font-style:italic; color:var(--clay); font-weight:400; }
+.hero h1 .word{ display:inline-block; }
+.hero-copy .lead{ max-width:34ch; margin-bottom:2.2rem; }
+.hero-actions{ display:flex; flex-wrap:wrap; gap:1rem; align-items:center; }
+.hero-trust{
+  margin-top:2.4rem; display:flex; align-items:center; gap:1.2rem;
+  color:var(--ink-soft); font-size:var(--step--1);
+}
+.stars{ color:var(--clay); letter-spacing:.1em; }
+
+/* product inside an organic blob mask */
+.hero-visual{ position:relative; display:grid; place-items:center; }
+.hero-blob-card{
+  position:relative; width:min(100%, 460px); aspect-ratio:1;
+  display:grid; place-items:center;
+}
+.hero-blob-card svg.podium{ width:100%; height:100%; }
+.float-tag{
+  position:absolute; z-index:3;
+  background:var(--cream-2); border-radius:100px;
+  padding:.6em 1.05em; font-size:var(--step--1); font-weight:700;
+  box-shadow:0 16px 40px -22px rgba(57,53,45,.55);
+  display:inline-flex; align-items:center; gap:.5em;
+}
+.float-tag .dot{ width:9px; height:9px; border-radius:50%; }
+.float-tag--a{ top:8%; left:-4%; }
+.float-tag--b{ bottom:12%; right:-6%; }
+@media (prefers-reduced-motion: no-preference){
+  .hero-blob-card{ animation:bob 7s ease-in-out infinite; }
+  .float-tag--a{ animation:bob 6s ease-in-out infinite; }
+  .float-tag--b{ animation:bob 8s ease-in-out .5s infinite reverse; }
+}
+@keyframes bob{ 50%{ transform:translateY(-14px); } }
+
+.scroll-hint{
+  position:absolute; bottom:1.8rem; left:50%; transform:translateX(-50%);
+  z-index:2; display:inline-flex; flex-direction:column; align-items:center; gap:.5rem;
+  color:var(--ink-soft); font-size:.74rem; letter-spacing:.2em; text-transform:uppercase;
+}
+.scroll-hint .line{ width:1px; height:34px; background:var(--ink-soft); opacity:.4; transform-origin:top; }
+@media (prefers-reduced-motion: no-preference){
+  .scroll-hint .line{ animation:drip 2.2s var(--ease) infinite; }
+}
+@keyframes drip{ 0%{ transform:scaleY(0); } 45%{ transform:scaleY(1); } 100%{ transform:scaleY(0); transform-origin:bottom; } }
+
+/* ============================ MARQUEE ============================ */
+.marquee{
+  border-block:1.5px solid color-mix(in oklab, var(--ink) 10%, transparent);
+  padding:1.1rem 0; overflow:hidden; background:var(--sand);
+}
+.marquee-track{
+  display:flex; gap:3rem; width:max-content;
+  font-family:"Fraunces", serif; font-size:var(--step-2); color:var(--sage-deep);
+}
+.marquee-track span{ display:inline-flex; align-items:center; gap:3rem; }
+.marquee-track span::after{ content:"✽"; color:var(--clay); font-size:.7em; }
+@media (prefers-reduced-motion: no-preference){
+  .marquee-track{ animation:scroll-x 34s linear infinite; }
+}
+@keyframes scroll-x{ to{ transform:translateX(-50%); } }
+
+/* ============================ SECTION SHELL ============================ */
+.section{ padding:clamp(4.5rem,10vw,8rem) 0; position:relative; }
+.section-head{ max-width:56ch; margin-bottom:clamp(2.5rem,5vw,4rem); }
+.section-head h2{ font-size:var(--step-4); margin:1rem 0 1rem; }
+.section-head h2 em{ font-style:italic; color:var(--clay); }
+.section--sand{ background:var(--sand); border-radius:var(--radius-lg) var(--radius-lg) 0 0; }
+.section--cream2{ background:var(--cream-2); }
+
+/* reveal system — gentle spring rise */
+.reveal{ opacity:1; transform:none; }
+@media (prefers-reduced-motion: no-preference){
+  .reveal{ opacity:0; transform:translateY(34px) scale(.98); transition:opacity .9s var(--ease), transform 1s var(--spring); }
+  .reveal.in{ opacity:1; transform:none; }
+  .reveal[data-delay="1"]{ transition-delay:.08s; }
+  .reveal[data-delay="2"]{ transition-delay:.16s; }
+  .reveal[data-delay="3"]{ transition-delay:.24s; }
+  .reveal[data-delay="4"]{ transition-delay:.32s; }
+}
+
+/* ============================ BENEFITS ============================ */
+.benefits-grid{
+  display:grid; grid-template-columns:repeat(4, 1fr); gap:1.2rem;
+}
+.benefit{
+  background:var(--cream-2); border-radius:var(--radius);
+  padding:2rem 1.6rem 2.2rem; position:relative; overflow:hidden;
+  transition:transform .6s var(--spring), box-shadow .6s var(--ease);
+}
+.benefit:hover{ transform:translateY(-6px); box-shadow:0 26px 50px -30px rgba(57,53,45,.5); }
+.benefit-ic{
+  width:64px; height:64px; border-radius:44% 56% 58% 42% / 52% 44% 56% 48%;
+  display:grid; place-items:center; margin-bottom:1.2rem;
+  background:var(--sand); color:var(--sage-deep);
+  transition:border-radius 1.6s var(--soft), transform .6s var(--spring);
+}
+.benefit:hover .benefit-ic{ border-radius:56% 44% 42% 58% / 44% 52% 48% 56%; transform:rotate(-6deg); }
+.benefit-ic svg{ width:30px; height:30px; }
+.benefit h3{ font-size:var(--step-1); margin-bottom:.5rem; }
+.benefit p{ color:var(--ink-soft); font-size:var(--step-0); }
+.benefit:nth-child(2) .benefit-ic{ background:var(--blush); color:var(--clay); }
+.benefit:nth-child(3) .benefit-ic{ background:color-mix(in oklab, var(--sage) 40%, var(--cream)); }
+.benefit:nth-child(4) .benefit-ic{ background:var(--sand-deep); color:var(--sage-deep); }
+
+/* ============================ INGREDIENTS ============================ */
+.ingredients{
+  display:grid; grid-template-columns:.9fr 1.1fr; gap:clamp(2rem,5vw,4.5rem);
+  align-items:center;
+}
+.ing-visual{ position:relative; display:grid; place-items:center; min-height:420px; }
+.ing-visual svg{ width:min(100%, 440px); }
+.ing-list{ display:grid; gap:1rem; }
+.ing{
+  display:grid; grid-template-columns:auto 1fr auto; gap:1.1rem; align-items:center;
+  background:var(--cream); border-radius:var(--radius); padding:1.3rem 1.5rem;
+  border:1.5px solid color-mix(in oklab, var(--ink) 7%, transparent);
+  transition:transform .5s var(--spring), border-color .4s var(--ease), background .4s var(--ease);
+}
+.ing:hover{ transform:translateX(6px); border-color:var(--sage); background:var(--cream-2); }
+.ing-swatch{ width:48px; height:48px; border-radius:46% 54% 52% 48% / 54% 46% 54% 46%; flex:none; }
+.ing h3{ font-size:var(--step-1); margin-bottom:.15rem; }
+.ing p{ color:var(--ink-soft); font-size:var(--step--1); }
+.ing .pct{ font-family:"Fraunces", serif; font-size:var(--step-2); color:var(--sage-deep); }
+
+/* ============================ ROUTINE / STEPS ============================ */
+.routine{ display:grid; grid-template-columns:.85fr 1.15fr; gap:clamp(2rem,5vw,4rem); align-items:start; }
+.routine-sticky{ position:sticky; top:16svh; }
+.routine-sticky h2{ font-size:var(--step-4); margin:1rem 0 1.2rem; }
+.routine-sticky h2 em{ font-style:italic; color:var(--clay); }
+.step-num{
+  font-family:"Fraunces", serif; font-size:clamp(4rem,10vw,7rem);
+  color:var(--clay); line-height:1; display:block; margin-bottom:.5rem;
+  transition:opacity .5s var(--ease);
+}
+.steps{ display:grid; gap:1.2rem; }
+.step{
+  background:var(--cream-2); border-radius:var(--radius); padding:2rem 2rem 2.1rem;
+  display:grid; grid-template-columns:auto 1fr; gap:1.5rem; align-items:start;
+  position:relative; overflow:hidden;
+  transition:transform .6s var(--spring), box-shadow .6s var(--ease);
+}
+.step:hover{ transform:translateY(-4px); box-shadow:0 24px 46px -30px rgba(57,53,45,.45); }
+.step-badge{
+  width:58px; height:58px; flex:none; border-radius:46% 54% 55% 45% / 52% 46% 54% 48%;
+  background:var(--sage-deep); color:var(--cream); display:grid; place-items:center;
+  font-family:"Fraunces", serif; font-size:1.4rem; font-weight:600;
+}
+.step:nth-child(2) .step-badge{ background:var(--clay); }
+.step:nth-child(3) .step-badge{ background:var(--sand-deep); color:var(--ink); }
+.step h3{ font-size:var(--step-2); margin-bottom:.4rem; }
+.step p{ color:var(--ink-soft); }
+.step .when{ font-size:var(--step--1); color:var(--sage-deep); font-weight:700; letter-spacing:.06em; text-transform:uppercase; margin-top:.9rem; display:inline-block; }
+
+/* ============================ TESTIMONIALS ============================ */
+.quotes{ display:grid; grid-template-columns:repeat(3, 1fr); gap:1.4rem; }
+.quote{
+  background:var(--cream); border-radius:var(--radius);
+  padding:2.2rem 2rem 2rem; position:relative;
+  border:1.5px solid color-mix(in oklab, var(--ink) 7%, transparent);
+  transition:transform .6s var(--spring);
+}
+.quote:hover{ transform:translateY(-6px) rotate(-1deg); }
+.quote:nth-child(2){ background:var(--sand); }
+.quote:nth-child(3){ background:var(--cream-2); }
+.quote .mark{ font-family:"Fraunces", serif; font-size:3.4rem; color:var(--clay); line-height:.6; height:.5em; display:block; }
+.quote blockquote{ margin:0 0 1.4rem; font-size:var(--step-1); line-height:1.5; font-family:"Fraunces", serif; font-weight:400; }
+.quote .who{ display:flex; align-items:center; gap:.8rem; }
+.quote .avatar{ width:44px; height:44px; border-radius:48% 52% 50% 50% / 52% 48% 52% 48%; flex:none; display:grid; place-items:center; font-weight:700; color:var(--cream); }
+.quote .who b{ display:block; font-size:var(--step-0); }
+.quote .who span{ font-size:var(--step--1); color:var(--ink-soft); }
+
+/* ============================ BUNDLE CTA ============================ */
+.bundle{ position:relative; }
+.bundle-card{
+  position:relative; overflow:hidden;
+  background:var(--sage-deep); color:var(--cream);
+  border-radius:var(--radius-lg); padding:clamp(2.6rem,6vw,5rem);
+  display:grid; grid-template-columns:1.15fr .85fr; gap:clamp(2rem,5vw,4rem); align-items:center;
+}
+.bundle-card .blob{ filter:blur(0); opacity:.16; }
+.bundle-card .b1{ width:30vmax; height:30vmax; top:-10vmax; right:-8vmax; background:var(--clay); }
+.bundle-card .b2{ width:20vmax; height:20vmax; bottom:-8vmax; left:-6vmax; background:var(--sand); }
+.bundle-copy{ position:relative; z-index:2; }
+.bundle-copy .eyebrow{ color:var(--sand); }
+.bundle-copy .eyebrow::before{ background:var(--clay-soft); }
+.bundle-copy h2{ font-size:var(--step-4); margin:1rem 0 1.1rem; color:var(--cream); }
+.bundle-copy h2 em{ font-style:italic; color:var(--blush); }
+.bundle-copy p{ color:color-mix(in oklab, var(--cream) 82%, transparent); max-width:42ch; margin-bottom:2rem; font-size:var(--step-1); }
+.bundle-price{ display:flex; align-items:baseline; gap:.8rem; margin-bottom:1.8rem; }
+.bundle-price .now{ font-family:"Fraunces", serif; font-size:var(--step-4); color:var(--cream); }
+.bundle-price .was{ color:color-mix(in oklab, var(--cream) 60%, transparent); text-decoration:line-through; font-size:var(--step-1); }
+.bundle-price .save{ background:var(--clay); color:var(--white); border-radius:100px; padding:.3em .9em; font-size:var(--step--1); font-weight:700; }
+.bundle-visual{ position:relative; z-index:2; display:grid; place-items:center; }
+.bundle-visual svg{ width:min(100%, 340px); }
+.bundle-card .btn{ --bg:var(--clay); box-shadow:0 12px 30px -14px rgba(0,0,0,.5); }
+.bundle-card .btn::after{ background:var(--cream); }
+.bundle-card .btn--clay:hover{ color:var(--sage-deep); }
+
+/* ============================ FOOTER ============================ */
+.footer{ background:var(--ink); color:var(--cream); padding:clamp(4rem,8vw,6rem) 0 2.5rem; position:relative; overflow:hidden; border-radius:var(--radius-lg) var(--radius-lg) 0 0; }
+.footer-blob{ position:absolute; width:40vmax; height:40vmax; border-radius:50%; top:-20vmax; left:50%; transform:translateX(-50%); background:radial-gradient(circle, color-mix(in oklab, var(--sage) 60%, transparent), transparent 70%); pointer-events:none; }
+.newsletter{
+  position:relative; z-index:2;
+  display:grid; grid-template-columns:1fr 1fr; gap:clamp(2rem,5vw,4rem);
+  align-items:center; padding-bottom:clamp(3rem,6vw,4.5rem);
+  border-bottom:1px solid color-mix(in oklab, var(--cream) 16%, transparent);
+}
+.newsletter h2{ font-size:var(--step-3); color:var(--cream); margin-bottom:.9rem; }
+.newsletter h2 em{ font-style:italic; color:var(--clay-soft); }
+.newsletter p{ color:color-mix(in oklab, var(--cream) 72%, transparent); max-width:40ch; }
+.nl-form{ display:flex; gap:.6rem; flex-wrap:wrap; }
+.nl-form label{ position:absolute; left:-9999px; }
+.nl-form input{
+  flex:1 1 220px; min-width:0;
+  background:color-mix(in oklab, var(--cream) 8%, transparent);
+  border:1.5px solid color-mix(in oklab, var(--cream) 22%, transparent);
+  border-radius:100px; padding:.95em 1.4em; color:var(--cream); font:inherit;
+  transition:border-color .4s var(--ease), background .4s var(--ease);
+}
+.nl-form input::placeholder{ color:color-mix(in oklab, var(--cream) 50%, transparent); }
+.nl-form input:focus{ border-color:var(--sage); background:color-mix(in oklab, var(--cream) 12%, transparent); }
+.nl-form .btn{ --bg:var(--clay); }
+.nl-note{ font-size:var(--step--1); color:color-mix(in oklab, var(--cream) 60%, transparent); margin-top:.9rem; min-height:1.2em; }
+.nl-note.ok{ color:var(--sand); }
+
+.footer-cols{
+  position:relative; z-index:2;
+  display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr; gap:2rem;
+  padding-block:clamp(2.5rem,5vw,3.5rem);
+}
+.footer-brand .brand{ font-size:1.7rem; margin-bottom:1rem; color:var(--cream); }
+.footer-brand p{ color:color-mix(in oklab, var(--cream) 66%, transparent); max-width:32ch; font-size:var(--step--1); }
+.fcol h4{ font-family:"Nunito Sans", sans-serif; font-size:var(--step--1); letter-spacing:.18em; text-transform:uppercase; color:var(--clay-soft); margin-bottom:1.1rem; font-weight:700; }
+.fcol a{ display:block; padding:.35em 0; color:color-mix(in oklab, var(--cream) 78%, transparent); font-size:var(--step-0); transition:color .3s var(--ease), transform .3s var(--spring); }
+.fcol a:hover{ color:var(--cream); transform:translateX(4px); }
+.footer-base{
+  position:relative; z-index:2;
+  display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;
+  padding-top:2rem; border-top:1px solid color-mix(in oklab, var(--cream) 16%, transparent);
+  color:color-mix(in oklab, var(--cream) 56%, transparent); font-size:var(--step--1);
+}
+.socials{ display:flex; gap:.6rem; }
+.socials a{ width:40px; height:40px; border-radius:50%; display:grid; place-items:center; background:color-mix(in oklab, var(--cream) 10%, transparent); transition:background .4s var(--ease), transform .4s var(--spring); }
+.socials a:hover{ background:var(--clay); transform:translateY(-3px); }
+.socials svg{ width:18px; height:18px; }
+
+/* ============================ MOBILE MENU ============================ */
+.m-menu{
+  position:fixed; inset:0; z-index:200; background:var(--cream);
+  display:flex; flex-direction:column; padding:6rem 2rem 2rem;
+  transform:translateY(-100%); transition:transform .6s var(--spring);
+  visibility:hidden;
+}
+.m-menu.open{ transform:translateY(0); visibility:visible; }
+.m-menu a{ font-family:"Fraunces", serif; font-size:var(--step-3); padding:.5rem 0; border-bottom:1px solid color-mix(in oklab, var(--ink) 10%, transparent); }
+.m-menu .m-close{ position:absolute; top:1.4rem; right:1.4rem; width:48px; height:48px; border-radius:50%; border:1.5px solid color-mix(in oklab, var(--ink) 16%, transparent); background:var(--cream-2); display:grid; place-items:center; }
+.m-menu .btn{ margin-top:2rem; align-self:flex-start; }
+
+/* aria-live toast */
+.toast{
+  position:fixed; z-index:250; left:50%; bottom:2rem; transform:translate(-50%, 140%);
+  background:var(--sage-deep); color:var(--cream); border-radius:100px;
+  padding:.85em 1.5em; font-weight:700; font-size:var(--step--1);
+  box-shadow:0 20px 40px -20px rgba(57,53,45,.6);
+  transition:transform .6s var(--spring); display:inline-flex; align-items:center; gap:.6em;
+}
+.toast.show{ transform:translate(-50%, 0); }
+.toast .tdot{ width:9px; height:9px; border-radius:50%; background:var(--clay-soft); }
+
+/* ============================ RESPONSIVE ============================ */
+@media (max-width:940px){
+  .nav{ display:none; }
+  .header-cta .btn{ display:none; }
+  .menu-btn{ display:inline-flex; }
+  .hero-inner{ grid-template-columns:1fr; text-align:center; gap:2.5rem; }
+  .hero-copy .eyebrow{ justify-content:center; }
+  .hero-copy .lead{ margin-inline:auto; }
+  .hero-actions{ justify-content:center; }
+  .hero-trust{ justify-content:center; }
+  .hero-visual{ order:-1; }
+  .benefits-grid{ grid-template-columns:repeat(2, 1fr); }
+  .ingredients{ grid-template-columns:1fr; }
+  .ing-visual{ min-height:320px; order:-1; }
+  .routine{ grid-template-columns:1fr; }
+  .routine-sticky{ position:static; }
+  .quotes{ grid-template-columns:1fr; }
+  .bundle-card{ grid-template-columns:1fr; text-align:center; }
+  .bundle-copy .eyebrow{ justify-content:center; }
+  .bundle-price{ justify-content:center; }
+  .bundle-visual{ order:-1; }
+  .newsletter{ grid-template-columns:1fr; }
+  .footer-cols{ grid-template-columns:1fr 1fr; gap:2rem 1rem; }
+}
+@media (max-width:560px){
+  .benefits-grid{ grid-template-columns:1fr; }
+  .footer-cols{ grid-template-columns:1fr; }
+  .footer-brand{ grid-column:1 / -1; }
+  .ing{ grid-template-columns:auto 1fr; }
+  .ing .pct{ grid-column:2; justify-self:end; }
+  .step{ grid-template-columns:1fr; }
+}
+
+/* ============================ REDUCED MOTION FLOOR ============================ */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+    scroll-behavior:auto !important;
+  }
+  .reveal{ opacity:1 !important; transform:none !important; }
+}
+
+/* reduced transparency — swap glass for solid */
+@media (prefers-reduced-transparency: reduce){
+  .header.is-stuck{ background:var(--cream); backdrop-filter:none; -webkit-backdrop-filter:none; }
+}
+/* higher contrast — step texture back */
+@media (prefers-contrast: more){
+  :root{ --ink-soft:#4a4438; }
+  .grain::after{ opacity:0; }
+}
+
+/* custom cursor — gated to fine pointer + hover */
+.cursor{ display:none; }
+@media (hover:hover) and (pointer:fine){
+  .cursor{
+    display:block; position:fixed; top:0; left:0; z-index:400;
+    width:30px; height:30px; border-radius:50%;
+    border:1.5px solid var(--sage-deep); pointer-events:none;
+    transform:translate(-50%,-50%); mix-blend-mode:multiply;
+    transition:width .35s var(--spring), height .35s var(--spring), background .35s var(--ease), border-color .35s var(--ease);
+  }
+  .cursor.big{ width:64px; height:64px; background:color-mix(in oklab, var(--clay) 22%, transparent); border-color:var(--clay); }
+}
+@media (prefers-reduced-motion: reduce){ .cursor{ display:none !important; } }
+</style>
+</head>
+<body class="grain">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- goo filter for metaball accents (offscreen) -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <filter id="goo">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/>
+    <feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9"/>
+  </filter>
+</svg>
+
+<!-- ============================ HEADER ============================ -->
+<header class="header" id="header">
+  <a class="brand" href="#" aria-label="Solène home">
+    <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+      <path d="M20 3c6 5 11 9 11 17a11 11 0 0 1-22 0c0-8 5-12 11-17Z" fill="#8a9a7b"/>
+      <path d="M20 9c0 8 0 16 0 24" stroke="#f6efe4" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M20 18c3-2 5-2 7-4M20 24c-3-2-5-2-7-4" stroke="#f6efe4" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+    Solène
+  </a>
+  <nav class="nav" aria-label="Primary">
+    <a href="#benefits">Benefits</a>
+    <a href="#ingredients">Ingredients</a>
+    <a href="#routine">The ritual</a>
+    <a href="#reviews">Reviews</a>
+  </nav>
+  <div class="header-cta">
+    <button class="cart" id="cart" aria-label="Cart, 0 items">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16l-1.2 11.2a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8L4 7Z" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 7a3.5 3.5 0 0 1 7 0" stroke="currentColor" stroke-width="1.7"/></svg>
+      Cart <span class="count" id="cartCount">0</span>
+    </button>
+    <a class="btn" href="#bundle"><span>Shop the ritual</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- mobile menu -->
+<div class="m-menu" id="mMenu" role="dialog" aria-modal="true" aria-label="Menu">
+  <button class="m-close" id="mClose" aria-label="Close menu">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <a href="#benefits">Benefits</a>
+  <a href="#ingredients">Ingredients</a>
+  <a href="#routine">The ritual</a>
+  <a href="#reviews">Reviews</a>
+  <a class="btn" href="#bundle"><span>Shop the ritual</span></a>
+</div>
+
+<main id="main">
+
+  <!-- ============================ HERO ============================ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="blob blob--1"></div>
+      <div class="blob blob--2"></div>
+      <div class="blob blob--3"></div>
+    </div>
+
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow reveal">Botanical skincare · small batch</span>
+        <h1 id="hero-title" class="reveal" data-delay="1">
+          Skin that finally gets to <em>breathe</em>.
+        </h1>
+        <p class="lead reveal" data-delay="2">
+          Cold-pressed oils, fermented actives and calming adaptogens — blended into a three-step ritual your skin barrier actually loves. No noise, no stripping, no 40-step regimen.
+        </p>
+        <div class="hero-actions reveal" data-delay="3">
+          <a class="btn" href="#bundle"><span>Shop the ritual</span> <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="#ingredients"><span>See what's inside</span></a>
+        </div>
+        <div class="hero-trust reveal" data-delay="4">
+          <span class="stars" aria-hidden="true">★★★★★</span>
+          <span><b>4.9</b> from 2,140 quietly obsessed reviews</span>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal" data-delay="2">
+        <div class="hero-blob-card">
+          <svg class="podium" viewBox="0 0 460 460" role="img" aria-label="Solène Barrier Serum bottle resting inside a soft organic blob">
+            <defs>
+              <radialGradient id="hb" cx="38%" cy="34%" r="72%">
+                <stop offset="0%" stop-color="#f2ddc9"/>
+                <stop offset="60%" stop-color="#e6c9a8"/>
+                <stop offset="100%" stop-color="#d9b98f"/>
+              </radialGradient>
+              <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#9aa98c"/>
+                <stop offset="100%" stop-color="#6f7f61"/>
+              </linearGradient>
+              <linearGradient id="oil" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e7b98f"/>
+                <stop offset="100%" stop-color="#c98a5d"/>
+              </linearGradient>
+            </defs>
+            <!-- organic blob mask backdrop -->
+            <path d="M230 40c78-6 150 40 168 118 17 74-18 150-90 188-70 37-168 30-214-38-45-66-33-166 34-224 30-26 66-40 102-44Z" fill="url(#hb)"/>
+            <path d="M230 40c78-6 150 40 168 118 17 74-18 150-90 188-70 37-168 30-214-38-45-66-33-166 34-224 30-26 66-40 102-44Z" fill="#fff" opacity=".12"/>
+            <!-- leaf sprig -->
+            <g stroke="#5f6f52" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8">
+              <path d="M118 150c22-30 54-46 92-48"/>
+              <path d="M150 128c-6-12-4-24 6-34M170 122c2-13 12-22 26-24M196 120c8-10 20-14 34-12"/>
+            </g>
+            <!-- serum bottle -->
+            <g transform="translate(0,4)">
+              <rect x="176" y="196" width="108" height="176" rx="30" fill="url(#glass)"/>
+              <rect x="176" y="196" width="108" height="176" rx="30" fill="#fff" opacity=".08"/>
+              <rect x="200" y="150" width="60" height="54" rx="14" fill="#6f7f61"/>
+              <rect x="192" y="134" width="76" height="26" rx="12" fill="#c17a5f"/>
+              <!-- label -->
+              <rect x="192" y="248" width="76" height="88" rx="16" fill="#f6efe4"/>
+              <path d="M230 262c0 20 0 40 0 60M230 274c6-4 10-4 15-9M230 286c-6-4-10-4-15-9" stroke="#8a9a7b" stroke-width="2.4" stroke-linecap="round"/>
+              <rect x="204" y="316" width="52" height="6" rx="3" fill="#c17a5f" opacity=".7"/>
+              <!-- oil highlight -->
+              <rect x="188" y="330" width="84" height="34" rx="16" fill="url(#oil)" opacity=".5"/>
+              <ellipse cx="205" cy="230" rx="10" ry="34" fill="#fff" opacity=".2"/>
+            </g>
+          </svg>
+        </div>
+        <span class="float-tag float-tag--a" aria-hidden="true"><span class="dot" style="background:var(--sage)"></span> pH-balanced</span>
+        <span class="float-tag float-tag--b" aria-hidden="true"><span class="dot" style="background:var(--clay)"></span> 98% naturally derived</span>
+      </div>
+    </div>
+
+    <span class="scroll-hint" aria-hidden="true">
+      <span>Scroll</span>
+      <span class="line"></span>
+    </span>
+  </section>
+
+  <!-- ============================ MARQUEE ============================ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Fragrance-free</span><span>Barrier-first</span><span>Cruelty-free</span><span>Cold-pressed</span><span>Made in small batches</span>
+      <span>Fragrance-free</span><span>Barrier-first</span><span>Cruelty-free</span><span>Cold-pressed</span><span>Made in small batches</span>
+    </div>
+  </div>
+
+  <!-- ============================ BENEFITS ============================ -->
+  <section class="section" id="benefits" aria-labelledby="benefits-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow reveal">Why it feels different</span>
+        <h2 id="benefits-title" class="reveal" data-delay="1">Gentle enough for every day, <em>serious</em> about results.</h2>
+      </div>
+      <div class="benefits-grid">
+        <article class="benefit reveal">
+          <div class="benefit-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3c4 3.5 7 6 7 10a7 7 0 0 1-14 0c0-4 3-6.5 7-10Z" stroke="currentColor" stroke-width="1.7"/><path d="M12 8v8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Deep hydration</h3>
+          <p>Squalane and hyaluronic layers hold moisture in without the greasy film.</p>
+        </article>
+        <article class="benefit reveal" data-delay="1">
+          <div class="benefit-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 4v16M6 8l12 8M18 8L6 16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Barrier repair</h3>
+          <p>Fermented ceramides rebuild a resilient barrier over 28 nights of use.</p>
+        </article>
+        <article class="benefit reveal" data-delay="2">
+          <div class="benefit-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.7"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Calm & even</h3>
+          <p>Adaptogenic centella quiets redness and evens tone, morning and night.</p>
+        </article>
+        <article class="benefit reveal" data-delay="3">
+          <div class="benefit-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 13c3-1 5-3 6-6 1 3 3 5 6 6-3 1-5 3-6 6-1-3-3-5-6-6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Quiet glow</h3>
+          <p>A soft, lit-from-within finish — the kind people notice but can't place.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ INGREDIENTS ============================ -->
+  <section class="section section--sand" id="ingredients" aria-labelledby="ing-title">
+    <div class="wrap">
+      <div class="ingredients">
+        <div class="ing-visual reveal" aria-hidden="true">
+          <svg viewBox="0 0 440 440" role="img" aria-label="Botanical ingredients arranged as merging droplets">
+            <defs>
+              <radialGradient id="ig" cx="42%" cy="38%" r="70%">
+                <stop offset="0%" stop-color="#f4e7d4"/><stop offset="100%" stop-color="#e2cba9"/>
+              </radialGradient>
+            </defs>
+            <path d="M220 44c74-4 142 44 156 116 13 70-24 142-92 176-66 33-158 24-200-40-40-62-28-156 34-212 30-28 66-38 102-40Z" fill="url(#ig)"/>
+            <!-- gooey metaball cluster -->
+            <g filter="url(#goo)">
+              <circle cx="176" cy="180" r="46" fill="#8a9a7b"/>
+              <circle cx="238" cy="196" r="40" fill="#8a9a7b"/>
+              <circle cx="206" cy="238" r="34" fill="#8a9a7b"/>
+            </g>
+            <g filter="url(#goo)">
+              <circle cx="272" cy="272" r="34" fill="#c17a5f"/>
+              <circle cx="234" cy="288" r="26" fill="#c17a5f"/>
+            </g>
+            <!-- floating seeds -->
+            <g fill="#5f6f52">
+              <ellipse cx="150" cy="110" rx="9" ry="15" transform="rotate(-24 150 110)"/>
+              <ellipse cx="300" cy="140" rx="8" ry="13" transform="rotate(30 300 140)"/>
+              <ellipse cx="320" cy="230" rx="7" ry="12" transform="rotate(-14 320 230)"/>
+            </g>
+            <circle cx="176" cy="180" r="12" fill="#f6efe4" opacity=".7"/>
+            <circle cx="272" cy="272" r="9" fill="#f6efe4" opacity=".7"/>
+          </svg>
+        </div>
+        <div>
+          <div class="section-head" style="margin-bottom:2rem">
+            <span class="eyebrow reveal">What's inside</span>
+            <h2 id="ing-title" class="reveal" data-delay="1">Four botanicals, doing the <em>quiet</em> work.</h2>
+            <p class="lead reveal" data-delay="2" style="margin-top:1rem">Every batch is formulated with a short, legible list. If we can't explain why it's in the bottle, it doesn't go in.</p>
+          </div>
+          <div class="ing-list">
+            <article class="ing reveal">
+              <span class="ing-swatch" style="background:radial-gradient(circle at 38% 38%, #a9b795, #6f7f61)" aria-hidden="true"></span>
+              <div><h3>Fermented centella</h3><p>Calms visible redness &amp; supports repair</p></div>
+              <span class="pct" aria-hidden="true">12%</span>
+            </article>
+            <article class="ing reveal" data-delay="1">
+              <span class="ing-swatch" style="background:radial-gradient(circle at 38% 38%, #f0c39f, #c17a5f)" aria-hidden="true"></span>
+              <div><h3>Cold-pressed sea buckthorn</h3><p>Omega-rich glow &amp; antioxidant defense</p></div>
+              <span class="pct" aria-hidden="true">8%</span>
+            </article>
+            <article class="ing reveal" data-delay="2">
+              <span class="ing-swatch" style="background:radial-gradient(circle at 38% 38%, #f6ead6, #d9c7a8)" aria-hidden="true"></span>
+              <div><h3>Plant squalane</h3><p>Weightless moisture that mimics skin's own</p></div>
+              <span class="pct" aria-hidden="true">10%</span>
+            </article>
+            <article class="ing reveal" data-delay="3">
+              <span class="ing-swatch" style="background:radial-gradient(circle at 38% 38%, #d7b7d0, #b58fae)" aria-hidden="true"></span>
+              <div><h3>Bakuchiol</h3><p>Gentle retinol alternative for smoother texture</p></div>
+              <span class="pct" aria-hidden="true">1%</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ ROUTINE / STEPS ============================ -->
+  <section class="section section--cream2" id="routine" aria-labelledby="routine-title">
+    <div class="wrap">
+      <div class="routine">
+        <div class="routine-sticky">
+          <span class="eyebrow reveal">The three-minute ritual</span>
+          <h2 id="routine-title" class="reveal" data-delay="1">A ritual, not a <em>regimen</em>.</h2>
+          <p class="lead reveal" data-delay="2">Three steps, morning and night. Enough to matter — never enough to dread. Most people finish before their coffee cools.</p>
+          <span class="step-num reveal" id="stepNum" data-delay="2" aria-hidden="true">01</span>
+        </div>
+        <div class="steps">
+          <article class="step reveal" data-step="01">
+            <div class="step-badge" aria-hidden="true">1</div>
+            <div>
+              <h3>Cleanse</h3>
+              <p>A cushiony gel-to-milk cleanser lifts the day without stripping. Massage in, rinse, breathe.</p>
+              <span class="when">Morning &amp; night · 45s</span>
+            </div>
+          </article>
+          <article class="step reveal" data-delay="1" data-step="02">
+            <div class="step-badge" aria-hidden="true">2</div>
+            <div>
+              <h3>Treat</h3>
+              <p>Three drops of Barrier Serum pressed into damp skin. This is where the fermented actives get to work.</p>
+              <span class="when">Morning &amp; night · 60s</span>
+            </div>
+          </article>
+          <article class="step reveal" data-delay="2" data-step="03">
+            <div class="step-badge" aria-hidden="true">3</div>
+            <div>
+              <h3>Seal</h3>
+              <p>A whipped moisture balm locks it all in. By week four your barrier holds hydration on its own.</p>
+              <span class="when">Morning &amp; night · 30s</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ TESTIMONIALS ============================ -->
+  <section class="section" id="reviews" aria-labelledby="rev-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow reveal">Quietly obsessed</span>
+        <h2 id="rev-title" class="reveal" data-delay="1">Skin that speaks for <em>itself</em>.</h2>
+      </div>
+      <div class="quotes">
+        <figure class="quote reveal">
+          <span class="mark" aria-hidden="true">“</span>
+          <blockquote>My cheeks used to flare up at everything. Six weeks in, they're just… calm. I keep waiting for it to stop working.</blockquote>
+          <figcaption class="who">
+            <span class="avatar" style="background:var(--sage)" aria-hidden="true">MR</span>
+            <span><b>Mara R.</b><span>Sensitive, reactive skin</span></span>
+          </figcaption>
+        </figure>
+        <figure class="quote reveal" data-delay="1">
+          <span class="mark" aria-hidden="true">“</span>
+          <blockquote>I dropped an eight-step routine for these three and my skin has never looked better. It finally feels like enough.</blockquote>
+          <figcaption class="who">
+            <span class="avatar" style="background:var(--clay)" aria-hidden="true">DL</span>
+            <span><b>Devon L.</b><span>Combination skin</span></span>
+          </figcaption>
+        </figure>
+        <figure class="quote reveal" data-delay="2">
+          <span class="mark" aria-hidden="true">“</span>
+          <blockquote>The serum smells like nothing and does everything. Three people asked what I changed. I told none of them.</blockquote>
+          <figcaption class="who">
+            <span class="avatar" style="background:var(--sand-deep)" aria-hidden="true">JK</span>
+            <span><b>Joss K.</b><span>Dry, dull skin</span></span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ BUNDLE CTA ============================ -->
+  <section class="section bundle" id="bundle" aria-labelledby="bundle-title">
+    <div class="wrap">
+      <div class="bundle-card reveal">
+        <div class="blob b1" aria-hidden="true"></div>
+        <div class="blob b2" aria-hidden="true"></div>
+        <div class="bundle-copy">
+          <span class="eyebrow">Best value · saves 22%</span>
+          <h2 id="bundle-title">The Full <em>Ritual</em> Set</h2>
+          <p>Cleanse, Treat and Seal — the complete three-step barrier ritual in one calm little box. A 60-night supply, plus a linen travel pouch.</p>
+          <div class="bundle-price">
+            <span class="now">$84</span>
+            <span class="was">$108</span>
+            <span class="save">Save $24</span>
+          </div>
+          <button class="btn btn--clay" data-add data-name="The Full Ritual Set"><span>Add the set to cart</span> <span class="arrow" aria-hidden="true">→</span></button>
+        </div>
+        <div class="bundle-visual" aria-hidden="true">
+          <svg viewBox="0 0 340 300" role="img" aria-label="Three Solène products: cleanser, serum and balm">
+            <defs>
+              <linearGradient id="p1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f2ddc9"/><stop offset="100%" stop-color="#e0c3a0"/></linearGradient>
+              <linearGradient id="p2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#9aa98c"/><stop offset="100%" stop-color="#6f7f61"/></linearGradient>
+              <linearGradient id="p3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e6b48c"/><stop offset="100%" stop-color="#c17a5f"/></linearGradient>
+            </defs>
+            <!-- cleanser tube -->
+            <g transform="translate(28,70)">
+              <rect x="0" y="34" width="78" height="170" rx="30" fill="url(#p1)"/>
+              <rect x="22" y="14" width="34" height="34" rx="10" fill="#c17a5f"/>
+              <rect x="14" y="86" width="50" height="70" rx="14" fill="#f6efe4"/>
+              <path d="M39 100v40" stroke="#8a9a7b" stroke-width="2.4" stroke-linecap="round"/>
+            </g>
+            <!-- serum (center, taller) -->
+            <g transform="translate(128,36)">
+              <rect x="0" y="60" width="84" height="192" rx="30" fill="url(#p2)"/>
+              <rect x="26" y="18" width="32" height="46" rx="12" fill="#5f6f52"/>
+              <rect x="18" y="4" width="48" height="22" rx="10" fill="#c17a5f"/>
+              <rect x="16" y="120" width="52" height="72" rx="16" fill="#f6efe4"/>
+              <path d="M42 134v44M42 148c5-3 8-3 12-7" stroke="#8a9a7b" stroke-width="2.4" stroke-linecap="round"/>
+            </g>
+            <!-- balm jar -->
+            <g transform="translate(238,120)">
+              <rect x="0" y="30" width="88" height="120" rx="26" fill="url(#p3)"/>
+              <rect x="6" y="10" width="76" height="30" rx="12" fill="#e8dcc6"/>
+              <rect x="18" y="66" width="52" height="52" rx="14" fill="#f6efe4"/>
+              <path d="M44 80c7 6 7 18 0 24-7-6-7-18 0-24Z" fill="#c17a5f" opacity=".7"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="footer" aria-labelledby="footer-title">
+  <div class="footer-blob" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="newsletter">
+      <div>
+        <h2 id="footer-title">Slow beauty, in your <em>inbox</em>.</h2>
+        <p>One thoughtful note a month — barrier science, formulation notes, and early access. No noise, unsubscribe anytime.</p>
+      </div>
+      <form class="nl-form" id="nlForm" novalidate>
+        <label for="nlEmail">Email address</label>
+        <input id="nlEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+        <button class="btn" type="submit"><span>Join the ritual</span></button>
+        <p class="nl-note" id="nlNote" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <div class="footer-cols">
+      <div class="footer-brand">
+        <span class="brand" style="color:var(--cream)">
+          <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M20 3c6 5 11 9 11 17a11 11 0 0 1-22 0c0-8 5-12 11-17Z" fill="#8a9a7b"/>
+            <path d="M20 9c0 8 0 16 0 24" stroke="#39352d" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          Solène
+        </span>
+        <p>Botanical skincare, formulated in small batches on the edge of the Luberon. Barrier-first, fragrance-free, made to be finished.</p>
+      </div>
+      <nav class="fcol" aria-label="Shop">
+        <h4>Shop</h4>
+        <a href="#bundle">The Ritual Set</a>
+        <a href="#ingredients">Barrier Serum</a>
+        <a href="#routine">Gel Cleanser</a>
+        <a href="#routine">Moisture Balm</a>
+      </nav>
+      <nav class="fcol" aria-label="About">
+        <h4>About</h4>
+        <a href="#benefits">Our promise</a>
+        <a href="#ingredients">Ingredients</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#">Sustainability</a>
+      </nav>
+      <nav class="fcol" aria-label="Support">
+        <h4>Support</h4>
+        <a href="#">Skin quiz</a>
+        <a href="#">Shipping &amp; returns</a>
+        <a href="#">Contact</a>
+        <a href="#">FAQ</a>
+      </nav>
+    </div>
+
+    <div class="footer-base">
+      <span>© 2026 Solène Botanicals. Crafted with care, not urgency.</span>
+      <div class="socials">
+        <a href="#" aria-label="Solène on Instagram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="7" r="1.2" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="Solène on TikTok"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 4c.5 3 2.5 4.5 5 4.8V12c-2-.1-3.7-.8-5-1.9V15a5.5 5.5 0 1 1-5.5-5.5c.3 0 .6 0 .9.1v3.1a2.5 2.5 0 1 0 1.6 2.3V4H14Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></a>
+        <a href="#" aria-label="Solène on Pinterest"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7c-2.5 0-4 1.7-4 3.6 0 1 .5 2 1.4 2.3.2 0 .3 0 .3-.2l.1-.6c0-.2 0-.3-.1-.4a1.9 1.9 0 0 1-.4-1.2c0-1.5 1.1-2.9 3-2.9 1.6 0 2.6 1 2.6 2.4 0 1.8-.8 3.3-2 3.3-.6 0-1.1-.5-1-1.2l.4-1.6c.1-.5-.1-1-.6-1-.6 0-1 .6-1 1.4l.3 1.2-.8 3.3c-.2.9 0 2 .1 2.1 0 .1.1.1.2 0 .1-.1 1.1-1.3 1.4-2.5l.5-1.9c.3.5 1 .9 1.7.9 2.3 0 3.9-2.1 3.9-4.9C17.9 8.9 15.6 7 12 7Z" fill="currentColor"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- aria-live toast + custom cursor -->
+<div class="toast" id="toast" role="status" aria-live="polite"><span class="tdot" aria-hidden="true"></span><span id="toastMsg">Added to cart</span></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- sticky header ---------- */
+  var header = document.getElementById('header');
+  var onScroll = function(){ header.classList.toggle('is-stuck', window.scrollY > 24); };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive:true });
+
+  /* ---------- spring reveals (IntersectionObserver) ---------- */
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if (reduce || !('IntersectionObserver' in window)){
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold:0.12, rootMargin:'0px 0px -8% 0px' });
+    reveals.forEach(function(el){ io.observe(el); });
+  }
+
+  /* ---------- routine step number sync ---------- */
+  var stepNum = document.getElementById('stepNum');
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
+  if (stepNum && steps.length && 'IntersectionObserver' in window){
+    var sio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){
+          var n = e.target.getAttribute('data-step');
+          if (n){ stepNum.style.opacity = '0'; setTimeout(function(){ stepNum.textContent = n; stepNum.style.opacity = '1'; }, reduce ? 0 : 180); }
+        }
+      });
+    }, { threshold:0.6 });
+    steps.forEach(function(s){ sio.observe(s); });
+  }
+
+  /* ---------- cart ---------- */
+  var count = 0;
+  var cart = document.getElementById('cart');
+  var cartCount = document.getElementById('cartCount');
+  var toast = document.getElementById('toast');
+  var toastMsg = document.getElementById('toastMsg');
+  var toastTimer;
+  function addToCart(name){
+    count++;
+    cartCount.textContent = String(count);
+    cart.setAttribute('aria-label', 'Cart, ' + count + (count === 1 ? ' item' : ' items'));
+    cart.classList.remove('bump'); void cart.offsetWidth; cart.classList.add('bump');
+    toastMsg.textContent = name ? (name + ' added to cart') : 'Added to cart';
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2600);
+  }
+  document.querySelectorAll('[data-add]').forEach(function(btn){
+    btn.addEventListener('click', function(){ addToCart(btn.getAttribute('data-name')); });
+  });
+
+  /* ---------- newsletter ---------- */
+  var form = document.getElementById('nlForm');
+  var email = document.getElementById('nlEmail');
+  var note = document.getElementById('nlNote');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = (email.value || '').trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    if (ok){
+      note.textContent = 'Welcome to the ritual — check your inbox soon.';
+      note.classList.add('ok');
+      email.value = '';
+    } else {
+      note.textContent = 'Please enter a valid email address.';
+      note.classList.remove('ok');
+      email.focus();
+    }
+  });
+
+  /* ---------- mobile menu ---------- */
+  var menuBtn = document.getElementById('menuBtn');
+  var mMenu = document.getElementById('mMenu');
+  var mClose = document.getElementById('mClose');
+  function openMenu(){ mMenu.classList.add('open'); menuBtn.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; mClose.focus(); }
+  function closeMenu(){ mMenu.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); document.body.style.overflow=''; menuBtn.focus(); }
+  menuBtn.addEventListener('click', openMenu);
+  mClose.addEventListener('click', closeMenu);
+  mMenu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeMenu); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && mMenu.classList.contains('open')) closeMenu(); });
+
+  /* ---------- custom cursor (fine pointer only, no reduced-motion) ---------- */
+  var fine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if (fine && !reduce){
+    var cursor = document.getElementById('cursor');
+    var cx=0, cy=0, tx=0, ty=0, raf;
+    window.addEventListener('pointermove', function(e){ tx=e.clientX; ty=e.clientY; if(!raf) raf=requestAnimationFrame(loop); });
+    function loop(){
+      cx += (tx-cx)*0.18; cy += (ty-cy)*0.18;
+      cursor.style.transform = 'translate(' + cx + 'px,' + cy + 'px) translate(-50%,-50%)';
+      if (Math.abs(tx-cx) > 0.1 || Math.abs(ty-cy) > 0.1){ raf=requestAnimationFrame(loop); } else { raf=null; }
+    }
+    document.querySelectorAll('a, button, .benefit, .ing, .quote, .step').forEach(function(el){
+      el.addEventListener('pointerenter', function(){ cursor.classList.add('big'); });
+      el.addEventListener('pointerleave', function(){ cursor.classList.remove('big'); });
+    });
+  }
+})();
+</script>
+</body>
+</html>

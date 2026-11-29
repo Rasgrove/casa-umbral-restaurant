@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Open roles &mdash; Carrowmore Calibration Instruments</title>
+<meta name="description" content="Demo template: an in-house careers index for a fictional EU scientific-instruments manufacturer. Every role has a real detail URL, a pay range, a posted date and a closing date; one row is rendered in its archived state. Fictional demo brand, invented figures throughout.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f0f3f3'/%3E%3Cpath d='M4 22h24' stroke='%231a1f20' stroke-width='1.6'/%3E%3Cpath d='M7 22v-6M12 22v-9M17 22v-6M22 22v-9M27 22v-6' stroke='%236d7777' stroke-width='1.4'/%3E%3Cpath d='M12 22V7' stroke='%2312564f' stroke-width='2.6'/%3E%3C/svg%3E">
+
+<!-- ==================================================================
+     THE NO-JS GATE, in <head> and BEFORE the stylesheet.
+     House pattern: references/svg-plates.md §5.3 ("in <head>, before the
+     stylesheet: the no-JS gate"). It exists here for exactly ONE reason:
+     the filter bar in section 03 is an INERT CONTROL without JS — 14
+     toggle chips in four groups plus a clear-all, 15 buttons in total,
+     every one of which would change nothing (reproduce with
+     `grep -c 'data-group=\"' index.html` = 14) — so the stylesheet hides
+     it (.filters{display:none}) and only .js restores it. No CONTENT is
+     behind this class. Every one of the six roles, with its pay range,
+     its posted date and its closing date, is in the markup and visible
+     with JavaScript off, unfiltered and complete.
+     It must run before the font <link>, because a script placed after a
+     <link rel=stylesheet> waits for that sheet to load before executing,
+     which would flash the inert bar in.
+     ================================================================== -->
+<script>document.documentElement.className += ' js';</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;500;600;700&amp;family=Overpass+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+/* ==================================================================
+   CARROWMORE CALIBRATION INSTRUMENTS · careers INDEX (entry point)
+   ------------------------------------------------------------------
+   Direction: "INSTRUMENT PANEL" — a house direction, NOT one of the 24
+   in ../../aesthetic-directions.md. Calibrated, tabular, measured.
+   Figures and dates are presented like readings off a panel: every
+   number tabular, every date a <time datetime>, generous leading, and
+   no persuasion typography anywhere — no oversized display face, no
+   marketing gradient, no card elevation, no scroll choreography, no
+   count-up, no entrance reveal. It borrows exactly two rules from
+   #11 Swiss Grid Systematic: flush-left rationality, and mono metadata
+   with tabular figures. It is not a Swiss poster and does not expose a
+   12-column grid as ornament.
+
+   COLOUR LAW. Three families and nothing else:
+     · neutral   — calibration-paper ground, graphite ink, hairlines
+     · --signal  — anodised deep teal. Links, :focus-visible, primary CTA.
+     · --caution — the ONE additional measured hue. "Closing soon" ONLY,
+                   and ALWAYS printed with the word beside it.
+   Colour never carries a posting's state alone. Each of the three
+   states is a WORD + a SHAPE (filled disc / hollow ring / dash) and
+   only then a hue, so the index reads in greyscale, in print, with a
+   colour-vision deficiency and under forced-colors. The state of a
+   posting is a legal-ish fact, not decoration.
+
+   Every contrast figure in this file was computed from the COMPOSITED
+   hex pair — there is no rgba() over an unknown backdrop anywhere in
+   the palette, and the two tints are solid hexes. Re-measure if you
+   retune a token.
+
+   MOTION BUDGET: zero @keyframes and zero `animation` declarations in
+   this file, and exactly ONE `transition` declaration (on .chip),
+   collapsed under prefers-reduced-motion. Nothing on this page animates
+   into view, so there is no entrance state to force visible.
+   ================================================================== */
+
+:root{
+  /* --- neutrals, re-derived in OKLCH from the anodising, not sampled ---
+     Ground: oklch(.962 .0035 190) — cool calibration-certificate stock,
+     hue pulled toward the anodised teal rather than toward cream.
+     Ink:    oklch(.236 .0075 200) — graphite.                          */
+  --paper:#f0f3f3;      /* oklch(.962 .0035 190) */
+  --paper-2:#e4e8e8;    /* oklch(.928 .0050 190) — sunken bands */
+  --plate:#f9fcfb;      /* oklch(.988 .0025 190) — raised row ground */
+
+  --ink:#1a1f20;        /* 14.93:1 paper · 13.49:1 paper-2 · 16.14:1 plate */
+  --ink-2:#555d5d;      /*  6.05:1 paper ·  5.47:1 paper-2 ·  6.54:1 plate */
+  --ink-3:#566060;      /*  5.81:1 paper ·  5.25:1 paper-2 ·  6.28:1 plate
+                            mono labels AND every control boundary */
+  --rule:#d5dad9;       /* decorative hairline — 1.27:1, never a control border */
+  --rule-2:#b0b7b6;     /* structural hairline — 1.83:1, never a control border */
+
+  /* THE signal — anodised deep teal, oklch(.4107 .0658 184.74).
+     Links, :focus-visible, the primary CTA, and nothing else.
+     7.62:1 paper · 6.89:1 paper-2 · 8.24:1 plate · 5.89:1 caution-tint.
+     Paper ON the signal fill is 7.62:1.                               */
+  --signal:#12564f;
+  --signal-deep:#04413c;  /* oklch(.34 .058 184.74) — CTA hover only. paper on it 10.30:1 */
+
+  /* THE one additional measured hue — anodised magenta,
+     oklch(.44 .125 348). "Closing soon" ONLY.
+     7.47:1 paper · 5.78:1 on its own tint.                            */
+  --caution:#81305e;
+  --caution-tint:#ded4db;  /* solid composite: --caution at 16% over --paper */
+
+  --font-sans:'Overpass','Helvetica Neue',Arial,system-ui,sans-serif;
+  --font-mono:'Overpass Mono',ui-monospace,'SF Mono',Consolas,'Liberation Mono',monospace;
+
+  --step--2:clamp(.70rem,.67rem + .10vw,.77rem);
+  --step--1:clamp(.83rem,.80rem + .13vw,.91rem);
+  --step-0:clamp(.97rem,.93rem + .18vw,1.06rem);
+  --step-1:clamp(1.08rem,1.01rem + .30vw,1.26rem);
+  --step-2:clamp(1.20rem,1.08rem + .54vw,1.58rem);
+  --step-3:clamp(1.44rem,1.24rem + .90vw,2.05rem);
+  --step-4:clamp(1.85rem,1.42rem + 1.90vw,2.95rem);
+
+  --pad:clamp(1rem,3.6vw,3rem);
+  --maxw:1180px;
+}
+
+*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+html{ -webkit-text-size-adjust:100%; }
+@media (prefers-reduced-motion: no-preference){ html{ scroll-behavior:smooth; } }
+
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:var(--font-sans); font-size:var(--step-0);
+  line-height:1.72;                 /* generous leading — a panel is read slowly */
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+svg{ display:block; max-width:100%; height:auto; }
+
+/* Tabular figures EVERYWHERE a number can appear. On an instrument panel
+   a digit must not change the width of the reading beside it. */
+.mono,.num,table,th,td,time,dd,.badge{
+  font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1;
+}
+.mono{ font-family:var(--font-mono); }
+
+h1,h2,h3{ font-weight:600; line-height:1.2; letter-spacing:-.015em; text-wrap:balance; }
+h1{ font-size:var(--step-4); letter-spacing:-.026em; line-height:1.1; }
+h2{ font-size:var(--step-3); }
+h3{ font-size:var(--step-1); letter-spacing:-.008em; }
+p{ text-wrap:pretty; max-width:72ch; }
+p + p{ margin-top:.9rem; }
+/* the .example addresses are long and have few break opportunities;
+   without this they are the one thing that overflows at 375px. */
+p,li,dd,td,th{ overflow-wrap:break-word; }
+ul,ol{ padding-left:1.2rem; }
+li + li{ margin-top:.4rem; }
+
+a{ color:var(--signal); text-underline-offset:.2em; text-decoration-thickness:1px; }
+a:hover{ text-decoration-thickness:2px; }
+::selection{ background:var(--rule); }
+
+/* ONE focus ring: 2px --signal at 2px offset.
+   Grounds it can land on, and the ring's ratio against each:
+     --paper 7.62:1 · --paper-2 6.89:1 · --plate 8.24:1 ·
+     --caution-tint 5.89:1.
+   The 2px offset is what keeps it OFF the two filled surfaces that can
+   take focus — .btn (--signal fill, where the ring would be 1:1) and
+   .skip (--ink fill, 1.96:1) — on both it sits instead on whichever of
+   the three grounds the control stands on. No band on this page inverts
+   its ground, so that is the complete list. */
+:focus-visible{ outline:2px solid var(--signal); outline-offset:2px; }
+
+.skip{ position:absolute; left:-9999px; top:0; z-index:200; background:var(--ink); color:var(--paper); padding:.7rem 1rem; font-weight:600; text-decoration:none; }
+.skip:focus{ left:.5rem; top:.5rem; }   /* the ONLY thing that restores it */
+
+/* The filter hides rows with the `hidden` ATTRIBUTE, whose display:none
+   comes from the UA sheet at the lowest possible weight. One author
+   `display` on .role would out-specify it and leave "hidden" rows on
+   screen. This restates it as an author rule so the filter cannot be
+   silently broken by a later layout change. Check after any edit:
+   no display declaration may appear on .role, .roles or a row child
+   that would re-establish a box. */
+[hidden]{ display:none !important; }
+
+/* NO visually-hidden utility ships here. A `.vh` class was declared in an
+   earlier draft and carried by nothing; a hiding utility with no consumer
+   is an invitation to hide content with it later. Every label on this page
+   is visible text or an aria-label. Re-add one only when the element that
+   needs it exists. */
+
+.wrap{ width:100%; max-width:var(--maxw); margin-inline:auto; padding-inline:var(--pad); }
+.sec{ padding-block:clamp(2rem,4.4vw,3.4rem); border-top:1px solid var(--rule-2); }
+.sec--tint{ background:var(--paper-2); }
+
+/* the folio: mono, uppercase, flush left — the panel's channel label */
+.folio{
+  display:flex; flex-wrap:wrap; gap:.3rem 1rem; align-items:baseline;
+  font-family:var(--font-mono); font-size:var(--step--2); letter-spacing:.09em;
+  text-transform:uppercase; color:var(--ink-3); margin-bottom:.9rem;
+}
+.folio .n{ color:var(--ink); font-weight:600; }
+.lede{ max-width:66ch; color:var(--ink-2); font-size:var(--step-1); margin-top:.7rem; }
+.note{ font-size:var(--step--1); color:var(--ink-2); max-width:76ch; }
+.sample{
+  font-family:var(--font-mono); font-size:var(--step--2); letter-spacing:.06em;
+  text-transform:uppercase; color:var(--ink-3); border:1px solid var(--rule-2);
+  padding:.1em .45em; white-space:nowrap;
+}
+
+/* ------------------------------------------------------- header ---- */
+.hdr{ position:sticky; top:0; z-index:60; background:var(--paper); border-bottom:1px solid var(--rule-2); }
+.hdr__in{ display:flex; flex-wrap:wrap; gap:.4rem 1.4rem; align-items:center; justify-content:space-between; padding-block:.6rem; }
+.mark{ display:flex; align-items:center; gap:.55rem; font-weight:600; letter-spacing:-.02em; text-decoration:none; color:var(--ink); }
+.mark svg{ width:26px; height:26px; flex:none; }
+.mark span{ font-size:var(--step--1); }
+.nav{ display:flex; flex-wrap:wrap; gap:.2rem 1.15rem; font-size:var(--step--1); }
+.nav a{ text-decoration:none; color:var(--ink-2); padding-block:.45rem; }
+.nav a:hover{ color:var(--ink); text-decoration:underline; }
+.nav a[aria-current="page"]{ color:var(--ink); font-weight:600; box-shadow:inset 0 -2px 0 var(--signal); }
+
+/* ------------------------------------------------- 01 masthead ----- */
+.mast{ padding-block:clamp(2rem,5vw,3.9rem) clamp(1.4rem,3vw,2.2rem); }
+.mast h1{ max-width:20ch; }
+.mast__grid{ display:grid; gap:clamp(1.4rem,3vw,2.6rem); grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); align-items:end; margin-top:1.6rem; }
+@media (max-width:820px){ .mast__grid{ grid-template-columns:1fr; align-items:start; } }
+.mast__facts{ display:grid; gap:0; border-top:1px solid var(--ink); }
+.mast__facts div{ display:flex; justify-content:space-between; gap:1rem; padding:.5rem 0; border-bottom:1px solid var(--rule); }
+.mast__facts dt{ font-family:var(--font-mono); font-size:var(--step--2); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-3); }
+.mast__facts dd{ font-weight:500; text-align:right; }
+
+/* the one drawn plate on this page: a calibration scale, decorative */
+.scaleplate{ width:100%; margin-top:1.2rem; }
+.scaleplate .base{ stroke:var(--ink); stroke-width:1.6; }
+.scaleplate .tick{ stroke:var(--ink-3); stroke-width:1.2; }
+.scaleplate .tick--major{ stroke:var(--ink); stroke-width:1.4; }
+.scaleplate .cursor{ stroke:var(--signal); stroke-width:3; }
+.scaleplate text{ font-family:var(--font-mono); font-size:13px; letter-spacing:.08em; fill:var(--ink-3); }
+
+/* --------------------------------------------------- 02 hiring ----- */
+.stages{ list-style:none; padding:0; margin-top:1.4rem; border-top:1px solid var(--ink); }
+.stages li{ margin:0; display:grid; gap:.15rem 1.2rem; grid-template-columns:3ch minmax(0,1fr) minmax(0,15ch); padding:.85rem 0; border-bottom:1px solid var(--rule); }
+.stages .n{ font-family:var(--font-mono); font-weight:600; color:var(--ink-3); }
+.stages .who{ grid-column:2; font-size:var(--step--1); color:var(--ink-2); }
+.stages .len{ grid-column:3; grid-row:1; font-family:var(--font-mono); font-size:var(--step--1); color:var(--ink); text-align:right; }
+@media (max-width:600px){
+  .stages li{ grid-template-columns:3ch minmax(0,1fr); }
+  .stages .len{ grid-column:2; grid-row:auto; text-align:left; }
+}
+.sums{ display:flex; flex-wrap:wrap; gap:.5rem 2.2rem; margin-top:1.1rem; font-family:var(--font-mono); font-size:var(--step--1); }
+.sums b{ color:var(--ink); }
+
+/* --------------------------------------------------- 03 filters ---- */
+/* HIDDEN WITHOUT JS — and restored by exactly one rule, `.js .filters`,
+   where `.js` is added by the inline <head> script above. This hides a
+   CONTROL, never content: the six roles below are all in the markup. */
+.filters{ display:none; }
+.js .filters{ display:block; }
+.filters fieldset{ border:0; padding:0; margin:0 0 .85rem; }
+.filters legend{ font-family:var(--font-mono); font-size:var(--step--2); letter-spacing:.09em; text-transform:uppercase; color:var(--ink-3); padding:0 0 .4rem; }
+.chips{ display:flex; flex-wrap:wrap; gap:.45rem; }
+.chip{
+  font:inherit; font-size:var(--step--1); line-height:1.2;
+  min-height:44px; padding:.5rem .9rem;          /* 44px minimum hit target */
+  background:var(--paper); color:var(--ink);
+  border:1px solid var(--ink-3);                  /* --ink-3 is 5.81:1 — a real boundary */
+  border-radius:0; cursor:pointer;
+  transition:background-color .18s linear, color .18s linear;
+}
+.chip:hover{ background:var(--rule); }
+.chip[aria-pressed="true"]{ background:var(--signal); color:var(--paper); border-color:var(--signal); font-weight:600; }
+.chip[aria-pressed="true"]::before{ content:"\2713\00a0"; }   /* a tick, so pressed is not colour-only */
+.filters__foot{ display:flex; flex-wrap:wrap; gap:.6rem 1.4rem; align-items:center; margin-top:.4rem; }
+.count{ font-family:var(--font-mono); font-size:var(--step--1); color:var(--ink); }
+.btn-quiet{
+  font:inherit; font-size:var(--step--1); min-height:44px; padding:.5rem .9rem;
+  background:transparent; color:var(--ink); border:1px solid var(--ink-3); cursor:pointer;
+}
+.btn-quiet:hover{ background:var(--rule); }
+
+/* ----------------------------------------------------- 03 roles ---- */
+.roles{ list-style:none; padding:0; margin-top:1.5rem; border-top:1px solid var(--ink); }
+.role{ margin:0; padding:1.1rem 0 1.25rem; border-bottom:1px solid var(--rule-2); }
+.role__head{ display:flex; flex-wrap:wrap; gap:.5rem 1rem; align-items:baseline; justify-content:space-between; }
+.role__title{ font-size:var(--step-2); letter-spacing:-.015em; }
+.role__title a{ text-decoration-thickness:1px; }
+.role__meta{ display:grid; gap:.7rem 1.4rem; grid-template-columns:repeat(6,minmax(0,1fr)); margin-top:.9rem; }
+.role__meta > div{ min-width:0; }
+.role__meta dt{ font-family:var(--font-mono); font-size:var(--step--2); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-3); }
+.role__meta dd{ font-size:var(--step--1); line-height:1.5; margin-top:.15rem; }
+@media (max-width:980px){ .role__meta{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (max-width:560px){ .role__meta{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+/* the tombstone: a role whose date has passed. No hue at all — the
+   closed state is the ABSENCE of the panel's colours, plus the word. */
+.role--closed{ color:var(--ink-2); }
+.role--closed .role__title{ color:var(--ink-2); font-weight:500; }
+.role--closed .role__meta dd{ color:var(--ink-2); }
+.tomb{
+  display:block; margin-top:.8rem; padding:.55rem .8rem;
+  border:1px dashed var(--ink-3); font-size:var(--step--1); color:var(--ink-2);
+  max-width:72ch;
+}
+
+/* --- the three state badges: WORD + SHAPE, then colour ------------- */
+.badge{
+  display:inline-flex; align-items:center; gap:.45rem;
+  font-family:var(--font-mono); font-size:var(--step--2); font-weight:600;
+  letter-spacing:.07em; text-transform:uppercase;
+  padding:.28em .6em; border:1px solid currentColor; white-space:nowrap;
+}
+.badge svg{ width:.72em; height:.72em; flex:none; }
+.badge--open{ color:var(--ink); background:var(--paper-2); }          /* 13.49:1 */
+.badge--soon{ color:var(--caution); background:var(--caution-tint); } /*  5.78:1 */
+.badge--closed{ color:var(--ink-3); background:var(--paper); border-style:dashed; } /* 5.81:1 */
+
+/* --------------------------------------------------- 04 benefits --- */
+.cols{ display:grid; gap:1.4rem 2.2rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr)); margin-top:1.4rem; }
+.cols h3{ padding-top:.7rem; border-top:1px solid var(--ink); }
+.cols p{ margin-top:.35rem; font-size:var(--step--1); color:var(--ink-2); }
+
+/* ------------------------------------------------- 05/06 contact --- */
+.panel{ border:1px solid var(--rule-2); background:var(--plate); padding:clamp(1rem,2.6vw,1.6rem); margin-top:1.3rem; max-width:78ch; }
+.panel h3{ margin-bottom:.5rem; }
+.contact-dl{ display:grid; gap:.55rem 1.4rem; grid-template-columns:minmax(0,16ch) minmax(0,1fr); margin-top:1rem; }
+.contact-dl dt{ font-family:var(--font-mono); font-size:var(--step--2); letter-spacing:.07em; text-transform:uppercase; color:var(--ink-3); }
+.contact-dl dd{ font-size:var(--step--1); }
+@media (max-width:520px){ .contact-dl{ grid-template-columns:1fr; gap:.15rem; } .contact-dl dd{ margin-bottom:.5rem; } }
+
+/* ----------------------------------------------------- footer ------ */
+.ftr{ border-top:1px solid var(--ink); background:var(--paper-2); padding-block:clamp(1.8rem,3.6vw,2.8rem); font-size:var(--step--1); }
+.ftr__grid{ display:grid; gap:1.2rem 2.2rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); }
+.ftr h2{ font-size:var(--step--2); font-family:var(--font-mono); letter-spacing:.09em; text-transform:uppercase; color:var(--ink-3); font-weight:600; }
+.ftr ul{ list-style:none; padding:0; margin-top:.5rem; }
+.ftr .demo{ border:1px solid var(--ink-3); padding:.95rem 1rem; max-width:88ch; margin-top:1.6rem; color:var(--ink-2); }
+.ftr .demo strong{ color:var(--ink); }
+
+/* ================================================================== */
+@media (prefers-reduced-motion: reduce){
+  /* There are ZERO @keyframes and ZERO `animation` declarations in this
+     file, so there is no infinite loop to pause and no entrance state
+     to force visible. There is exactly ONE `transition` declaration on
+     the whole page — `.chip { transition: background-color .18s linear,
+     color .18s linear }` — and the link underline-thickness change is
+     not animated at all. Collapsing the duration leaves the chip fully
+     functional and fully legible: a pressed chip still inverts, it just
+     does so instantly. That IS the per-effect fallback, and there is
+     nothing else on the page for one to apply to. (Verify: strip the
+     comments from this <style> block and count `transition:` — it
+     returns 1.) */
+  *,*::before,*::after{ transition-duration:.001ms !important; }
+  html{ scroll-behavior:auto; }
+}
+@media (prefers-contrast: more){
+  :root{ --rule:#a8afae; --rule-2:#8b9291; --ink-3:#404949; --ink-2:#3b4343; }
+}
+@media (forced-colors: active){
+  /* The OS drops our tints. Every state still reads, because every
+     badge carries its word and its shape inside the border. */
+  .badge{ border:1px solid CanvasText; background:Canvas; color:CanvasText; forced-color-adjust:none; }
+  .badge--soon{ border-width:2px; }
+  .badge--closed{ border-style:dashed; }
+  .chip[aria-pressed="true"]{ background:Highlight; color:HighlightText; }
+  .nav a[aria-current="page"]{ box-shadow:inset 0 -2px 0 CanvasText; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a class="mark" href="#main">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path d="M4 22h24" stroke="#1a1f20" stroke-width="1.6" fill="none"/>
+        <path d="M7 22v-6M12 22v-9M17 22v-6M22 22v-9M27 22v-6" stroke="#566060" stroke-width="1.4" fill="none"/>
+        <path d="M12 22V7" stroke="#12564f" stroke-width="2.6" fill="none"/>
+      </svg>
+      <span>Carrowmore Calibration Instruments</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#main">Instruments</a>
+      <a href="#main">Calibration services</a>
+      <a href="#roles" aria-current="page">Careers</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============================================ 01 · masthead ==== -->
+  <section class="wrap mast" aria-labelledby="h-mast">
+    <p class="folio"><span class="n">01</span> <span>Careers &middot; Cork and Cluj-Napoca</span> <span class="sample">fictional demo</span></p>
+    <h1 id="h-mast">Open roles at Carrowmore Calibration Instruments</h1>
+
+    <div class="mast__grid">
+      <div>
+        <p class="lede">We build dimensional and pressure calibration instruments &mdash; gauge blocks, height masters, deadweight testers, and the bench software that logs what they read. Two thirds of what we ship goes to calibration laboratories; the rest goes to manufacturers who run a lab of their own on the factory floor.</p>
+        <p style="margin-top:.9rem">Everything below is a live vacancy with its own page, its own pay range and its own closing date. When a date passes, the role is archived here and its page stops accepting applications. We do not leave postings up to collect CVs.</p>
+
+        <svg class="scaleplate" viewBox="0 0 900 96" role="img" aria-label="Drawing of a linear measuring scale: a baseline with evenly spaced graduation ticks, labelled 0 to 100 in steps of 25, and a single teal cursor line standing at 25.">
+          <line class="base" x1="20" y1="70" x2="880" y2="70"/>
+          <g class="tick">
+            <path d="M20 70V56M63 70V62M106 70V62M149 70V62M192 70V62M235 70V56M278 70V62M321 70V62M364 70V62M407 70V62M450 70V56M493 70V62M536 70V62M579 70V62M622 70V62M665 70V56M708 70V62M751 70V62M794 70V62M837 70V62M880 70V56" fill="none"/>
+          </g>
+          <g class="tick--major">
+            <path d="M20 70V44M235 70V44M450 70V44M665 70V44M880 70V44" fill="none"/>
+          </g>
+          <line class="cursor" x1="235" y1="76" x2="235" y2="20"/>
+          <text x="20" y="92" text-anchor="start">0</text>
+          <text x="235" y="92" text-anchor="middle">25</text>
+          <text x="450" y="92" text-anchor="middle">50</text>
+          <text x="665" y="92" text-anchor="middle">75</text>
+          <text x="880" y="92" text-anchor="end">100</text>
+        </svg>
+      </div>
+
+      <dl class="mast__facts">
+        <div><dt>People</dt><dd>184</dd></div>
+        <div><dt>Sites</dt><dd>Cork, IE &middot; Cluj-Napoca, RO</dd></div>
+        <div><dt>Founded</dt><dd><time datetime="1994">1994</time></dd></div>
+        <div><dt>Postings listed</dt><dd>6</dd></div>
+        <div><dt>Pay ranges</dt><dd>Published up front</dd></div>
+        <div><dt>Page reviewed</dt><dd><time datetime="2026-07-28">28 July 2026</time></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============================================ 02 · how we hire = -->
+  <section class="sec sec--tint" aria-labelledby="h-hire">
+    <div class="wrap">
+      <p class="folio"><span class="n">02</span> <span>How we hire</span></p>
+      <h2 id="h-hire">Four stages. Three of them are conversations.</h2>
+      <p class="lede">We publish the whole process because you are entitled to plan around it. If any stage takes longer than this, we will tell you why rather than go quiet.</p>
+
+      <ol class="stages">
+        <li>
+          <span class="n">01</span>
+          <span><strong>Application review.</strong> A person reads it, not a filter.</span>
+          <span class="len">within 5 working days</span>
+          <span class="who">Hiring manager for the role</span>
+        </li>
+        <li>
+          <span class="n">02</span>
+          <span><strong>Introductory call.</strong> What the job actually is, and what you want next.</span>
+          <span class="len"><time datetime="PT30M">30 minutes</time></span>
+          <span class="who">Talent lead, by phone or video</span>
+        </li>
+        <li>
+          <span class="n">03</span>
+          <span><strong>Technical conversation.</strong> Real problems from our own service log. No whiteboard puzzles, no take-home task.</span>
+          <span class="len"><time datetime="PT1H30M">90 minutes</time></span>
+          <span class="who">Hiring manager and one senior colleague</span>
+        </li>
+        <li>
+          <span class="n">04</span>
+          <span><strong>Site visit.</strong> See the workshop, meet the team, ask them anything without us in the room.</span>
+          <span class="len"><time datetime="PT3H">3 hours</time></span>
+          <span class="who">The team you would join &middot; travel reimbursed</span>
+        </li>
+      </ol>
+
+      <p class="sums">
+        <span>Time in the room: <b>30 + 90 + 180 = 300 minutes</b> (5 hours)</span>
+        <span>Turnarounds we commit to: <b>5 + 3 = 8 working days</b></span>
+      </p>
+      <p class="note" style="margin-top:.9rem">The second of those two turnarounds is our decision, which follows stage 04 within <strong>3 working days</strong>. The remainder of the calendar is scheduling around your availability, so allow three to four weeks end to end. We do not ask for unpaid work of any kind at any stage.</p>
+    </div>
+  </section>
+
+  <!-- ============================================ 03 · the roles === -->
+  <section class="sec" id="roles" aria-labelledby="h-roles">
+    <div class="wrap">
+      <p class="folio"><span class="n">03</span> <span>Open roles</span> <span class="sample">demo vacancies</span></p>
+      <h2 id="h-roles">Six postings, each with a date that kills it</h2>
+      <p class="lede">Filter the list, then send the URL to someone &mdash; the filters are written into the address bar, so the view you are looking at is the view they will get.</p>
+
+      <!-- A <form> because <fieldset>/<legend> is the right grouping for
+           four sets of toggles. It has no action, no submit button and no
+           text field, so it has no implicit submission to suppress; the
+           script adds a submit guard anyway, for the day someone adds an
+           input to it. -->
+      <form class="filters" id="filters" aria-label="Filter the roles below">
+        <fieldset>
+          <legend id="lg-dept">Department</legend>
+          <div class="chips" role="group" aria-labelledby="lg-dept">
+            <button type="button" class="chip" data-group="dept" data-value="field-service" aria-pressed="false">Field service</button>
+            <button type="button" class="chip" data-group="dept" data-value="calibration-lab" aria-pressed="false">Calibration lab</button>
+            <button type="button" class="chip" data-group="dept" data-value="engineering" aria-pressed="false">Engineering</button>
+            <button type="button" class="chip" data-group="dept" data-value="quality" aria-pressed="false">Quality</button>
+            <button type="button" class="chip" data-group="dept" data-value="manufacturing" aria-pressed="false">Manufacturing</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend id="lg-loc">Location</legend>
+          <div class="chips" role="group" aria-labelledby="lg-loc">
+            <button type="button" class="chip" data-group="loc" data-value="cork" aria-pressed="false">Cork, Ireland</button>
+            <button type="button" class="chip" data-group="loc" data-value="cluj" aria-pressed="false">Cluj-Napoca, Romania</button>
+            <button type="button" class="chip" data-group="loc" data-value="remote" aria-pressed="false">No fixed site</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend id="lg-type">Employment type</legend>
+          <div class="chips" role="group" aria-labelledby="lg-type">
+            <button type="button" class="chip" data-group="type" data-value="full-time" aria-pressed="false">Full-time</button>
+            <button type="button" class="chip" data-group="type" data-value="part-time" aria-pressed="false">Part-time</button>
+            <button type="button" class="chip" data-group="type" data-value="fixed-term" aria-pressed="false">Fixed-term</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend id="lg-work">Work arrangement</legend>
+          <div class="chips" role="group" aria-labelledby="lg-work">
+            <button type="button" class="chip" data-group="work" data-value="onsite" aria-pressed="false">On-site</button>
+            <button type="button" class="chip" data-group="work" data-value="hybrid" aria-pressed="false">Hybrid</button>
+            <button type="button" class="chip" data-group="work" data-value="remote" aria-pressed="false">Remote</button>
+          </div>
+        </fieldset>
+        <div class="filters__foot">
+          <p class="count" id="rolecount" role="status">Showing 6 of 6 roles.</p>
+          <button type="button" class="btn-quiet" id="clearfilters">Clear all filters</button>
+        </div>
+      </form>
+
+      <ul class="roles" id="rolelist">
+
+        <!-- ROW 1 · the one role that ships a detail page in this demo -->
+        <li class="role" data-dept="field-service" data-loc="cork" data-type="full-time" data-work="hybrid" data-valid-through="2026-09-12">
+          <div class="role__head">
+            <h3 class="role__title"><a href="role-field-service-engineer.html">Field Service Engineer</a></h3>
+            <p data-state-badge>
+              <span class="badge badge--open">
+                <svg viewBox="0 0 8 8" aria-hidden="true" focusable="false"><circle cx="4" cy="4" r="3.4" fill="currentColor"/></svg>
+                Open
+              </span>
+            </p>
+          </div>
+          <dl class="role__meta">
+            <div><dt>Department</dt><dd>Field service</dd></div>
+            <div><dt>Location</dt><dd>Cork, Ireland &middot; Hybrid</dd></div>
+            <div><dt>Employment</dt><dd>Full-time, permanent</dd></div>
+            <div><dt>Pay range</dt><dd class="num">&euro;48,000 &ndash; &euro;58,000 / year</dd></div>
+            <div><dt>Posted</dt><dd><time datetime="2026-07-13">13 July 2026</time></dd></div>
+            <div><dt>Applications close</dt><dd><time datetime="2026-09-12">12 September 2026</time></dd></div>
+          </dl>
+        </li>
+
+        <!-- ROW 2 · authored in the "closing soon" state -->
+        <li class="role" data-dept="calibration-lab" data-loc="cork" data-type="full-time" data-work="onsite" data-valid-through="2026-08-07">
+          <div class="role__head">
+            <h3 class="role__title"><a href="role-calibration-technician-dimensional.html">Calibration Technician, Dimensional</a></h3>
+            <p data-state-badge>
+              <span class="badge badge--soon">
+                <svg viewBox="0 0 8 8" aria-hidden="true" focusable="false"><circle cx="4" cy="4" r="2.9" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+                Closing soon
+              </span>
+            </p>
+          </div>
+          <dl class="role__meta">
+            <div><dt>Department</dt><dd>Calibration lab</dd></div>
+            <div><dt>Location</dt><dd>Cork, Ireland &middot; On-site</dd></div>
+            <div><dt>Employment</dt><dd>Full-time, permanent</dd></div>
+            <div><dt>Pay range</dt><dd class="num">&euro;36,000 &ndash; &euro;44,000 / year</dd></div>
+            <div><dt>Posted</dt><dd><time datetime="2026-07-06">6 July 2026</time></dd></div>
+            <div><dt>Applications close</dt><dd><time datetime="2026-08-07">7 August 2026</time></dd></div>
+          </dl>
+        </li>
+
+        <!-- ROW 3 -->
+        <li class="role" data-dept="engineering" data-loc="cork" data-type="full-time" data-work="hybrid" data-valid-through="2026-11-30">
+          <div class="role__head">
+            <h3 class="role__title"><a href="role-mechanical-design-engineer.html">Mechanical Design Engineer</a></h3>
+            <p data-state-badge>
+              <span class="badge badge--open">
+                <svg viewBox="0 0 8 8" aria-hidden="true" focusable="false"><circle cx="4" cy="4" r="3.4" fill="currentColor"/></svg>
+                Open
+              </span>
+            </p>
+          </div>
+          <dl class="role__meta">
+            <div><dt>Department</dt><dd>Engineering</dd></div>
+            <div><dt>Location</dt><dd>Cork, Ireland &middot; Hybrid</dd></div>
+            <div><dt>Employment</dt><dd>Full-time, permanent</dd></div>
+            <div><dt>Pay range</dt><dd class="num">&euro;55,000 &ndash; &euro;68,000 / year</dd></div>
+            <div><dt>Posted</dt><dd><time datetime="2026-06-22">22 June 2026</time></dd></div>
+            <div><dt>Applications close</dt><dd><time datetime="2026-11-30">30 November 2026</time></dd></div>
+          </dl>
+        </li>
+
+        <!-- ROW 4 -->
+        <li class="role" data-dept="quality" data-loc="cluj" data-type="full-time" data-work="onsite" data-valid-through="2026-10-16">
+          <div class="role__head">
+            <h3 class="role__title"><a href="role-quality-compliance-officer.html">Quality &amp; Compliance Officer</a></h3>
+            <p data-state-badge>
+              <span class="badge badge--open">
+                <svg viewBox="0 0 8 8" aria-hidden="true" focusable="false"><circle cx="4" cy="4" r="3.4" fill="currentColor"/></svg>
+                Open
+              </span>
+            </p>
+          </div>
+          <dl class="role__meta">
+            <div><dt>Department</dt><dd>Quality</dd></div>
+            <div><dt>Location</dt><dd>Cluj-Napoca, Romania &middot; On-site</dd></div>
+            <div><dt>Employment</dt><dd>Full-time, permanent</dd></div>
+            <div><dt>Pay range</dt><dd class="num">&euro;31,000 &ndash; &euro;39,000 / year</dd></div>
+            <div><dt>Posted</dt><dd><time datetime="2026-07-02">2 July 2026</time></dd></div>
+            <div><dt>Applications close</dt><dd><time datetime="2026-10-16">16 October 2026</time></dd></div>
+          </dl>
+        </li>
+
+        <!-- ROW 5 · the fully-remote one. On its detail page this is the
+             row that needs jobLocationType TELECOMMUTE **and**
+             applicantLocationRequirements — see TEMPLATE.md. -->
+        <li class="role" data-dept="engineering" data-loc="remote" data-type="part-time" data-work="remote" data-valid-through="2026-09-04">
+          <div class="role__head">
+            <h3 class="role__title"><a href="role-technical-documentation-writer.html">Technical Documentation Writer</a></h3>
+            <p data-state-badge>
+              <span class="badge badge--open">
+                <svg viewBox="0 0 8 8" aria-hidden="true" focusable="false"><circle cx="4" cy="4" r="3.4" fill="currentColor"/></svg>
+                Open
+              </span>
+            </p>
+          </div>
+          <dl class="role__meta">
+            <div><dt>Department</dt><dd>Engineering</dd></div>
+            <div><dt>Location</dt><dd>Fully remote &middot; Ireland, Romania or the Netherlands</dd></div>
+            <div><dt>Employment</dt><dd>Part-time, 0.6 FTE, permanent</dd></div>
+            <div><dt>Pay range</dt><dd class="num">&euro;28,000 &ndash; &euro;34,000 / year pro rata</dd></div>
+            <div><dt>Posted</dt><dd><time datetime="2026-07-20">20 July 2026</time></dd></div>
+            <div><dt>Applications close</dt><dd><time datetime="2026-09-04">4 September 2026</time></dd></div>
+          </dl>
+        </li>
+
+        <!-- ROW 6 · THE ARCHIVED ROW. Authored, not generated: the title
+             is a <span>, not a link, because the posting is gone. This is
+             what the script does to any other row whose date passes. -->
+        <li class="role role--closed" data-dept="manufacturing" data-loc="cork" data-type="fixed-term" data-work="onsite" data-valid-through="2026-06-19">
+          <div class="role__head">
+            <h3 class="role__title"><span>Production Planner</span></h3>
+            <p data-state-badge>
+              <span class="badge badge--closed">
+                <svg viewBox="0 0 8 8" aria-hidden="true" focusable="false"><path d="M1 4h6" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>
+                Closed
+              </span>
+            </p>
+          </div>
+          <dl class="role__meta">
+            <div><dt>Department</dt><dd>Manufacturing</dd></div>
+            <div><dt>Location</dt><dd>Cork, Ireland &middot; On-site</dd></div>
+            <div><dt>Employment</dt><dd>Fixed-term, 12 months</dd></div>
+            <div><dt>Pay range</dt><dd class="num">&euro;40,000 &ndash; &euro;47,000 / year</dd></div>
+            <div><dt>Posted</dt><dd><time datetime="2026-04-27">27 April 2026</time></dd></div>
+            <div><dt>Applications closed</dt><dd><time datetime="2026-06-19">19 June 2026</time></dd></div>
+          </dl>
+          <p class="tomb">This role is closed and the posting page has been withdrawn. We keep the row so that a link or a bookmark still lands somewhere honest instead of a 404 with no explanation. The post was filled internally; we did not re-advertise it.</p>
+        </li>
+
+      </ul>
+
+      <p class="note" style="margin-top:1.3rem">Closing dates are the last day we accept an application, not the last day we read one. Everything received by the closing date gets a reply.</p>
+    </div>
+  </section>
+
+  <!-- ============================================ 04 · benefits ==== -->
+  <section class="sec sec--tint" aria-labelledby="h-ben">
+    <div class="wrap">
+      <p class="folio"><span class="n">04</span> <span>What the job comes with</span> <span class="sample">demo terms</span></p>
+      <h2 id="h-ben">The same for every role on this page</h2>
+      <p class="lede">Written as amounts and counts, because a benefit you cannot measure is a slogan.</p>
+      <div class="cols">
+        <div>
+          <h3>26 days&rsquo; leave</h3>
+          <p>Plus public holidays, and the workshop closes between Christmas and New Year without it coming out of your allowance.</p>
+        </div>
+        <div>
+          <h3>Pension at 7%</h3>
+          <p>Employer contribution of 7% of salary, from your first day. No matching requirement, no vesting period.</p>
+        </div>
+        <div>
+          <h3>&euro;1,200 a year for training</h3>
+          <p>Held per person, not per team, and it does not need a business case under &euro;400. Metrology courses and instrument-maker certifications come out of a separate budget.</p>
+        </div>
+        <div>
+          <h3>37-hour week</h3>
+          <p>Core hours 10:00&ndash;15:00. Field roles bank travel time over 60 minutes each way as time off in lieu.</p>
+        </div>
+        <div>
+          <h3>Sick pay from day one</h3>
+          <p>Full pay for the first 12 weeks in any rolling year, no qualifying period.</p>
+        </div>
+        <div>
+          <h3>Paid parental leave</h3>
+          <p>26 weeks at full pay for the primary carer, 8 weeks at full pay for the second parent, on the same terms at both sites.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ 05 · adjustments = -->
+  <section class="sec" aria-labelledby="h-adj">
+    <div class="wrap">
+      <p class="folio"><span class="n">05</span> <span>Accessibility and adjustments</span></p>
+      <h2 id="h-adj">Adjustments in our process, and who to ask</h2>
+      <p class="lede">You do not need a diagnosis, a letter or a reason to ask for any of this, and asking has no bearing on the outcome. The person below is not on the hiring panel for any role.</p>
+
+      <div class="panel">
+        <h3>Things we do as standard, on request</h3>
+        <ul>
+          <li>Interview questions sent in writing <strong>48 hours</strong> ahead, for every stage.</li>
+          <li>Extra time on any stage &mdash; typically <strong>25%</strong>, more if you ask for more.</li>
+          <li>A written or recorded response instead of a live conversation at stage 02.</li>
+          <li>An interpreter, a captioner, or a support worker present, arranged and paid for by us.</li>
+          <li>Breaks scheduled into stage 04, or stage 04 split across two shorter visits.</li>
+          <li>Step-free access, a quiet room, and parking within 30 m of the door at the Cork site. The Cluj-Napoca office is on the first floor and <strong>has a lift, but the lift is 800 mm wide</strong> &mdash; tell us and we will move the meeting to the ground floor.</li>
+        </ul>
+        <!-- STRUCTURAL, not cosmetic. The person named in the "Ask" row
+             below must appear in NO stage of section 02 "How we hire" and
+             in NO stage list on any role page — the talent lead runs stage
+             02 and the service manager stages 01 and 03, so neither of them
+             can hold this line. Putting a panellist here turns the lede
+             above into a false claim, which is exactly the failure this
+             template exists to refuse. Check it after any edit: the "Ask"
+             name must not appear inside any who-span on any role page. -->
+        <dl class="contact-dl">
+          <dt>Ask</dt><dd>Sorcha Devane, People Operations &mdash; not on the panel for any role</dd>
+          <dt>Email</dt><dd><a href="mailto:adjustments@carrowmore-instruments.example">adjustments@carrowmore-instruments.example</a></dd>
+          <dt>Phone</dt><dd class="num">+353 21 000 0000</dd>
+          <dt>Reply within</dt><dd>2 working days</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ 06 · plain text == -->
+  <section class="sec sec--tint" id="contact" aria-labelledby="h-plain">
+    <div class="wrap">
+      <p class="folio"><span class="n">06</span> <span>If the form does not work for you</span></p>
+      <h2 id="h-plain">Apply in plain text, by email or on paper</h2>
+      <p class="lede">The application form is a convenience, not a gate. An email with your name, the role and what you have done is a complete application and is read by the same person in the same queue.</p>
+
+      <div class="panel">
+        <dl class="contact-dl">
+          <dt>Email</dt><dd><a href="mailto:jobs@carrowmore-instruments.example">jobs@carrowmore-instruments.example</a> &mdash; put the role title in the subject line</dd>
+          <dt>Phone</dt><dd class="num">+353 21 000 0000 (Cork) &middot; +40 264 000 000 (Cluj-Napoca)</dd>
+          <dt>Post</dt><dd>Recruitment, Carrowmore Calibration Instruments, Unit 4 Marina Commercial Park, Cork, Ireland</dd>
+          <dt>Format</dt><dd>Plain text, PDF, Word, ODT, or handwritten. No account, no login, no video introduction.</dd>
+          <dt>What we need</dt><dd>The role title, how to reach you, and what you have actually done. A CV helps but is not required.</dd>
+        </dl>
+        <p class="note" style="margin-top:1rem">We do not run automated CV screening or scoring on applications, and no application is rejected without a person having read it.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__grid">
+      <div>
+        <h2>Careers</h2>
+        <ul>
+          <li><a href="#roles">Open roles</a></li>
+          <li><a href="role-field-service-engineer.html">Field Service Engineer</a></li>
+          <li><a href="#h-hire">How we hire</a></li>
+          <li><a href="#h-adj">Adjustments</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Sites</h2>
+        <ul>
+          <li>Cork, Ireland</li>
+          <li>Cluj-Napoca, Romania</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:jobs@carrowmore-instruments.example">jobs@carrowmore-instruments.example</a></li>
+          <li><a href="mailto:adjustments@carrowmore-instruments.example">adjustments@carrowmore-instruments.example</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Page</h2>
+        <ul>
+          <li>Reviewed <time datetime="2026-07-28">28 July 2026</time></li>
+          <li>6 postings listed</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="demo">
+      <strong>Fictional demo page.</strong> &ldquo;Carrowmore Calibration Instruments&rdquo; is an invented company, chosen as a deliberately weak descriptive mark and web-checked against the metrology and calibration trade before use. Every role, salary, benefit, date, headcount, address and named person on this page is invented. <strong>No registration, accreditation, certification, award, press mention or client is asserted anywhere, and none should be added until it can be evidenced.</strong> All addresses are on the reserved <code>.example</code> top-level domain and both telephone numbers are zero-filled placeholders, not working numbers. Of the six roles listed, only <a href="role-field-service-engineer.html">Field Service Engineer</a> ships a detail page in this template; the other four links point at filenames a real build would create and will 404 in this folder. That is the contract this template exists to demonstrate &mdash; a role is a URL &mdash; not an oversight.
+    </p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ================================================================
+     PART A · THE ONE DATE — the pure functions.
+     ----------------------------------------------------------------
+     `data-valid-through` on a row is the LAST DAY an application is
+     accepted, inclusive. Everything else — the badge here, the
+     countdown and the archived swap on the detail page, and the
+     JSON-LD `validThrough` — is derived from that one string, so the
+     index and the detail page cannot disagree about a posting.
+     THE THREE FUNCTIONS BELOW — from the `/* Returns a whole-day
+     number` comment down to the END OF PART A marker, 35 lines —
+     are byte-identical to the same block in
+     role-field-service-engineer.html (md5 0d6e6bac18c90b1dbddfd9f
+     4591d0bef; re-derive, do not trust this line). The prose in THIS
+     header comment is deliberately not identical, because each file
+     explains itself in its own context. They are pure and contiguous
+     so the block can be lifted out with awk and executed.
+     ================================================================ */
+
+  /* Returns a whole-day number (days since the Unix epoch, UTC), or
+     null if the string is not a well-formed calendar date. null is a
+     REFUSAL, not a zero: every caller below leaves the authored markup
+     untouched when it sees one, because a posting whose date cannot be
+     read must not be silently declared open OR closed. */
+  function isoToDayNumber(iso){
+    if(typeof iso !== "string") return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+    if(!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    var t = Date.UTC(y, mo - 1, d);
+    var back = new Date(t);
+    /* round-trip check: rejects 2026-02-31, 2026-13-01, 2026-00-10 */
+    if(back.getUTCFullYear() !== y || back.getUTCMonth() !== mo - 1 || back.getUTCDate() !== d) return null;
+    return Math.floor(t / 86400000);
+  }
+
+  /* The reader's own local calendar day, as the same whole-day number.
+     Built from the local Y/M/D so the comparison is date-to-date and
+     never shifts by a timezone offset or a DST boundary. */
+  function todayDayNumber(now){
+    return Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+  }
+
+  /* {state:"open"|"soon"|"closed", days:<whole days remaining>} or null.
+     days === 0  → the closing date is today, still open, state "soon".
+     days  <  0  → past the closing date, state "closed". */
+  function postingState(validThrough, now, soonDays){
+    var vt = isoToDayNumber(validThrough);
+    if(vt === null) return null;
+    var days = vt - todayDayNumber(now);
+    var state = days < 0 ? "closed" : (days <= soonDays ? "soon" : "open");
+    return { state: state, days: days };
+  }
+  /* ================= END OF PART A · pure functions ================ */
+
+  var SOON_DAYS = 14;
+
+  var BADGE = {
+    open:   { cls:"badge badge--open",   word:"Open",
+              glyph:'<circle cx="4" cy="4" r="3.4" fill="currentColor"/>' },
+    soon:   { cls:"badge badge--soon",   word:"Closing soon",
+              glyph:'<circle cx="4" cy="4" r="2.9" fill="none" stroke="currentColor" stroke-width="1.4"/>' },
+    closed: { cls:"badge badge--closed", word:"Closed",
+              glyph:'<path d="M1 4h6" stroke="currentColor" stroke-width="1.4" fill="none"/>' }
+  };
+
+  function renderBadge(holder, state){
+    var b = BADGE[state];
+    holder.innerHTML =
+      '<span class="' + b.cls + '">' +
+        '<svg viewBox="0 0 8 8" aria-hidden="true" focusable="false">' + b.glyph + '</svg> ' +
+        b.word +
+      '</span>';
+  }
+
+  /* Tombstone a row: the posting is gone, so the link to it goes too.
+     The title text stays exactly as authored — this replaces the <a>
+     with a <span>, it never rewrites the words. */
+  function tombstone(li){
+    li.className = "role role--closed";
+    var a = li.querySelector(".role__title a");
+    if(a){
+      var s = document.createElement("span");
+      s.textContent = a.textContent;
+      a.parentNode.replaceChild(s, a);
+    }
+    var dt = li.querySelector("dl.role__meta div:last-child dt");
+    if(dt && dt.textContent.indexOf("closed") === -1){ dt.textContent = "Applications closed"; }
+    if(!li.querySelector(".tomb")){
+      var p = document.createElement("p");
+      p.className = "tomb";
+      p.textContent = "This role is closed. The posting is no longer accepting applications.";
+      li.appendChild(p);
+    }
+  }
+
+  var rows = [].slice.call(document.querySelectorAll("#rolelist .role"));
+  var now = new Date();
+
+  rows.forEach(function(li){
+    var st = postingState(li.getAttribute("data-valid-through"), now, SOON_DAYS);
+    if(st === null) return;                     /* refuse: leave as authored */
+    var holder = li.querySelector("[data-state-badge]");
+    if(holder) renderBadge(holder, st.state);
+    if(st.state === "closed") tombstone(li);
+    li.setAttribute("data-state", st.state);
+  });
+
+  /* ================================================================
+     PART B · FILTERS — aria-pressed toggles reflected into the URL.
+     Multi-select inside a group (OR), AND across groups.
+     ?dept=engineering,quality&work=remote
+     ================================================================ */
+  var GROUPS = ["dept","loc","type","work"];
+
+  function parseQuery(search){
+    var sel = {}; GROUPS.forEach(function(g){ sel[g] = []; });
+    var q = String(search || "").replace(/^\?/, "");
+    if(!q) return sel;
+    q.split("&").forEach(function(pair){
+      if(!pair) return;
+      var i = pair.indexOf("=");
+      var k = decodeURIComponent(i < 0 ? pair : pair.slice(0, i));
+      var v = i < 0 ? "" : decodeURIComponent(pair.slice(i + 1));
+      if(GROUPS.indexOf(k) === -1 || !v) return;
+      v.split(",").forEach(function(one){
+        one = one.trim();
+        if(one && sel[k].indexOf(one) === -1) sel[k].push(one);
+      });
+    });
+    return sel;
+  }
+
+  function buildQuery(sel){
+    var parts = [];
+    GROUPS.forEach(function(g){
+      if(sel[g] && sel[g].length){
+        parts.push(encodeURIComponent(g) + "=" + sel[g].map(encodeURIComponent).join(","));
+      }
+    });
+    return parts.length ? "?" + parts.join("&") : "";
+  }
+
+  function rowMatches(li, sel){
+    for(var i = 0; i < GROUPS.length; i++){
+      var g = GROUPS[i];
+      if(sel[g].length && sel[g].indexOf(li.getAttribute("data-" + g)) === -1) return false;
+    }
+    return true;
+  }
+
+  var chips  = [].slice.call(document.querySelectorAll(".chip"));
+  var countEl = document.getElementById("rolecount");
+  var clearEl = document.getElementById("clearfilters");
+  var formEl  = document.getElementById("filters");
+  /* The filter form has no submit button and no text field today, so it
+     has no implicit submission. This guard is here so that adding one
+     later cannot silently reload the page and throw the filters away. */
+  if(formEl) formEl.addEventListener("submit", function(e){ e.preventDefault(); });
+  var selection = parseQuery(window.location.search);
+
+  function apply(pushUrl){
+    var shown = 0;
+    rows.forEach(function(li){
+      var ok = rowMatches(li, selection);
+      if(ok){ li.hidden = false; shown++; } else { li.hidden = true; }
+    });
+    chips.forEach(function(c){
+      var on = selection[c.getAttribute("data-group")].indexOf(c.getAttribute("data-value")) !== -1;
+      c.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    if(countEl){
+      countEl.textContent = "Showing " + shown + " of " + rows.length + " roles."
+        + (shown === 0 ? " Clear a filter to see the rest." : "");
+    }
+    if(pushUrl && window.history && window.history.replaceState){
+      window.history.replaceState(null, "",
+        window.location.pathname + buildQuery(selection) + window.location.hash);
+    }
+  }
+
+  chips.forEach(function(c){
+    c.addEventListener("click", function(){
+      var g = c.getAttribute("data-group"), v = c.getAttribute("data-value");
+      var at = selection[g].indexOf(v);
+      if(at === -1){ selection[g].push(v); } else { selection[g].splice(at, 1); }
+      apply(true);
+    });
+  });
+
+  if(clearEl){
+    clearEl.addEventListener("click", function(){
+      GROUPS.forEach(function(g){ selection[g] = []; });
+      apply(true);
+    });
+  }
+
+  apply(false);   /* first pass reads the URL; it does not rewrite it */
+})();
+</script>
+</body>
+</html>

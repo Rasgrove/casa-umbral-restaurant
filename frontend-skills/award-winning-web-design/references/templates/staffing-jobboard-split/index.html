@@ -1,0 +1,1898 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Lowfield Trades Recruitment — trades &amp; technical staffing, both sides of the hire</title>
+<meta name="description" content="Lowfield Trades Recruitment is a fictional demonstration brand for a regional trades &amp; technical staffing firm. One page, two audiences: live roles for tradespeople, and a hiring desk for site managers." />
+<meta name="robots" content="noindex" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+<style>
+/* ==================================================================
+   LOWFIELD TRADES RECRUITMENT  —  Split-audience editorial
+   FICTIONAL DEMONSTRATION BRAND. Not a real company. No registration,
+   award, certification, membership or press mention on this page is
+   genuine — every such line is written as an explicit placeholder.
+
+   Direction: "Split-audience editorial" — NOT one of the numbered
+   directions in ../../aesthetic-directions.md. Mechanisms borrowed
+   from #11 Swiss Grid Systematic (exposed 12-col grid, tabular index
+   numbers, colour used as data) and the tight-grotesque typography
+   of #6 Duotone Editorial (Archivo).
+
+   THE IDENTITY IS THE SWITCH. The page serves two opposed audiences.
+   Choosing one INVERTS the palette (warm rust-on-oat  <->  cold
+   arc-blue-on-steel), rewrites the H1 clause, the deck, the meta rail
+   and the primary CTA, and swaps the jobs board for the hiring desk.
+   The state is written to the URL (?for=employers) so it is linkable
+   and survives reload.
+
+   NO-JS LAW: nothing on this page is hidden by default and restored
+   by JS. With JS off the <html> element carries neither `.js` nor
+   `data-audience`, so BOTH audiences render stacked, in the warm
+   palette, with every job listing visible. Only *controls* that
+   cannot work without JS (the switch, the filter bar, the empty
+   state) are gated behind `.js`.
+   ================================================================== */
+
+/* ---------- TOKENS: CANDIDATE MODE (default, and the no-JS state) ----------
+   Warm: rust on oat. Ink-on-paper. */
+:root{
+  color-scheme:light;
+
+  /* Every ratio below is a COMPUTED WCAG 2.x value for this exact pair,
+     not an estimate. Lowest text pair on the whole page is 5.12:1. */
+  --ground:#efe7d8;        /* warm oat paper */
+  --ground-2:#e5dccb;      /* recessed panel tint */
+  --fig:#17140f;           /* warm near-black ink — 14.95:1 on --ground */
+  --fig-2:#544d40;         /* muted ink           —  6.80:1 on --ground, 6.14:1 on --ground-2 */
+  --line:#cfc5b0;          /* hairline (non-text) */
+  --line-2:#bfb39a;        /* stronger rule (non-text) */
+  --accent:#a63f12;        /* THE one accent, oxide rust — 5.12:1 on --ground */
+  --accent-ink:#fff8ee;    /* text on accent      —  5.96:1 on --accent */
+  --wash:rgba(166,63,18,.09);
+
+  /* grid system, exposed as tokens */
+  --cols:12;
+  --gutter:clamp(14px, 2vw, 26px);
+  --margin:clamp(18px, 4.6vw, 68px);
+  --container:min(1340px, 100% - (var(--margin) * 2));
+  --header-h:66px;
+
+  /* type scale — one grotesque + one mono */
+  --step--2:0.6875rem;                                    /* 11px mono labels */
+  --step--1:clamp(0.78rem, 0.755rem + 0.11vw, 0.855rem);
+  --step-0: clamp(0.95rem, 0.915rem + 0.15vw, 1.03rem);
+  --step-1: clamp(1.08rem, 1.0rem + 0.36vw, 1.3rem);
+  --step-2: clamp(1.35rem, 1.1rem + 1.05vw, 1.95rem);
+  --step-3: clamp(1.95rem, 1.4rem + 2.3vw, 3.0rem);
+  --display:clamp(2.25rem, 1.15rem + 4.9vw, 5.0rem);
+
+  --mono:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans:"Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --swap:.42s;             /* the palette-inversion duration */
+}
+
+/* ---------- TOKENS: EMPLOYER MODE (JS only) ----------
+   Cold: arc-blue on steel. Paper-on-ink. The exact inversion.
+   Specificity 0,2,1 (html + .js + [data-audience]) beats :root (0,1,0),
+   and it is declared AFTER :root — so it always wins. */
+html.js[data-audience="employers"]{
+  color-scheme:dark;
+
+  --ground:#101418;        /* cold steel-black (never pure #000) */
+  --ground-2:#171c22;
+  --fig:#e6ecf2;           /* cold paper          — 15.54:1 on --ground */
+  --fig-2:#9aa7b4;         /* muted               —  7.54:1 on --ground, 6.98:1 on --ground-2 */
+  --line:#2a323b;          /* hairline (non-text) */
+  --line-2:#3a444f;        /* stronger rule (non-text) */
+  --accent:#6ec6f2;        /* THE one accent, arc-blue — 9.71:1 on --ground */
+  --accent-ink:#08121a;    /* text on accent      —  9.91:1 on --accent */
+  --wash:rgba(110,198,242,.10);
+}
+
+/* ---------- RESET / BASE ---------- */
+*,*::before,*::after{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--fig);
+  font-family:var(--sans);
+  font-size:var(--step-0);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  transition:background-color var(--swap) var(--ease), color var(--swap) var(--ease);
+}
+h1,h2,h3,h4,p,figure,blockquote,table{ margin:0; }
+a{ color:inherit; text-decoration:none; }
+ul,ol{ margin:0; padding:0; list-style:none; }
+svg{ display:block; }
+button{ font:inherit; color:inherit; }
+::selection{ background:var(--accent); color:var(--accent-ink); }
+
+.tnum,.idx,time,.pay,td.num{ font-variant-numeric:tabular-nums; letter-spacing:.01em; }
+
+.visually-hidden{
+  position:absolute; width:1px; height:1px; margin:-1px;
+  padding:0; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%);
+  white-space:nowrap; border:0;
+}
+
+:focus-visible{ outline:2.5px solid var(--accent); outline-offset:3px; border-radius:2px; }
+:focus:not(:focus-visible){ outline:none; }
+
+.skip-link{
+  position:absolute; left:-9999px; top:auto; z-index:1000;
+  background:var(--fig); color:var(--ground);
+  font-family:var(--mono); font-size:var(--step--1);
+  padding:.65rem 1rem;
+}
+.skip-link:focus{ left:var(--margin); top:.6rem; }
+
+/* ---------- PRIMITIVES ---------- */
+.wrap{ width:var(--container); margin-inline:auto; }
+.grid{
+  display:grid;
+  grid-template-columns:repeat(var(--cols),1fr);
+  column-gap:var(--gutter);
+}
+section{ padding-block:clamp(52px, 8vh, 108px); }
+
+.kicker{
+  font-family:var(--mono); font-size:var(--step--2); font-weight:500;
+  letter-spacing:.17em; text-transform:uppercase; color:var(--fig-2);
+  display:flex; align-items:center; gap:.7em;
+  transition:color var(--swap) var(--ease);
+}
+.kicker::before{
+  content:""; width:1.7em; height:2px; background:var(--accent); flex:0 0 auto;
+  transition:background-color var(--swap) var(--ease);
+}
+.secnum{ font-family:var(--mono); color:var(--accent); font-weight:600; letter-spacing:.12em; }
+
+.sec-head{
+  display:grid; grid-template-columns:repeat(var(--cols),1fr);
+  column-gap:var(--gutter); align-items:baseline;
+  padding-bottom:clamp(24px,4vh,42px); margin-bottom:clamp(24px,4vh,42px);
+  border-bottom:2px solid var(--line-2);
+  transition:border-color var(--swap) var(--ease);
+}
+.sec-head .lead{ grid-column:1 / span 7; }
+.sec-head h2{
+  font-size:var(--step-3); line-height:1.04; letter-spacing:-.025em;
+  font-weight:700; margin-top:.45em; max-width:19ch; text-wrap:balance;
+}
+.sec-head .aside{
+  grid-column:9 / span 4; align-self:end;
+  font-size:var(--step--1); color:var(--fig-2); line-height:1.65;
+  transition:color var(--swap) var(--ease);
+}
+
+.btn{
+  display:inline-flex; align-items:center; gap:.65em;
+  font-family:var(--mono); font-size:var(--step--1); font-weight:500;
+  letter-spacing:.05em; text-transform:uppercase;
+  padding:.95em 1.4em;
+  background:var(--accent); color:var(--accent-ink);
+  border:2px solid var(--accent);
+  transition:background-color .25s var(--ease), color .25s var(--ease),
+             border-color .25s var(--ease), transform .25s var(--ease);
+}
+.btn .ar{ transition:transform .25s var(--ease); }
+.btn:hover{ background:var(--fig); border-color:var(--fig); color:var(--ground); }
+.btn:hover .ar{ transform:translateX(4px); }
+.btn--ghost{ background:transparent; color:var(--fig); border-color:var(--line-2); }
+.btn--ghost:hover{ background:var(--fig); border-color:var(--fig); color:var(--ground); }
+
+/* reveal — base state is the FINAL state, so nothing is ever stuck
+   hidden under no-JS or reduced motion */
+.reveal{ opacity:1; transform:none; }
+@media (prefers-reduced-motion: no-preference){
+  .js .reveal{ opacity:0; transform:translateY(12px); transition:opacity .6s var(--ease), transform .6s var(--ease); }
+  .js .reveal.is-in{ opacity:1; transform:none; }
+  .js .reveal[data-d="1"]{ transition-delay:.05s; }
+  .js .reveal[data-d="2"]{ transition-delay:.10s; }
+  .js .reveal[data-d="3"]{ transition-delay:.15s; }
+  .js .reveal[data-d="4"]{ transition-delay:.20s; }
+}
+
+/* ==================================================================
+   THE SWITCH — the signature move
+   ================================================================== */
+
+/* Audience panels. BASE = both visible (this is the no-JS state).
+   The hiding rules below are 0,3,1 and every panel's own display rule
+   is at most 0,2,0 — so the hide always wins. Traced, not assumed. */
+html.js[data-audience="candidates"] .for-employers{ display:none; }
+html.js[data-audience="employers"]  .for-candidates{ display:none; }
+
+.aud-tag{
+  font-family:var(--mono); font-size:var(--step--2); font-weight:600;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--accent);
+  display:block; margin-bottom:.7em;
+  transition:color var(--swap) var(--ease);
+}
+
+/* the top inversion rule — a physical seam across the page head */
+.seam{ height:5px; background:var(--accent); transition:background-color var(--swap) var(--ease); }
+.seam span{
+  display:block; height:100%; width:38%;
+  background:var(--fig); margin-left:0;
+  transition:margin-left .5s var(--ease), width .5s var(--ease), background-color var(--swap) var(--ease);
+}
+html.js[data-audience="employers"] .seam span{ margin-left:62%; }
+
+/* the switch itself: two links, no dead controls without JS */
+.aud-switch{ display:none; }              /* no-JS: the control cannot work, so it is not shown */
+.js .aud-switch{
+  display:inline-flex; position:relative;
+  border:2px solid var(--line-2); background:var(--ground-2);
+  transition:border-color var(--swap) var(--ease), background-color var(--swap) var(--ease);
+}
+.js .aud-switch .thumb{
+  position:absolute; inset:0 auto 0 0; width:50%;
+  background:var(--accent);
+  transition:transform .38s var(--ease), background-color var(--swap) var(--ease);
+  pointer-events:none;
+}
+html.js[data-audience="employers"] .aud-switch .thumb{ transform:translateX(100%); }
+/* flex:1 1 0 makes both halves EXACTLY equal, so the 50%-wide thumb
+   always lands on the active one whatever the two labels say */
+.js .aud-btn{
+  position:relative; z-index:1; flex:1 1 0; min-width:0; text-align:center;
+  font-family:var(--mono); font-size:var(--step--2); font-weight:600;
+  letter-spacing:.09em; text-transform:uppercase;
+  padding:.72em 1.05em; white-space:nowrap;
+  color:var(--fig-2);
+  transition:color .3s var(--ease);
+}
+.js .aud-btn[aria-current="true"]{ color:var(--accent-ink); }
+.js .aud-btn:hover{ color:var(--fig); }
+.js .aud-btn[aria-current="true"]:hover{ color:var(--accent-ink); }
+/* The switch is the ONE place the default --accent ring has no ground to
+   stand on: the thumb sits UNDER the active half in --accent, so an accent
+   ring there is 1.00:1, and a ring on the inactive half bleeds 3px over the
+   thumb at the shared edge. Pull the ring INSIDE the button (negative
+   offset) so each state has exactly one known backdrop, then colour it for
+   that backdrop — inactive half sits on --ground-2 (--fig = 13.50:1 warm /
+   14.40:1 cool), active half sits on the thumb (--accent-ink = 5.96:1 /
+   9.91:1). 0,3,0 and 0,4,0 both beat the base rule's 0,1,0. */
+.js .aud-btn:focus-visible{ outline-color:var(--fig); outline-offset:-4px; }
+.js .aud-btn[aria-current="true"]:focus-visible{ outline-color:var(--accent-ink); }
+
+/* ==================================================================
+   HEADER
+   ================================================================== */
+.site-header{
+  position:sticky; top:0; z-index:60;
+  background:var(--ground);
+  background:color-mix(in srgb, var(--ground) 90%, transparent);
+  backdrop-filter:saturate(1.15) blur(9px);
+  border-bottom:1px solid var(--line);
+  transition:background-color var(--swap) var(--ease), border-color var(--swap) var(--ease);
+}
+.header-inner{
+  width:var(--container); margin-inline:auto;
+  display:flex; align-items:center; gap:clamp(12px,2vw,28px);
+  height:var(--header-h);
+}
+.brand{ display:flex; align-items:center; gap:.6em; margin-right:auto; }
+.brand .mark{
+  width:30px; height:30px; flex:0 0 auto;
+  border:2px solid var(--accent);
+  display:grid; place-items:center;
+  font-family:var(--mono); font-size:10px; font-weight:600; letter-spacing:.02em;
+  color:var(--accent);
+  transition:color var(--swap) var(--ease), border-color var(--swap) var(--ease);
+}
+.brand .name{ font-weight:700; letter-spacing:-.02em; font-size:var(--step-0); line-height:1.1; }
+.brand .name small{
+  display:block; font-family:var(--mono); font-weight:400;
+  font-size:9.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--fig-2);
+}
+.nav{ display:flex; align-items:center; gap:clamp(14px,1.9vw,28px); }
+.nav a{
+  font-size:var(--step--1); font-weight:500; color:var(--fig-2);
+  position:relative; padding:.35em 0;
+  transition:color .22s var(--ease);
+}
+.nav a::after{
+  content:""; position:absolute; left:0; bottom:0; height:2px; width:100%;
+  background:var(--accent); transform:scaleX(0); transform-origin:left;
+  transition:transform .28s var(--ease);
+}
+.nav a:hover{ color:var(--fig); }
+.nav a:hover::after{ transform:scaleX(1); }
+.nav-toggle{
+  display:none; background:none; border:2px solid var(--line-2);
+  width:42px; height:42px; cursor:pointer; align-items:center; justify-content:center;
+}
+.nav-toggle span{ display:block; width:18px; height:2px; background:var(--fig); position:relative; }
+.nav-toggle span::before,.nav-toggle span::after{
+  content:""; position:absolute; left:0; width:18px; height:2px; background:var(--fig);
+}
+.nav-toggle span::before{ top:-6px; } .nav-toggle span::after{ top:6px; }
+
+/* ==================================================================
+   HERO
+   ================================================================== */
+.hero{
+  min-height:calc(100vh - var(--header-h));
+  min-height:calc(100svh - var(--header-h));
+  display:flex; align-items:center;
+  padding-block:clamp(40px,7vh,96px);
+  position:relative; overflow:hidden;
+}
+.hero .col-rules{
+  position:absolute; inset:0; width:var(--container); margin-inline:auto;
+  display:grid; grid-template-columns:repeat(var(--cols),1fr); column-gap:var(--gutter);
+  pointer-events:none; opacity:.5;
+}
+.hero .col-rules i{ border-left:1px solid var(--line); }
+.hero .col-rules i:first-child{ border-left:0; }
+.hero-inner{ position:relative; z-index:2; width:100%; }
+.hero-grid{ align-items:center; row-gap:clamp(28px,5vh,54px); }
+.hero-main{ grid-column:1 / span 7; }
+.hero-plate{ grid-column:9 / span 4; }
+
+.hero-h1{
+  font-size:var(--display); line-height:.98; letter-spacing:-.035em;
+  font-weight:800; margin-top:.3em; text-wrap:balance;
+}
+.h1-clause{ display:block; max-width:15ch; }
+.h1-clause + .h1-clause{ margin-top:.5em; }
+.h1-tag{
+  display:block; font-family:var(--mono); font-size:var(--step--2);
+  font-weight:600; letter-spacing:.17em; text-transform:uppercase;
+  color:var(--accent); margin-bottom:.9em; line-height:1.4;
+  transition:color var(--swap) var(--ease);
+}
+.hero-deck{
+  margin-top:clamp(20px,3vh,34px); font-size:var(--step-1);
+  line-height:1.5; color:var(--fig-2); max-width:52ch;
+  text-wrap:pretty; transition:color var(--swap) var(--ease);
+}
+.hero-deck b{ color:var(--fig); font-weight:600; }
+.hero-cta{ display:flex; flex-wrap:wrap; gap:12px; margin-top:clamp(22px,3.5vh,38px); }
+
+.rail{
+  display:flex; flex-wrap:wrap; gap:0;
+  margin-top:clamp(26px,4vh,46px);
+  border-top:2px solid var(--line-2);
+  transition:border-color var(--swap) var(--ease);
+}
+.rail-item{
+  flex:1 1 170px; padding:16px 18px 4px 0;
+  border-right:1px solid var(--line);
+  transition:border-color var(--swap) var(--ease);
+}
+.rail-item:last-child{ border-right:0; }
+.rail-item + .rail-item{ padding-left:18px; }
+.rail-item .n{
+  font-family:var(--mono); font-size:var(--step-2); font-weight:600;
+  color:var(--accent); line-height:1; display:block;
+  transition:color var(--swap) var(--ease);
+}
+.rail-item .l{
+  display:block; margin-top:.55em; font-size:var(--step--1);
+  color:var(--fig-2); line-height:1.45; max-width:22ch;
+  transition:color var(--swap) var(--ease);
+}
+
+/* the plate: ONE drawing, repainted by the palette, mirrored on switch.
+   The mirror is applied to an HTML wrapper (not to an SVG node) so there
+   is no transform-box / transform-origin ambiguity, and the caption sits
+   OUTSIDE the mirrored wrapper so no text is ever drawn backwards. */
+.plate-frame{
+  border:2px solid var(--line-2); background:var(--ground-2);
+  padding:14px;
+  transition:border-color var(--swap) var(--ease), background-color var(--swap) var(--ease);
+}
+.plate-mirror{ transition:transform .55s var(--ease); }
+html.js[data-audience="employers"] .plate-mirror{ transform:scaleX(-1); }
+.plate-frame svg{ width:100%; height:auto; }
+.plate-cap{
+  display:flex; justify-content:space-between; gap:10px;
+  margin-top:12px; font-family:var(--mono); font-size:var(--step--2);
+  letter-spacing:.11em; text-transform:uppercase; color:var(--fig-2);
+  transition:color var(--swap) var(--ease);
+}
+/* the weld bead is drawn by the dash pattern itself, NOT by the
+   animation — so under reduced motion it is the same full bead,
+   simply not travelling. Nothing depends on the animation. */
+.seam-path{ stroke:var(--accent); stroke-dasharray:3 9; transition:stroke var(--swap) var(--ease); }
+.plate-ink{ stroke:var(--fig-2); transition:stroke var(--swap) var(--ease); }
+.plate-fill{ fill:var(--fig-2); transition:fill var(--swap) var(--ease); }
+@media (prefers-reduced-motion: no-preference){
+  .seam-path{ animation:bead 5.5s linear infinite; }
+  @keyframes bead{ to{ stroke-dashoffset:-48; } }
+}
+
+/* ==================================================================
+   SECTOR STRIP
+   ================================================================== */
+.strip{
+  border-block:2px solid var(--line-2); padding-block:16px;
+  transition:border-color var(--swap) var(--ease);
+}
+.strip .wrap{ display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+.strip .lbl{
+  font-family:var(--mono); font-size:var(--step--2); letter-spacing:.16em;
+  text-transform:uppercase; color:var(--fig-2);
+}
+.strip ul{ display:flex; gap:clamp(14px,2.4vw,36px); flex-wrap:wrap; }
+.strip li{ font-size:var(--step--1); font-weight:600; }
+.strip li::before{ content:"/ "; color:var(--accent); }
+
+/* ==================================================================
+   JOBS BOARD (candidates)
+   ================================================================== */
+.filter-bar{ display:none; }               /* no-JS: no dead controls */
+.js .filter-bar{
+  display:grid; gap:14px;
+  padding:18px; margin-bottom:26px;
+  background:var(--ground-2); border:2px solid var(--line-2);
+  transition:background-color var(--swap) var(--ease), border-color var(--swap) var(--ease);
+}
+.filter-row{ display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+.filter-row > .flabel{
+  font-family:var(--mono); font-size:var(--step--2); letter-spacing:.14em;
+  text-transform:uppercase; color:var(--fig-2); flex:0 0 auto; min-width:5.5em;
+}
+.chip{
+  font-family:var(--mono); font-size:var(--step--2); font-weight:500;
+  letter-spacing:.05em; text-transform:uppercase;
+  padding:.55em .8em; cursor:pointer;
+  background:transparent; color:var(--fig-2);
+  border:1.5px solid var(--line-2);
+  transition:background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
+}
+.chip:hover{ color:var(--fig); border-color:var(--fig-2); }
+.chip[aria-pressed="true"]{
+  background:var(--accent); color:var(--accent-ink); border-color:var(--accent);
+}
+.filter-count{
+  font-family:var(--mono); font-size:var(--step--1); color:var(--fig-2);
+  padding-top:4px; border-top:1px solid var(--line);
+  transition:color var(--swap) var(--ease), border-color var(--swap) var(--ease);
+}
+.filter-count b{ color:var(--fig); font-weight:600; }
+
+.jobs-list{ border-top:2px solid var(--line-2); transition:border-color var(--swap) var(--ease); }
+.jobs-list .job{
+  display:grid; grid-template-columns:repeat(var(--cols),1fr); column-gap:var(--gutter);
+  row-gap:8px; align-items:start;
+  padding-block:clamp(18px,2.6vh,30px);
+  border-bottom:1px solid var(--line);
+  transition:background-color .25s var(--ease), border-color var(--swap) var(--ease);
+}
+/* 0,3,0 and declared after the 0,2,0 display rule above — the hide wins */
+.jobs-list .job[hidden]{ display:none; }
+.jobs-list .job:hover{ background:var(--wash); }
+.job .j-idx{ grid-column:1 / span 1; font-family:var(--mono); font-size:var(--step--2); color:var(--accent); font-weight:600; padding-top:.45em; }
+.job .j-main{ grid-column:2 / span 5; }
+.job h3{ font-size:var(--step-1); font-weight:700; letter-spacing:-.015em; line-height:1.2; }
+.job .j-emp{ margin-top:.35em; font-size:var(--step--1); color:var(--fig-2); transition:color var(--swap) var(--ease); }
+.job .j-meta{
+  grid-column:7 / span 3; display:flex; flex-direction:column; gap:.3em;
+  font-family:var(--mono); font-size:var(--step--2); letter-spacing:.06em;
+  text-transform:uppercase; color:var(--fig-2);
+  transition:color var(--swap) var(--ease);
+}
+.job .j-pay{ grid-column:10 / span 2; text-align:right; }
+.job .j-pay .pay{ font-family:var(--mono); font-size:var(--step-1); font-weight:600; letter-spacing:-.01em; display:block; }
+.job .j-pay .per{ font-family:var(--mono); font-size:var(--step--2); letter-spacing:.1em; text-transform:uppercase; color:var(--fig-2); }
+.job .j-act{ grid-column:12 / span 1; text-align:right; padding-top:.3em; }
+.job .j-act a{
+  font-family:var(--mono); font-size:var(--step--2); font-weight:600;
+  letter-spacing:.08em; text-transform:uppercase; color:var(--accent);
+  border-bottom:2px solid transparent;
+  transition:border-color .22s var(--ease), color var(--swap) var(--ease);
+}
+.job .j-act a:hover{ border-bottom-color:var(--accent); }
+
+.jobs-empty{ display:none; }
+.js .jobs-empty{
+  display:block; padding:34px 18px; text-align:center;
+  border-bottom:1px solid var(--line); color:var(--fig-2);
+}
+/* 0,3,0 — beats the 0,2,0 rule above and is declared after it */
+.js .jobs-empty[hidden]{ display:none; }
+
+.jobs-note{
+  margin-top:20px; font-family:var(--mono); font-size:var(--step--2);
+  line-height:1.8; letter-spacing:.04em; color:var(--fig-2);
+  transition:color var(--swap) var(--ease);
+}
+
+/* ==================================================================
+   HIRING DESK (employers)
+   ================================================================== */
+.hire-grid{ row-gap:clamp(26px,4vh,44px); }
+.hire-lead{ grid-column:1 / span 5; }
+.hire-lead .big{
+  font-size:var(--step-2); line-height:1.3; letter-spacing:-.015em;
+  font-weight:600; max-width:24ch; text-wrap:pretty;
+}
+.hire-lead .big b{ color:var(--accent); font-weight:700; }
+.hire-lead p{ margin-top:1.1em; color:var(--fig-2); font-size:var(--step--1); line-height:1.7; max-width:38ch; }
+.hire-cards{ grid-column:7 / span 6; display:grid; grid-template-columns:1fr 1fr; gap:var(--gutter); }
+.hcard{
+  border:2px solid var(--line-2); padding:20px 18px;
+  background:var(--ground-2);
+  transition:border-color .25s var(--ease), background-color var(--swap) var(--ease), transform .25s var(--ease);
+}
+.hcard:hover{ border-color:var(--accent); }
+.hcard .hn{
+  font-family:var(--mono); font-size:var(--step-2); font-weight:600;
+  color:var(--accent); line-height:1; display:block;
+  transition:color var(--swap) var(--ease);
+}
+.hcard h3{ font-size:var(--step-0); font-weight:700; margin-top:.7em; letter-spacing:-.01em; }
+.hcard p{ margin-top:.5em; font-size:var(--step--1); color:var(--fig-2); line-height:1.6; }
+
+.terms{
+  margin-top:clamp(26px,4vh,44px);
+  border-top:2px solid var(--line-2); padding-top:22px;
+  display:grid; grid-template-columns:repeat(var(--cols),1fr); column-gap:var(--gutter); row-gap:18px;
+  transition:border-color var(--swap) var(--ease);
+}
+.term{ grid-column:span 3; }
+.term dt{
+  font-family:var(--mono); font-size:var(--step--2); letter-spacing:.14em;
+  text-transform:uppercase; color:var(--fig-2); margin-bottom:.55em;
+}
+.term dd{ margin:0; font-size:var(--step--1); line-height:1.6; }
+.term dd b{ font-weight:700; }
+
+.placeholder-note{
+  margin-top:22px; padding:14px 16px;
+  border:2px dashed var(--line-2);
+  font-family:var(--mono); font-size:var(--step--2); line-height:1.8;
+  letter-spacing:.03em; color:var(--fig-2);
+  transition:border-color var(--swap) var(--ease), color var(--swap) var(--ease);
+}
+
+/* ==================================================================
+   SECTORS
+   ================================================================== */
+.sectors-grid{ row-gap:var(--gutter); }
+.sector{
+  grid-column:span 4;
+  border:2px solid var(--line-2); padding:22px 20px;
+  display:flex; flex-direction:column; gap:12px;
+  transition:border-color .25s var(--ease), background-color .25s var(--ease);
+}
+.sector:hover{ border-color:var(--accent); background:var(--wash); }
+.sector .glyph{ width:44px; height:44px; }
+.sector .glyph *{ stroke:var(--accent); transition:stroke var(--swap) var(--ease); }
+.sector h3{ font-size:var(--step-1); font-weight:700; letter-spacing:-.015em; }
+.sector p{ font-size:var(--step--1); color:var(--fig-2); line-height:1.6; }
+.sector dl{
+  margin:auto 0 0; padding-top:14px; border-top:1px solid var(--line);
+  display:grid; grid-template-columns:1fr 1fr; gap:10px;
+  transition:border-color var(--swap) var(--ease);
+}
+.sector dt{
+  font-family:var(--mono); font-size:var(--step--2); letter-spacing:.1em;
+  text-transform:uppercase; color:var(--fig-2);
+}
+.sector dd{ margin:.3em 0 0; font-family:var(--mono); font-weight:600; font-size:var(--step-0); }
+
+/* ==================================================================
+   PROCESS — both journeys, side by side
+   ================================================================== */
+.proc-grid{ row-gap:clamp(28px,4vh,48px); }
+.proc-col{ grid-column:span 6; }
+.proc-col > .aud-tag{ margin-bottom:1em; }
+.proc-col ol{ display:grid; gap:2px; }
+.step{
+  display:grid; grid-template-columns:auto 1fr; column-gap:16px;
+  padding:16px 0; border-top:1px solid var(--line);
+  transition:border-color var(--swap) var(--ease);
+}
+.step .sn{
+  font-family:var(--mono); font-size:var(--step--1); font-weight:600;
+  color:var(--accent); padding-top:.2em;
+  transition:color var(--swap) var(--ease);
+}
+.step h3{ font-size:var(--step-0); font-weight:700; letter-spacing:-.01em; }
+.step p{ margin-top:.35em; font-size:var(--step--1); color:var(--fig-2); line-height:1.6; }
+
+/* ==================================================================
+   PAY GUIDE — the deliberately SHARED section
+   ================================================================== */
+.pay-band{ background:var(--ground-2); transition:background-color var(--swap) var(--ease); }
+.table-scroll{ overflow-x:auto; }
+table.pay-table{ width:100%; min-width:640px; border-collapse:collapse; }
+.pay-table caption{
+  text-align:left; font-family:var(--mono); font-size:var(--step--2);
+  letter-spacing:.05em; line-height:1.8; color:var(--fig-2);
+  padding-bottom:14px;
+  transition:color var(--swap) var(--ease);
+}
+.pay-table th,.pay-table td{
+  text-align:left; padding:13px 14px 13px 0;
+  border-bottom:1px solid var(--line);
+  transition:border-color var(--swap) var(--ease);
+}
+.pay-table thead th{
+  font-family:var(--mono); font-size:var(--step--2); font-weight:600;
+  letter-spacing:.13em; text-transform:uppercase; color:var(--fig-2);
+  border-bottom:2px solid var(--line-2);
+}
+.pay-table tbody th{ font-weight:600; font-size:var(--step-0); }
+.pay-table td.num{ font-family:var(--mono); font-size:var(--step--1); }
+.pay-table td.dem span{
+  font-family:var(--mono); font-size:var(--step--2); letter-spacing:.09em;
+  text-transform:uppercase; padding:.3em .6em; border:1.5px solid var(--line-2);
+}
+.pay-table td.dem span[data-lvl="high"]{ color:var(--accent); border-color:var(--accent); }
+.pay-table tbody tr:hover{ background:var(--wash); }
+
+/* ==================================================================
+   VOICES — both sides, always both visible
+   ================================================================== */
+.voices-grid{ row-gap:var(--gutter); }
+.voice{
+  grid-column:span 6;
+  border-top:2px solid var(--line-2); padding-top:20px;
+  transition:border-color var(--swap) var(--ease);
+}
+.voice blockquote{
+  font-size:var(--step-1); line-height:1.45; letter-spacing:-.012em;
+  font-weight:500; text-wrap:pretty;
+}
+.voice blockquote::before{ content:"“"; color:var(--accent); }
+.voice blockquote::after{ content:"”"; color:var(--accent); }
+.voice figcaption{
+  margin-top:14px; font-family:var(--mono); font-size:var(--step--2);
+  letter-spacing:.09em; text-transform:uppercase; color:var(--fig-2);
+  line-height:1.7;
+  transition:color var(--swap) var(--ease);
+}
+.voice figcaption b{ color:var(--fig); font-weight:600; }
+.voice-side{ color:var(--accent); }
+
+/* ==================================================================
+   DUAL CTA
+   ================================================================== */
+/* the band inverts the inversion: it is always the OPPOSITE of the
+   current ground, in both modes. Its text is --ground on --fig — the
+   same measured pair as the page, swapped: 14.95:1 warm, 15.54:1 cool.
+   The kicker is the only place opacity touches text; composited it is
+   8.16:1 (warm) / 6.82:1 (cool), both computed, both well over 4.5. */
+.dual{ background:var(--fig); color:var(--ground); transition:background-color var(--swap) var(--ease), color var(--swap) var(--ease); }
+.dual .kicker{ grid-column:1 / -1; color:var(--ground); opacity:.72; }
+.dual .kicker::before{ background:var(--accent); }
+/* The band inverts to --fig, where --accent is NOT a legible text colour
+   (it was measured 5.12:1 against --ground, the light paper — not against
+   --fig). Inside .dual the accent keeps its NON-TEXT role only (the kicker
+   rule above), and accent-coloured text takes --ground: 14.95:1 candidate /
+   15.54:1 employer, the same pairs the rest of the band uses. */
+.dual .aud-tag{ color:var(--ground); }
+/* Same reasoning, applied to the FOCUS RING, which is --accent by default:
+   an accent ring on this band measures 2.92:1 (candidate) / 1.60:1
+   (employer) against --fig — under the 3:1 a focus indicator needs. Inside
+   .dual the ring takes --ground too: 14.95:1 / 15.54:1 against the band it
+   sits on, and 5.12:1 / 9.71:1 against the accent button fill it runs
+   alongside. 0,2,0 beats the base :focus-visible rule's 0,1,0. */
+.dual :focus-visible{ outline-color:var(--ground); }
+.dual .btn:hover{ background:var(--ground); border-color:var(--ground); color:var(--fig); }
+.dual h2{
+  grid-column:1 / -1; font-size:var(--step-3); line-height:1.05;
+  letter-spacing:-.03em; font-weight:800; max-width:18ch; margin-top:.4em;
+  text-wrap:balance;
+}
+.dual-grid{ row-gap:var(--gutter); margin-top:clamp(28px,4vh,48px); }
+.dual-card{
+  grid-column:span 6;
+  border:2px solid rgba(128,128,128,.4); padding:clamp(20px,3vw,32px);
+  display:flex; flex-direction:column; gap:12px; align-items:flex-start;
+  transition:border-color .25s var(--ease), background-color .25s var(--ease);
+}
+.dual-card:hover{ border-color:var(--accent); }
+.dual-card h3{ font-size:var(--step-2); font-weight:700; letter-spacing:-.02em; }
+.dual-card p{ font-size:var(--step--1); line-height:1.7; max-width:36ch; }
+.dual-card .btn{ margin-top:auto; }
+/* Both dual cards are ALWAYS rendered — this is the one place the two
+   audiences deliberately meet, so they carry data-side (emphasis) and
+   NOT .for-candidates / .for-employers (which would hide them). */
+html.js[data-audience="candidates"] .dual-card[data-side="candidates"],
+html.js[data-audience="employers"]  .dual-card[data-side="employers"]{
+  border-color:var(--accent); background:var(--wash);
+}
+
+/* ==================================================================
+   FOOTER
+   ================================================================== */
+.site-footer{
+  background:var(--ground-2); border-top:2px solid var(--line-2);
+  padding-block:clamp(40px,6vh,72px) clamp(22px,3vh,36px);
+  transition:background-color var(--swap) var(--ease), border-color var(--swap) var(--ease);
+}
+.foot-cols{ row-gap:26px; }
+.fcol{ grid-column:span 3; display:flex; flex-direction:column; gap:.45em; }
+/* Sized by class, NOT by level. The footer columns sit one step under the
+   footer's own (visually hidden) h2, so they are h3 like every other
+   section's children — the outline stays h1 → h2 → h3 with no gap, and
+   the mono label look is carried here where a level change cannot lose it. */
+.fcol-h{
+  font-family:var(--mono); font-size:var(--step--2); letter-spacing:.15em;
+  text-transform:uppercase; color:var(--fig-2); margin-bottom:.7em;
+  font-weight:700;   /* stated, not inherited from the UA's heading default */
+}
+.fcol a,.fcol span{ font-size:var(--step--1); color:var(--fig); }
+.fcol a{ width:fit-content; border-bottom:1px solid transparent; transition:border-color .2s var(--ease); }
+.fcol a:hover{ border-bottom-color:var(--accent); }
+.foot-base{
+  margin-top:clamp(30px,4vh,52px); padding-top:20px;
+  border-top:1px solid var(--line);
+  display:grid; grid-template-columns:repeat(var(--cols),1fr); column-gap:var(--gutter); row-gap:10px;
+  font-family:var(--mono); font-size:var(--step--2); line-height:1.8;
+  letter-spacing:.03em; color:var(--fig-2);
+  transition:border-color var(--swap) var(--ease), color var(--swap) var(--ease);
+}
+.foot-base .a{ grid-column:1 / span 8; }
+.foot-base .b{ grid-column:10 / span 3; text-align:right; }
+.demo-flag{
+  grid-column:1 / -1; margin-bottom:14px; padding:12px 14px;
+  border:2px solid var(--accent); color:var(--fig);
+  font-family:var(--mono); font-size:var(--step--2); line-height:1.8; letter-spacing:.03em;
+  transition:border-color var(--swap) var(--ease), color var(--swap) var(--ease);
+}
+.demo-flag b{ color:var(--accent); font-weight:600; }
+
+/* ==================================================================
+   RESPONSIVE
+   ================================================================== */
+@media (max-width:1000px){
+  .hero-main{ grid-column:1 / span 12; }
+  .hero-plate{ grid-column:1 / span 7; }
+  .sec-head .lead{ grid-column:1 / -1; }
+  .sec-head .aside{ grid-column:1 / -1; margin-top:16px; }
+  .hire-lead{ grid-column:1 / -1; }
+  .hire-cards{ grid-column:1 / -1; }
+  .sector{ grid-column:span 6; }
+  .term{ grid-column:span 6; }
+  .proc-col{ grid-column:1 / -1; }
+  .voice{ grid-column:1 / -1; }
+  .dual-card{ grid-column:1 / -1; }
+  .fcol{ grid-column:span 6; }
+  .foot-base .a{ grid-column:1 / -1; }
+  .foot-base .b{ grid-column:1 / -1; text-align:left; }
+}
+
+@media (max-width:860px){
+  /* NO-JS FLOOR: the drawer is .js-gated. Without JS the nav is a plain
+     stacked list in the header flow and the toggle is hidden — never a
+     fixed panel hidden at opacity:0 that only a JS handler can reopen. */
+  .nav{ flex-direction:column; align-items:stretch; gap:0; }
+  html:not(.js) .nav-toggle{ display:none; }
+  html.js .nav{
+    position:fixed; inset:var(--header-h) 0 auto 0;
+    background:var(--ground); border-bottom:2px solid var(--line-2);
+    padding:4px var(--margin) 20px;
+    transform:translateY(-8px); opacity:0; pointer-events:none;
+    transition:opacity .25s var(--ease), transform .25s var(--ease);
+  }
+  html.js .nav.open{ opacity:1; transform:none; pointer-events:auto; }
+  .nav a{ padding:.9em 0; border-bottom:1px solid var(--line); font-size:var(--step-0); }
+  .nav a::after{ display:none; }
+  .nav-toggle{ display:inline-flex; order:3; }
+  .brand .name small{ display:none; }
+
+  .hero .col-rules{ display:none; }
+  .hero-plate{ grid-column:1 / -1; }
+
+  .jobs-list .job{ row-gap:10px; }
+  .job .j-idx{ grid-column:1 / span 2; padding-top:0; }
+  .job .j-main{ grid-column:3 / -1; }
+  .job .j-meta{ grid-column:3 / -1; flex-direction:row; flex-wrap:wrap; gap:.4em 1.1em; }
+  .job .j-pay{ grid-column:3 / -1; text-align:left; }
+  .job .j-pay .pay{ display:inline; margin-right:.6em; }
+  .job .j-act{ grid-column:3 / -1; text-align:left; }
+
+  .hire-cards{ grid-template-columns:1fr; }
+}
+
+@media (max-width:520px){
+  .sector{ grid-column:1 / -1; }
+  .term{ grid-column:1 / -1; }
+  .rail-item{ flex:1 1 100%; border-right:0; border-bottom:1px solid var(--line); }
+  .rail-item + .rail-item{ padding-left:0; }
+  /* the switch is the identity, so it keeps its place at 375px and the
+     wordmark drops to the LTR mark (the <a> keeps its aria-label) */
+  .brand .name{ display:none; }
+  .js .aud-btn{ padding:.65em .55em; font-size:10px; letter-spacing:.05em; }
+  .header-inner{ gap:8px; }
+}
+
+/* ==================================================================
+   REDUCED MOTION — universal brake (!important so no later rule or
+   higher-specificity selector can defeat it), on top of the per-effect
+   fallbacks already built above:
+   - .reveal base state is the final state (visible, untransformed)
+   - the weld-bead animation only exists inside a no-preference query
+   - the palette inversion, the switch thumb, the plate mirror and the
+     seam all resolve INSTANTLY here and still deliver the final state
+   ================================================================== */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+    scroll-behavior:auto !important;
+  }
+  html{ scroll-behavior:auto; }
+}
+</style>
+<script>
+/* Set `.js` and the initial audience BEFORE first paint, so the correct
+   single audience is painted with no flash of the stacked state.
+   With JS off neither is set — and the stacked, warm, all-visible page
+   is exactly what the CSS above renders by default. */
+(function(){
+  var d = document.documentElement;
+  d.classList.add('js');
+  var m = /[?&]for=(employers|candidates)\b/.exec(window.location.search || '');
+  d.setAttribute('data-audience', m ? m[1] : 'candidates');
+})();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="seam" aria-hidden="true"><span></span></div>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#top" aria-label="Lowfield Trades Recruitment — home">
+      <span class="mark" aria-hidden="true">LTR</span>
+      <span class="name">Lowfield Trades<small>Trades &amp; technical recruitment</small></span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="#jobs" data-aud-set="candidates">Live roles</a>
+      <a href="#hire" data-aud-set="employers">Hiring desk</a>
+      <a href="#sectors">Sectors</a>
+      <a href="#pay">Pay guide</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="aud-switch" role="group" aria-label="Choose your view">
+      <span class="thumb" aria-hidden="true"></span>
+      <a class="aud-btn" href="?for=candidates" data-aud-set="candidates" aria-current="true">Find work</a>
+      <a class="aud-btn" href="?for=employers" data-aud-set="employers">Hire trades</a>
+    </div>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav">
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<p class="visually-hidden" id="audStatus" role="status" aria-live="polite"></p>
+
+<main id="main">
+<span id="top"></span>
+
+<!-- ============ HERO ============ -->
+<section class="hero" aria-labelledby="hero-h">
+  <div class="col-rules" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+
+  <div class="wrap hero-inner">
+    <div class="grid hero-grid">
+      <div class="hero-main">
+        <p class="kicker reveal">Lowfield &amp; the north-east industrial corridor · since 2011</p>
+
+        <h1 class="hero-h1 reveal" data-d="1" id="hero-h">
+          <span class="h1-clause for-candidates">
+            <span class="h1-tag">If you are looking for work</span>
+            Trades work you can start Monday.
+          </span>
+          <span class="h1-clause for-employers">
+            <span class="h1-tag">If you are hiring</span>
+            Trades on your site by Monday.
+          </span>
+        </h1>
+
+        <p class="hero-deck for-candidates reveal" data-d="2">
+          We place electricians, welders, fitters, machinists and plant operators across the
+          Lowfield corridor. <b>Rates published before you ring us</b>, pay every Friday, and one
+          consultant who has actually walked the site you are being sent to.
+        </p>
+        <p class="hero-deck for-employers reveal" data-d="2">
+          We supply electricians, welders, fitters, machinists and plant operators across the
+          Lowfield corridor. <b>Tickets and right-to-work checked before anyone is put forward</b>,
+          a fee agreed in writing before we search, and one consultant who has walked your site.
+        </p>
+
+        <div class="hero-cta for-candidates reveal" data-d="3">
+          <a class="btn" href="#jobs" data-aud-set="candidates">See the live roles <span class="ar" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="#contact">Send your CV</a>
+        </div>
+        <div class="hero-cta for-employers reveal" data-d="3">
+          <a class="btn" href="#contact">Brief us on a role <span class="ar" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="#hire" data-aud-set="employers">How we source</a>
+        </div>
+
+        <div class="rail reveal" data-d="4">
+          <div class="rail-item for-candidates">
+            <span class="n tnum">9</span>
+            <span class="l">roles open right now, all with the rate printed</span>
+          </div>
+          <div class="rail-item for-candidates">
+            <span class="n">Fri</span>
+            <span class="l">pay day, weekly, for every temporary placement</span>
+          </div>
+          <div class="rail-item for-candidates">
+            <span class="n tnum">1</span>
+            <span class="l">consultant per desk, all six — never a call-centre queue</span>
+          </div>
+
+          <div class="rail-item for-employers">
+            <span class="n tnum">3</span>
+            <span class="l">working days, median, from brief to first shortlist</span>
+          </div>
+          <div class="rail-item for-employers">
+            <span class="n tnum">100%</span>
+            <span class="l">of workers ticket-checked and right-to-work verified</span>
+          </div>
+          <div class="rail-item for-employers">
+            <span class="n">£0</span>
+            <span class="l">payable until someone you chose is on site</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-plate reveal" data-d="2">
+        <div class="plate-frame">
+          <div class="plate-mirror">
+            <svg viewBox="0 0 340 420" role="img" aria-labelledby="plateTitle plateDesc">
+              <title id="plateTitle">Steel plate with a welded seam</title>
+              <desc id="plateDesc">A drawn steel plate, riveted at four corners, split corner to corner by a running weld bead — two parts made one.</desc>
+              <defs>
+                <pattern id="ltrHatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <line class="plate-ink" x1="0" y1="0" x2="0" y2="9" stroke-width="1" opacity=".45" />
+                </pattern>
+              </defs>
+              <rect x="14" y="14" width="312" height="392" fill="none" class="plate-ink" stroke-width="2" />
+              <rect x="26" y="26" width="288" height="368" fill="url(#ltrHatch)" stroke="none" />
+              <path d="M26 394 L314 26" class="seam-path" fill="none" stroke-width="9" stroke-linecap="round" />
+              <g class="plate-fill">
+                <circle cx="40" cy="40" r="5" /><circle cx="300" cy="40" r="5" />
+                <circle cx="40" cy="380" r="5" /><circle cx="300" cy="380" r="5" />
+              </g>
+              <g class="plate-ink" stroke-width="2" fill="none">
+                <line x1="26" y1="200" x2="70" y2="200" />
+                <line x1="270" y1="220" x2="314" y2="220" />
+              </g>
+            </svg>
+          </div>
+          <p class="plate-cap"><span>Plate 01 · LTR</span><span>Both sides, one seam</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTOR STRIP ============ -->
+<section class="strip" aria-label="Trades covered">
+  <div class="wrap">
+    <span class="lbl">Trades covered</span>
+    <ul>
+      <li>Electrical</li>
+      <li>Mechanical &amp; pipework</li>
+      <li>Fabrication &amp; welding</li>
+      <li>Civils &amp; groundworks</li>
+      <li>HVAC &amp; refrigeration</li>
+      <li>Machining</li>
+      <li>Logistics</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ JOBS BOARD (candidates) ============ -->
+<section id="jobs" class="for-candidates" aria-labelledby="jobs-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="lead">
+        <p class="kicker"><span class="secnum">01</span>&nbsp;Live roles</p>
+        <h2 id="jobs-h">Nine roles open. Every one with the rate printed.</h2>
+      </div>
+      <p class="aside">
+        If a rate is not on this board, we have not agreed it yet — so we will not
+        advertise it. Everything here is live as of this morning and staffed by one
+        named consultant per trade.
+      </p>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <div class="filter-row" role="group" aria-label="Filter by trade">
+        <span class="flabel">Trade</span>
+        <button type="button" class="chip" data-filter="trade" data-value="all" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-filter="trade" data-value="electrical" aria-pressed="false">Electrical</button>
+        <button type="button" class="chip" data-filter="trade" data-value="mechanical" aria-pressed="false">Mechanical</button>
+        <button type="button" class="chip" data-filter="trade" data-value="fabrication" aria-pressed="false">Fabrication</button>
+        <button type="button" class="chip" data-filter="trade" data-value="civils" aria-pressed="false">Civils</button>
+        <button type="button" class="chip" data-filter="trade" data-value="hvac" aria-pressed="false">HVAC</button>
+        <button type="button" class="chip" data-filter="trade" data-value="machining" aria-pressed="false">Machining</button>
+        <button type="button" class="chip" data-filter="trade" data-value="logistics" aria-pressed="false">Logistics</button>
+      </div>
+      <div class="filter-row" role="group" aria-label="Filter by contract">
+        <span class="flabel">Contract</span>
+        <button type="button" class="chip" data-filter="type" data-value="all" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-filter="type" data-value="perm" aria-pressed="false">Permanent</button>
+        <button type="button" class="chip" data-filter="type" data-value="temp" aria-pressed="false">Temp &amp; contract</button>
+      </div>
+      <p class="filter-count" aria-live="polite">
+        Showing <b><span id="jobCount">9</span></b> of <span id="jobTotal">9</span> live roles.
+      </p>
+    </div>
+
+    <div class="jobs-list" id="jobsList">
+
+      <article class="job reveal" data-trade="fabrication" data-type="temp">
+        <span class="j-idx idx">01</span>
+        <div class="j-main">
+          <h3>Coded welder — 6G TIG</h3>
+          <p class="j-emp">Pressure-vessel subcontractor · Kiln Road works, Lowfield</p>
+        </div>
+        <div class="j-meta">
+          <span>Contract · 9 weeks</span>
+          <span>Days, 50 hrs</span>
+          <span>Posted 3 days ago</span>
+        </div>
+        <div class="j-pay">
+          <span class="pay">£31.00</span>
+          <span class="per">per hour</span>
+        </div>
+        <div class="j-act"><a href="#contact">Apply</a></div>
+      </article>
+
+      <article class="job reveal" data-trade="electrical" data-type="temp">
+        <span class="j-idx idx">02</span>
+        <div class="j-main">
+          <h3>Approved electrician — industrial</h3>
+          <p class="j-emp">Water-treatment upgrade · Lowfield Riverside</p>
+        </div>
+        <div class="j-meta">
+          <span>Temporary · 6 months</span>
+          <span>Days, 45 hrs</span>
+          <span>Posted 1 day ago</span>
+        </div>
+        <div class="j-pay">
+          <span class="pay">£24.50</span>
+          <span class="per">per hour</span>
+        </div>
+        <div class="j-act"><a href="#contact">Apply</a></div>
+      </article>
+
+      <article class="job reveal" data-trade="mechanical" data-type="temp">
+        <span class="j-idx idx">03</span>
+        <div class="j-main">
+          <h3>Industrial pipefitter</h3>
+          <p class="j-emp">Chemical plant shutdown · Barrowgate</p>
+        </div>
+        <div class="j-meta">
+          <span>Contract · 12 weeks</span>
+          <span>Nights, 4 on 4 off</span>
+          <span>Posted 5 days ago</span>
+        </div>
+        <div class="j-pay">
+          <span class="pay">£26.00</span>
+          <span class="per">per hour</span>
+        </div>
+        <div class="j-act"><a href="#contact">Apply</a></div>
+      </article>
+
+      <article class="job reveal" data-trade="mechanical" data-type="perm">
+        <span class="j-idx idx">04</span>
+        <div class="j-main">
+          <h3>Multi-skilled maintenance technician</h3>
+          <p class="j-emp">Chilled-food production site · Lowfield East</p>
+        </div>
+        <div class="j-meta">
+          <span>Permanent</span>
+          <span>4 on 4 off, days &amp; nights</span>
+          <span>Posted 2 days ago</span>
+        </div>
+        <div class="j-pay">
+          <span class="pay">£42,000</span>
+          <span class="per">per year</span>
+        </div>
+        <div class="j-act"><a href="#contact">Apply</a></div>
+      </article>
+
+      <article class="job reveal" data-trade="machining" data-type="perm">
+        <span class="j-idx idx">05</span>
+        <div class="j-main">
+          <h3>CNC miller — setter / operator</h3>
+          <p class="j-emp">Precision subcontract machinist · Netherby</p>
+        </div>
+        <div class="j-meta">
+          <span>Permanent</span>
+          <span>Double days</span>
+          <span>Posted 6 days ago</span>
+        </div>
+        <div class="j-pay">
+          <span class="pay">£38,500</span>
+          <span class="per">per year</span>
+        </div>
+        <div class="j-act"><a href="#contact">Apply</a></div>
+      </article>
+
+      <article class="job reveal" data-trade="civils" data-type="temp">
+        <span class="j-idx idx">06</span>
+        <div class="j-main">
+          <h3>Groundworker — CPCS ticketed</h3>
+          <p class="j-emp">Highway drainage scheme · Lowfield bypass</p>
+        </div>
+        <div class="j-meta">
+          <span>Temporary · ongoing</span>
+          <span>Days, 50 hrs</span>
+          <span>Posted 4 days ago</span>
+        </div>
+        <div class="j-pay">
+          <span class="pay">£21.80</span>
+          <span class="per">per hour</span>
+        </div>
+        <div class="j-act"><a href="#contact">Apply</a></div>
+      </article>
+
+      <article class="job reveal" data-trade="hvac" data-type="perm">
+        <span class="j-idx idx">07</span>
+        <div class="j-main">
+          <h3>HVAC service engineer — F-Gas</h3>
+          <p class="j-emp">Commercial maintenance contracts · regional patch</p>
+        </div>
+        <div class="j-meta">
+          <span>Permanent</span>
+          <span>Days + call-out rota</span>
+          <span>Posted 8 days ago</span>
+        </div>
+        <div class="j-pay">
+          <span class="pay">£46,000</span>
+          <span class="per">per year, plus van</span>
+        </div>
+        <div class="j-act"><a href="#contact">Apply</a></div>
+      </article>
+
+      <article class="job reveal" data-trade="logistics" data-type="temp">
+        <span class="j-idx idx">08</span>
+        <div class="j-main">
+          <h3>Warehouse team leader — counterbalance</h3>
+          <p class="j-emp">Distribution hub · Lowfield Docks</p>
+        </div>
+        <div class="j-meta">
+          <span>Temp to permanent</span>
+          <span>Backshift, 14:00–22:00</span>
+          <span>Posted 2 days ago</span>
+        </div>
+        <div class="j-pay">
+          <span class="pay">£16.90</span>
+          <span class="per">per hour</span>
+        </div>
+        <div class="j-act"><a href="#contact">Apply</a></div>
+      </article>
+
+      <article class="job reveal" data-trade="civils" data-type="perm">
+        <span class="j-idx idx">09</span>
+        <div class="j-main">
+          <h3>Site supervisor — SMSTS</h3>
+          <p class="j-emp">Modular housing contractor · corridor-wide</p>
+        </div>
+        <div class="j-meta">
+          <span>Permanent</span>
+          <span>Days, travel paid</span>
+          <span>Posted 9 days ago</span>
+        </div>
+        <div class="j-pay">
+          <span class="pay">£52,000</span>
+          <span class="per">per year</span>
+        </div>
+        <div class="j-act"><a href="#contact">Apply</a></div>
+      </article>
+
+      <p class="jobs-empty" id="jobsEmpty" hidden>
+        No live roles match that combination today. Clear a filter, or send your
+        details anyway — most of our placements never reach this board.
+      </p>
+    </div>
+
+    <p class="jobs-note">
+      All nine listings above are written for this demonstration. Rates, sites and
+      dates are invented to show the layout — replace every row with your own live
+      vacancies before publishing.
+    </p>
+  </div>
+</section>
+
+<!-- ============ HIRING DESK (employers) ============ -->
+<section id="hire" class="for-employers" aria-labelledby="hire-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="lead">
+        <p class="kicker"><span class="secnum">01</span>&nbsp;Hiring desk</p>
+        <h2 id="hire-h">We do not send you a longlist. We send you three.</h2>
+      </div>
+      <p class="aside">
+        A brief taken properly is worth more than a database. We would rather turn a
+        role down than fill your inbox with people who will not last the first week.
+      </p>
+    </div>
+
+    <div class="grid hire-grid">
+      <div class="hire-lead reveal">
+        <p class="big">
+          Every worker is ticket-checked, right-to-work verified and spoken to about
+          <b>your site specifically</b> before their name reaches you.
+        </p>
+        <p>
+          We work one trade at a time with one named consultant, which caps how many
+          roles we can take at once. That is deliberate. If we are full, we will say so
+          on the call rather than take the brief and quietly do nothing with it.
+        </p>
+      </div>
+
+      <div class="hire-cards reveal" data-d="1">
+        <article class="hcard">
+          <span class="hn">01</span>
+          <h3>Take the brief on site</h3>
+          <p>Not over email. We walk the job, meet the supervisor, and write down what "good" actually looks like here.</p>
+        </article>
+        <article class="hcard">
+          <span class="hn">02</span>
+          <h3>Search our own patch first</h3>
+          <p>People we have placed before, in this corridor, whose work we have already stood behind. Job boards come after that.</p>
+        </article>
+        <article class="hcard">
+          <span class="hn">03</span>
+          <h3>Check before we present</h3>
+          <p>Tickets, right to work, references from the last two sites. You see the paperwork with the CV, not after the offer.</p>
+        </article>
+        <article class="hcard">
+          <span class="hn">04</span>
+          <h3>Stay past the start date</h3>
+          <p>We ring the supervisor on day two and day ten. Temps who walk off in week one are our problem, not yours.</p>
+        </article>
+      </div>
+    </div>
+
+    <dl class="terms reveal">
+      <div class="term">
+        <dt>Time to first shortlist</dt>
+        <dd><b>3 working days</b> median across trades. Coded welding and F-Gas run longer — we will tell you which on the call.</dd>
+      </div>
+      <div class="term">
+        <dt>Fee basis</dt>
+        <dd><b>Agreed in writing before the search starts.</b> Percentage of first-year salary for permanent, a stated margin on the hourly rate for temporary.</dd>
+      </div>
+      <div class="term">
+        <dt>Rebate</dt>
+        <dd><b>Sliding, to twelve weeks</b> on permanent placements. Written into the terms, not offered as a goodwill gesture afterwards.</dd>
+      </div>
+      <div class="term">
+        <dt>Payroll</dt>
+        <dd><b>We carry the temporary payroll</b> — PAYE, holiday accrual and pension are ours to administer, invoiced weekly against signed timesheets.</dd>
+      </div>
+    </dl>
+
+    <p class="placeholder-note">
+      PLACEHOLDER BLOCK — no memberships, registrations, audits or accreditations are
+      claimed here, because this is a fictional demonstration brand. Replace this
+      paragraph with your real trade-body memberships, company registration number and
+      insurance cover, and check each one before it goes live.
+    </p>
+  </div>
+</section>
+
+<!-- ============ SECTORS ============ -->
+<section id="sectors" aria-labelledby="sectors-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="lead">
+        <p class="kicker"><span class="secnum">02</span>&nbsp;Sectors</p>
+        <h2 id="sectors-h">Six desks. Each one run by somebody who did the trade.</h2>
+      </div>
+      <p class="aside">
+        Both numbers are shown on every card, whichever side of the hire you are on:
+        what is open now, and how quickly that desk usually gets somebody moving.
+        <b>Open now</b> is not a separate claim — it counts that desk's own roles on
+        the live board, the six add up to all nine, and JS re-derives every figure
+        from the listings on load so the two can never drift apart.
+      </p>
+    </div>
+
+    <!-- data-trades = which board trade(s) this desk answers for. A desk may
+         cover more than one filter chip (logistics sits with civils and plant),
+         so the map lives in the markup and the JS counts through it. The number
+         printed in each dd is already the true count, so the no-JS page tells
+         the truth on its own; the script only stops it drifting. -->
+    <div class="grid sectors-grid">
+
+      <article class="sector reveal" data-d="1" data-trades="electrical">
+        <svg class="glyph" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round">
+          <path d="M22 4 L12 22 h8 L18 36 L30 17 h-9 z" />
+        </svg>
+        <h3>Electrical &amp; instrumentation</h3>
+        <p>Approved electricians, panel wirers, instrument techs and testing engineers for industrial and water sites.</p>
+        <dl>
+          <div><dt>Open now</dt><dd class="tnum" data-open-count>1</dd></div>
+          <div><dt>To site</dt><dd class="tnum">4 days</dd></div>
+        </dl>
+      </article>
+
+      <article class="sector reveal" data-d="1" data-trades="mechanical">
+        <svg class="glyph" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round">
+          <circle cx="20" cy="20" r="7" /><path d="M20 4v4M20 32v4M4 20h4M32 20h4M8.7 8.7l2.8 2.8M28.5 28.5l2.8 2.8M31.3 8.7l-2.8 2.8M11.5 28.5l-2.8 2.8" />
+        </svg>
+        <h3>Mechanical &amp; pipework</h3>
+        <p>Pipefitters, mechanical fitters, millwrights and shutdown teams for process, energy and food plants.</p>
+        <dl>
+          <div><dt>Open now</dt><dd class="tnum" data-open-count>2</dd></div>
+          <div><dt>To site</dt><dd class="tnum">3 days</dd></div>
+        </dl>
+      </article>
+
+      <article class="sector reveal" data-d="2" data-trades="fabrication">
+        <svg class="glyph" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round">
+          <path d="M5 30 L30 5" /><path d="M26 4 l10 10" /><path d="M5 30 l0 6 l6 0" />
+        </svg>
+        <h3>Fabrication &amp; welding</h3>
+        <p>Coded welders, platers and structural fabricators — coding papers checked before anybody is put forward.</p>
+        <dl>
+          <div><dt>Open now</dt><dd class="tnum" data-open-count>1</dd></div>
+          <div><dt>To site</dt><dd class="tnum">6 days</dd></div>
+        </dl>
+      </article>
+
+      <article class="sector reveal" data-d="2" data-trades="civils logistics">
+        <svg class="glyph" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round">
+          <path d="M4 32 h32" /><path d="M8 32 v-9 h9 v9" /><path d="M21 32 v-17 h11 v17" />
+        </svg>
+        <h3>Civils, plant &amp; logistics</h3>
+        <p>Groundworkers, plant operators, gangers, site supervisors and yard and warehouse leads for highways, drainage, modular housing and distribution sites.</p>
+        <dl>
+          <div><dt>Open now</dt><dd class="tnum" data-open-count>3</dd></div>
+          <div><dt>To site</dt><dd class="tnum">2 days</dd></div>
+        </dl>
+      </article>
+
+      <article class="sector reveal" data-d="3" data-trades="hvac">
+        <svg class="glyph" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round">
+          <rect x="5" y="10" width="30" height="20" rx="2" /><path d="M12 10v20M20 10v20M28 10v20" />
+        </svg>
+        <h3>HVAC &amp; refrigeration</h3>
+        <p>F-Gas service engineers, AC installers and refrigeration techs for commercial maintenance contracts.</p>
+        <dl>
+          <div><dt>Open now</dt><dd class="tnum" data-open-count>1</dd></div>
+          <div><dt>To site</dt><dd class="tnum">7 days</dd></div>
+        </dl>
+      </article>
+
+      <article class="sector reveal" data-d="3" data-trades="machining">
+        <svg class="glyph" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round">
+          <path d="M20 6v10" /><rect x="12" y="16" width="16" height="8" rx="1" /><path d="M8 30h24" /><path d="M16 24v6M24 24v6" />
+        </svg>
+        <h3>Machining &amp; production</h3>
+        <p>CNC setters and operators, toolmakers and production leads for precision subcontract shops.</p>
+        <dl>
+          <div><dt>Open now</dt><dd class="tnum" data-open-count>1</dd></div>
+          <div><dt>To site</dt><dd class="tnum">5 days</dd></div>
+        </dl>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS — both journeys ============ -->
+<section id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="lead">
+        <p class="kicker"><span class="secnum">03</span>&nbsp;How it runs</p>
+        <h2 id="how-h">The same four steps, read from either end.</h2>
+      </div>
+      <p class="aside">
+        Both journeys stay on the page whichever view you are in — because the
+        honest way to show a two-sided business is to let each side read the other's
+        half of the deal.
+      </p>
+    </div>
+
+    <div class="grid proc-grid">
+      <div class="proc-col reveal">
+        <span class="aud-tag">If you are looking for work</span>
+        <ol>
+          <li class="step">
+            <span class="sn">01</span>
+            <div>
+              <h3>A call, not a form</h3>
+              <p>Fifteen minutes with the consultant who covers your trade. What you can do, what you will not do, and what you need to earn.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="sn">02</span>
+            <div>
+              <h3>Tickets checked once</h3>
+              <p>We copy your cards and right-to-work documents once and keep them current, so you are not re-sending photos for every start.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="sn">03</span>
+            <div>
+              <h3>Told where you are going</h3>
+              <p>Site, supervisor's name, gate time, parking, what the welfare is like. If we have not been, we say we have not been.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="sn">04</span>
+            <div>
+              <h3>Paid on Friday</h3>
+              <p>Timesheet signed Sunday, in your account Friday. If a client disputes hours, we chase it — you are not the one arguing.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="proc-col reveal" data-d="1">
+        <span class="aud-tag">If you are hiring</span>
+        <ol>
+          <li class="step">
+            <span class="sn">01</span>
+            <div>
+              <h3>A visit, not a spec</h3>
+              <p>We come to the site, meet the supervisor, and write the brief with them. Rate, shift pattern and start date agreed on the day.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="sn">02</span>
+            <div>
+              <h3>Three, with paperwork</h3>
+              <p>A shortlist of three, each with tickets and references attached. If we cannot find three worth sending, you get two and a reason.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="sn">03</span>
+            <div>
+              <h3>Briefed before the gate</h3>
+              <p>Whoever starts has been told your induction time, PPE requirement and site rules the night before. Nobody turns up guessing.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="sn">04</span>
+            <div>
+              <h3>Checked on day two and ten</h3>
+              <p>We ring your supervisor twice in the first fortnight. Problems get replaced, not defended.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAY GUIDE — shared ground ============ -->
+<section id="pay" class="pay-band" aria-labelledby="pay-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="lead">
+        <p class="kicker"><span class="secnum">04</span>&nbsp;Pay guide</p>
+        <h2 id="pay-h">One table. Both sides read the same numbers.</h2>
+      </div>
+      <p class="aside">
+        This section deliberately does not switch. A pay guide that says one thing to
+        the person earning it and another to the person paying it is not a pay guide.
+      </p>
+    </div>
+
+    <div class="table-scroll reveal">
+      <table class="pay-table">
+        <caption>
+          Lowfield corridor, current quarter. ILLUSTRATIVE DEMONSTRATION FIGURES —
+          invented for this template to show the layout. They are not market data.
+          Replace every row with rates you have actually surveyed before publishing.
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Role</th>
+            <th scope="col">Temp &amp; contract</th>
+            <th scope="col">Permanent</th>
+            <th scope="col">Demand</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Coded welder (6G TIG)</th>
+            <td class="num">£28.00 – £34.00 / hr</td>
+            <td class="num">£42,000 – £52,000</td>
+            <td class="dem"><span data-lvl="high">Very high</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Approved electrician (industrial)</th>
+            <td class="num">£24.00 – £27.50 / hr</td>
+            <td class="num">£38,000 – £46,000</td>
+            <td class="dem"><span data-lvl="high">High</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Industrial pipefitter</th>
+            <td class="num">£24.50 – £29.00 / hr</td>
+            <td class="num">£38,000 – £47,000</td>
+            <td class="dem"><span data-lvl="high">High</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Multi-skilled maintenance tech</th>
+            <td class="num">£22.00 – £26.50 / hr</td>
+            <td class="num">£38,000 – £48,000</td>
+            <td class="dem"><span data-lvl="high">Very high</span></td>
+          </tr>
+          <tr>
+            <th scope="row">HVAC service engineer (F-Gas)</th>
+            <td class="num">£23.00 – £28.00 / hr</td>
+            <td class="num">£40,000 – £50,000</td>
+            <td class="dem"><span data-lvl="high">High</span></td>
+          </tr>
+          <tr>
+            <th scope="row">CNC setter / operator</th>
+            <td class="num">£18.50 – £23.00 / hr</td>
+            <td class="num">£33,000 – £42,000</td>
+            <td class="dem"><span>Steady</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Groundworker (CPCS)</th>
+            <td class="num">£19.50 – £23.50 / hr</td>
+            <td class="num">£31,000 – £38,000</td>
+            <td class="dem"><span>Steady</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Site supervisor (SMSTS)</th>
+            <td class="num">£26.00 – £31.00 / hr</td>
+            <td class="num">£45,000 – £55,000</td>
+            <td class="dem"><span data-lvl="high">High</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VOICES — both sides ============ -->
+<section id="voices" aria-labelledby="voices-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="lead">
+        <p class="kicker"><span class="secnum">05</span>&nbsp;Both sides</p>
+        <h2 id="voices-h">What each side says when the other is not listening.</h2>
+      </div>
+      <p class="aside">
+        Four accounts, two from each side of the same placements. These stay visible in
+        both views on purpose — the point of the page is that neither side is being
+        told a different story.
+      </p>
+    </div>
+
+    <div class="grid voices-grid">
+      <figure class="voice reveal">
+        <blockquote>They told me the gate time, the supervisor's name and where to park before I set off. First agency in eleven years that did.</blockquote>
+        <figcaption><b>D. Whitrow</b> · pipefitter, placed 2025 · <span class="voice-side">candidate</span></figcaption>
+      </figure>
+
+      <figure class="voice reveal" data-d="1">
+        <blockquote>Three CVs, tickets attached, all three could have done it. I have had agencies send me forty and none of them ticketed.</blockquote>
+        <figcaption><b>S. Aldergate</b> · maintenance manager, food production · <span class="voice-side">employer</span></figcaption>
+      </figure>
+
+      <figure class="voice reveal" data-d="2">
+        <blockquote>The rate on the board was the rate in my bank. I stopped assuming that was normal a long time ago.</blockquote>
+        <figcaption><b>K. Mensah</b> · approved electrician, placed 2024 · <span class="voice-side">candidate</span></figcaption>
+      </figure>
+
+      <figure class="voice reveal" data-d="3">
+        <blockquote>They rang me on day two to ask how he was getting on. Then rang again on day ten. Nobody does the second call.</blockquote>
+        <figcaption><b>R. Pell</b> · site agent, highways scheme · <span class="voice-side">employer</span></figcaption>
+      </figure>
+    </div>
+
+    <p class="jobs-note">
+      Composite testimonials written for this demonstration. The people, roles and
+      dates are invented — never publish a quotation you cannot attribute to a real,
+      consenting person.
+    </p>
+  </div>
+</section>
+
+<!-- ============ DUAL CTA ============ -->
+<section class="dual" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <div class="grid">
+      <p class="kicker">Two doors, one desk</p>
+      <h2 id="contact-h">Whichever side you are on, it is the same phone number.</h2>
+    </div>
+
+    <div class="grid dual-grid">
+      <article class="dual-card reveal" data-side="candidates">
+        <span class="aud-tag">Looking for work</span>
+        <h3>Send us your CV</h3>
+        <p>
+          One page is plenty. Tell us your trade, your tickets, how far you will travel
+          and what you need to earn. A consultant who covers your trade rings you back —
+          not a co-ordinator reading a script.
+        </p>
+        <a class="btn" href="mailto:work@lowfieldtrades.example">Send your CV <span class="ar" aria-hidden="true">→</span></a>
+      </article>
+
+      <article class="dual-card reveal" data-d="1" data-side="employers">
+        <span class="aud-tag">Hiring</span>
+        <h3>Brief us on a role</h3>
+        <p>
+          Tell us the trade, the shift pattern, the start date and the rate you have
+          budgeted. If we cannot fill it well we will say so on the first call, and tell
+          you who in the corridor can.
+        </p>
+        <a class="btn" href="mailto:hire@lowfieldtrades.example">Brief us on a role <span class="ar" aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer" aria-labelledby="foot-h">
+  <div class="wrap">
+    <!-- The footer is a top-level region, so its heading is an h2 like every
+         other section's — hidden visually because the four column labels are
+         the only titles the design wants seen. Without it the column labels
+         would have to skip a level to sit under the last section's h3. -->
+    <h2 class="visually-hidden" id="foot-h">Contact details and site map</h2>
+    <div class="grid foot-cols">
+      <div class="fcol">
+        <h3 class="fcol-h">Desk</h3>
+        <a href="mailto:work@lowfieldtrades.example">work@lowfieldtrades.example</a>
+        <a href="mailto:hire@lowfieldtrades.example">hire@lowfieldtrades.example</a>
+        <span>+44 (0)1000 000 000</span>
+      </div>
+      <div class="fcol">
+        <h3 class="fcol-h">Office</h3>
+        <span>Unit 7, Kiln Road Works</span>
+        <span>Lowfield</span>
+        <span>Mon–Thu 07:00–17:30, Fri 07:00–15:00</span>
+      </div>
+      <div class="fcol">
+        <h3 class="fcol-h">Looking for work</h3>
+        <a href="#jobs" data-aud-set="candidates">Live roles</a>
+        <a href="#pay">Pay guide</a>
+        <a href="#how">How it runs</a>
+      </div>
+      <div class="fcol">
+        <h3 class="fcol-h">Hiring</h3>
+        <a href="#hire" data-aud-set="employers">Hiring desk</a>
+        <a href="#sectors">Sectors</a>
+        <a href="#contact">Brief us</a>
+      </div>
+    </div>
+
+    <div class="foot-base">
+      <p class="demo-flag">
+        <b>FICTIONAL DEMONSTRATION BRAND.</b> "Lowfield Trades Recruitment" does not
+        exist. Nothing on this page is a genuine company registration, licence,
+        accreditation, trade-body membership, award or press mention, and every figure —
+        rates, timings, volumes — was invented to show the layout. Replace all of it,
+        and verify each claim, before this page goes anywhere near a live domain.
+      </p>
+      <span class="a">© 2011–2026 Lowfield Trades Recruitment · demonstration template, not a trading entity</span>
+      <span class="b">?for=employers · ?for=candidates</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ==================================================================
+   Vanilla JS, five jobs, in this order:
+     1. audience switch  (URL-persisted, the signature move)
+     2. job filters      (chips -> hidden attribute -> live count)
+     3. sector desk counts (re-derived from the listings, never re-typed)
+     4. scroll reveals   (IntersectionObserver)
+     5. mobile nav
+   The `.js` class and the initial `data-audience` were already set by
+   the inline head script above, so nothing here causes a flash.
+   ================================================================== */
+(function () {
+  'use strict';
+
+  var root   = document.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- 1. AUDIENCE SWITCH ---------- */
+
+  var AUDIENCES = { candidates: 'Looking for work', employers: 'Hiring' };
+  var setters   = Array.prototype.slice.call(document.querySelectorAll('[data-aud-set]'));
+  var statusEl  = document.getElementById('audStatus');
+
+  function normalise(name) {
+    return Object.prototype.hasOwnProperty.call(AUDIENCES, name) ? name : 'candidates';
+  }
+
+  function readFromUrl() {
+    var m = /[?&]for=(employers|candidates)\b/.exec(window.location.search || '');
+    return m ? m[1] : 'candidates';
+  }
+
+  /* Reflect state onto the switch controls. Only the two switch links
+     carry aria-current; nav/CTA links that merely set an audience do not. */
+  function syncControls(name) {
+    setters.forEach(function (el) {
+      if (!el.classList.contains('aud-btn')) return;
+      if (el.getAttribute('data-aud-set') === name) {
+        el.setAttribute('aria-current', 'true');
+      } else {
+        el.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  /* A panel that was display:none when the observer first ran may still
+     be sitting at opacity:0. Deliberately self-contained — it queries the
+     DOM fresh rather than closing over the `reveals` array declared LOWER
+     in this file, which would be `undefined` at the first setAudience()
+     call. Never reference a `var` from a function you call before it. */
+  function revealPanel(name) {
+    var sel = '.for-' + name + ' .reveal, .reveal.for-' + name;
+    Array.prototype.slice.call(document.querySelectorAll(sel))
+      .forEach(function (el) { el.classList.add('is-in'); });
+  }
+
+  function setAudience(name, pushUrl, announce) {
+    name = normalise(name);
+    root.setAttribute('data-audience', name);
+    syncControls(name);
+    if (announce) revealPanel(name);   /* not on first paint — let the IO stagger run */
+
+    if (pushUrl) {
+      var url = window.location.pathname +
+                (name === 'employers' ? '?for=employers' : '') +
+                window.location.hash;
+      /* file:// and some sandboxed contexts throw on pushState — the
+         switch must keep working when the URL cannot be written. */
+      try { window.history.pushState({ aud: name }, '', url); } catch (err) { /* no-op */ }
+    }
+    if (announce && statusEl) {
+      statusEl.textContent = 'Now showing the "' + AUDIENCES[name] + '" view.';
+    }
+  }
+
+  setters.forEach(function (el) {
+    el.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      var name = el.getAttribute('data-aud-set');
+      setAudience(name, true, true);
+
+      /* Links like "Hiring desk" carry BOTH an audience and a target
+         section: switch first (so the section is no longer display:none),
+         then scroll to it. Order matters — scrolling to a hidden element
+         would land on the wrong offset. */
+      var href = el.getAttribute('href') || '';
+      var hash = href.indexOf('#') >= 0 ? href.slice(href.indexOf('#') + 1) : '';
+      if (hash) {
+        var target = document.getElementById(hash);
+        if (target) {
+          target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        }
+      }
+    });
+  });
+
+  window.addEventListener('popstate', function () {
+    setAudience(readFromUrl(), false, true);
+  });
+
+  /* Initial sync: the head script already set data-audience from the URL,
+     so read it back rather than recomputing, and do NOT push a history
+     entry or announce anything on first paint. */
+  setAudience(root.getAttribute('data-audience') || 'candidates', false, false);
+
+  /* ---------- 2. JOB FILTERS ---------- */
+
+  var jobs     = Array.prototype.slice.call(document.querySelectorAll('#jobsList .job'));
+  var chips    = Array.prototype.slice.call(document.querySelectorAll('.chip[data-filter]'));
+  var countEl  = document.getElementById('jobCount');
+  var totalEl  = document.getElementById('jobTotal');
+  var emptyEl  = document.getElementById('jobsEmpty');
+  var filters  = { trade: 'all', type: 'all' };
+
+  function applyFilters() {
+    var shown = 0;
+    jobs.forEach(function (job) {
+      var okTrade = filters.trade === 'all' || job.getAttribute('data-trade') === filters.trade;
+      var okType  = filters.type  === 'all' || job.getAttribute('data-type')  === filters.type;
+      var match   = okTrade && okType;
+      job.hidden = !match;
+      if (match) shown++;
+    });
+    if (countEl) countEl.textContent = String(shown);
+    if (emptyEl) emptyEl.hidden = shown !== 0;
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var group = chip.getAttribute('data-filter');
+      var value = chip.getAttribute('data-value');
+      filters[group] = value;
+      chips.forEach(function (other) {
+        if (other.getAttribute('data-filter') !== group) return;
+        other.setAttribute('aria-pressed', other === chip ? 'true' : 'false');
+      });
+      applyFilters();
+    });
+  });
+
+  if (totalEl) totalEl.textContent = String(jobs.length);
+  applyFilters();   /* run once so the count matches the markup */
+
+  /* ---------- 3. SECTOR DESK COUNTS — derived, never re-typed ----------
+     Each desk carries data-trades: the board trade(s) it answers for. One
+     desk may cover several chips (civils + logistics), so the map lives in
+     the markup, not here. The dd already holds the correct number — the
+     no-JS page is not allowed to lie — and this pass exists so that adding
+     or deleting a listing cannot leave a desk quoting a stale figure.
+     Counts every .job in the markup, including any currently filtered out:
+     "open now" is the desk's whole load, not what the chips left showing. */
+
+  Array.prototype.forEach.call(
+    document.querySelectorAll('.sector[data-trades]'),
+    function (sector) {
+      var out = sector.querySelector('[data-open-count]');
+      if (!out) return;
+      var covered = sector.getAttribute('data-trades').split(/\s+/);
+      out.textContent = String(jobs.filter(function (job) {
+        return covered.indexOf(job.getAttribute('data-trade')) > -1;
+      }).length);
+    }
+  );
+
+  /* ---------- 4. SCROLL REVEALS ---------- */
+
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        io.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.1 });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('is-in'); });
+  }
+
+  /* ---------- 5. MOBILE NAV ---------- */
+
+  var toggle = document.getElementById('navToggle');
+  var nav    = document.getElementById('nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.addEventListener('click', function (ev) {
+      if (ev.target.tagName === 'A' && nav.classList.contains('open')) {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>

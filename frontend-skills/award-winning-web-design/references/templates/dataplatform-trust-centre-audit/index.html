@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trust centre — Event Data Bureau</title>
+<meta name="description" content="Demo template: a B2B data-platform trust centre — certifications with issue and expiry dates, a document library split into public and NDA-gated rows, controls, subprocessors, shared responsibility, vulnerability disclosure and a transparency report. Fictional demo brand; every date, figure and certificate number is invented.">
+<meta name="robots" content="noindex">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FAFAF8'/%3E%3Cpath d='M7 8h18M7 13h18M7 18h11' stroke='%231B1D21' stroke-width='1.7'/%3E%3Cpath d='M7 24h18' stroke='%230F5F63' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;family=Roboto+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+/* ===================================================================
+   EVENT DATA BUREAU · TRUST CENTRE
+   Direction: "AUDIT-GRADE DENSITY" — a house direction, not one of the
+   24 in ../../aesthetic-directions.md. Restraint IS the trust signal.
+   Deliberately absent: hero motion, WebGL, marketing gradient, count-up,
+   card elevation, decorative colour. Density, tables and whitespace are
+   the aesthetic. On this page a flourish reads as a red flag.
+
+   Colour law: ONE accent (--acc, stamp-pad verdigris) and it carries
+   STATE ONLY — open / conditional / not applicable. It is never used
+   for emphasis, hierarchy or decoration. Every state is
+   colour + glyph SHAPE + a text label, so the page survives greyscale
+   printing and colour blindness with nothing lost.
+
+   Every contrast figure in these comments was computed from the
+   COMPOSITED colours (sRGB relative luminance, WCAG 2.x formula).
+   =================================================================== */
+
+:root{
+  /* --- paper & ink ------------------------------------------------ */
+  --paper:#FAFAF8;      /* ground */
+  --paper-2:#F1F1EC;    /* the ONLY sunken tone: table heads, status line, form */
+  --ink:#1B1D21;        /* body ink     — 16.15:1 on paper · 14.89:1 on paper-2 */
+  --ink-2:#4A4E55;      /* secondary    —  8.00:1 on paper ·  7.38:1 on paper-2 */
+  --ink-3:#6A6E76;      /* mono labels AND every control boundary
+                             — 4.90:1 on paper · 4.52:1 on paper-2 (>4.5 text, >3 UI) */
+  --rule:#E2E2DC;       /* decorative hairline — 1.24:1, never a control border */
+  --rule-2:#C3C3BB;     /* structural hairline — 1.70:1, never a control border */
+
+  /* --- the one accent: STATE ONLY --------------------------------- */
+  --acc:#0F5F63;        /* 7.08:1 on paper · 6.53:1 on paper-2 · white on it 7.40:1 */
+  --acc-ink:#0B4F52;    /* accent as text — 8.91:1 on paper · 8.22:1 on paper-2 */
+  --acc-soft:rgba(15,95,99,.14);  /* focus halo + copied flash — decorative only,
+                                     never carries meaning on its own */
+
+  --sans:'Public Sans','Helvetica Neue',Arial,system-ui,sans-serif;
+  --mono:'Roboto Mono',ui-monospace,'SF Mono',Consolas,'Liberation Mono',monospace;
+
+  --s--2:clamp(.70rem,.68rem + .07vw,.75rem);
+  --s--1:clamp(.79rem,.77rem + .10vw,.86rem);
+  --s-0:clamp(.93rem,.90rem + .14vw,1rem);
+  --s-1:clamp(1.04rem,.99rem + .24vw,1.2rem);
+  --s-2:clamp(1.2rem,1.09rem + .5vw,1.55rem);
+  --s-3:clamp(1.42rem,1.24rem + .82vw,2.05rem);
+  --s-h1:clamp(1.9rem,1.5rem + 1.8vw,2.9rem);
+
+  --pad:clamp(1rem,3.4vw,2.75rem);
+  --maxw:1200px;
+  --ease:cubic-bezier(.2,.6,.2,1);
+}
+
+*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+
+/* Universal reduced-motion net. Real per-effect fallbacks sit AFTER it
+   (search "reduced-motion, per effect") so they win where it matters. */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+    scroll-behavior:auto !important;
+  }
+}
+@media (prefers-reduced-motion: no-preference){
+  html{ scroll-behavior:smooth; }
+}
+@media (prefers-contrast: more){
+  :root{ --rule:#C3C3BB; --rule-2:#8C9098; --ink-3:#4A4E55; }
+}
+
+html{ -webkit-text-size-adjust:100%; }
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:var(--s-0);
+  line-height:1.58;
+  -webkit-font-smoothing:antialiased;
+  /* NO overflow-x:hidden here, deliberately. On <body> it propagates to the
+     viewport (html is overflow:visible), which clamps
+     document.documentElement.scrollWidth to clientWidth BY CONSTRUCTION —
+     so the usual "scrollWidth equals the viewport" proof can no longer fail
+     and stops being evidence. Overflow is prevented at source instead: all 8
+     tables sit in .scroller (overflow-x:auto); the five auto-fit grids top
+     out at minmax(260px,1fr) against 343px of content at 375px; and the three
+     fixed-column grids (.layers, .stack>li, .cert dl) collapse to one column
+     at 900 / 720 / 420px, before they can bind. */
+}
+svg{ display:block; max-width:100%; }
+a{ color:inherit; text-underline-offset:.18em; text-decoration-thickness:1px; }
+a:hover{ text-decoration-color:var(--acc); }
+
+/* every identifier, date and figure on this page is tabular and mono */
+table,th,td,time,.mono,output,input,select{ font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1; }
+.mono{ font-family:var(--mono); }
+time{ font-family:var(--mono); font-size:.94em; white-space:nowrap; }
+
+h1,h2,h3,h4{ font-weight:600; line-height:1.16; letter-spacing:-.016em; text-wrap:balance; }
+h1{ font-size:var(--s-h1); letter-spacing:-.028em; }
+h2{ font-size:var(--s-3); }
+h3{ font-size:var(--s-1); }
+h4{ font-size:var(--s-0); }
+p{ text-wrap:pretty; }
+::selection{ background:var(--acc-soft); }
+
+/* ONE focus ring. Recomputed against EVERY ground it can land on:
+   --paper 16.15:1 · --paper-2 14.89:1 · --acc button fill: the 2px offset
+   keeps the ring on paper, because --ink on --acc would be only 2.28:1.
+   The skip link inverts its ground, so it overrides the colour below. */
+:focus-visible{
+  outline:2px solid var(--ink);
+  outline-offset:2px;
+  box-shadow:0 0 0 4px var(--acc-soft);
+}
+
+.sr-only{
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; border:0;
+}
+.skip{
+  position:absolute; left:-9999px; top:0; z-index:300;
+  background:var(--ink); color:var(--paper); padding:.75rem 1rem; font-weight:600;
+}
+.skip:focus{ left:.5rem; top:.5rem; }
+/* --ink on --ink is 1:1 — the ring has to invert with the ground */
+.skip:focus-visible{ outline-color:var(--paper); box-shadow:none; }
+
+.wrap{ width:100%; max-width:var(--maxw); margin-inline:auto; padding-inline:var(--pad); }
+
+/* --------------------------------------------------- header -------- */
+.hdr{
+  position:sticky; top:0; z-index:80;
+  background:var(--paper); border-bottom:1px solid var(--ink-3);
+}
+.hdr__in{
+  display:flex; flex-wrap:wrap; gap:.4rem 1.4rem; align-items:center;
+  justify-content:space-between; padding-block:.55rem;
+}
+.mark{ display:inline-flex; align-items:center; gap:.55rem; font-weight:700; letter-spacing:-.02em; text-decoration:none; font-size:var(--s--1); }
+.mark svg{ width:22px; height:22px; flex:none; }
+.crumb ol{ list-style:none; display:flex; flex-wrap:wrap; align-items:center; gap:.3rem .5rem; font-size:var(--s--1); }
+.crumb a{ color:var(--ink-2); text-decoration:none; padding-block:.3rem; }
+.crumb a:hover{ color:var(--ink); text-decoration:underline; }
+.crumb li + li::before{ content:"/"; color:var(--ink-3); margin-right:.5rem; font-family:var(--mono); }
+/* the current crumb is a <span>, so give it the links' box back */
+.crumb [aria-current="page"]{ color:var(--ink); font-weight:600; padding-block:.3rem; }
+.hdr__act{ display:flex; gap:.6rem; align-items:center; font-size:var(--s--1); }
+
+/* --------------------------------------------------- page head ----- */
+.head{ padding-block:clamp(1.75rem,4.5vw,3rem) clamp(1.25rem,3vw,2rem); }
+.eyebrow{
+  font-family:var(--mono); font-size:var(--s--2); letter-spacing:.15em;
+  text-transform:uppercase; color:var(--ink-3);
+}
+.head p.lede{ max-width:66ch; color:var(--ink-2); font-size:var(--s-1); margin-top:.85rem; }
+.meta{ margin-top:1.5rem; border-top:1px solid var(--ink-3); border-bottom:1px solid var(--rule-2); display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); }
+.meta > div{ padding:.7rem 1rem .7rem 0; border-right:1px solid var(--rule); }
+.meta > div:last-child{ border-right:0; }
+.meta dt{ font-family:var(--mono); font-size:var(--s--2); letter-spacing:.11em; text-transform:uppercase; color:var(--ink-3); }
+.meta dd{ font-size:var(--s--1); margin-top:.2rem; }
+
+/* status line — a line of type, not a dashboard widget */
+.status{
+  margin-top:1.5rem; background:var(--paper-2); border:1px solid var(--rule-2);
+  border-left:3px solid var(--acc);
+  padding:.85rem 1rem; display:flex; flex-wrap:wrap; gap:.5rem 1.5rem; align-items:baseline;
+  font-size:var(--s--1);
+}
+.status b{ font-weight:600; }
+.status .sep{ color:var(--ink-3); }
+
+.cta-row{ display:flex; flex-wrap:wrap; gap:.7rem; margin-top:1.5rem; }
+.btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-height:44px; padding:.65rem 1.15rem; font-size:var(--s--1); font-weight:600;
+  text-decoration:none; border:1px solid var(--acc); background:var(--acc); color:#FFFFFF;
+  transition:background .14s var(--ease), border-color .14s var(--ease);
+}
+.btn:hover{ background:var(--acc-ink); border-color:var(--acc-ink); }
+/* a quiet button is still a control boundary, so it is drawn in --ink-3
+   (4.90:1) rather than the 1.70:1 decorative hairline */
+.btn--quiet{ background:transparent; color:var(--ink); border-color:var(--ink-3); }
+.btn--quiet:hover{ background:var(--paper-2); border-color:var(--ink); }
+
+/* --------------------------------------------------- contents ------ */
+.toc{ border-top:1px solid var(--rule-2); padding-block:1.25rem 1.75rem; }
+.toc h2{ font-size:var(--s--1); font-family:var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3); font-weight:500; }
+.toc ol{ list-style:none; margin-top:.75rem; display:grid; gap:0 2rem; grid-template-columns:repeat(auto-fit,minmax(255px,1fr)); }
+.toc li{ border-bottom:1px solid var(--rule); }
+.toc a{ display:flex; gap:.85rem; align-items:baseline; padding-block:.5rem; text-decoration:none; font-size:var(--s--1); }
+.toc a:hover{ text-decoration:underline; text-decoration-color:var(--acc); }
+.toc .n{ font-family:var(--mono); color:var(--ink-3); }
+
+/* --------------------------------------------------- sections ------ */
+.sec{ padding-block:clamp(2rem,4.5vw,3.25rem); border-top:1px solid var(--ink-3); }
+.sec:last-of-type{ border-bottom:1px solid var(--ink-3); }
+.folio{
+  font-family:var(--mono); font-size:var(--s--2); letter-spacing:.15em;
+  text-transform:uppercase; color:var(--ink-3); margin-bottom:.5rem;
+}
+.lede{ max-width:74ch; color:var(--ink-2); margin-top:.7rem; }
+.note{ font-size:var(--s--1); color:var(--ink-2); max-width:78ch; }
+.sub{ margin-top:2rem; }
+h3, h4{ scroll-margin-top:6rem; }
+section{ scroll-margin-top:5rem; }
+
+/* --- the signature: a copy-anchor on every heading row ------------- */
+.h-row{ display:flex; flex-wrap:wrap; align-items:baseline; gap:.5rem .7rem; }
+.anchor{
+  font-family:var(--mono); font-size:var(--s--1); line-height:1;
+  color:var(--ink-3); text-decoration:none;
+  border:1px solid var(--ink-3);
+  min-width:32px; min-height:32px; padding:0 .35rem;
+  display:inline-flex; align-items:center; justify-content:center;
+  flex:none; align-self:center;
+  transition:color .14s var(--ease), border-color .14s var(--ease), background-color .14s var(--ease);
+}
+.anchor:hover{ color:var(--acc-ink); border-color:var(--acc); background:var(--paper-2); }
+@keyframes anchor-copied{ from{ background:var(--acc-soft) } to{ background:transparent } }
+.anchor.copied{ color:var(--acc-ink); border-color:var(--acc); animation:anchor-copied .5s var(--ease) 1; }
+/* reduced-motion, per effect: no keyframes, but the feedback survives as a
+   static tint that the SAME 1.6 s timer removes with the .copied class. */
+@media (prefers-reduced-motion: reduce){
+  .anchor.copied{ animation:none; background:var(--acc-soft); }
+}
+/* Arriving via a deep link marks the target — CSS only, works with JS off.
+   Two selectors, because an anchor points at either a <section> (whose
+   .h-row is a grandchild) or an <h3> (which is a CHILD of the .h-row).
+   `:target > .h-row` would match neither, so it is not written here. */
+.h-row:has(:target){ box-shadow:-.7rem 0 0 -.55rem var(--acc); }
+section:target > .wrap > .h-row{ box-shadow:-.7rem 0 0 -.55rem var(--acc); }
+
+/* --------------------------------------------------- state chips --- */
+/* ONE hue, THREE shapes, and always a word. Greyscale-safe by construction. */
+.st{
+  display:inline-flex; align-items:center; gap:.4rem; white-space:nowrap;
+  font-family:var(--mono); font-size:var(--s--2); letter-spacing:.06em;
+  text-transform:uppercase; font-weight:500;
+}
+.st::before{ content:""; width:.62em; height:.62em; flex:none; border-radius:50%; }
+.st--open{ color:var(--acc-ink); }
+.st--open::before{ background:var(--acc); }                       /* filled disc */
+.st--cond{ color:var(--acc-ink); }
+.st--cond::before{ border:2px solid var(--acc); }                  /* hollow ring */
+.st--na{ color:var(--ink-2); }
+.st--na::before{ height:2px; width:.8em; border-radius:0; background:var(--ink-2); }  /* dash */
+
+/* --------------------------------------------------- tables -------- */
+.scroller{ overflow-x:auto; margin-top:1.1rem; border:1px solid var(--rule-2); }
+.scroller:focus-visible{ outline:2px solid var(--ink); outline-offset:-2px; }
+table{ width:100%; border-collapse:collapse; font-size:var(--s--1); }
+caption{
+  text-align:left; padding:.7rem 1rem; background:var(--paper-2);
+  border-bottom:1px solid var(--rule-2); font-family:var(--mono);
+  font-size:var(--s--2); letter-spacing:.11em; text-transform:uppercase; color:var(--ink-2);
+}
+th,td{ text-align:left; padding:.62rem 1rem; border-bottom:1px solid var(--rule); vertical-align:top; }
+thead th{ background:var(--paper-2); border-bottom:1px solid var(--ink-3); font-weight:600; white-space:nowrap; }
+tbody th{ font-weight:600; }
+tbody tr:last-child td, tbody tr:last-child th{ border-bottom:0; }
+td .mono, th .mono{ font-size:.94em; }
+.num{ font-family:var(--mono); text-align:right; }
+th.num{ text-align:right; }
+.ref{ font-family:var(--mono); white-space:nowrap; }
+
+/* a gated document is a ROW STATE, announced in the row, never a surprise */
+tr.gated th, tr.gated td{ background:var(--paper-2); }
+tr.gated th[scope="row"]{ box-shadow:inset 3px 0 0 var(--acc); }
+
+/* placeholder slots — a template must not invent a vendor relationship */
+.ph{ font-family:var(--mono); color:var(--ink-2); border-bottom:1px dashed var(--ink-3); }
+
+/* --------------------------------------------------- certs --------- */
+.certs{ list-style:none; display:grid; gap:1px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); background:var(--rule-2); border:1px solid var(--rule-2); margin-top:1.2rem; }
+.cert{ background:var(--paper); padding:1rem 1.1rem 1.15rem; display:flex; flex-direction:column; gap:.45rem; }
+.cert h3{ font-size:var(--s-0); }
+.cert h3 a{ text-decoration-color:var(--rule-2); }
+.cert h3 a:hover{ text-decoration-color:var(--acc); }
+.cert dl{ font-size:var(--s--2); display:grid; grid-template-columns:auto 1fr; gap:.15rem .6rem; }
+.cert dt{ font-family:var(--mono); color:var(--ink-3); letter-spacing:.06em; text-transform:uppercase; }
+.cert dd{ text-align:right; }
+.cert p{ font-size:var(--s--2); color:var(--ink-2); margin-top:.1rem; }
+
+/* --------------------------------------------------- layers -------- */
+.layers{ display:grid; gap:1.5rem 2.25rem; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); align-items:start; margin-top:1.2rem; }
+.plate{ border:1px solid var(--rule-2); background:var(--paper-2); padding:1rem; }
+/* The section drawing is TOKENISED, not hardcoded. Its fill/stroke attributes
+   carry the same hex as the tokens so the SVG is still correct on its own, but
+   these rules override them (a presentation attribute loses to any author rule),
+   so the plate follows a palette retune AND the prefers-contrast: more block
+   above — which darkens --ink-3, the colour of the L2/L3 labels and the caption. */
+.plate .d-ink{ stroke:var(--ink); }
+.plate .d-ink-3{ stroke:var(--ink-3); }
+.plate .d-acc{ stroke:var(--acc); }
+.plate .t-ink{ fill:var(--ink); }
+.plate .t-ink-2{ fill:var(--ink-2); }
+.plate .t-ink-3{ fill:var(--ink-3); }
+.plate .t-acc{ fill:var(--acc); }
+.plate .d-fill-ink{ fill:var(--ink); }
+.layer{ border-top:1px solid var(--rule-2); padding-block:.9rem; }
+.layer:first-of-type{ border-top:0; padding-top:0; }
+.layer h3{ display:flex; align-items:baseline; gap:.6rem; }
+.layer h3 .ref{ color:var(--ink-3); font-size:var(--s--2); }
+.layer ul{ margin-top:.5rem; padding-left:1.1rem; font-size:var(--s--1); color:var(--ink-2); }
+.layer li{ margin-top:.28rem; }
+
+/* --------------------------------------------------- lists --------- */
+.stack{ list-style:none; margin-top:1.1rem; border-top:1px solid var(--rule-2); }
+.stack > li{ border-bottom:1px solid var(--rule); padding-block:.85rem; display:grid; gap:.15rem .9rem; grid-template-columns:minmax(9rem,auto) 1fr; }
+.stack > li > .k{ font-family:var(--mono); font-size:var(--s--2); letter-spacing:.08em; text-transform:uppercase; color:var(--ink-3); padding-top:.15rem; }
+.stack > li > .v{ font-size:var(--s--1); }
+
+details{ border-top:1px solid var(--rule); }
+details summary{ cursor:pointer; padding-block:.7rem; font-weight:600; font-size:var(--s--1); min-height:44px; display:flex; align-items:center; gap:.5rem; }
+details summary::marker{ color:var(--ink-3); }
+details .body{ padding-bottom:.9rem; font-size:var(--s--1); color:var(--ink-2); max-width:78ch; }
+
+/* --------------------------------------------------- form ---------- */
+.form{ background:var(--paper-2); border:1px solid var(--rule-2); padding:clamp(1rem,3vw,1.75rem); margin-top:1.2rem; }
+.grid2{ display:grid; gap:1rem 1.5rem; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); }
+.field{ display:flex; flex-direction:column; gap:.3rem; }
+.field label{ font-size:var(--s--1); font-weight:600; }
+.field .hint{ font-size:var(--s--2); color:var(--ink-2); }
+input[type="text"],input[type="email"],select,textarea{
+  font:inherit; font-size:var(--s--1); color:var(--ink); background:var(--paper);
+  border:1px solid var(--ink-3); border-radius:0; padding:.6rem .7rem; min-height:44px; width:100%;
+}
+textarea{ min-height:8rem; resize:vertical; }
+.check{ display:flex; gap:.6rem; align-items:flex-start; font-size:var(--s--1); margin-top:.2rem; }
+.check input{ width:20px; height:20px; margin-top:.2rem; accent-color:var(--acc); flex:none; }
+.form .full{ grid-column:1/-1; }
+.formstatus{ font-size:var(--s--1); margin-top:.9rem; }
+.formstatus:empty{ display:none; }
+
+/* --------------------------------------------------- footer -------- */
+.ftr{ padding-block:2rem 3rem; font-size:var(--s--1); color:var(--ink-2); }
+.ftr h2{ font-size:var(--s--1); font-family:var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3); font-weight:500; }
+.ftr .cols{ display:grid; gap:1.25rem 2.5rem; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); margin-top:.9rem; }
+.ftr ul{ list-style:none; }
+.ftr li{ padding-block:.1rem; }
+/* inline-block so the hit area is the padded box, not the text line.
+   Height = the --s--1 line box (1.58 line-height) + 2 x .3rem padding:
+   31px at a 1280px viewport, 30px at 375px — above the 24px WCAG 2.2 AA
+   target-size floor at both ends of the clamp. */
+.ftr li a{ display:inline-block; padding-block:.3rem; }
+.demo{
+  margin-top:1.75rem; border:1px solid var(--ink-3); padding:.9rem 1rem;
+  font-size:var(--s--2); line-height:1.6; max-width:90ch;
+}
+.demo b{ font-weight:700; color:var(--ink); }
+.sample{
+  font-family:var(--mono); font-size:var(--s--2); letter-spacing:.09em;
+  text-transform:uppercase; color:var(--ink-2); border:1px solid var(--rule-2);
+  padding:.05em .4em; white-space:nowrap;
+}
+
+/* --------------------------------------------------- responsive ---- */
+@media (max-width:900px){
+  .layers{ grid-template-columns:1fr; }
+}
+@media (max-width:720px){
+  /* Wide tables become one card per ROW. No second markup, no JS.
+     The <thead> goes visually-hidden (still in the a11y tree) and every
+     cell reprints its own column name from data-label — that is what
+     restores the header text. */
+  table.reflow{ display:block; }
+  table.reflow caption{ display:block; }
+  table.reflow thead{
+    position:absolute; width:1px; height:1px; overflow:hidden;
+    clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap;
+  }
+  table.reflow tbody{ display:block; }
+  table.reflow tr{ display:block; border-bottom:1px solid var(--ink-3); padding-block:.4rem; }
+  table.reflow tr:last-child{ border-bottom:0; }
+  table.reflow th,table.reflow td{ display:block; border-bottom:0; padding:.3rem 1rem; }
+  table.reflow td::before{
+    content:attr(data-label);
+    display:block; font-family:var(--mono); font-size:var(--s--2);
+    letter-spacing:.08em; text-transform:uppercase; color:var(--ink-3);
+  }
+  table.reflow .num{ text-align:left; }
+  tr.gated th[scope="row"]{ box-shadow:inset 3px 0 0 var(--acc); }
+  .stack > li{ grid-template-columns:1fr; }
+  .meta > div{ border-right:0; border-bottom:1px solid var(--rule); }
+}
+@media (max-width:420px){
+  .hdr__in{ gap:.35rem .8rem; }
+  .cert dl{ grid-template-columns:1fr; }
+  .cert dd{ text-align:left; }
+}
+
+/* --------------------------------------------------- forced colours */
+@media (forced-colors: active){
+  .st::before{ forced-color-adjust:none; }
+  .st--open::before{ background:CanvasText; }
+  .st--cond::before{ border-color:CanvasText; background:Canvas; }
+  .st--na::before{ background:CanvasText; }
+  tr.gated th[scope="row"]{ box-shadow:none; border-left:3px solid CanvasText; }
+  .status{ border-left:3px solid CanvasText; }
+  .anchor{ border:1px solid ButtonBorder; }
+}
+
+/* --------------------------------------------------- print ---------
+   An analyst prints this page to PDF and attaches it to a review
+   ticket. So: no sticky chrome, no contents list, no form, and every
+   link prints the URL it points at. */
+@media print{
+  @page{ margin:14mm; }
+  html,body{ background:#FFFFFF; color:#000000; font-size:10.5pt; }
+  .hdr{ position:static; }
+  .toc, .cta-row, .form, .skip, .anchor, .hdr__act{ display:none; }
+  .sec{ break-inside:auto; padding-block:.6rem; border-top:1px solid #000000; }
+  h1,h2,h3{ break-after:avoid; }
+  table{ break-inside:auto; font-size:9pt; }
+  tr,.cert{ break-inside:avoid; }
+  .scroller{ overflow:visible; border:1px solid #000000; }
+  thead th,caption,.status,.form,.plate,tr.gated th,tr.gated td{ background:#FFFFFF !important; }
+  a[href^="http"]::after,a[href^="mailto"]::after{ content:" <" attr(href) ">"; font-family:var(--mono); font-size:8.5pt; word-break:break-all; }
+  .demo{ border:1.5pt solid #000000; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a class="mark" href="../../" aria-label="Event Data Bureau — product overview">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <rect x="1" y="1" width="30" height="30" fill="none" stroke="#1B1D21" stroke-width="1.6"/>
+        <path d="M7 10h18M7 16h18M7 22h11" stroke="#1B1D21" stroke-width="1.6"/>
+        <path d="M20 22h5" stroke="#0F5F63" stroke-width="3"/>
+      </svg>
+      Event Data Bureau
+    </a>
+    <!-- Self-location by plain relative href, like the sibling inner-page
+         templates: this file is assumed to live at /security/trust-centre/,
+         so ../../ is the product root and ../ is the security section. No
+         build step, and the back-link works the moment the parents exist.
+         The current page is a <span>, not a link — a crumb that navigates
+         somewhere else is the one thing a breadcrumb must not do. -->
+    <nav class="crumb" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../../">Product</a></li>
+        <li><a href="../">Security</a></li>
+        <li><span aria-current="page">Trust centre</span></li>
+      </ol>
+    </nav>
+    <div class="hdr__act">
+      <a href="#s09">Contact compliance</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============================================= PAGE HEAD ======= -->
+  <div class="wrap head">
+    <p class="eyebrow">Security · Privacy · Compliance</p>
+    <h1>Trust centre</h1>
+    <p class="lede">Everything a vendor-risk review normally asks us for, published in advance and dated:
+      certifications with their issue and expiry dates, the document library, our control set, every
+      subprocessor, the shared-responsibility split, how to report a vulnerability, and what we were
+      asked to hand over to governments. If an item here answers a question on your questionnaire,
+      cite the section anchor — every heading on this page has one.</p>
+
+    <dl class="meta">
+      <div><dt>Page owner</dt><dd>Compliance team</dd></div>
+      <div><dt>Last reviewed</dt><dd><time datetime="2026-07-14">14 July 2026</time></dd></div>
+      <div><dt>Review cadence</dt><dd>Quarterly, and on any change</dd></div>
+      <div><dt>Scope</dt><dd>Production platform, EU and UK regions</dd></div>
+      <div><dt>Next review due</dt><dd><time datetime="2026-10-14">14 October 2026</time></dd></div>
+    </dl>
+
+    <p class="status">
+      <span class="st st--open">Operating normally</span>
+      <span><b>Last customer-affecting incident:</b> <time datetime="2025-11-02">2 November 2025</time> — ingest delay, 3 h 41 min, no data loss (<a href="#s08">§08</a>)</span>
+      <span class="sep">·</span>
+      <span>Status page checked <time datetime="2026-07-28T08:40:00Z">28 July 2026, 08:40 UTC</time></span>
+      <span class="sample">demo figures</span>
+    </p>
+
+    <div class="cta-row">
+      <a class="btn" href="#s09">Request the SOC 2 report</a>
+      <a class="btn btn--quiet" href="#s02">Open the document library</a>
+    </div>
+  </div>
+
+  <!-- ============================================= CONTENTS ======== -->
+  <nav class="wrap toc" aria-labelledby="toc-h">
+    <h2 id="toc-h">On this page</h2>
+    <ol>
+      <li><a href="#s01"><span class="n">01</span> Certifications and attestations</a></li>
+      <li><a href="#s02"><span class="n">02</span> Document library</a></li>
+      <li><a href="#s03"><span class="n">03</span> Controls and monitoring</a></li>
+      <li><a href="#s04"><span class="n">04</span> Subprocessors</a></li>
+      <li><a href="#s05"><span class="n">05</span> Security architecture</a></li>
+      <li><a href="#s06"><span class="n">06</span> Shared responsibility</a></li>
+      <li><a href="#s07"><span class="n">07</span> Vulnerability disclosure</a></li>
+      <li><a href="#s08"><span class="n">08</span> Transparency report</a></li>
+      <li><a href="#s09"><span class="n">09</span> Contact the compliance team</a></li>
+    </ol>
+  </nav>
+
+  <!-- ============================================= 01 CERTS ======== -->
+  <section class="sec" id="s01" aria-labelledby="s01-h">
+    <div class="wrap">
+      <p class="folio">01 — Certifications and attestations</p>
+      <div class="h-row">
+        <h2 id="s01-h">Certifications and attestations</h2>
+        <a class="anchor" href="#s01"><span aria-hidden="true">#</span><span class="sr-only">Permalink to Certifications and attestations</span></a>
+      </div>
+      <p class="lede">Every badge below links to the artefact behind it, and states when it was issued and
+        when it stops being true. A badge that links to nothing is decoration, and decoration is not
+        evidence. We mark a certificate <b>Renewal due</b> once it is within 120 days of expiry.</p>
+
+      <ul class="certs">
+        <li class="cert">
+          <span class="st st--open">Current</span>
+          <h3><a href="#s02">SOC 2 Type II</a></h3>
+          <dl>
+            <dt>Report period</dt><dd><time datetime="2025-04-01">2025-04-01</time> – <time datetime="2026-03-31">2026-03-31</time></dd>
+            <dt>Issued</dt><dd><time datetime="2026-05-12">2026-05-12</time></dd>
+            <dt>Valid until</dt><dd><time datetime="2027-03-31">2027-03-31</time></dd>
+            <dt>Criteria</dt><dd>Security, Availability, Confidentiality</dd>
+          </dl>
+          <p>Full report is NDA-gated — request it in <a href="#s09">§09</a>. The bridge letter covering
+            <time datetime="2026-04-01">2026-04-01</time> onward ships with it.</p>
+        </li>
+        <li class="cert">
+          <span class="st st--open">Current</span>
+          <h3><a href="#s02">ISO/IEC 27001:2022</a></h3>
+          <dl>
+            <dt>Certificate</dt><dd class="mono">IS-770412</dd>
+            <dt>Issued</dt><dd><time datetime="2024-09-03">2024-09-03</time></dd>
+            <dt>Expires</dt><dd><time datetime="2027-09-02">2027-09-02</time></dd>
+            <dt>Scope</dt><dd>Event ingest, storage, query</dd>
+          </dl>
+          <p>Certificate PDF is public — one page, includes the statement of applicability reference.</p>
+        </li>
+        <li class="cert">
+          <span class="st st--open">Current</span>
+          <h3><a href="#s02">ISO/IEC 27701:2019</a></h3>
+          <dl>
+            <dt>Certificate</dt><dd class="mono">PIMS-770412-P</dd>
+            <dt>Issued</dt><dd><time datetime="2025-02-18">2025-02-18</time></dd>
+            <dt>Expires</dt><dd><time datetime="2027-09-02">2027-09-02</time></dd>
+            <dt>Role</dt><dd>Processor</dd>
+          </dl>
+          <p>Privacy extension to the 27001 certificate above, so the two expire together.</p>
+        </li>
+        <li class="cert">
+          <span class="st st--cond">Renewal due</span>
+          <h3><a href="#s02">Cyber Essentials Plus</a></h3>
+          <dl>
+            <dt>Certificate</dt><dd class="mono">CE-P-2025-8841</dd>
+            <dt>Issued</dt><dd><time datetime="2025-11-04">2025-11-04</time></dd>
+            <dt>Expires</dt><dd><time datetime="2026-11-03">2026-11-03</time></dd>
+            <dt>Audit booked</dt><dd><time datetime="2026-09-21">2026-09-21</time></dd>
+          </dl>
+          <!-- The countdown is measured between the TWO DATES PRINTED ON THIS
+               PAGE — the last-review date in the head <dl> and the expiry
+               directly above — never from the day the page was built. Both
+               endpoints are restated here so the arithmetic can be checked in
+               place: 2026-07-14 -> 2026-11-03 = 112 days, which is inside the
+               120-day rule in the lede and is what makes the chip read
+               "Renewal due". Re-derive this whenever either date moves. -->
+          <p>112 days from this page's last review (<time datetime="2026-07-14">2026-07-14</time>) to the
+            expiry above — inside the 120-day rule, which is why this one reads <b>Renewal due</b>.
+            The re-assessment is booked; we will publish the new certificate here on the day it is
+            issued.</p>
+        </li>
+        <li class="cert">
+          <span class="st st--na">Not applicable</span>
+          <h3>PCI DSS</h3>
+          <dl>
+            <dt>Why</dt><dd>No cardholder data</dd>
+            <dt>Checked</dt><dd><time datetime="2026-07-14">2026-07-14</time></dd>
+          </dl>
+          <p>Card details never reach our systems: the payment provider's hosted fields collect them and
+            we store only a token and a billing contact. Asking us for an AOC would get you a copy of our
+            provider's, which is not the same thing.</p>
+        </li>
+        <li class="cert">
+          <span class="st st--na">Not applicable</span>
+          <h3>EU–US Data Privacy Framework</h3>
+          <dl>
+            <dt>Why</dt><dd>No self-certification</dd>
+            <dt>Instead</dt><dd>SCCs + TIA</dd>
+          </dl>
+          <p>We are not on the DPF list. Transfers out of the EEA rely on the 2021 standard contractual
+            clauses and a transfer impact assessment, both attached to the DPA in <a href="#s02">§02</a>.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================= 02 DOCUMENTS ==== -->
+  <section class="sec" id="s02" aria-labelledby="s02-h">
+    <div class="wrap">
+      <p class="folio">02 — Document library</p>
+      <div class="h-row">
+        <h2 id="s02-h">Document library</h2>
+        <a class="anchor" href="#s02"><span aria-hidden="true">#</span><span class="sr-only">Permalink to Document library</span></a>
+      </div>
+      <p class="lede">Two tables, because there are two kinds of document and you should be able to see which
+        is which before you spend any time. Nothing here opens a modal or asks for an email before showing
+        you what it is: the gate, where there is one, is printed in the row.</p>
+
+      <div class="sub">
+        <div class="h-row">
+          <h3 id="s02-public">Public — no request, no email, no account</h3>
+          <a class="anchor" href="#s02-public"><span aria-hidden="true">#</span><span class="sr-only">Permalink to Public documents</span></a>
+        </div>
+        <div class="scroller" tabindex="0" role="region" aria-labelledby="s02-public">
+          <table class="reflow">
+            <caption>Public documents — download directly</caption>
+            <thead>
+              <tr>
+                <th scope="col">Document</th>
+                <th scope="col">Format</th>
+                <th scope="col">Version</th>
+                <th scope="col">Updated</th>
+                <th scope="col">Access</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><a href="#s02">Penetration test summary, 2026</a></th>
+                <td data-label="Format">PDF · 6 pp</td>
+                <td data-label="Version" class="mono">2026-Q2</td>
+                <td data-label="Updated"><time datetime="2026-05-29">2026-05-29</time></td>
+                <td data-label="Access"><span class="st st--open">Public</span></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#s02">Security whitepaper</a></th>
+                <td data-label="Format">PDF · 18 pp</td>
+                <td data-label="Version" class="mono">v4.2</td>
+                <td data-label="Updated"><time datetime="2026-04-02">2026-04-02</time></td>
+                <td data-label="Access"><span class="st st--open">Public</span></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#s02">ISO/IEC 27001 certificate</a></th>
+                <td data-label="Format">PDF · 1 p</td>
+                <td data-label="Version" class="mono">IS-770412</td>
+                <td data-label="Updated"><time datetime="2024-09-03">2024-09-03</time></td>
+                <td data-label="Access"><span class="st st--open">Public</span></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#s02">Data processing addendum, with SCCs</a></th>
+                <td data-label="Format">PDF · 12 pp</td>
+                <td data-label="Version" class="mono">v3.0</td>
+                <td data-label="Updated"><time datetime="2026-01-20">2026-01-20</time></td>
+                <td data-label="Access"><span class="st st--open">Public</span></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#s04">Subprocessor list</a></th>
+                <td data-label="Format">CSV · this page</td>
+                <td data-label="Version" class="mono">2026-07-14</td>
+                <td data-label="Updated"><time datetime="2026-07-14">2026-07-14</time></td>
+                <td data-label="Access"><span class="st st--open">Public</span></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#s07">security.txt</a></th>
+                <td data-label="Format">text</td>
+                <td data-label="Version" class="mono">2026-06-01</td>
+                <td data-label="Updated"><time datetime="2026-06-01">2026-06-01</time></td>
+                <td data-label="Access"><span class="st st--open">Public</span></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="#s08">Incident history and postmortems</a></th>
+                <td data-label="Format">HTML · §08</td>
+                <td data-label="Version" class="mono">rolling</td>
+                <td data-label="Updated"><time datetime="2026-07-14">2026-07-14</time></td>
+                <td data-label="Access"><span class="st st--open">Public</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="sub">
+        <div class="h-row">
+          <h3 id="s02-gated">Under NDA or e-mail verification</h3>
+          <a class="anchor" href="#s02-gated"><span aria-hidden="true">#</span><span class="sr-only">Permalink to gated documents</span></a>
+        </div>
+        <p class="note">The gate is stated in the row, not sprung on you after a click. Requests go to the
+          compliance inbox in <a href="#s09">§09</a> and are answered within two business days; we will
+          counter-sign your NDA or send ours, whichever is faster for you.</p>
+        <div class="scroller" tabindex="0" role="region" aria-labelledby="s02-gated">
+          <table class="reflow">
+            <caption>Gated documents — the gate is printed in the row</caption>
+            <thead>
+              <tr>
+                <th scope="col">Document</th>
+                <th scope="col">Format</th>
+                <th scope="col">Updated</th>
+                <th scope="col">Gate</th>
+                <th scope="col">Access</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="gated">
+                <th scope="row">SOC 2 Type II report, full</th>
+                <td data-label="Format">PDF · 74 pp</td>
+                <td data-label="Updated"><time datetime="2026-05-12">2026-05-12</time></td>
+                <td data-label="Gate">Mutual NDA</td>
+                <td data-label="Access"><span class="st st--cond">On request</span> — <a href="#s09">request</a></td>
+              </tr>
+              <tr class="gated">
+                <th scope="row">Penetration test report, unredacted</th>
+                <td data-label="Format">PDF · 41 pp</td>
+                <td data-label="Updated"><time datetime="2026-05-29">2026-05-29</time></td>
+                <td data-label="Gate">Mutual NDA</td>
+                <td data-label="Access"><span class="st st--cond">On request</span> — <a href="#s09">request</a></td>
+              </tr>
+              <tr class="gated">
+                <th scope="row">Continuity and disaster-recovery test results</th>
+                <td data-label="Format">PDF · 9 pp</td>
+                <td data-label="Updated"><time datetime="2026-03-18">2026-03-18</time></td>
+                <td data-label="Gate">Work e-mail verification</td>
+                <td data-label="Access"><span class="st st--cond">On request</span> — <a href="#s09">request</a></td>
+              </tr>
+              <tr class="gated">
+                <th scope="row">Architecture review pack, including network diagrams</th>
+                <td data-label="Format">PDF · 22 pp</td>
+                <td data-label="Updated"><time datetime="2026-02-11">2026-02-11</time></td>
+                <td data-label="Gate">Mutual NDA</td>
+                <td data-label="Access"><span class="st st--cond">On request</span> — <a href="#s09">request</a></td>
+              </tr>
+              <tr class="gated">
+                <th scope="row">Completed CAIQ v4 self-assessment</th>
+                <td data-label="Format">XLSX</td>
+                <td data-label="Updated"><time datetime="2026-06-30">2026-06-30</time></td>
+                <td data-label="Gate">Work e-mail verification</td>
+                <td data-label="Access"><span class="st st--cond">On request</span> — <a href="#s09">request</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <details>
+          <summary>Why the SOC 2 report is gated and the summary is not</summary>
+          <div class="body">The full report names individual staff, internal system names, and the auditor's
+            sampling method, and our agreement with the audit firm restricts redistribution. The summary,
+            the certificate, and the control list in <a href="#s03">§03</a> carry the parts you can act on
+            without any of that. If your review can be completed from the public set, please do that
+            instead — it is faster for both of us and it is the reason this page exists.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= 03 CONTROLS ===== -->
+  <section class="sec" id="s03" aria-labelledby="s03-h">
+    <div class="wrap">
+      <p class="folio">03 — Controls and monitoring</p>
+      <div class="h-row">
+        <h2 id="s03-h">Controls and monitoring</h2>
+        <a class="anchor" href="#s03"><span aria-hidden="true">#</span><span class="sr-only">Permalink to Controls and monitoring</span></a>
+      </div>
+      <p class="lede">The control references below are ours, not a framework's — they are the identifiers
+        used in our own register, so quoting one back to us gets a precise answer. The mapping to
+        ISO/IEC 27001 Annex A and to the SOC 2 trust-services criteria is in the architecture review pack.
+        "Monitored" means a machine checks it and raises a ticket on drift; "reviewed" means a person does.</p>
+
+      <div class="scroller" tabindex="0" role="region" aria-labelledby="s03-h">
+        <table class="reflow">
+          <caption>Control register — extract, 10 of 96 controls</caption>
+          <thead>
+            <tr>
+              <th scope="col">Ref</th>
+              <th scope="col">Control</th>
+              <th scope="col">How it is implemented</th>
+              <th scope="col">Evidence held</th>
+              <th scope="col">Checked</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="ref">AC-01</th>
+              <td data-label="Control">Workforce access</td>
+              <td data-label="How it is implemented">SSO with hardware-key second factor, SCIM provisioning from the HR system, role-based groups only — no individual grants.</td>
+              <td data-label="Evidence held">Quarterly access review export, signed by each system owner</td>
+              <td data-label="Checked">Reviewed quarterly</td>
+            </tr>
+            <tr>
+              <th scope="row" class="ref">AC-04</th>
+              <td data-label="Control">Production access</td>
+              <td data-label="How it is implemented">No standing access. Time-boxed elevation of 4 hours, tied to a ticket, approved by a second engineer, session recorded.</td>
+              <td data-label="Evidence held">Elevation log with ticket reference and approver</td>
+              <td data-label="Checked">Monitored continuously</td>
+            </tr>
+            <tr>
+              <th scope="row" class="ref">CR-02</th>
+              <td data-label="Control">Encryption in transit</td>
+              <td data-label="How it is implemented">TLS 1.2 minimum on every public endpoint, TLS 1.3 preferred; mutual TLS between internal services; HSTS with preload.</td>
+              <td data-label="Evidence held">Weekly external TLS scan output</td>
+              <td data-label="Checked">Monitored continuously</td>
+            </tr>
+            <tr>
+              <th scope="row" class="ref">CR-05</th>
+              <td data-label="Control">Encryption at rest and key custody</td>
+              <td data-label="How it is implemented">AES-256 on all storage volumes, object storage and backups. Keys in the cloud provider's managed KMS, one key per environment, annual rotation.</td>
+              <td data-label="Evidence held">Key inventory with rotation dates</td>
+              <td data-label="Checked">Reviewed annually</td>
+            </tr>
+            <tr>
+              <th scope="row" class="ref">LG-01</th>
+              <td data-label="Control">Audit logging</td>
+              <td data-label="How it is implemented">Append-only audit log of every administrative and data-access action, shipped to a separate account no operator can write to.</td>
+              <td data-label="Evidence held">400-day retention; integrity digest published daily</td>
+              <td data-label="Checked">Monitored continuously</td>
+            </tr>
+            <tr>
+              <th scope="row" class="ref">VM-03</th>
+              <td data-label="Control">Vulnerability management</td>
+              <td data-label="How it is implemented">Authenticated weekly scans plus dependency scanning on every build. Remediation targets: critical 7 days, high 30, medium 90.</td>
+              <td data-label="Evidence held">Scan history and time-to-remediate report</td>
+              <td data-label="Checked">Monitored continuously</td>
+            </tr>
+            <tr>
+              <th scope="row" class="ref">CM-02</th>
+              <td data-label="Control">Change management</td>
+              <td data-label="How it is implemented">Peer review required on every change; CI blocks merge without tests and a passing security scan; infrastructure changes go through the same path as code.</td>
+              <td data-label="Evidence held">Merge record with reviewer and pipeline result</td>
+              <td data-label="Checked">Monitored continuously</td>
+            </tr>
+            <tr>
+              <th scope="row" class="ref">BC-01</th>
+              <td data-label="Control">Backup and restore</td>
+              <td data-label="How it is implemented">Hourly incremental and daily full backups to a second region, encrypted with a separate key. Objective: 1 hour recovery point, 4 hours recovery time.</td>
+              <td data-label="Evidence held">Quarterly restore test with measured actuals</td>
+              <td data-label="Checked">Tested quarterly</td>
+            </tr>
+            <tr>
+              <th scope="row" class="ref">PS-02</th>
+              <td data-label="Control">People</td>
+              <td data-label="How it is implemented">Background checks where the law allows, confidentiality terms in every contract, security training at induction and annually, access removed within 4 hours of departure.</td>
+              <td data-label="Evidence held">Training completion register; offboarding timestamps</td>
+              <td data-label="Checked">Reviewed annually</td>
+            </tr>
+            <tr>
+              <th scope="row" class="ref">IR-01</th>
+              <td data-label="Control">Incident response</td>
+              <td data-label="How it is implemented">24/7 on-call rota with a named incident commander. Customers affected are told within 24 hours of confirmation, before root cause is known if necessary.</td>
+              <td data-label="Evidence held">Incident timeline and postmortem for every declared incident</td>
+              <td data-label="Checked">Exercised twice a year</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top:.9rem">Ten rows are shown because ninety-six would be unreadable and
+        no reviewer reads them all. The full register, with the framework mapping, is in the architecture
+        review pack — <a href="#s02-gated">§02</a>.</p>
+    </div>
+  </section>
+
+  <!-- ============================================= 04 SUBPROCESSORS  -->
+  <section class="sec" id="s04" aria-labelledby="s04-h">
+    <div class="wrap">
+      <p class="folio">04 — Subprocessors</p>
+      <div class="h-row">
+        <h2 id="s04-h">Subprocessors</h2>
+        <a class="anchor" href="#s04"><span aria-hidden="true">#</span><span class="sr-only">Permalink to Subprocessors</span></a>
+      </div>
+      <p class="lede">Every third party that touches customer data, what it does, what it sees and where it
+        runs it. We give <b>at least 30 days' notice before a new subprocessor starts processing</b>, so that
+        a customer who objects has time to object before the change takes effect rather than after.
+        Pending entries appear in this table with their effective date from the day they are announced.</p>
+
+      <div class="scroller" tabindex="0" role="region" aria-labelledby="s04-h">
+        <table class="reflow">
+          <caption>Subprocessors — 9 entries, last changed 2026-07-14</caption>
+          <thead>
+            <tr>
+              <th scope="col">Vendor</th>
+              <th scope="col">Purpose</th>
+              <th scope="col">Data processed</th>
+              <th scope="col">Region</th>
+              <th scope="col">Since</th>
+              <th scope="col">State</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><span class="ph">[Cloud infrastructure provider]</span></th>
+              <td data-label="Purpose">Hosting of ingest, storage and query</td>
+              <td data-label="Data processed">All customer event data</td>
+              <td data-label="Region">EU — Ireland, with Frankfurt standby</td>
+              <td data-label="Since"><time datetime="2021-06">2021-06</time></td>
+              <td data-label="State"><span class="st st--open">In use</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="ph">[Managed warehouse vendor]</span></th>
+              <td data-label="Purpose">Columnar storage and the query engine</td>
+              <td data-label="Data processed">All customer event data</td>
+              <td data-label="Region">EU — Ireland</td>
+              <td data-label="Since"><time datetime="2022-02">2022-02</time></td>
+              <td data-label="State"><span class="st st--open">In use</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="ph">[Edge and CDN provider]</span></th>
+              <td data-label="Purpose">The ingest endpoint your SDK posts to</td>
+              <td data-label="Data processed">Event payloads in transit; connection IP</td>
+              <td data-label="Region">Global edge, EU origin</td>
+              <td data-label="Since"><time datetime="2024-01">2024-01</time></td>
+              <td data-label="State"><span class="st st--open">In use</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="ph">[Transactional e-mail provider]</span></th>
+              <td data-label="Purpose">Alerts, digests, address verification</td>
+              <td data-label="Data processed">Recipient name and work e-mail address</td>
+              <td data-label="Region">EU — Netherlands</td>
+              <td data-label="Since"><time datetime="2021-09">2021-09</time></td>
+              <td data-label="State"><span class="st st--open">In use</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="ph">[Error monitoring vendor]</span></th>
+              <td data-label="Purpose">Application error traces</td>
+              <td data-label="Data processed">Pseudonymous user id, truncated IP; payloads scrubbed before send</td>
+              <td data-label="Region">EU — Germany</td>
+              <td data-label="Since"><time datetime="2023-04">2023-04</time></td>
+              <td data-label="State"><span class="st st--open">In use</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="ph">[Support desk vendor]</span></th>
+              <td data-label="Purpose">Support tickets and the help centre</td>
+              <td data-label="Data processed">Whatever a customer sends us, which sometimes includes event samples</td>
+              <td data-label="Region">EU — Ireland</td>
+              <td data-label="Since"><time datetime="2021-06">2021-06</time></td>
+              <td data-label="State"><span class="st st--open">In use</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="ph">[Payment processor]</span></th>
+              <td data-label="Purpose">Billing and invoicing</td>
+              <td data-label="Data processed">Billing contact and address. Card data goes to them directly and never to us</td>
+              <td data-label="Region">EU, with US transfers under SCCs</td>
+              <td data-label="Since"><time datetime="2021-06">2021-06</time></td>
+              <td data-label="State"><span class="st st--open">In use</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="ph">[Log search vendor]</span></th>
+              <td data-label="Purpose">Operational log search for the on-call rota</td>
+              <td data-label="Data processed">Service logs; no event payloads, no customer identifiers</td>
+              <td data-label="Region">EU — Ireland</td>
+              <td data-label="Since">Announced <time datetime="2026-07-14">2026-07-14</time></td>
+              <td data-label="State"><span class="st st--cond">Takes effect 2026-08-28</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="ph">[Staff identity provider]</span></th>
+              <td data-label="Purpose">Single sign-on for our own employees</td>
+              <td data-label="Data processed">Staff accounts only — no customer data of any kind</td>
+              <td data-label="Region">EU — Ireland</td>
+              <td data-label="Since"><time datetime="2022-08">2022-08</time></td>
+              <td data-label="State"><span class="st st--na">Not a subprocessor</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top:.9rem">The staff identity provider is listed even though it processes
+        no customer data, because reviewers ask about it every time and an absent row reads like an omission.
+        Its state says plainly that it is not a subprocessor.</p>
+
+      <div class="sub">
+        <div class="h-row">
+          <h3 id="s04-notify">Be told before a change takes effect</h3>
+          <a class="anchor" href="#s04-notify"><span aria-hidden="true">#</span><span class="sr-only">Permalink to subprocessor change notifications</span></a>
+        </div>
+        <p class="note">Two ways, both of which reach you before the 30 days start running. The list is used
+          for nothing else — no product news, no release notes, no marketing, and unsubscribing from it does
+          not remove you from anything you actually need.</p>
+        <form class="form" id="notify-form">
+          <div class="grid2">
+            <div class="field">
+              <label for="notify-email">Work e-mail for change notices</label>
+              <input type="email" id="notify-email" name="email" autocomplete="email" required
+                     placeholder="you@company.example" aria-describedby="notify-hint">
+              <span class="hint" id="notify-hint">One message per change, at least 30 days before it takes effect.</span>
+            </div>
+            <div class="field" style="justify-content:flex-end">
+              <button class="btn" type="submit">Subscribe to subprocessor changes</button>
+            </div>
+          </div>
+          <p class="formstatus" id="notify-status" role="status"></p>
+          <p class="hint" style="margin-top:.8rem">Prefer no e-mail at all? The change log is also published as
+            an <a href="#s04">Atom feed</a>, and every entry in it carries the effective date.
+            <span class="sample">demo form — not wired to a backend</span></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= 05 ARCHITECTURE = -->
+  <section class="sec" id="s05" aria-labelledby="s05-h">
+    <div class="wrap">
+      <p class="folio">05 — Security architecture</p>
+      <div class="h-row">
+        <h2 id="s05-h">Security architecture, in three layers</h2>
+        <a class="anchor" href="#s05"><span aria-hidden="true">#</span><span class="sr-only">Permalink to Security architecture</span></a>
+      </div>
+      <p class="lede">Split the way a reviewer's questionnaire is split, so answers can be lifted section by
+        section: what the product does for your data, how we run the service around it, and what the
+        infrastructure underneath is doing.</p>
+
+      <div class="layers">
+        <div class="plate">
+          <svg viewBox="0 0 560 380" role="img"
+               aria-label="Section drawing of three nested rectangles: an outer band labelled infrastructure security, a middle band labelled operational security, and an inner block labelled product security holding the event store. An arrow enters from the left, labelled ingest over TLS, and passes through each band to reach the store.">
+            <rect class="d-ink-3" x="8" y="8" width="544" height="364" fill="none" stroke="#6A6E76" stroke-width="1.2"/>
+            <rect class="d-ink-3" x="52" y="52" width="456" height="276" fill="none" stroke="#6A6E76" stroke-width="1.2"/>
+            <rect class="d-ink" x="96" y="96" width="368" height="188" fill="none" stroke="#1B1D21" stroke-width="1.6"/>
+            <rect class="d-acc" x="196" y="150" width="168" height="80" fill="none" stroke="#0F5F63" stroke-width="2.4"/>
+            <path class="d-ink" d="M0 190h96" stroke="#1B1D21" stroke-width="1.4"/>
+            <path class="d-fill-ink" d="M88 185l10 5-10 5z" fill="#1B1D21"/>
+            <path class="d-ink" d="M96 190h100" stroke="#1B1D21" stroke-width="1.4" stroke-dasharray="4 4"/>
+            <path class="d-ink" d="M8 8h32M8 8v32" stroke="#1B1D21" stroke-width="1.6"/>
+            <path class="d-ink" d="M520 372h32M552 340v32" stroke="#1B1D21" stroke-width="1.6"/>
+            <text class="t-ink-3" x="20" y="34" font-family="'Roboto Mono',monospace" font-size="13" fill="#6A6E76">L3 · INFRASTRUCTURE</text>
+            <text class="t-ink-3" x="64" y="78" font-family="'Roboto Mono',monospace" font-size="13" fill="#6A6E76">L2 · OPERATIONAL</text>
+            <text class="t-ink" x="108" y="122" font-family="'Roboto Mono',monospace" font-size="13" fill="#1B1D21">L1 · PRODUCT</text>
+            <text class="t-acc" x="212" y="186" font-family="'Roboto Mono',monospace" font-size="13" fill="#0F5F63">EVENT STORE</text>
+            <text class="t-ink-2" x="212" y="206" font-family="'Roboto Mono',monospace" font-size="12" fill="#4A4E55">encrypted at rest</text>
+            <text class="t-ink-2" x="6" y="178" font-family="'Roboto Mono',monospace" font-size="12" fill="#4A4E55">INGEST</text>
+            <text class="t-ink-2" x="6" y="212" font-family="'Roboto Mono',monospace" font-size="12" fill="#4A4E55">TLS 1.2+</text>
+            <text class="t-ink-3" x="96" y="352" font-family="'Roboto Mono',monospace" font-size="12" fill="#6A6E76">FIG. 05 — DEFENCE IN DEPTH, NOT TO SCALE</text>
+          </svg>
+        </div>
+
+        <div>
+          <div class="layer">
+            <div class="h-row">
+              <h3 id="s05-product"><span class="ref">L1</span> Product security</h3>
+              <a class="anchor" href="#s05-product"><span aria-hidden="true">#</span><span class="sr-only">Permalink to Product security</span></a>
+            </div>
+            <ul>
+              <li>Tenant isolation at the storage layer: every row carries a workspace key and every query is rewritten to include it. Cross-tenant reads fail closed, and the test suite asserts it on each build.</li>
+              <li>Customer-configurable retention, from 30 days to 7 years, applied by a deletion job that logs what it removed.</li>
+              <li>Field-level redaction rules run at ingest, before the event is written — so a property you have marked sensitive never lands in the store at all.</li>
+              <li>Self-service export in the same schema as the query API, so leaving does not require us.</li>
+            </ul>
+          </div>
+          <div class="layer">
+            <div class="h-row">
+              <h3 id="s05-ops"><span class="ref">L2</span> Operational security</h3>
+              <a class="anchor" href="#s05-ops"><span aria-hidden="true">#</span><span class="sr-only">Permalink to Operational security</span></a>
+            </div>
+            <ul>
+              <li>No standing production access; elevation is time-boxed, ticketed, peer-approved and recorded (<a href="#s03">AC-04</a>).</li>
+              <li>Every deploy is peer-reviewed and reversible; the median change is live within the hour and can be rolled back in minutes.</li>
+              <li>On-call rota with a named incident commander, and a customer-notification clock that starts at confirmation rather than at root cause.</li>
+              <li>Annual third-party penetration test with a public summary, plus a scoped test after any material architecture change.</li>
+            </ul>
+          </div>
+          <div class="layer">
+            <div class="h-row">
+              <h3 id="s05-infra"><span class="ref">L3</span> Infrastructure security</h3>
+              <a class="anchor" href="#s05-infra"><span aria-hidden="true">#</span><span class="sr-only">Permalink to Infrastructure security</span></a>
+            </div>
+            <ul>
+              <li>Private networking by default: the only things reachable from the internet are the ingest endpoint, the API and the dashboard.</li>
+              <li>Infrastructure defined as code, reviewed like code, with drift detection raising a ticket rather than an e-mail nobody reads.</li>
+              <li>Separate accounts per environment; no path from a development credential to production data.</li>
+              <li>Physical security, power and environmental controls are inherited from the cloud provider and are covered by their own audit reports, not by ours. We do not claim them as ours.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= 06 SHARED RESP == -->
+  <section class="sec" id="s06" aria-labelledby="s06-h">
+    <div class="wrap">
+      <p class="folio">06 — Shared responsibility</p>
+      <div class="h-row">
+        <h2 id="s06-h">Shared responsibility</h2>
+        <a class="anchor" href="#s06"><span aria-hidden="true">#</span><span class="sr-only">Permalink to Shared responsibility</span></a>
+      </div>
+      <p class="lede">Most breach post-mortems in this category start with a control that both sides assumed
+        the other owned. This is the line as we understand it. If your reading differs, tell us in
+        <a href="#s09">§09</a> and we will either correct the page or correct ourselves.</p>
+
+      <div class="scroller" tabindex="0" role="region" aria-labelledby="s06-h">
+        <table class="reflow">
+          <caption>Who owns what — 8 areas</caption>
+          <thead>
+            <tr>
+              <th scope="col">Area</th>
+              <th scope="col">Ours</th>
+              <th scope="col">Yours</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Identity and access</th>
+              <td data-label="Ours">SSO, SCIM, role model, audit log of every access</td>
+              <td data-label="Yours">Who you invite, which role they get, and removing them when they leave</td>
+            </tr>
+            <tr>
+              <th scope="row">What you send us</th>
+              <td data-label="Ours">Redaction rules, transport security, storage encryption</td>
+              <td data-label="Yours">Not putting card numbers, health records or passwords in an event property</td>
+            </tr>
+            <tr>
+              <th scope="row">Retention</th>
+              <td data-label="Ours">Enforcing the retention you set, and proving the deletion ran</td>
+              <td data-label="Yours">Choosing a retention period your own policy and law can defend</td>
+            </tr>
+            <tr>
+              <th scope="row">Data subject requests</th>
+              <td data-label="Ours">Deletion and export APIs, and acting on your instruction as processor</td>
+              <td data-label="Yours">Receiving the request, deciding on it, and telling us — you are the controller</td>
+            </tr>
+            <tr>
+              <th scope="row">SDK integrity</th>
+              <td data-label="Ours">Signed releases, published checksums, a documented deprecation window</td>
+              <td data-label="Yours">Pinning a version, checking the checksum, and upgrading inside the window</td>
+            </tr>
+            <tr>
+              <th scope="row">Availability</th>
+              <td data-label="Ours">The platform's uptime commitment, multi-zone deployment, restore testing</td>
+              <td data-label="Yours">Queue-and-retry in your client so a network blip is not data loss</td>
+            </tr>
+            <tr>
+              <th scope="row">Incident response</th>
+              <td data-label="Ours">Detection, containment, notifying you within 24 hours of confirmation</td>
+              <td data-label="Yours">A monitored security contact on your account, kept current</td>
+            </tr>
+            <tr>
+              <th scope="row">Your own regulators</th>
+              <td data-label="Ours">Evidence, the DPA, SCCs, and answering an auditor's questions</td>
+              <td data-label="Yours">Your DPIA, your record of processing, and your lawful basis</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= 07 VDP ========== -->
+  <section class="sec" id="s07" aria-labelledby="s07-h">
+    <div class="wrap">
+      <p class="folio">07 — Vulnerability disclosure</p>
+      <div class="h-row">
+        <h2 id="s07-h">Vulnerability disclosure programme</h2>
+        <a class="anchor" href="#s07"><span aria-hidden="true">#</span><span class="sr-only">Permalink to Vulnerability disclosure programme</span></a>
+      </div>
+      <p class="lede">A reporting channel that is read by a human, response times we are willing to be held to,
+        and a written promise not to come after you for looking. Reports do not go through the form in
+        <a href="#s09">§09</a> — they go straight to the security address below.</p>
+
+      <ul class="stack">
+        <li>
+          <span class="k">Report to</span>
+          <span class="v"><a href="mailto:security@example.com">security@example.com</a> — monitored by the on-call rota, not by a shared marketing inbox</span>
+        </li>
+        <li>
+          <span class="k">Machine-readable</span>
+          <span class="v"><span class="mono">/.well-known/security.txt</span>, with <span class="mono">Contact</span>, <span class="mono">Encryption</span>, <span class="mono">Policy</span> and <span class="mono">Expires</span> fields (RFC 9116)</span>
+        </li>
+        <li>
+          <span class="k">Encryption key</span>
+          <span class="v"><span class="ph">[PGP fingerprint — publish yours here]</span> · a template must not ship a fabricated key</span>
+        </li>
+        <li>
+          <span class="k">Acknowledged</span>
+          <span class="v">Within 2 business days, by a person, with a reference number</span>
+        </li>
+        <li>
+          <span class="k">Triaged</span>
+          <span class="v">Within 5 business days, with our severity assessment and whether we agree with yours</span>
+        </li>
+        <li>
+          <span class="k">Fixed</span>
+          <span class="v">Critical within 7 days, high within 30, everything else on the normal remediation clock (<a href="#s03">VM-03</a>)</span>
+        </li>
+        <li>
+          <span class="k">Disclosure</span>
+          <span class="v">We publish an advisory within 90 days of the fix, or sooner if you prefer. You may publish independently after 90 days whatever we have done</span>
+        </li>
+        <li>
+          <span class="k">Reward</span>
+          <span class="v">No paid bounty. We credit researchers by name with their permission, and we say so here rather than implying a programme we do not run</span>
+        </li>
+      </ul>
+
+      <div class="sub">
+        <div class="h-row">
+          <h3 id="s07-scope">Scope, and what is out of it</h3>
+          <a class="anchor" href="#s07-scope"><span aria-hidden="true">#</span><span class="sr-only">Permalink to scope</span></a>
+        </div>
+        <div class="scroller" tabindex="0" role="region" aria-labelledby="s07-scope">
+          <table class="reflow">
+            <caption>Testing scope</caption>
+            <thead>
+              <tr>
+                <th scope="col">Target</th>
+                <th scope="col">Status</th>
+                <th scope="col">Note</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="mono">app.example.com</th>
+                <td data-label="Status"><span class="st st--open">In scope</span></td>
+                <td data-label="Note">Use a trial workspace, not a customer's</td>
+              </tr>
+              <tr>
+                <th scope="row" class="mono">api.example.com</th>
+                <td data-label="Status"><span class="st st--open">In scope</span></td>
+                <td data-label="Note">Rate limits apply; tell us if you need them lifted</td>
+              </tr>
+              <tr>
+                <th scope="row" class="mono">events.example.com</th>
+                <td data-label="Status"><span class="st st--open">In scope</span></td>
+                <td data-label="Note">The ingest endpoint</td>
+              </tr>
+              <tr>
+                <th scope="row">Published SDKs</th>
+                <td data-label="Status"><span class="st st--open">In scope</span></td>
+                <td data-label="Note">Source is public; report against a tagged release</td>
+              </tr>
+              <tr>
+                <th scope="row">Denial of service, load and stress testing</th>
+                <td data-label="Status"><span class="st st--na">Out of scope</span></td>
+                <td data-label="Note">It degrades a live service for customers</td>
+              </tr>
+              <tr>
+                <th scope="row">Social engineering of staff or subprocessors</th>
+                <td data-label="Status"><span class="st st--na">Out of scope</span></td>
+                <td data-label="Note">Including phishing and physical entry attempts</td>
+              </tr>
+              <tr>
+                <th scope="row">Scanner output with no proof of exploitability</th>
+                <td data-label="Status"><span class="st st--na">Out of scope</span></td>
+                <td data-label="Note">Missing header reports without an impact path are closed unread</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <details>
+          <summary>Safe harbour — what we commit to if you follow the scope</summary>
+          <div class="body">If you make a good-faith effort to stay inside the scope above, stop at the point
+            where you have proved the issue, do not access, modify or retain anyone else's data, and give us
+            a reasonable time to fix it: we will not bring or support a legal claim against you over the
+            research, and we will say so in writing if a third party asks. If you are unsure whether
+            something is in scope, ask first at the address above — asking is never the thing that gets a
+            researcher in trouble.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= 08 TRANSPARENCY = -->
+  <section class="sec" id="s08" aria-labelledby="s08-h">
+    <div class="wrap">
+      <p class="folio">08 — Transparency report</p>
+      <div class="h-row">
+        <h2 id="s08-h">Transparency report</h2>
+        <a class="anchor" href="#s08"><span aria-hidden="true">#</span><span class="sr-only">Permalink to Transparency report</span></a>
+      </div>
+      <p class="lede">Two things a reviewer cannot get from a certificate: what governments asked us for, and
+        what has actually gone wrong. Both are published on a fixed schedule rather than when the numbers
+        happen to look good.</p>
+
+      <div class="sub">
+        <div class="h-row">
+          <h3 id="s08-requests">Government and law-enforcement requests</h3>
+          <a class="anchor" href="#s08-requests"><span aria-hidden="true">#</span><span class="sr-only">Permalink to government requests</span></a>
+        </div>
+        <p class="note">Published every six months, within 30 days of the period ending. We notify the
+          affected customer before producing anything unless a court order forbids it, and we push back on
+          requests that are broader than the law allows.</p>
+        <div class="scroller" tabindex="0" role="region" aria-labelledby="s08-requests">
+          <table class="reflow">
+            <caption>Requests received, by half-year</caption>
+            <thead>
+              <tr>
+                <th scope="col">Period</th>
+                <th scope="col" class="num">Requests received</th>
+                <th scope="col" class="num">Data produced</th>
+                <th scope="col" class="num">Customers affected</th>
+                <th scope="col" class="num">Non-disclosure orders</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">H1 2026</th>
+                <td data-label="Requests received" class="num">2</td>
+                <td data-label="Data produced" class="num">0</td>
+                <td data-label="Customers affected" class="num">0</td>
+                <td data-label="Non-disclosure orders" class="num">0</td>
+              </tr>
+              <tr>
+                <th scope="row">H2 2025</th>
+                <td data-label="Requests received" class="num">1</td>
+                <td data-label="Data produced" class="num">1</td>
+                <td data-label="Customers affected" class="num">1</td>
+                <td data-label="Non-disclosure orders" class="num">0</td>
+              </tr>
+              <tr>
+                <th scope="row">H1 2025</th>
+                <td data-label="Requests received" class="num">0</td>
+                <td data-label="Data produced" class="num">0</td>
+                <td data-label="Customers affected" class="num">0</td>
+                <td data-label="Non-disclosure orders" class="num">0</td>
+              </tr>
+              <tr>
+                <th scope="row">H2 2024</th>
+                <td data-label="Requests received" class="num">1</td>
+                <td data-label="Data produced" class="num">0</td>
+                <td data-label="Customers affected" class="num">0</td>
+                <td data-label="Non-disclosure orders" class="num">0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- Every non-zero row above is accounted for here, in the order they
+             appear: H1 2026 (2), H2 2025 (1), H2 2024 (1). H1 2025 is all
+             zeros and needs no note. If you add a row with a figure in it, add
+             its disposition to this sentence in the same pass. -->
+        <p class="note" style="margin-top:.9rem">The two H1 2026 requests were refused for being outside the
+          jurisdiction of the requesting authority; the H2 2025 request was a valid production order and the
+          customer was told the same day; the H2 2024 request was withdrawn by the authority that sent it
+          before we had finished assessing it, so nothing was produced. Where a row reads zero, it means
+          zero — not "we cannot say".</p>
+      </div>
+
+      <div class="sub">
+        <div class="h-row">
+          <h3 id="s08-incidents">Incident history</h3>
+          <a class="anchor" href="#s08-incidents"><span aria-hidden="true">#</span><span class="sr-only">Permalink to incident history</span></a>
+        </div>
+        <p class="note">Everything that met our customer-notification threshold since the platform went
+          live, oldest kept forever. Availability incidents are listed beside security ones on purpose: a
+          reviewer wants to know how we behave when something breaks, not only whether data leaked.</p>
+        <div class="scroller" tabindex="0" role="region" aria-labelledby="s08-incidents">
+          <table class="reflow">
+            <caption>Declared incidents — 4 entries since 2021</caption>
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Type</th>
+                <th scope="col">Duration</th>
+                <th scope="col">Effect</th>
+                <th scope="col">Postmortem</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><time datetime="2025-11-02">2025-11-02</time></th>
+                <td data-label="Type">Availability</td>
+                <td data-label="Duration">3 h 41 min</td>
+                <td data-label="Effect">Ingest queued and delivered late. No events lost, no data exposed. Customers notified at 41 min.</td>
+                <td data-label="Postmortem"><a href="#s08-incidents">Published <time datetime="2025-11-09">2025-11-09</time></a></td>
+              </tr>
+              <tr>
+                <th scope="row"><time datetime="2024-08-19">2024-08-19</time></th>
+                <td data-label="Type">Availability</td>
+                <td data-label="Duration">52 min</td>
+                <td data-label="Effect">Dashboard and API unavailable during a failed migration; ingest unaffected.</td>
+                <td data-label="Postmortem"><a href="#s08-incidents">Published <time datetime="2024-08-23">2024-08-23</time></a></td>
+              </tr>
+              <tr>
+                <th scope="row"><time datetime="2023-05-30">2023-05-30</time></th>
+                <td data-label="Type">Confidentiality — near miss</td>
+                <td data-label="Duration">11 min</td>
+                <td data-label="Effect">A misconfigured cache could have returned another workspace's aggregate counts. Access log review confirmed no cross-tenant response was served. Disclosed anyway.</td>
+                <td data-label="Postmortem"><a href="#s08-incidents">Published <time datetime="2023-06-06">2023-06-06</time></a></td>
+              </tr>
+              <tr>
+                <th scope="row"><time datetime="2022-02-14">2022-02-14</time></th>
+                <td data-label="Type">Supply chain</td>
+                <td data-label="Duration">n/a</td>
+                <td data-label="Effect">A dependency advisory affected a build tool, not the running service. No customer impact; recorded here because we said we would record everything.</td>
+                <td data-label="Postmortem"><a href="#s08-incidents">Published <time datetime="2022-02-18">2022-02-18</time></a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note" style="margin-top:.9rem">No incident in this list involved unauthorised access to
+          customer event data. That sentence is here because its absence is what a reviewer would notice —
+          and if it ever stops being true, the sentence goes, not the table.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= 09 CONTACT ====== -->
+  <section class="sec" id="s09" aria-labelledby="s09-h">
+    <div class="wrap">
+      <p class="folio">09 — Contact the compliance team</p>
+      <div class="h-row">
+        <h2 id="s09-h">Contact the compliance team</h2>
+        <a class="anchor" href="#s09"><span aria-hidden="true">#</span><span class="sr-only">Permalink to Contact the compliance team</span></a>
+      </div>
+      <p class="lede"><b>This form goes to the compliance inbox, not to sales.</b> Nobody will follow up about
+        pricing, nobody is added to a nurture sequence, and the message is not attached to an opportunity
+        record. If you want to talk about buying something, the sales contact page is the right door.
+        Security vulnerabilities go to <a href="#s07">§07</a> instead — that address is monitored around
+        the clock and this one is not.</p>
+      <p class="note" style="margin-top:.7rem">Before you send: if the answer is already in
+        <a href="#s01">§01</a>–<a href="#s06">§06</a>, quoting the anchor in your review saves you the wait.
+        Requests are answered within two business days.</p>
+
+      <form class="form" id="compliance-form">
+        <div class="grid2">
+          <div class="field">
+            <label for="c-name">Your name</label>
+            <input type="text" id="c-name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="c-email">Work e-mail</label>
+            <input type="email" id="c-email" name="email" autocomplete="email" required
+                   placeholder="you@company.example">
+          </div>
+          <div class="field">
+            <label for="c-org">Organisation</label>
+            <input type="text" id="c-org" name="organisation" autocomplete="organization" required>
+          </div>
+          <div class="field">
+            <label for="c-role">You are</label>
+            <select id="c-role" name="role" required>
+              <option value="">Choose one</option>
+              <option>A prospective customer running a review</option>
+              <option>An existing customer</option>
+              <option>An auditor or assessor acting for a customer</option>
+              <option>A regulator</option>
+              <option>Someone else</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="c-req">What you need</label>
+            <select id="c-req" name="request" required>
+              <option value="">Choose one</option>
+              <option>SOC 2 Type II report, under NDA</option>
+              <option>Penetration test report, unredacted, under NDA</option>
+              <option>Architecture review pack, under NDA</option>
+              <option>Continuity and DR test results</option>
+              <option>Completed CAIQ v4</option>
+              <option>DPA, SCCs or a transfer impact assessment</option>
+              <option>A question this page does not answer</option>
+              <option>A correction to something on this page</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="c-msg">Details</label>
+            <textarea id="c-msg" name="message" required
+                      aria-describedby="c-msg-hint"></textarea>
+            <span class="hint" id="c-msg-hint">If you are working to a deadline, say what it is. If you are
+              quoting a questionnaire item, paste the item — it is faster than paraphrasing.</span>
+          </div>
+          <div class="field full">
+            <label class="check" for="c-nda">
+              <input type="checkbox" id="c-nda" name="nda">
+              <span>We can sign a mutual NDA. Send yours, or ours, whichever is quicker.</span>
+            </label>
+          </div>
+          <div class="field full">
+            <button class="btn" type="submit">Send to the compliance inbox</button>
+          </div>
+        </div>
+        <p class="formstatus" id="c-status" role="status"></p>
+        <p class="hint" style="margin-top:.9rem">Or write directly to
+          <a href="mailto:compliance@example.com">compliance@example.com</a>.
+          <span class="sample">demo form — not wired to a backend</span></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <h2>Event Data Bureau — trust centre</h2>
+    <div class="cols">
+      <div>
+        <ul>
+          <li><a href="#s01">Certifications</a></li>
+          <li><a href="#s02">Document library</a></li>
+          <li><a href="#s03">Controls</a></li>
+          <li><a href="#s04">Subprocessors</a></li>
+        </ul>
+      </div>
+      <div>
+        <ul>
+          <li><a href="#s05">Architecture</a></li>
+          <li><a href="#s06">Shared responsibility</a></li>
+          <li><a href="#s07">Vulnerability disclosure</a></li>
+          <li><a href="#s08">Transparency report</a></li>
+        </ul>
+      </div>
+      <div>
+        <ul>
+          <li>Security reports: <a href="mailto:security@example.com">security@example.com</a></li>
+          <li>Compliance: <a href="mailto:compliance@example.com">compliance@example.com</a></li>
+          <li>Privacy: <a href="mailto:privacy@example.com">privacy@example.com</a></li>
+          <li>Page reviewed <time datetime="2026-07-14">14 July 2026</time></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="demo"><b>Fictional demo page.</b> “Event Data Bureau” is an invented, deliberately generic name
+      used to make this template concrete. <b>Every certification, certificate number, audit date, expiry,
+      control reference, subprocessor, incident, government-request figure, response time and policy on this
+      page is invented.</b> Nothing here asserts a real registration, accreditation, award, certification,
+      audit, press mention or customer. Subprocessor and PGP fields are left as visible
+      <span class="ph">[placeholders]</span> on purpose: a real trust centre must name them, and a template
+      must not invent a vendor relationship. All addresses use the reserved
+      <span class="mono">example.com</span> domain. Both forms are demonstrations and send nothing anywhere.
+      Before publishing a page like this, replace every figure with one you can evidence on request, and
+      delete any row you cannot.</p>
+  </div>
+</footer>
+
+<div class="sr-only" id="copy-live" role="status" aria-live="polite"></div>
+
+<script>
+/* ------------------------------------------------------------------
+   The page is complete without this file. Everything below is an
+   upgrade to something that already works:
+     · .anchor is a real <a href="#id"> permalink with no JS. With JS it
+       also copies the absolute URL, because the actual use of this page
+       is pasting one anchor into a vendor-review ticket.
+     · The two forms carry `required` and `type="email"` in the MARKUP and
+       are NOT marked `novalidate` there, so with JS off the browser
+       enforces them. This script sets `form.noValidate = true` itself and
+       takes over, reporting the first problem in words in a role="status"
+       line. Putting `novalidate` in the markup instead — the common
+       shortcut — silently removes validation for every no-JS visitor.
+   Nothing is hidden behind a class this script adds. The `.js` hook on
+   <html> is set in <head> and no CSS rule uses it, because no rule
+   needs to.
+   ------------------------------------------------------------------ */
+(function () {
+  'use strict';
+
+  var live = document.getElementById('copy-live');
+
+  /* --- copy-anchors ---------------------------------------------- */
+  var anchors = document.querySelectorAll('a.anchor');
+  Array.prototype.forEach.call(anchors, function (a) {
+    a.title = 'Copy a link to this section';
+    a.addEventListener('click', function (e) {
+      var hash = a.getAttribute('href');
+      if (!navigator.clipboard || !navigator.clipboard.writeText) return; /* plain jump */
+      e.preventDefault();
+      var url = location.href.split('#')[0] + hash;
+      navigator.clipboard.writeText(url).then(function () {
+        if (history.replaceState) history.replaceState(null, '', hash);
+        a.classList.add('copied');
+        if (live) live.textContent = 'Copied ' + url;
+        clearTimeout(a._t);
+        a._t = setTimeout(function () { a.classList.remove('copied'); }, 1600);
+      }, function () {
+        location.hash = hash;   /* clipboard refused — fall back to the jump */
+      });
+    });
+  });
+
+  /* --- forms: report the first problem in words ------------------- */
+  function wire(formId, statusId, done) {
+    var form = document.getElementById(formId);
+    var out = document.getElementById(statusId);
+    if (!form || !out) return;
+    form.noValidate = true;          /* only now — never in the markup */
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var bad = null, i, f = form.elements;
+      for (i = 0; i < f.length; i++) {
+        if (f[i].willValidate && !f[i].checkValidity()) { bad = f[i]; break; }
+      }
+      if (bad) {
+        var label = form.querySelector('label[for="' + bad.id + '"]');
+        out.textContent = 'Check "' + (label ? label.textContent.trim() : bad.name) + '" — ' +
+                          (bad.validationMessage || 'this field is required') + '.';
+        bad.focus();
+        return;
+      }
+      out.textContent = done;
+      form.reset();
+    });
+  }
+  wire('compliance-form', 'c-status',
+       'Demo form — nothing was sent. On a real build this would reach the compliance inbox, ' +
+       'with a reference number back to you within two business days.');
+  wire('notify-form', 'notify-status',
+       'Demo form — nothing was sent. On a real build you would be on the subprocessor change list, ' +
+       'and told at least 30 days before any change takes effect.');
+})();
+</script>
+</body>
+</html>

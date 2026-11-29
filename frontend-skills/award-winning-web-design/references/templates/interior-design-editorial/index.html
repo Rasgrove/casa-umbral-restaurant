@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Malva & Oak — Interior Atelier</title>
+<meta name="description" content="Malva & Oak — a warm-editorial interior atelier composing rooms in ochre, olive and walnut. Selected projects, process and materials." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,340;9..144,440;9..144,560;9..144,620&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+  /* ============ TOKENS ============ */
+  :root{
+    /* Warm neutrals + ochre / olive / walnut (NOT cream+terracotta) */
+    --paper:#efe7d8;        /* warm linen */
+    --paper-2:#e7ddc9;      /* deeper oat */
+    --plaster:#f6f0e4;      /* light plaster */
+    --ink:#241d16;          /* walnut ink */
+    --ink-soft:#4a3f33;     /* soft walnut */
+    --ochre:#b8863b;        /* ochre accent */
+    --ochre-deep:#8f6626;   /* burnt ochre */
+    --olive:#5c6043;        /* olive */
+    --olive-deep:#42462f;   /* deep moss */
+    --walnut:#5a3f2c;       /* walnut wood */
+    --walnut-deep:#3d2a1c;  /* dark walnut */
+    --line:rgba(36,29,22,.16);
+    --line-soft:rgba(36,29,22,.09);
+
+    --serif:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+
+    /* fluid type (rem-anchored → zoomable) */
+    --step--1:clamp(.78rem,.74rem + .18vw,.9rem);
+    --step-0:clamp(1rem,.94rem + .3vw,1.15rem);
+    --step-1:clamp(1.2rem,1.06rem + .6vw,1.6rem);
+    --step-2:clamp(1.6rem,1.3rem + 1.4vw,2.6rem);
+    --step-3:clamp(2.2rem,1.5rem + 3.4vw,4.6rem);
+    --step-4:clamp(3rem,1.4rem + 7vw,8rem);
+
+    --mx:clamp(1.25rem,5vw,6rem);
+    --gap:clamp(1.5rem,3vw,3rem);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--sans);font-size:var(--step-0);line-height:1.6;
+    font-weight:400;overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  h1,h2,h3,h4{font-family:var(--serif);font-weight:440;line-height:1.02;
+    letter-spacing:-.015em;margin:0;text-wrap:balance;
+    font-variant-numeric:oldstyle-nums;}
+  p{margin:0;text-wrap:pretty}
+  a{color:inherit;text-decoration:none}
+  img,svg{max-width:100%;display:block}
+  ::selection{background:var(--ochre);color:var(--plaster)}
+
+  /* film grain over the whole page */
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:200;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity:.05;mix-blend-mode:multiply;
+  }
+
+  .wrap{padding-inline:var(--mx)}
+  .eyebrow{font-family:var(--sans);font-size:var(--step--1);letter-spacing:.24em;
+    text-transform:uppercase;font-weight:500;color:var(--ochre-deep);
+    display:inline-flex;align-items:center;gap:.7em}
+  .eyebrow::before{content:"";width:1.8em;height:1px;background:var(--ochre-deep);opacity:.7}
+
+  :focus-visible{outline:2px solid var(--ochre-deep);outline-offset:3px;border-radius:2px}
+
+  .skip{position:absolute;left:-999px;top:0;z-index:400;background:var(--ink);
+    color:var(--plaster);padding:.7em 1.2em;font-size:var(--step--1)}
+  .skip:focus{left:.5rem;top:.5rem}
+
+  /* ============ HEADER ============ */
+  header{position:fixed;inset:0 0 auto 0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:1.15rem var(--mx);transition:padding .4s ease,background .4s ease,box-shadow .4s ease;
+    mix-blend-mode:normal}
+  header.shrink{padding:.6rem var(--mx);background:color-mix(in oklch,var(--paper) 88%,transparent);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    box-shadow:0 1px 0 var(--line-soft)}
+  .brand{font-family:var(--serif);font-size:clamp(1.05rem,.9rem + .5vw,1.35rem);
+    font-weight:560;letter-spacing:-.02em;display:flex;align-items:center;gap:.55em}
+  .brand .mark{width:1.35em;height:1.35em;flex:none}
+  nav.main{display:flex;gap:2rem;align-items:center;font-size:var(--step--1);
+    letter-spacing:.02em}
+  nav.main a{position:relative;padding:.2em 0;color:var(--ink-soft);transition:color .3s}
+  nav.main a::after{content:"";position:absolute;left:0;bottom:-2px;height:1px;width:100%;
+    background:var(--ochre-deep);transform:scaleX(0);transform-origin:right;transition:transform .35s ease}
+  nav.main a:hover{color:var(--ink)}
+  nav.main a:hover::after{transform:scaleX(1);transform-origin:left}
+  .nav-cta{border:1px solid var(--line);border-radius:100px;padding:.55em 1.15em;color:var(--ink)}
+  .nav-cta:hover{background:var(--ink);color:var(--plaster);border-color:var(--ink)}
+  .nav-cta::after{display:none}
+  .menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:100px;
+    padding:.5em .9em;font-family:var(--sans);font-size:var(--step--1);color:var(--ink);cursor:pointer;
+    letter-spacing:.08em;text-transform:uppercase}
+
+  /* mobile overlay */
+  .overlay{position:fixed;inset:0;z-index:120;background:var(--walnut-deep);color:var(--plaster);
+    display:flex;flex-direction:column;justify-content:center;gap:.4rem;padding:var(--mx);
+    transform:translateY(-101%);transition:transform .55s cubic-bezier(.7,0,.2,1);visibility:hidden}
+  .overlay.open{transform:translateY(0);visibility:visible}
+  .overlay a{font-family:var(--serif);font-size:clamp(2rem,10vw,3.4rem);font-weight:440;
+    color:var(--plaster);padding:.1em 0;border-bottom:1px solid rgba(246,240,228,.14)}
+  .overlay a:last-child{border:none}
+  .overlay .close{position:absolute;top:1.2rem;right:var(--mx);background:none;border:1px solid rgba(246,240,228,.3);
+    color:var(--plaster);border-radius:100px;padding:.5em .9em;font-family:var(--sans);
+    font-size:var(--step--1);text-transform:uppercase;letter-spacing:.1em;cursor:pointer}
+
+  /* ============ HERO ============ */
+  .hero{min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr;align-items:end;
+    gap:var(--gap);padding:8.5rem var(--mx) clamp(2rem,5vh,4rem);position:relative}
+  .hero-copy{max-width:36ch;position:relative;z-index:2;padding-bottom:1rem}
+  .hero h1{font-size:var(--step-4);font-weight:340;margin:1.4rem 0 0;
+    letter-spacing:-.03em;line-height:.95}
+  .hero h1 em{font-style:italic;font-weight:340;color:var(--ochre-deep)}
+  .hero .lede{margin-top:1.6rem;font-size:var(--step-1);color:var(--ink-soft);
+    font-family:var(--serif);font-weight:340;line-height:1.32;max-width:24ch}
+  .hero-meta{display:flex;gap:2.2rem;margin-top:2.4rem;flex-wrap:wrap}
+  .hero-meta div{font-size:var(--step--1)}
+  .hero-meta b{display:block;font-family:var(--serif);font-size:var(--step-1);font-weight:440;
+    color:var(--ink);letter-spacing:-.01em}
+  .hero-meta span{color:var(--ink-soft);letter-spacing:.04em}
+
+  /* hero room plate */
+  .plate{position:relative;border-radius:2px;overflow:hidden;
+    box-shadow:0 30px 70px -40px rgba(61,42,28,.6);aspect-ratio:4/5}
+  .plate.hero-plate{align-self:stretch;min-height:min(72vh,640px)}
+  .plate .cap{position:absolute;left:1rem;bottom:1rem;z-index:3;
+    background:color-mix(in oklch,var(--plaster) 90%,transparent);
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+    padding:.5em .9em;font-size:var(--step--1);letter-spacing:.06em;
+    color:var(--ink-soft);border-radius:2px}
+  .plate .cap b{color:var(--ink);font-weight:600}
+
+  /* reveal utility */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}
+  .reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}
+
+  /* clip-mask line reveal for hero headline lines */
+  .lmask{display:block;overflow:hidden}
+  .lmask>span{display:block;transform:translateY(105%);
+    transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
+  .loaded .lmask>span{transform:none}
+  .loaded .lmask:nth-child(2)>span{transition-delay:.09s}
+  .loaded .lmask:nth-child(3)>span{transition-delay:.18s}
+
+  /* ============ MARQUEE ============ */
+  .marq{border-block:1px solid var(--line);background:var(--paper-2);overflow:hidden;
+    padding:.85rem 0;position:relative;z-index:3}
+  .marq-track{display:flex;gap:0;width:max-content;
+    animation:scroll 42s linear infinite}
+  .marq-track span{font-family:var(--serif);font-size:var(--step-1);font-weight:340;
+    padding-inline:1.5rem;color:var(--ink);letter-spacing:-.01em;white-space:nowrap;
+    display:inline-flex;align-items:center;gap:1.5rem}
+  .marq-track span::after{content:"✦";color:var(--ochre-deep);font-size:.6em}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+  .marq:hover .marq-track{animation-play-state:paused}
+
+  /* ============ SECTION SHELL ============ */
+  section{position:relative}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;
+    flex-wrap:wrap;padding-block:clamp(3.5rem,8vh,6.5rem) clamp(1.5rem,4vh,3rem)}
+  .sec-head h2{font-size:var(--step-3);font-weight:340;max-width:16ch}
+  .sec-head .note{max-width:34ch;color:var(--ink-soft);font-size:var(--step-0)}
+  .idx{font-family:var(--sans);font-size:var(--step--1);letter-spacing:.2em;
+    color:var(--ochre-deep);font-variant-numeric:tabular-nums}
+
+  /* ============ PROJECTS — alternating editorial plates (SIGNATURE) ============ */
+  .projects{padding-bottom:clamp(3rem,8vh,6rem)}
+  .project{display:grid;grid-template-columns:1fr 1fr;align-items:center;
+    gap:clamp(1.5rem,5vw,5rem);padding-block:clamp(2.5rem,7vh,6rem);
+    border-top:1px solid var(--line-soft)}
+  .project:nth-child(even) .p-media{order:2}
+  .project:nth-child(even) .p-body{order:1}
+  .p-body{max-width:42ch}
+  .p-index{font-family:var(--serif);font-size:var(--step-2);font-weight:340;
+    color:var(--ochre-deep);font-style:italic;line-height:1;display:block;margin-bottom:.5rem}
+  .project h3{font-size:var(--step-2);font-weight:340;margin-bottom:.7rem}
+  .p-loc{font-size:var(--step--1);letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink-soft);margin-bottom:1.2rem}
+  .p-desc{color:var(--ink-soft);font-size:var(--step-0);line-height:1.65}
+  .p-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}
+  .p-tags li{list-style:none;font-size:var(--step--1);letter-spacing:.03em;
+    border:1px solid var(--line);border-radius:100px;padding:.35em .95em;color:var(--ink-soft)}
+  .p-link{display:inline-flex;align-items:center;gap:.6em;margin-top:1.7rem;
+    font-size:var(--step--1);letter-spacing:.1em;text-transform:uppercase;font-weight:500;
+    color:var(--ink)}
+  .p-link .arw{width:2.2em;height:1px;background:var(--ink);position:relative;transition:width .35s ease}
+  .p-link .arw::after{content:"";position:absolute;right:0;top:-2.5px;width:6px;height:6px;
+    border-top:1px solid var(--ink);border-right:1px solid var(--ink);transform:rotate(45deg)}
+  .p-link:hover .arw{width:3.4em}
+
+  .p-media{position:relative}
+  .p-media .plate{aspect-ratio:5/4}
+  .p-media.tall .plate{aspect-ratio:4/5}
+
+  /* ============ SERVICES / PROCESS ============ */
+  .services{background:var(--walnut-deep);color:var(--plaster);position:relative;overflow:hidden}
+  .services::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(120% 80% at 15% 0%,rgba(184,134,59,.22),transparent 55%),
+              radial-gradient(90% 70% at 100% 100%,rgba(92,96,67,.28),transparent 60%)}
+  .services .wrap{position:relative;z-index:2;padding-bottom:clamp(3.5rem,8vh,6.5rem)}
+  .services .eyebrow{color:#d8b46e}.services .eyebrow::before{background:#d8b46e}
+  .services .sec-head h2{color:var(--plaster)}
+  .services .sec-head .note{color:rgba(246,240,228,.72)}
+  .services .idx{color:#d8b46e}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,3vw,3rem)}
+  .step{border-top:1px solid rgba(246,240,228,.2);padding-top:1.4rem}
+  .step .num{font-family:var(--serif);font-size:var(--step-2);font-style:italic;font-weight:340;
+    color:#d8b46e;display:block;margin-bottom:.7rem}
+  .step h4{font-size:var(--step-1);font-weight:440;color:var(--plaster);margin-bottom:.6rem}
+  .step p{color:rgba(246,240,228,.7);font-size:var(--step-0)}
+  .step ul{margin:1rem 0 0;padding:0;list-style:none;font-size:var(--step--1);
+    color:rgba(246,240,228,.6)}
+  .step li{padding:.35em 0;border-top:1px solid rgba(246,240,228,.1)}
+
+  /* ============ MATERIALS / MOODBOARD STRIP ============ */
+  .materials{padding-bottom:clamp(3.5rem,8vh,6rem)}
+  .swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(.75rem,1.5vw,1.4rem)}
+  .swatch{position:relative;aspect-ratio:3/4;border-radius:2px;overflow:hidden;
+    box-shadow:0 14px 34px -26px rgba(61,42,28,.7)}
+  .swatch figcaption{position:absolute;left:0;right:0;bottom:0;padding:.7em .7em .6em;
+    font-size:var(--step--1);letter-spacing:.02em;color:var(--plaster);
+    background:linear-gradient(to top,rgba(20,14,8,.72),transparent)}
+  .swatch figcaption b{display:block;font-family:var(--serif);font-weight:440;font-size:1.05em;
+    letter-spacing:-.01em}
+  .swatch figcaption span{opacity:.75;font-size:.85em}
+
+  /* ============ PRESS / AWARDS ============ */
+  .press{background:var(--paper-2);border-block:1px solid var(--line);
+    padding-bottom:clamp(3rem,7vh,5rem)}
+  .press-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+  .award{padding:clamp(1.5rem,3vw,2.4rem) clamp(1.2rem,2vw,2rem);
+    border-left:1px solid var(--line-soft)}
+  .award:first-child{border-left:none}
+  .award .yr{font-family:var(--sans);font-size:var(--step--1);letter-spacing:.14em;
+    color:var(--ochre-deep);font-variant-numeric:tabular-nums;display:block;margin-bottom:.9rem}
+  .award h4{font-family:var(--serif);font-size:var(--step-1);font-weight:440;
+    line-height:1.15;margin-bottom:.5rem}
+  .award p{font-size:var(--step--1);color:var(--ink-soft);letter-spacing:.02em}
+  .quote-row{padding-top:clamp(2.5rem,6vh,4.5rem)}
+  .quote-row blockquote{margin:0;max-width:24ch;font-family:var(--serif);font-weight:340;
+    font-size:var(--step-2);line-height:1.28;font-style:italic;letter-spacing:-.01em}
+  .quote-row cite{display:block;margin-top:1.2rem;font-style:normal;font-family:var(--sans);
+    font-size:var(--step--1);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+
+  /* ============ INQUIRY FOOTER ============ */
+  footer{background:var(--walnut-deep);color:var(--plaster);position:relative;overflow:hidden;
+    padding:clamp(4rem,10vh,8rem) var(--mx) 2rem}
+  footer::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(80% 60% at 80% 0%,rgba(184,134,59,.2),transparent 60%)}
+  .foot-inner{position:relative;z-index:2}
+  .foot-eyebrow{color:#d8b46e}.foot-eyebrow::before{background:#d8b46e}
+  footer h2{font-size:var(--step-4);font-weight:340;color:var(--plaster);
+    letter-spacing:-.03em;margin:1.4rem 0 0;line-height:.95;max-width:14ch}
+  footer h2 em{font-style:italic;color:#d8b46e;font-weight:340}
+  .foot-cta{display:inline-flex;align-items:baseline;gap:.6em;margin-top:2.2rem;
+    font-family:var(--serif);font-size:var(--step-2);font-weight:340;color:var(--plaster);
+    border-bottom:1px solid rgba(246,240,228,.35);padding-bottom:.15em;transition:border-color .3s}
+  .foot-cta:hover{border-color:#d8b46e}
+  .foot-cta .arw{font-size:.7em;color:#d8b46e}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem;
+    margin-top:clamp(3.5rem,8vh,6rem);padding-top:2rem;border-top:1px solid rgba(246,240,228,.18)}
+  .foot-col h5{font-family:var(--sans);font-size:var(--step--1);letter-spacing:.16em;
+    text-transform:uppercase;font-weight:600;color:#d8b46e;margin:0 0 1rem}
+  .foot-col a,.foot-col p{display:block;color:rgba(246,240,228,.78);font-size:var(--step-0);
+    padding:.25em 0;line-height:1.5}
+  .foot-col a:hover{color:var(--plaster)}
+  .foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+    margin-top:3rem;font-size:var(--step--1);color:rgba(246,240,228,.5);letter-spacing:.04em}
+
+  /* ============ CUSTOM CURSOR ============ */
+  .cursor{display:none}
+  @media (hover:hover) and (pointer:fine){
+    .cursor{display:block;position:fixed;top:0;left:0;z-index:300;pointer-events:none;
+      width:9px;height:9px;border-radius:50%;background:var(--ochre-deep);
+      transform:translate(-50%,-50%);transition:width .3s ease,height .3s ease,background .3s ease}
+    .cursor.ring{width:44px;height:44px;background:transparent;border:1px solid var(--ochre-deep);
+      mix-blend-mode:normal}
+    .cursor.lift{width:64px;height:64px;background:color-mix(in oklch,var(--ochre-deep) 22%,transparent);
+      border:none}
+    .cursor .lbl{position:absolute;inset:0;display:none;align-items:center;justify-content:center;
+      font-family:var(--sans);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+    .cursor.lift .lbl{display:flex}
+    body{cursor:none}
+    a,button,.menu-btn{cursor:none}
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:1000px){
+    nav.main{display:none}
+    .menu-btn{display:inline-block}
+    .hero{grid-template-columns:1fr;align-items:start}
+    .hero-plate{order:-1;min-height:52vh;aspect-ratio:16/11}
+    .plate.hero-plate{min-height:52vh}
+    .steps{grid-template-columns:1fr}
+    .press-grid{grid-template-columns:repeat(2,1fr)}
+    .award:nth-child(3){border-left:none}
+    .swatches{grid-template-columns:repeat(3,1fr)}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:640px){
+    .project{grid-template-columns:1fr;gap:1.5rem}
+    .project:nth-child(even) .p-media,.project:nth-child(even) .p-body{order:0}
+    .p-media{order:-1}
+    .press-grid{grid-template-columns:1fr}
+    .award{border-left:none;border-top:1px solid var(--line-soft)}
+    .award:first-child{border-top:none}
+    .swatches{grid-template-columns:repeat(2,1fr)}
+    .foot-grid{grid-template-columns:1fr}
+    .hero-meta{gap:1.4rem}
+  }
+
+  /* ============ REDUCED MOTION ============ */
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+      animation-duration:.001ms !important;animation-iteration-count:1 !important;
+      transition-duration:.001ms !important;scroll-behavior:auto !important}
+    .reveal{opacity:1;transform:none}
+    .lmask>span{transform:none}
+    .marq-track{animation:none}
+    .cursor{display:none !important}
+    body{cursor:auto}
+    a,button,.menu-btn{cursor:auto}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to selected work</a>
+
+<div class="cursor" id="cursor" aria-hidden="true"><span class="lbl">View</span></div>
+
+<header id="header">
+  <a class="brand" href="#top" aria-label="Malva &amp; Oak, home">
+    <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+      <rect width="40" height="40" rx="3" fill="#5a3f2c"/>
+      <path d="M8 28V13l6 7 6-7v15" fill="none" stroke="#d8b46e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M26 28c0-8 3-12 6-15" fill="none" stroke="#d8b46e" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+    Malva &amp; Oak
+  </a>
+  <nav class="main" aria-label="Primary">
+    <a href="#work">Work</a>
+    <a href="#process">Studio</a>
+    <a href="#materials">Materials</a>
+    <a href="#press">Press</a>
+    <a class="nav-cta" href="#inquire">Inquire</a>
+  </nav>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="overlay">Menu</button>
+</header>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Site menu">
+  <button class="close" id="closeBtn" aria-label="Close menu">Close</button>
+  <a href="#work">Work</a>
+  <a href="#process">Studio</a>
+  <a href="#materials">Materials</a>
+  <a href="#press">Press</a>
+  <a href="#inquire">Inquire</a>
+</div>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <span class="eyebrow reveal">Interior atelier · est. 2011</span>
+      <h1 id="hero-title" aria-label="Rooms that hold the warmth of being lived in.">
+        <span class="lmask"><span>Rooms that</span></span>
+        <span class="lmask"><span>hold the warmth</span></span>
+        <span class="lmask"><span>of being <em>lived&nbsp;in.</em></span></span>
+      </h1>
+      <p class="lede reveal d2">We compose interiors in ochre, olive and walnut — spaces measured in light, texture and the slow patina of daily use.</p>
+      <div class="hero-meta reveal d3">
+        <div><b>52</b><span>projects realised</span></div>
+        <div><b>Lisbon</b><span>&amp; Copenhagen</span></div>
+        <div><b>Full-scope</b><span>concept to styling</span></div>
+      </div>
+    </div>
+
+    <figure class="plate hero-plate reveal d1" role="img" aria-label="A warm living room bathed in low afternoon light: plastered olive walls, a walnut daybed, an ochre rug and an arched window.">
+      <svg viewBox="0 0 640 800" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true">
+        <defs>
+          <linearGradient id="hwall" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#6b6d4e"/><stop offset="1" stop-color="#4f5239"/>
+          </linearGradient>
+          <linearGradient id="hfloor" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#8a6a45"/><stop offset="1" stop-color="#6a4e33"/>
+          </linearGradient>
+          <linearGradient id="hlight" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f4e2b8" stop-opacity=".85"/>
+            <stop offset="1" stop-color="#f4e2b8" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="hglow" cx="72%" cy="34%" r="60%">
+            <stop offset="0" stop-color="#ffe9b8" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#ffe9b8" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="640" height="800" fill="url(#hwall)"/>
+        <rect y="560" width="640" height="240" fill="url(#hfloor)"/>
+        <!-- arched window -->
+        <path d="M360 120h180v300H360z M360 120a90 90 0 0 1 180 0" fill="#eadfc4"/>
+        <path d="M372 132h156v276H372z M372 132a78 78 0 0 1 156 0" fill="#cfe0dd"/>
+        <path d="M450 60v348 M372 250h156" stroke="#eadfc4" stroke-width="7"/>
+        <rect x="360" y="120" width="180" height="330" fill="url(#hglow)"/>
+        <!-- daybed -->
+        <rect x="52" y="470" width="300" height="120" rx="10" fill="#7a4f34"/>
+        <rect x="52" y="452" width="300" height="40" rx="14" fill="#9a6a44"/>
+        <rect x="70" y="430" width="90" height="60" rx="12" fill="#c8925a"/>
+        <rect x="176" y="436" width="80" height="54" rx="12" fill="#b8863b"/>
+        <!-- ochre rug -->
+        <ellipse cx="290" cy="700" rx="250" ry="52" fill="#b8863b" opacity=".9"/>
+        <ellipse cx="290" cy="700" rx="205" ry="40" fill="none" stroke="#8f6626" stroke-width="3" opacity=".7"/>
+        <!-- side table + vase -->
+        <rect x="386" y="560" width="70" height="80" rx="4" fill="#5a3f2c"/>
+        <path d="M404 500c-10 24 0 60 17 60s27-36 17-60z" fill="#a8804c"/>
+        <path d="M418 470c-6-18 14-30 20-14" fill="none" stroke="#5c6043" stroke-width="6" stroke-linecap="round"/>
+        <!-- floor lamp -->
+        <line x1="560" y1="300" x2="560" y2="620" stroke="#3d2a1c" stroke-width="6"/>
+        <path d="M540 300h40l-8 -34h-24z" fill="#d8b46e"/>
+        <ellipse cx="560" cy="620" rx="30" ry="8" fill="#3d2a1c"/>
+        <!-- light wash -->
+        <rect width="640" height="800" fill="url(#hlight)" opacity=".5"/>
+      </svg>
+      <figcaption class="cap"><b>Casa Lumo</b> — Alfama, Lisbon</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <div class="marq" aria-hidden="true">
+    <div class="marq-track">
+      <span>Residential</span><span>Hospitality</span><span>Adaptive Reuse</span><span>Material Sourcing</span><span>Bespoke Joinery</span><span>Art Direction</span>
+      <span>Residential</span><span>Hospitality</span><span>Adaptive Reuse</span><span>Material Sourcing</span><span>Bespoke Joinery</span><span>Art Direction</span>
+    </div>
+  </div>
+
+  <!-- ============ SELECTED WORK ============ -->
+  <section class="projects wrap" id="work" aria-labelledby="work-title">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow reveal">Selected work</span>
+        <h2 id="work-title" class="reveal d1">Twelve years,<br>a warmer vocabulary.</h2>
+      </div>
+      <p class="note reveal d2">A handful of interiors where structure, light and material were resolved as one gesture. Each begins with the room's own temperature.</p>
+    </div>
+
+    <!-- Project 01 -->
+    <article class="project">
+      <div class="p-media reveal">
+        <figure class="plate" role="img" aria-label="A sunlit kitchen with olive cabinetry, an ochre stone island and brass fittings.">
+          <svg viewBox="0 0 700 560" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true">
+            <defs>
+              <linearGradient id="p1w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe6d3"/><stop offset="1" stop-color="#e3d6bd"/></linearGradient>
+              <radialGradient id="p1g" cx="30%" cy="20%" r="70%"><stop offset="0" stop-color="#fff0c8" stop-opacity=".6"/><stop offset="1" stop-color="#fff0c8" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect width="700" height="560" fill="url(#p1w)"/>
+            <rect y="380" width="700" height="180" fill="#c9a878"/>
+            <!-- lower cabinetry -->
+            <rect x="40" y="300" width="360" height="140" rx="4" fill="#5c6043"/>
+            <rect x="40" y="290" width="360" height="18" rx="4" fill="#42462f"/>
+            <circle cx="120" cy="360" r="4" fill="#d8b46e"/><circle cx="220" cy="360" r="4" fill="#d8b46e"/><circle cx="320" cy="360" r="4" fill="#d8b46e"/>
+            <!-- island -->
+            <rect x="430" y="330" width="230" height="150" rx="4" fill="#b8863b"/>
+            <rect x="422" y="318" width="246" height="22" rx="6" fill="#caa25a"/>
+            <!-- open shelf + jars -->
+            <rect x="60" y="150" width="300" height="10" rx="2" fill="#7a5334"/>
+            <rect x="90" y="110" width="26" height="40" rx="4" fill="#a8804c"/>
+            <rect x="140" y="100" width="22" height="50" rx="4" fill="#8f6626"/>
+            <rect x="190" y="118" width="30" height="32" rx="4" fill="#5c6043"/>
+            <rect x="250" y="104" width="24" height="46" rx="4" fill="#c8925a"/>
+            <!-- brass pendant -->
+            <line x1="545" y1="120" x2="545" y2="200" stroke="#8f6626" stroke-width="3"/>
+            <path d="M525 200h40l-10 34h-20z" fill="#d8b46e"/>
+            <rect width="700" height="560" fill="url(#p1g)"/>
+          </svg>
+          <figcaption class="cap"><b>2023</b> — 210m²</figcaption>
+        </figure>
+      </div>
+      <div class="p-body reveal d1">
+        <span class="p-index">01</span>
+        <h3>The Olive Kitchen</h3>
+        <p class="p-loc">Príncipe Real · Lisbon</p>
+        <p class="p-desc">A north-facing apartment reoriented around one long ochre-stone island. Olive joinery grounds the room; unlacquered brass is left to tarnish, so the kitchen keeps a diary of its own use.</p>
+        <ul class="p-tags">
+          <li>Residential</li><li>Bespoke joinery</li><li>Stone sourcing</li>
+        </ul>
+        <a class="p-link" href="#inquire" data-cursor="view">View project <span class="arw" aria-hidden="true"></span></a>
+      </div>
+    </article>
+
+    <!-- Project 02 -->
+    <article class="project">
+      <div class="p-media tall reveal">
+        <figure class="plate" role="img" aria-label="A hotel lobby with a walnut reception desk, ribbed plaster walls and a large ochre pendant light.">
+          <svg viewBox="0 0 560 700" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true">
+            <defs>
+              <linearGradient id="p2w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9cbb0"/><stop offset="1" stop-color="#c6b491"/></linearGradient>
+              <radialGradient id="p2g" cx="60%" cy="15%" r="65%"><stop offset="0" stop-color="#ffe6ad" stop-opacity=".7"/><stop offset="1" stop-color="#ffe6ad" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect width="560" height="700" fill="url(#p2w)"/>
+            <!-- ribbed plaster -->
+            <g stroke="#bda882" stroke-width="3" opacity=".6">
+              <line x1="40" y1="60" x2="40" y2="470"/><line x1="80" y1="60" x2="80" y2="470"/><line x1="120" y1="60" x2="120" y2="470"/><line x1="160" y1="60" x2="160" y2="470"/><line x1="200" y1="60" x2="200" y2="470"/>
+            </g>
+            <rect y="470" width="560" height="230" fill="#6a4e33"/>
+            <!-- reception desk -->
+            <rect x="70" y="380" width="420" height="120" rx="6" fill="#5a3f2c"/>
+            <rect x="70" y="366" width="420" height="22" rx="6" fill="#7a5334"/>
+            <!-- big ochre pendant -->
+            <line x1="360" y1="70" x2="360" y2="180" stroke="#8f6626" stroke-width="4"/>
+            <circle cx="360" cy="230" r="58" fill="#b8863b"/>
+            <circle cx="360" cy="230" r="58" fill="none" stroke="#8f6626" stroke-width="3"/>
+            <!-- stool + plant -->
+            <rect x="120" y="520" width="60" height="70" rx="6" fill="#a8804c"/>
+            <path d="M470 500c-20-40-4-90 10-110 12 22 26 74 6 110z" fill="#5c6043"/>
+            <rect x="470" y="560" width="30" height="40" fill="#8f6626"/>
+            <rect width="560" height="700" fill="url(#p2g)"/>
+          </svg>
+          <figcaption class="cap"><b>2022</b> — 40 keys</figcaption>
+        </figure>
+      </div>
+      <div class="p-body reveal d1">
+        <span class="p-index">02</span>
+        <h3>Hotel Malva</h3>
+        <p class="p-loc">Chiado · Lisbon</p>
+        <p class="p-desc">A forty-key boutique hotel carved from a nineteenth-century townhouse. We kept the ribbed plaster raw, let walnut do the load-bearing warmth, and sized a single ochre pendant to anchor the lobby's fall of light.</p>
+        <ul class="p-tags">
+          <li>Hospitality</li><li>Adaptive reuse</li><li>Art direction</li>
+        </ul>
+        <a class="p-link" href="#inquire" data-cursor="view">View project <span class="arw" aria-hidden="true"></span></a>
+      </div>
+    </article>
+
+    <!-- Project 03 -->
+    <article class="project">
+      <div class="p-media reveal">
+        <figure class="plate" role="img" aria-label="A reading study with floor-to-ceiling walnut bookshelves, an olive velvet armchair and a warm ochre floor lamp.">
+          <svg viewBox="0 0 700 560" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true">
+            <defs>
+              <linearGradient id="p3w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3627"/><stop offset="1" stop-color="#38281c"/></linearGradient>
+              <radialGradient id="p3g" cx="78%" cy="60%" r="55%"><stop offset="0" stop-color="#ffcf7d" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf7d" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect width="700" height="560" fill="url(#p3w)"/>
+            <rect y="470" width="700" height="90" fill="#5a3f2c"/>
+            <!-- bookshelves -->
+            <g>
+              <rect x="40" y="40" width="300" height="430" fill="#4f3826"/>
+              <g stroke="#6a4e33" stroke-width="6"><line x1="40" y1="130" x2="340" y2="130"/><line x1="40" y1="230" x2="340" y2="230"/><line x1="40" y1="330" x2="340" y2="330"/><line x1="40" y1="430" x2="340" y2="430"/></g>
+              <!-- books -->
+              <g>
+                <rect x="60" y="70" width="14" height="56" fill="#b8863b"/><rect x="78" y="76" width="12" height="50" fill="#5c6043"/><rect x="94" y="66" width="16" height="60" fill="#c8925a"/><rect x="114" y="80" width="10" height="46" fill="#a8804c"/><rect x="128" y="72" width="14" height="54" fill="#8f6626"/>
+                <rect x="60" y="170" width="12" height="56" fill="#5c6043"/><rect x="76" y="176" width="16" height="50" fill="#c8925a"/><rect x="96" y="166" width="12" height="60" fill="#b8863b"/><rect x="112" y="180" width="14" height="46" fill="#8f6626"/>
+                <rect x="220" y="72" width="14" height="54" fill="#a8804c"/><rect x="238" y="66" width="12" height="60" fill="#5c6043"/><rect x="254" y="78" width="16" height="48" fill="#b8863b"/>
+              </g>
+            </g>
+            <!-- olive armchair -->
+            <path d="M430 300h150v170H430z" fill="#5c6043"/>
+            <rect x="410" y="320" width="40" height="150" rx="12" fill="#6b7050"/>
+            <rect x="560" y="320" width="40" height="150" rx="12" fill="#6b7050"/>
+            <rect x="440" y="270" width="130" height="60" rx="14" fill="#6b7050"/>
+            <!-- floor lamp -->
+            <line x1="640" y1="130" x2="640" y2="470" stroke="#3d2a1c" stroke-width="5"/>
+            <path d="M622 130h36l-8-30h-20z" fill="#d8b46e"/>
+            <rect width="700" height="560" fill="url(#p3g)"/>
+          </svg>
+          <figcaption class="cap"><b>2024</b> — 68m²</figcaption>
+        </figure>
+      </div>
+      <div class="p-body reveal d1">
+        <span class="p-index">03</span>
+        <h3>The Walnut Study</h3>
+        <p class="p-loc">Østerbro · Copenhagen</p>
+        <p class="p-desc">A collector's reading room lined entirely in oiled walnut. The darkness is deliberate — a low ochre glow and a single olive-velvet chair turn the volume into a place you lower your voice.</p>
+        <ul class="p-tags">
+          <li>Residential</li><li>Millwork</li><li>Lighting design</li>
+        </ul>
+        <a class="p-link" href="#inquire" data-cursor="view">View project <span class="arw" aria-hidden="true"></span></a>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ SERVICES / PROCESS ============ -->
+  <section class="services" id="process" aria-labelledby="proc-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow reveal">The studio</span>
+          <h2 id="proc-title" class="reveal d1">A slow, three-hand<br>way of working.</h2>
+        </div>
+        <p class="note reveal d2">We take a small number of projects each year and see each one from first sketch to the last styled shelf. No stage is handed off.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal d1">
+          <span class="num">i</span>
+          <h4>Read the room</h4>
+          <p>We live with the space before we draw — tracking light through a full day, listening to how it is used, and letting its existing warmth set the palette.</p>
+          <ul>
+            <li>Site &amp; light study</li>
+            <li>Client rituals brief</li>
+            <li>Heritage survey</li>
+          </ul>
+        </div>
+        <div class="step reveal d2">
+          <span class="num">ii</span>
+          <h4>Compose in material</h4>
+          <p>Concept is resolved in physical samples, not renders. Stone, timber and plaster are chosen together on the moodboard table, then prototyped at full scale.</p>
+          <ul>
+            <li>Material moodboard</li>
+            <li>Bespoke joinery drawings</li>
+            <li>Full-scope specification</li>
+          </ul>
+        </div>
+        <div class="step reveal d3">
+          <span class="num">iii</span>
+          <h4>Realise &amp; patina</h4>
+          <p>We run the site, source the last object, and style the room for living — then leave finishes that are meant to age, so the space keeps becoming itself.</p>
+          <ul>
+            <li>Site direction</li>
+            <li>Art &amp; object curation</li>
+            <li>Styling &amp; handover</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MATERIALS / MOODBOARD STRIP ============ -->
+  <section class="materials wrap" id="materials" aria-labelledby="mat-title">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow reveal">Materials</span>
+        <h2 id="mat-title" class="reveal d1">The palette we<br>keep returning to.</h2>
+      </div>
+      <p class="note reveal d2">A moodboard strip from the studio table — the recurring textures behind the ochre, olive and walnut rooms.</p>
+    </div>
+    <div class="swatches">
+      <figure class="swatch reveal" style="background:linear-gradient(145deg,#b8863b,#8f6626)">
+        <figcaption><b>Ochre limewash</b><span>walls &amp; plaster</span></figcaption>
+      </figure>
+      <figure class="swatch reveal d1" style="background:linear-gradient(145deg,#5c6043,#42462f)">
+        <figcaption><b>Olive joinery</b><span>oil-rubbed ash</span></figcaption>
+      </figure>
+      <figure class="swatch reveal d2" style="background:linear-gradient(145deg,#7a5334,#4f3826)">
+        <figcaption><b>Oiled walnut</b><span>floors &amp; shelving</span></figcaption>
+      </figure>
+      <figure class="swatch reveal" style="background:linear-gradient(145deg,#d8b46e,#a8804c)">
+        <figcaption><b>Unlacquered brass</b><span>fittings, left to age</span></figcaption>
+      </figure>
+      <figure class="swatch reveal d1" style="background:linear-gradient(145deg,#c9a878,#a68a5c)">
+        <figcaption><b>Travertine</b><span>islands &amp; sills</span></figcaption>
+      </figure>
+      <figure class="swatch reveal d2" style="background:linear-gradient(145deg,#8a7d64,#6a5e47)">
+        <figcaption><b>Undyed linen</b><span>upholstery &amp; drape</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ PRESS / AWARDS ============ -->
+  <section class="press wrap" id="press" aria-labelledby="press-title">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow reveal">Press &amp; awards</span>
+        <h2 id="press-title" class="reveal d1">Kindly noticed.</h2>
+      </div>
+      <p class="note reveal d2">Selected recognition and words from the people who commissioned the rooms.</p>
+    </div>
+    <div class="press-grid">
+      <div class="award reveal">
+        <span class="yr">2024</span>
+        <h4>Dezeen Awards</h4>
+        <p>Interior of the Year, shortlist — Hotel Malva</p>
+      </div>
+      <div class="award reveal d1">
+        <span class="yr">2023</span>
+        <h4>Wallpaper*</h4>
+        <p>Design Directory — studios to watch</p>
+      </div>
+      <div class="award reveal d2">
+        <span class="yr">2023</span>
+        <h4>Elle Decoration</h4>
+        <p>Cover feature — The Olive Kitchen</p>
+      </div>
+      <div class="award reveal d3">
+        <span class="yr">2021</span>
+        <h4>AD100 Europe</h4>
+        <p>New Talent, longlist</p>
+      </div>
+    </div>
+    <div class="quote-row reveal">
+      <blockquote>
+        &ldquo;They handed us a home that already felt like it had held a decade of mornings.&rdquo;
+        <cite>— Inês &amp; Rui, Casa Lumo</cite>
+      </blockquote>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ INQUIRY FOOTER ============ -->
+<footer id="inquire" aria-labelledby="foot-title">
+  <div class="foot-inner">
+    <span class="eyebrow foot-eyebrow">Inquire</span>
+    <h2 id="foot-title">Tell us about the <em>room.</em></h2>
+    <a class="foot-cta" href="mailto:studio@malvaoak.atelier" data-cursor="lift">studio@malvaoak.atelier <span class="arw" aria-hidden="true">↗</span></a>
+    <div class="foot-grid">
+      <div class="foot-col">
+        <h5>The atelier</h5>
+        <p>We take a small number of full-scope residential and hospitality commissions each year, in Portugal, Scandinavia and abroad. Share the space, the budget range and your timeline — we reply to every note.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Studios</h5>
+        <a href="#top">Lisbon — Rua da Rosa 14</a>
+        <a href="#top">Copenhagen — Værnedamsvej 7</a>
+        <p>Mon–Fri · by appointment</p>
+      </div>
+      <div class="foot-col">
+        <h5>Elsewhere</h5>
+        <a href="#top">Instagram</a>
+        <a href="#top">Pinterest</a>
+        <a href="#top">Journal</a>
+        <a href="#top">Newsletter</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2024 Malva &amp; Oak Atelier — Lda.</span>
+      <span>Warm editorial · composed in ochre, olive &amp; walnut</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    "use strict";
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* mark loaded → hero line-mask reveal */
+    window.addEventListener("load", function(){
+      requestAnimationFrame(function(){ document.body.classList.add("loaded"); });
+    });
+    /* safety: also fire shortly after in case load already passed */
+    setTimeout(function(){ document.body.classList.add("loaded"); }, 400);
+
+    /* sticky header shrink via scroll-state without heavy listeners */
+    var header = document.getElementById("header");
+    var onScroll = function(){
+      if (window.scrollY > 40) header.classList.add("shrink");
+      else header.classList.remove("shrink");
+    };
+    window.addEventListener("scroll", onScroll, {passive:true});
+    onScroll();
+
+    /* IntersectionObserver reveals (with graceful fallback) */
+    var reveals = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window && !reduce){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+        });
+      }, {rootMargin:"0px 0px -8% 0px", threshold:0.08});
+      reveals.forEach(function(el){ io.observe(el); });
+    } else {
+      reveals.forEach(function(el){ el.classList.add("in"); });
+    }
+
+    /* mobile overlay menu */
+    var menuBtn = document.getElementById("menuBtn");
+    var overlay = document.getElementById("overlay");
+    var closeBtn = document.getElementById("closeBtn");
+    function openMenu(){ overlay.classList.add("open"); menuBtn.setAttribute("aria-expanded","true"); document.body.style.overflow="hidden"; closeBtn.focus(); }
+    function closeMenu(){ overlay.classList.remove("open"); menuBtn.setAttribute("aria-expanded","false"); document.body.style.overflow=""; menuBtn.focus(); }
+    menuBtn.addEventListener("click", openMenu);
+    closeBtn.addEventListener("click", closeMenu);
+    overlay.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", closeMenu); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape" && overlay.classList.contains("open")) closeMenu(); });
+
+    /* custom cursor — gated behind hover+fine and reduced-motion */
+    var fine = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+    if (fine && !reduce){
+      var cursor = document.getElementById("cursor");
+      var cx=innerWidth/2, cy=innerHeight/2, tx=cx, ty=cy, raf;
+      window.addEventListener("pointermove", function(e){ tx=e.clientX; ty=e.clientY; });
+      function loop(){
+        cx += (tx-cx)*0.18; cy += (ty-cy)*0.18;
+        cursor.style.transform = "translate("+cx+"px,"+cy+"px) translate(-50%,-50%)";
+        raf = requestAnimationFrame(loop);
+      }
+      loop();
+      document.querySelectorAll("a,button,.menu-btn").forEach(function(el){
+        el.addEventListener("pointerenter", function(){
+          var t = el.getAttribute("data-cursor");
+          if (t === "lift") cursor.classList.add("lift");
+          else cursor.classList.add("ring");
+        });
+        el.addEventListener("pointerleave", function(){ cursor.classList.remove("ring","lift"); });
+      });
+      window.addEventListener("blur", function(){ cursor.classList.remove("ring","lift"); });
+    }
+  })();
+</script>
+</body>
+</html>

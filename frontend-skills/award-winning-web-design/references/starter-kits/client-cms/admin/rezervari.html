@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programări — NUMELE BRANDULUI</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--ink:#2B2140;--soft:#584C77;--cream:#FFFDF6;--lime:#D8EF6E;--candy:#FFB3D4;--line:rgba(43,33,64,.16);
+--amber:#B45309;--amberbg:#FEF3C7;--green:#166534;--greenbg:#DCFCE7;--gray:#6B7280;--graybg:#F3F4F6}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;padding:clamp(16px,4vw,40px);padding-bottom:90px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:680px;margin:0 auto 18px}
+h1{font-size:1.35rem}
+.back{text-decoration:none;color:var(--ink);font-weight:800;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:9px 16px;font-size:.82rem}
+.wrap{max-width:680px;margin:0 auto}
+.login{background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:24px;box-shadow:6px 8px 0 rgba(43,33,64,.85)}
+.login input{width:100%;padding:14px;font:inherit;border:2px solid var(--ink);border-radius:12px;background:var(--cream);margin-top:8px}
+.login button{width:100%;margin-top:12px;cursor:pointer;background:var(--lime);border:2.5px solid var(--ink);border-radius:999px;padding:14px;font:800 1rem system-ui,sans-serif}
+.err{min-height:20px;color:#C0264B;font-weight:700;font-size:.88rem;margin-top:8px}
+.day{margin-top:22px}
+.day h2{font-size:.86rem;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:12px}
+.card{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:4px 5px 0 rgba(43,33,64,.5)}
+.card.anulata{opacity:.55}
+.r1{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.nume{font-weight:800;font-size:1.08rem}
+.status{font-weight:800;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 12px}
+.st-noua{background:var(--amberbg);color:var(--amber)}
+.st-confirmata{background:var(--greenbg);color:var(--green)}
+.st-anulata{background:var(--graybg);color:var(--gray)}
+.meta{color:var(--soft);font-size:.92rem;margin-top:6px}
+.meta b{color:var(--ink)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.acts a,.acts button{cursor:pointer;text-decoration:none;border-radius:999px;padding:11px 15px;font:800 .8rem system-ui,sans-serif;border:2px solid var(--ink)}
+.a-call{background:#fff;color:var(--ink)}
+.a-wa{background:#25D366;color:#fff;border-color:#128C4A}
+.a-ok{background:var(--lime);color:var(--ink)}
+.a-del{background:#fff;color:#C0264B;border-color:#C0264B}
+.empty{background:#fff;border:2px dashed var(--line);border-radius:16px;padding:28px;text-align:center;color:var(--soft);font-weight:600;margin-top:20px}
+.hidden{display:none}
+.refresh{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);cursor:pointer;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:13px 22px;font:800 .85rem system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>📅 Programări</h1>
+  <a class="back" href="./">← Administrare</a>
+</div>
+<div class="wrap">
+  <div class="login" id="login">
+    <b>Parola de administrare</b>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="Parola">
+    <button id="go" type="button">Vezi programările</button>
+    <p class="err" id="err" role="alert" aria-live="polite"></p>
+  </div>
+  <div id="list" class="hidden" aria-live="polite"></div>
+</div>
+<button class="refresh hidden" id="rf" type="button">🔄 Reîncarcă</button>
+
+<script>
+(function(){
+  var API="../api/bookings", SS="cms_pw";
+  var login=document.getElementById("login"), listEl=document.getElementById("list"),
+      pw=document.getElementById("pw"), go=document.getElementById("go"), err=document.getElementById("err"),
+      rf=document.getElementById("rf");
+  var PASS=null;
+
+  function roDate(iso){
+    try{
+      var d=new Date(iso+"T12:00:00"), today=new Date(); today.setHours(12,0,0,0);
+      var diff=Math.round((d-today)/86400000);
+      var s=d.toLocaleDateString("ro-RO",{weekday:"long",day:"numeric",month:"long"});
+      s=s.charAt(0).toUpperCase()+s.slice(1);
+      if(diff===0) return "AZI · "+s;
+      if(diff===1) return "MÂINE · "+s;
+      return s;
+    }catch(e){ return iso; }
+  }
+  function fmtPhone(t){ var d=String(t).replace(/^40/,"0"); return d.replace(/(\d{4})(\d{3})(\d{3})/,"$1 $2 $3"); }
+  function waConfirm(b){
+    var msg="Bună ziua "+b.nume+"! Confirmăm programarea dvs. la NUMELE BRANDULUI pentru "+roDate(b.data).replace(/^(AZI|MÂINE) · /,"")+", "+b.interval+" — "+b.serviciu+". Vă așteptăm! 💇";
+    return "https://wa.me/"+b.telefon+"?text="+encodeURIComponent(msg);
+  }
+  var IVORD={"Dimineața":0,"Prânz":1,"După-amiaza":2};
+
+  function load(){
+    fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:PASS,op:"list"})})
+      .then(function(r){ if(r.status===401) throw new Error("401"); if(!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(d){
+        sessionStorage.setItem(SS,PASS);
+        login.classList.add("hidden"); listEl.classList.remove("hidden"); rf.classList.remove("hidden");
+        renderList(d.bookings||[]);
+      })
+      .catch(function(e){
+        if(String(e).indexOf("401")>=0){ sessionStorage.removeItem(SS); err.textContent="Parolă greșită."; }
+        else err.textContent="Eroare de rețea. Reîncearcă.";
+      });
+  }
+
+  function renderList(all){
+    var act=all.filter(function(b){return b.status!=="anulata";});
+    var cnt=all.filter(function(b){return b.status==="noua";}).length;
+    document.title=(cnt?"("+cnt+") ":"")+"Programări — NUMELE BRANDULUI";
+    if(!act.length){ listEl.innerHTML='<div class="empty">Nicio programare deocamdată.<br>Cererile din formularul de pe site apar aici automat. ✨</div>'; return; }
+    var byDay={};
+    act.forEach(function(b){ (byDay[b.data]=byDay[b.data]||[]).push(b); });
+    var days=Object.keys(byDay).sort();
+    listEl.innerHTML=days.map(function(day){
+      var items=byDay[day].sort(function(a,b){ return (a.status==="noua"?0:1)-(b.status==="noua"?0:1) || (IVORD[a.interval]||0)-(IVORD[b.interval]||0); });
+      return '<div class="day"><h2>'+roDate(day)+"</h2>"+items.map(card).join("")+"</div>";
+    }).join("");
+    wire(all);
+  }
+
+  function card(b){
+    return '<div class="card '+b.status+'" data-id="'+b.id+'">'+
+      '<div class="r1"><span class="nume">'+esc(b.nume)+'</span><span class="status st-'+b.status+'">'+({noua:"NOUĂ",confirmata:"CONFIRMATĂ",anulata:"ANULATĂ"}[b.status]||b.status)+"</span></div>"+
+      '<p class="meta">🕐 <b>'+esc(b.interval)+"</b> · ✂️ "+esc(b.serviciu)+"<br>📞 "+fmtPhone(b.telefon)+"</p>"+
+      '<div class="acts">'+
+        '<a class="a-call" href="tel:+'+b.telefon+'">☎ Sună</a>'+
+        '<a class="a-wa" href="'+waConfirm(b)+'" target="_blank" rel="noopener">💬 WhatsApp</a>'+
+        (b.status==="noua"?'<button class="a-ok" type="button" data-act="confirmata">✔ Confirmă</button>':"")+
+        (b.status!=="anulata"?'<button class="a-del" type="button" data-act="anulata">✕ Anulează</button>':"")+
+      "</div></div>";
+  }
+  function esc(s){ var d=document.createElement("div"); d.textContent=String(s); return d.innerHTML; }
+
+  function wire(all){
+    listEl.querySelectorAll("[data-act]").forEach(function(btn){
+      btn.addEventListener("click",function(){
+        var id=btn.closest(".card").getAttribute("data-id"), status=btn.getAttribute("data-act");
+        if(status==="anulata" && !confirm("Anulezi această programare? O poți vedea în continuare reîncărcând lista.")) return;
+        btn.disabled=true;
+        fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:PASS,op:"status",id:id,status:status})})
+          .then(function(r){ if(!r.ok) throw 0; load(); })
+          .catch(function(){ btn.disabled=false; alert("Nu s-a putut salva. Reîncearcă."); });
+      });
+    });
+    // "Confirmă" + WhatsApp în același gest: butonul confirmă; link-ul WA e alături, mare.
+  }
+
+  go.addEventListener("click",function(){ if(pw.value){ PASS=pw.value; err.textContent="Se verifică…"; load(); } });
+  pw.addEventListener("keydown",function(e){ if(e.key==="Enter"&&pw.value){ PASS=pw.value; load(); } });
+  rf.addEventListener("click",load);
+
+  var saved=sessionStorage.getItem(SS);
+  if(saved){ PASS=saved; load(); }
+})();
+</script>
+</body>
+</html>

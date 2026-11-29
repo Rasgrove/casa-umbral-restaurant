@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Marrowfield — Property, Considered</title>
+<meta name="description" content="Marrowfield is a boutique property atelier placing architecturally significant homes with the people who will keep them well." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  /* ============ TOKENS ============ */
+  :root{
+    /* warm neutral + ink + one accent (clay) */
+    --paper:#efe8db;          /* warm neutral base */
+    --paper-deep:#e6ddcb;     /* recessed panels */
+    --paper-edge:#d8cdb5;     /* hairlines on paper */
+    --ink:#201b16;            /* near-black warm ink */
+    --ink-soft:#544a3f;       /* secondary text */
+    --ink-faint:#8b7f6d;      /* captions / mono */
+    --clay:#a8482b;           /* the one accent */
+    --clay-deep:#7f3016;      /* clay for text-on-paper contrast */
+    --clay-glow:#c9694a;      /* plate highlight */
+
+    --plate-dark:#241d17;     /* duotone shadow ink */
+    --plate-mid:#6a4a34;      /* duotone mid */
+    --plate-light:#f4ecdd;    /* duotone highlight */
+
+    --font-display:"Fraunces","Hoefler Text","Times New Roman",Georgia,serif;
+    --font-sans:"Inter Tight","Helvetica Neue",Arial,system-ui,sans-serif;
+    --font-mono:"JetBrains Mono","SFMono-Regular",Menlo,Consolas,monospace;
+
+    --edge:clamp(20px,5vw,88px);          /* page gutter */
+    --col-gap:clamp(16px,2.2vw,34px);
+    --maxw:1520px;
+
+    /* fluid type (rem term kept for zoom — WCAG 1.4.4) */
+    --t-mono:clamp(.66rem,.6rem + .2vw,.78rem);
+    --t-body:clamp(1rem,.94rem + .3vw,1.18rem);
+    --t-lead:clamp(1.3rem,1.05rem + 1vw,1.9rem);
+    --t-h3:clamp(1.4rem,1.05rem + 1.5vw,2.2rem);
+    --t-h2:clamp(2.1rem,1.3rem + 3.4vw,4.6rem);
+    --t-hero:clamp(3rem,1rem + 10vw,10.5rem);
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:var(--font-sans); font-size:var(--t-body); line-height:1.5;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{ margin:0; font-weight:400; }
+  p{ margin:0; }
+  a{ color:inherit; text-decoration:none; }
+  img,svg{ display:block; max-width:100%; }
+  ul{ margin:0; padding:0; list-style:none; }
+  button{ font:inherit; color:inherit; border:none; background:none; cursor:pointer; }
+
+  /* paper grain — the 80/20 richness pass */
+  body::after{
+    content:""; position:fixed; inset:0; z-index:9; pointer-events:none;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity:.045; mix-blend-mode:multiply;
+  }
+
+  /* ============ A11Y ============ */
+  :focus-visible{ outline:2px solid var(--clay-deep); outline-offset:3px; border-radius:2px; }
+  .skip{
+    position:absolute; left:-999px; top:0; z-index:200;
+    background:var(--ink); color:var(--paper); padding:.7em 1.1em; border-radius:0 0 6px 0;
+    font-family:var(--font-mono); font-size:var(--t-mono);
+  }
+  .skip:focus{ left:0; }
+  .vh{ position:absolute!important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+  /* ============ LAYOUT PRIMS ============ */
+  .wrap{ width:100%; max-width:var(--maxw); margin-inline:auto; padding-inline:var(--edge); }
+  .g12{ display:grid; grid-template-columns:repeat(12,1fr); gap:var(--col-gap); }
+  .mono{ font-family:var(--font-mono); font-size:var(--t-mono); letter-spacing:.14em; text-transform:uppercase; color:var(--ink-faint); }
+  .rule{ height:1px; background:var(--paper-edge); border:0; }
+  .serif{ font-family:var(--font-display); }
+  .accent{ color:var(--clay-deep); }
+
+  /* ============ PRELOADER ============ */
+  #pre{
+    position:fixed; inset:0; z-index:120; background:var(--paper);
+    display:grid; place-items:center; transition:opacity .7s ease, visibility .7s;
+  }
+  #pre .pl-inner{ text-align:center; }
+  #pre .pl-word{ font-family:var(--font-display); font-size:clamp(2rem,7vw,4.4rem); letter-spacing:-.02em; overflow:hidden; }
+  #pre .pl-word span{ display:inline-block; transform:translateY(110%); }
+  #pre .pl-meta{ margin-top:1.1rem; display:flex; gap:1.2rem; justify-content:center; align-items:baseline; }
+  #pre .pl-count{ font-family:var(--font-mono); font-size:var(--t-mono); color:var(--ink-faint); font-variant-numeric:tabular-nums; }
+  #pre .pl-bar{ width:min(46vw,260px); height:1px; background:var(--paper-edge); position:relative; align-self:center; }
+  #pre .pl-bar i{ position:absolute; inset:0 100% 0 0; background:var(--clay); }
+  html.ready #pre{ opacity:0; visibility:hidden; }
+  html.no-js #pre{ display:none; }
+
+  /* ============ HEADER ============ */
+  .site-head{
+    position:fixed; inset:0 0 auto 0; z-index:80;
+    display:flex; align-items:center; justify-content:space-between; gap:1rem;
+    padding:clamp(14px,2vw,24px) var(--edge);
+    transition:padding .4s ease, background .4s ease, box-shadow .4s ease;
+  }
+  .site-head.stuck{
+    background:color-mix(in oklab, var(--paper) 86%, transparent);
+    backdrop-filter:blur(10px) saturate(120%); -webkit-backdrop-filter:blur(10px) saturate(120%);
+    padding-block:clamp(9px,1.2vw,13px);
+    box-shadow:0 1px 0 var(--paper-edge);
+  }
+  @media (prefers-reduced-transparency:reduce){
+    .site-head.stuck{ background:var(--paper); backdrop-filter:none; -webkit-backdrop-filter:none; }
+  }
+  .brand{ font-family:var(--font-display); font-size:clamp(1.1rem,1.4vw,1.4rem); letter-spacing:-.01em; display:flex; align-items:center; gap:.55rem; }
+  .brand .mk{ width:16px; height:16px; flex:none; }
+  .nav{ display:flex; align-items:center; gap:clamp(1.2rem,2.4vw,2.4rem); }
+  .nav a{ font-size:.92rem; position:relative; padding-block:.2rem; }
+  .nav a::after{ content:""; position:absolute; left:0; right:100%; bottom:0; height:1px; background:var(--clay); transition:right .35s cubic-bezier(.2,.7,.2,1); }
+  .nav a:hover::after,.nav a:focus-visible::after{ right:0; }
+  .head-cta{
+    font-family:var(--font-mono); font-size:var(--t-mono); letter-spacing:.12em; text-transform:uppercase;
+    border:1px solid var(--ink); padding:.6em 1.1em; border-radius:100px; color:var(--ink);
+    transition:background .3s ease, color .3s ease;
+  }
+  .head-cta:hover{ background:var(--ink); color:var(--paper); }
+  .burger{ display:none; }
+  @media (max-width:900px){
+    .nav .nlink,.head-cta{ display:none; }
+    .burger{ display:inline-flex; flex-direction:column; gap:5px; padding:.5rem; }
+    .burger span{ width:26px; height:2px; background:var(--ink); transition:transform .35s ease, opacity .35s ease; }
+    .burger[aria-expanded="true"] span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+    .burger[aria-expanded="true"] span:nth-child(2){ opacity:0; }
+    .burger[aria-expanded="true"] span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+  }
+
+  /* mobile overlay */
+  .m-menu{
+    position:fixed; inset:0; z-index:70; background:var(--paper-deep);
+    transform:translateY(-100%); transition:transform .5s cubic-bezier(.7,0,.2,1);
+    display:flex; flex-direction:column; justify-content:center; gap:.4rem;
+    padding:var(--edge); visibility:hidden;
+  }
+  .m-menu.open{ transform:translateY(0); visibility:visible; }
+  .m-menu a{ font-family:var(--font-display); font-size:clamp(2.2rem,10vw,3.6rem); letter-spacing:-.02em; padding-block:.15em; border-bottom:1px solid var(--paper-edge); }
+  .m-menu .m-cta{ margin-top:1.4rem; font-family:var(--font-mono); font-size:var(--t-mono); letter-spacing:.14em; text-transform:uppercase; color:var(--clay-deep); border:0; }
+
+  /* ============ HERO ============ */
+  .hero{ min-height:100svh; padding-top:clamp(96px,13vh,150px); padding-bottom:clamp(28px,5vh,56px); display:flex; align-items:center; }
+  .hero .g12{ width:100%; align-items:end; row-gap:clamp(28px,5vh,54px); }
+  .hero-copy{ grid-column:1 / 8; }
+  .hero-eyebrow{ display:flex; align-items:center; gap:.8rem; margin-bottom:clamp(18px,3vh,34px); }
+  .hero-eyebrow .dot{ width:7px; height:7px; border-radius:50%; background:var(--clay); flex:none; }
+  .hero-title{
+    font-family:var(--font-display); font-optical-sizing:auto;
+    font-size:var(--t-hero); line-height:.92; letter-spacing:-.03em; font-weight:340;
+    text-wrap:balance;
+  }
+  .hero-title .em{ font-style:italic; color:var(--clay-deep); font-weight:360; }
+  .hero-title .ln{ display:block; overflow:hidden; }
+  .hero-title .ln > span{ display:inline-block; will-change:transform; }
+  .hero-lead{ grid-column:1 / 6; font-size:var(--t-lead); line-height:1.32; color:var(--ink-soft); max-width:34ch; margin-top:clamp(20px,3vh,34px); font-family:var(--font-display); font-weight:340; text-wrap:pretty; }
+  .hero-actions{ grid-column:1 / 6; display:flex; flex-wrap:wrap; gap:.9rem 1.4rem; align-items:center; margin-top:clamp(20px,3vh,32px); }
+  .btn{
+    display:inline-flex; align-items:center; gap:.6rem;
+    font-family:var(--font-mono); font-size:var(--t-mono); letter-spacing:.12em; text-transform:uppercase;
+    padding:.95em 1.5em; border-radius:100px; border:1px solid var(--ink);
+    transition:transform .3s cubic-bezier(.2,.7,.2,1), background .3s ease, color .3s ease;
+  }
+  .btn--fill{ background:var(--ink); color:var(--paper); }
+  .btn--fill:hover{ background:var(--clay-deep); border-color:var(--clay-deep); }
+  .btn--ghost:hover{ background:var(--ink); color:var(--paper); }
+  .btn svg{ width:14px; height:14px; transition:transform .3s ease; }
+  .btn:hover svg{ transform:translate(3px,-3px); }
+
+  /* featured-property plate in hero */
+  .hero-plate{ grid-column:8 / 13; align-self:stretch; }
+  .plate{
+    position:relative; border-radius:3px; overflow:hidden; background:var(--plate-dark);
+    box-shadow:0 30px 60px -30px rgba(32,27,22,.5), 0 2px 0 rgba(255,255,255,.25) inset;
+  }
+  .plate svg.art{ width:100%; height:100%; display:block; }
+  .plate .plate-grain{
+    position:absolute; inset:0; pointer-events:none; mix-blend-mode:overlay; opacity:.5;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n2'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n2)'/%3E%3C/svg%3E");
+  }
+  .hero-plate .plate{ aspect-ratio:4/5; }
+  .plate-tag{
+    position:absolute; left:14px; top:14px; z-index:2;
+    font-family:var(--font-mono); font-size:var(--t-mono); letter-spacing:.14em; text-transform:uppercase;
+    background:color-mix(in oklab, var(--paper) 88%, transparent); color:var(--ink);
+    padding:.45em .8em; border-radius:100px;
+  }
+  .plate-foot{
+    position:absolute; left:0; right:0; bottom:0; z-index:2;
+    display:flex; align-items:flex-end; justify-content:space-between; gap:1rem;
+    padding:clamp(14px,2vw,22px);
+    background:linear-gradient(to top, rgba(20,15,11,.82), rgba(20,15,11,.15) 62%, transparent);
+    color:var(--plate-light);
+  }
+  .plate-foot h3{ font-family:var(--font-display); font-size:var(--t-h3); line-height:1.02; letter-spacing:-.01em; }
+  .plate-foot .loc{ font-family:var(--font-mono); font-size:var(--t-mono); letter-spacing:.12em; text-transform:uppercase; opacity:.85; margin-top:.4rem; }
+  .plate-foot .price{ font-family:var(--font-display); font-size:var(--t-h3); font-style:italic; white-space:nowrap; }
+
+  .hero-meta{ grid-column:1 / 13; display:flex; flex-wrap:wrap; gap:1.4rem 2.6rem; align-items:baseline; padding-top:clamp(18px,3vh,30px); border-top:1px solid var(--paper-edge); margin-top:clamp(10px,2vh,22px); }
+  .hero-meta .hm{ display:flex; align-items:baseline; gap:.6rem; }
+  .hero-meta .hm b{ font-family:var(--font-display); font-weight:420; font-size:1.15rem; }
+
+  /* section header */
+  .sec{ padding-block:clamp(64px,11vh,150px); }
+  .sec-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:1.5rem; flex-wrap:wrap; margin-bottom:clamp(30px,5vh,60px); }
+  .sec-head .lead{ max-width:44ch; }
+  .kicker{ display:flex; align-items:center; gap:.7rem; margin-bottom:1.1rem; }
+  .kicker .idx{ font-family:var(--font-mono); font-size:var(--t-mono); color:var(--clay-deep); letter-spacing:.14em; }
+  .sec-title{ font-family:var(--font-display); font-size:var(--t-h2); line-height:.98; letter-spacing:-.025em; font-weight:340; text-wrap:balance; }
+  .sec-title .em{ font-style:italic; color:var(--clay-deep); }
+  .sec-note{ font-family:var(--font-display); font-size:var(--t-lead); color:var(--ink-soft); line-height:1.3; font-weight:340; text-wrap:pretty; }
+
+  /* ============ LISTINGS GRID ============ */
+  .listings{ display:grid; grid-template-columns:repeat(12,1fr); gap:clamp(20px,3vw,44px) var(--col-gap); }
+  .card{ display:flex; flex-direction:column; }
+  .card--wide{ grid-column:span 7; }
+  .card--tall{ grid-column:span 5; }
+  .card--half{ grid-column:span 6; }
+  .card--third{ grid-column:span 4; }
+
+  .card a.card-link{ display:block; }
+  .card .plate{ transition:transform .6s cubic-bezier(.2,.7,.2,1); }
+  .card--wide .plate{ aspect-ratio:16/11; }
+  .card--tall .plate{ aspect-ratio:3/4; }
+  .card--half .plate{ aspect-ratio:4/3; }
+  .card--third .plate{ aspect-ratio:5/6; }
+
+  /* duotone hue shift on hover — the signature move */
+  .plate .duo{ transition:opacity .6s ease; }
+  .plate .duo-warm{ opacity:0; }
+  .card-link:hover .plate .duo-warm,
+  .card-link:focus-visible .plate .duo-warm{ opacity:1; }
+  .card-link:hover .plate,
+  .card-link:focus-visible .plate{ transform:translateY(-6px); box-shadow:0 40px 70px -34px rgba(32,27,22,.55); }
+  .card-link:hover .plate .reveal-line{ transform:scaleX(1); }
+  .plate .reveal-line{ position:absolute; left:0; right:0; bottom:0; height:3px; background:var(--clay); transform:scaleX(0); transform-origin:left; transition:transform .6s cubic-bezier(.2,.7,.2,1); z-index:3; }
+
+  .card-body{ display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; padding-top:1rem; }
+  .card-body h3{ font-family:var(--font-display); font-size:var(--t-h3); line-height:1.02; letter-spacing:-.01em; }
+  .card-body .cloc{ font-family:var(--font-mono); font-size:var(--t-mono); letter-spacing:.12em; text-transform:uppercase; color:var(--ink-faint); margin-top:.45rem; }
+  .card-body .cprice{ font-family:var(--font-display); font-style:italic; font-size:var(--t-h3); white-space:nowrap; }
+  .specs{ display:flex; flex-wrap:wrap; gap:.5rem 1.3rem; padding-top:.9rem; margin-top:.9rem; border-top:1px solid var(--paper-edge); }
+  .specs li{ font-family:var(--font-mono); font-size:var(--t-mono); letter-spacing:.08em; color:var(--ink-soft); display:flex; align-items:center; gap:.4rem; }
+  .specs li b{ color:var(--ink); font-weight:500; }
+
+  /* ============ NEIGHBORHOODS ============ */
+  .hoods{ display:grid; grid-template-columns:repeat(12,1fr); gap:0; border-top:1px solid var(--paper-edge); }
+  .hood{
+    grid-column:span 4; position:relative;
+    padding:clamp(22px,3vw,40px) clamp(18px,2vw,28px) clamp(26px,4vw,48px);
+    border-bottom:1px solid var(--paper-edge); border-right:1px solid var(--paper-edge);
+    overflow:hidden; transition:background .5s ease, color .5s ease;
+  }
+  .hood:nth-child(3n){ border-right:0; }
+  .hood .hnum{ font-family:var(--font-mono); font-size:var(--t-mono); color:var(--clay-deep); letter-spacing:.14em; }
+  .hood h3{ font-family:var(--font-display); font-size:clamp(1.6rem,3vw,2.5rem); line-height:1; letter-spacing:-.02em; margin-top:clamp(40px,7vw,86px); position:relative; z-index:2; }
+  .hood p{ margin-top:.7rem; color:var(--ink-soft); max-width:32ch; position:relative; z-index:2; transition:color .5s ease; }
+  .hood .hstat{ margin-top:1.2rem; font-family:var(--font-mono); font-size:var(--t-mono); letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); position:relative; z-index:2; transition:color .5s ease; }
+  .hood .hglow{ position:absolute; right:-30%; top:-30%; width:70%; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle,var(--clay-glow),transparent 68%); opacity:0; transform:scale(.7); transition:opacity .6s ease, transform .6s ease; }
+  .hood:hover{ background:var(--ink); color:var(--paper); }
+  .hood:hover p,.hood:hover .hstat{ color:color-mix(in oklab,var(--paper) 78%, transparent); }
+  .hood:hover .hglow{ opacity:.5; transform:scale(1); }
+
+  /* ============ STATS BAND ============ */
+  .stats{ background:var(--ink); color:var(--paper); }
+  .stats .wrap{ padding-block:clamp(56px,9vh,110px); }
+  .stats .g12{ align-items:end; row-gap:clamp(34px,6vh,56px); }
+  .stats .sk{ grid-column:span 12; }
+  .stat{ grid-column:span 3; }
+  .stat .num{ font-family:var(--font-display); font-size:clamp(2.6rem,6vw,5rem); line-height:.9; letter-spacing:-.03em; font-weight:360; font-variant-numeric:tabular-nums; }
+  .stat .num .u{ color:var(--clay-glow); font-style:italic; }
+  .stat .lab{ font-family:var(--font-mono); font-size:var(--t-mono); letter-spacing:.12em; text-transform:uppercase; color:color-mix(in oklab,var(--paper) 62%, transparent); margin-top:.9rem; max-width:22ch; }
+  .stats .stat-head{ font-family:var(--font-display); font-size:var(--t-h2); line-height:.98; letter-spacing:-.025em; font-weight:340; text-wrap:balance; }
+  .stats .stat-head .em{ font-style:italic; color:var(--clay-glow); }
+  .stats .kicker .idx{ color:var(--clay-glow); }
+  .stats .kicker .mono{ color:color-mix(in oklab,var(--paper) 60%, transparent); }
+  .stats .rule{ background:color-mix(in oklab,var(--paper) 22%, transparent); }
+
+  /* ============ AGENT / CTA ============ */
+  .agent .g12{ align-items:center; row-gap:clamp(30px,5vh,54px); }
+  .agent-plate{ grid-column:1 / 6; }
+  .agent-plate .plate{ aspect-ratio:4/5; }
+  .agent-copy{ grid-column:7 / 13; }
+  .agent-copy .q{ font-family:var(--font-display); font-size:var(--t-h2); line-height:1.04; letter-spacing:-.02em; font-weight:340; text-wrap:balance; }
+  .agent-copy .q .em{ font-style:italic; color:var(--clay-deep); }
+  .agent-copy .sig{ margin-top:clamp(22px,4vh,40px); display:flex; align-items:center; gap:1rem; }
+  .agent-copy .sig .who b{ font-family:var(--font-display); font-weight:440; font-size:1.15rem; display:block; }
+  .agent-copy .sig .who span{ font-family:var(--font-mono); font-size:var(--t-mono); letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); }
+  .agent-copy .sig .line{ flex:1; height:1px; background:var(--paper-edge); }
+  .agent-actions{ margin-top:clamp(24px,4vh,40px); display:flex; flex-wrap:wrap; gap:.9rem 1.3rem; }
+
+  /* ============ CONTACT CTA STRIP ============ */
+  .cta{ padding-block:clamp(56px,10vh,130px); text-align:center; }
+  .cta .big{ font-family:var(--font-display); font-size:clamp(2.4rem,8vw,7rem); line-height:.94; letter-spacing:-.03em; font-weight:330; text-wrap:balance; }
+  .cta .big .em{ font-style:italic; color:var(--clay-deep); }
+  .cta .form{ margin-top:clamp(30px,5vh,52px); display:flex; gap:.7rem; flex-wrap:wrap; justify-content:center; align-items:center; max-width:560px; margin-inline:auto; }
+  .cta input{
+    flex:1 1 260px; min-width:0; background:transparent; color:var(--ink);
+    border:1px solid var(--ink); border-radius:100px; padding:1em 1.4em; font:inherit;
+  }
+  .cta input::placeholder{ color:var(--ink-faint); }
+  .cta .form .btn{ flex:none; }
+  .cta .fine{ margin-top:1.2rem; font-family:var(--font-mono); font-size:var(--t-mono); letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); }
+
+  /* ============ FOOTER ============ */
+  footer{ background:var(--ink); color:var(--paper); padding-block:clamp(48px,8vh,96px) clamp(24px,4vh,40px); }
+  .foot-word{ font-family:var(--font-display); font-size:clamp(3.4rem,17vw,15rem); line-height:.82; letter-spacing:-.04em; font-weight:320; margin-bottom:clamp(30px,5vh,60px); }
+  .foot-cols{ display:grid; grid-template-columns:repeat(12,1fr); gap:clamp(22px,3vw,40px); padding-top:clamp(24px,4vh,40px); border-top:1px solid color-mix(in oklab,var(--paper) 20%, transparent); }
+  .foot-cols .fc{ grid-column:span 3; }
+  .foot-cols .fc.wide{ grid-column:span 3; }
+  .foot-cols h4{ font-family:var(--font-mono); font-size:var(--t-mono); letter-spacing:.14em; text-transform:uppercase; color:var(--clay-glow); margin-bottom:1rem; }
+  .foot-cols a{ display:block; padding:.28rem 0; color:color-mix(in oklab,var(--paper) 82%, transparent); transition:color .3s ease; }
+  .foot-cols a:hover{ color:var(--paper); }
+  .foot-base{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; margin-top:clamp(30px,5vh,54px); font-family:var(--font-mono); font-size:var(--t-mono); letter-spacing:.1em; color:color-mix(in oklab,var(--paper) 55%, transparent); }
+
+  /* ============ REVEALS ============ */
+  .rise{ opacity:0; transform:translateY(26px); transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+  .rise.in{ opacity:1; transform:none; }
+  .rise.d1{ transition-delay:.08s; } .rise.d2{ transition-delay:.16s; } .rise.d3{ transition-delay:.24s; }
+  html.no-js .rise{ opacity:1; transform:none; }
+
+  /* ============ CUSTOM CURSOR ============ */
+  .cursor{ display:none; }
+  @media (hover:hover) and (pointer:fine){
+    .cursor{
+      display:block; position:fixed; top:0; left:0; z-index:110; pointer-events:none;
+      width:9px; height:9px; border-radius:50%; background:var(--clay);
+      transform:translate(-50%,-50%); mix-blend-mode:multiply;
+    }
+    .cursor-ring{
+      display:block; position:fixed; top:0; left:0; z-index:109; pointer-events:none;
+      width:38px; height:38px; border-radius:50%; border:1px solid var(--ink);
+      transform:translate(-50%,-50%); transition:width .3s ease, height .3s ease, opacity .3s ease, background .3s ease;
+      opacity:.5;
+    }
+    .cursor-ring.hot{ width:64px; height:64px; opacity:1; background:color-mix(in oklab,var(--clay) 12%, transparent); border-color:var(--clay-deep); }
+    html.cursor-on *{ cursor:none; }
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:1080px){
+    .card--wide,.card--tall,.card--half,.card--third{ grid-column:span 6; }
+    .hood{ grid-column:span 6; }
+    .hood:nth-child(3n){ border-right:1px solid var(--paper-edge); }
+    .hood:nth-child(2n){ border-right:0; }
+    .stat{ grid-column:span 6; }
+  }
+  @media (max-width:820px){
+    .hero .g12{ align-items:start; }
+    .hero-copy,.hero-lead,.hero-actions{ grid-column:1 / 13; }
+    .hero-plate{ grid-column:1 / 13; }
+    .hero-plate .plate{ aspect-ratio:16/12; }
+    .agent-plate,.agent-copy{ grid-column:1 / 13; }
+  }
+  @media (max-width:620px){
+    .card--wide,.card--tall,.card--half,.card--third{ grid-column:span 12; }
+    .hood{ grid-column:span 12!important; border-right:0!important; }
+    .stat{ grid-column:span 12; }
+    .foot-cols .fc,.foot-cols .fc.wide{ grid-column:span 6; }
+    .card-body{ flex-direction:column; gap:.5rem; }
+    .sec-head{ align-items:flex-start; }
+  }
+
+  /* ============ REDUCED MOTION — universal reset + real fallbacks ============ */
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+      animation-duration:.001ms!important; animation-iteration-count:1!important;
+      transition-duration:.001ms!important; scroll-behavior:auto!important;
+    }
+    .rise{ opacity:1!important; transform:none!important; }
+    #pre .pl-word span{ transform:none!important; }
+    #pre{ display:none!important; }
+    .cursor,.cursor-ring{ display:none!important; }
+    html.cursor-on *{ cursor:auto!important; }
+    .plate .duo-warm{ opacity:0!important; }
+  }
+  @media (prefers-contrast:more){
+    :root{ --paper:#fbf6ec; --ink:#160f09; --ink-soft:#2e2419; --paper-edge:#7d715c; }
+    body::after{ opacity:0; }
+  }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');document.documentElement.classList.remove('no-js');</script>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- PRELOADER -->
+<div id="pre" aria-hidden="true">
+  <div class="pl-inner">
+    <div class="pl-word" aria-hidden="true"><span>M</span><span>a</span><span>r</span><span>r</span><span>o</span><span>w</span><span>f</span><span>i</span><span>e</span><span>l</span><span>d</span></div>
+    <div class="pl-meta">
+      <span class="pl-bar"><i></i></span>
+      <span class="pl-count">000</span>
+    </div>
+  </div>
+</div>
+
+<!-- CURSOR -->
+<div class="cursor-ring" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
+
+<!-- HEADER -->
+<header class="site-head" id="head">
+  <a class="brand" href="#top" aria-label="Marrowfield home">
+    <svg class="mk" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28V8l12-6 12 6v20h-8V16h-8v12H4Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+    Marrowfield
+  </a>
+  <nav class="nav" aria-label="Primary">
+    <a class="nlink" href="#listings">Listings</a>
+    <a class="nlink" href="#neighborhoods">Neighborhoods</a>
+    <a class="nlink" href="#practice">Practice</a>
+    <a class="head-cta" href="#contact">Book a viewing</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="m-menu" id="mmenu" aria-hidden="true">
+  <a href="#listings">Listings</a>
+  <a href="#neighborhoods">Neighborhoods</a>
+  <a href="#practice">Practice</a>
+  <a href="#contact">Contact</a>
+  <a class="m-cta" href="#contact">Book a viewing →</a>
+</div>
+
+<span id="top"></span>
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="g12">
+      <div class="hero-copy">
+        <p class="hero-eyebrow"><span class="dot" aria-hidden="true"></span><span class="mono">Boutique property atelier · Est. 2011</span></p>
+        <h1 class="hero-title" id="hero-title">
+          <span class="ln"><span>Homes with</span></span>
+          <span class="ln"><span>a <span class="em">point</span> of</span></span>
+          <span class="ln"><span>view.</span></span>
+        </h1>
+      </div>
+
+      <p class="hero-lead">We place architecturally significant houses with the people who will keep them well. Fewer listings, studied harder.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn--fill" href="#listings" data-cursor="hot">
+          Browse the collection
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M6 3h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </a>
+        <a class="btn btn--ghost" href="#contact" data-cursor="hot">Arrange a private viewing</a>
+      </div>
+
+      <!-- featured-property plate -->
+      <figure class="hero-plate" aria-label="Featured residence: The Kestrel House, Wren Valley">
+        <div class="plate" data-cursor="hot">
+          <span class="plate-tag">Featured · New to market</span>
+          <!-- procedural architectural plate: dusk villa, duotone -->
+          <svg class="art" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a modernist hillside villa at dusk with tall glazing and terraces">
+            <defs>
+              <linearGradient id="hSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#2c231b"/><stop offset=".5" stop-color="#6a4a34"/><stop offset="1" stop-color="#b86a3f"/>
+              </linearGradient>
+              <linearGradient id="hSun" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#e9b98a"/><stop offset="1" stop-color="#a8482b"/>
+              </linearGradient>
+              <linearGradient id="hGlass" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f4ecdd" stop-opacity=".92"/><stop offset="1" stop-color="#c9694a" stop-opacity=".55"/>
+              </linearGradient>
+            </defs>
+            <rect width="800" height="1000" fill="url(#hSky)"/>
+            <circle cx="560" cy="300" r="150" fill="url(#hSun)" opacity=".85"/>
+            <!-- distant ridge -->
+            <path d="M0 560 L180 500 L360 545 L560 470 L800 540 L800 1000 L0 1000Z" fill="#3a2c20"/>
+            <path d="M0 640 L220 600 L470 650 L800 590 L800 1000 L0 1000Z" fill="#241d17"/>
+            <!-- villa massing -->
+            <g>
+              <rect x="120" y="560" width="300" height="300" fill="#1c1611"/>
+              <rect x="420" y="470" width="230" height="390" fill="#2a201880"/>
+              <rect x="420" y="470" width="230" height="390" fill="none" stroke="#f4ecdd" stroke-opacity=".25" stroke-width="2"/>
+              <!-- glazing grid -->
+              <rect x="150" y="600" width="240" height="210" fill="url(#hGlass)"/>
+              <line x1="230" y1="600" x2="230" y2="810" stroke="#241d17" stroke-width="4"/>
+              <line x1="310" y1="600" x2="310" y2="810" stroke="#241d17" stroke-width="4"/>
+              <line x1="150" y1="695" x2="390" y2="695" stroke="#241d17" stroke-width="4"/>
+              <rect x="452" y="512" width="166" height="300" fill="url(#hGlass)" opacity=".85"/>
+              <line x1="535" y1="512" x2="535" y2="812" stroke="#241d17" stroke-width="4"/>
+              <line x1="452" y1="640" x2="618" y2="640" stroke="#241d17" stroke-width="4"/>
+              <!-- terrace -->
+              <rect x="120" y="855" width="530" height="16" fill="#0f0b08"/>
+              <rect x="120" y="855" width="530" height="6" fill="#c9694a" opacity=".5"/>
+            </g>
+            <!-- warm hover duotone overlay -->
+            <rect class="duo duo-warm" width="800" height="1000" fill="#a8482b" opacity="0" style="mix-blend-mode:color"/>
+          </svg>
+          <div class="plate-grain" aria-hidden="true"></div>
+          <div class="plate-foot">
+            <div>
+              <h3>The Kestrel House</h3>
+              <p class="loc">Wren Valley · 5 bed · 0.8 ha</p>
+            </div>
+            <p class="price">£4.95m</p>
+          </div>
+        </div>
+      </figure>
+
+      <div class="hero-meta">
+        <span class="hm mono"><b>47</b>&nbsp;active residences</span>
+        <span class="hm mono"><b>9</b>&nbsp;neighborhoods</span>
+        <span class="hm mono"><b>£1.2b</b>&nbsp;placed since 2011</span>
+        <span class="hm mono" style="margin-left:auto"><b>4.9</b>&nbsp;/ 5 client rating</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURED LISTINGS ============ -->
+  <section class="sec wrap" id="listings" aria-labelledby="listings-title">
+    <div class="sec-head">
+      <div>
+        <p class="kicker rise"><span class="idx">01 —</span><span class="mono">The collection</span></p>
+        <h2 class="sec-title rise d1" id="listings-title">Residences,<br><span class="em">plate by plate.</span></h2>
+      </div>
+      <p class="sec-note rise d2 lead">Each house earns its page. We photograph light through the year, so what you see is the home in its truest hour.</p>
+    </div>
+
+    <div class="listings">
+
+      <!-- CARD 1 — wide -->
+      <article class="card card--wide rise">
+        <a class="card-link" href="#contact" aria-label="View The Long Meadow, Ashcombe Down, five point four million pounds">
+          <figure class="plate" data-cursor="hot">
+            <span class="plate-tag">By appointment</span>
+            <svg class="art" viewBox="0 0 1200 820" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a long single-storey glass pavilion in open meadow">
+              <defs>
+                <linearGradient id="c1a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6ddcb"/><stop offset="1" stop-color="#c8b48f"/></linearGradient>
+                <linearGradient id="c1g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ecdd"/><stop offset="1" stop-color="#8a6a4a"/></linearGradient>
+              </defs>
+              <rect width="1200" height="820" fill="url(#c1a)"/>
+              <path d="M0 520 Q300 470 600 510 T1200 500 V820 H0Z" fill="#b39a70"/>
+              <path d="M0 620 Q400 580 700 615 T1200 600 V820 H0Z" fill="#94794f"/>
+              <!-- pavilion -->
+              <rect x="230" y="380" width="760" height="200" fill="#241d17"/>
+              <rect x="255" y="405" width="710" height="150" fill="url(#c1g)"/>
+              <g stroke="#241d17" stroke-width="5">
+                <line x1="375" y1="405" x2="375" y2="555"/><line x1="495" y1="405" x2="495" y2="555"/>
+                <line x1="615" y1="405" x2="615" y2="555"/><line x1="735" y1="405" x2="735" y2="555"/>
+                <line x1="855" y1="405" x2="855" y2="555"/>
+              </g>
+              <rect x="210" y="360" width="800" height="24" fill="#0f0b08"/>
+              <rect class="duo duo-warm" width="1200" height="820" fill="#a8482b" opacity="0" style="mix-blend-mode:color"/>
+            </svg>
+            <span class="reveal-line" aria-hidden="true"></span>
+            <div class="plate-grain" aria-hidden="true"></div>
+          </figure>
+        </a>
+        <div class="card-body">
+          <div>
+            <h3>The Long Meadow</h3>
+            <p class="cloc">Ashcombe Down</p>
+          </div>
+          <p class="cprice">£5.40m</p>
+        </div>
+        <ul class="specs">
+          <li><b>4</b> bed</li><li><b>3</b> bath</li><li><b>2</b> reception</li><li><b>1.4</b> ha</li><li>Grade&nbsp;<b>II</b></li>
+        </ul>
+      </article>
+
+      <!-- CARD 2 — tall -->
+      <article class="card card--tall rise d1">
+        <a class="card-link" href="#contact" aria-label="View Slate & Cedar, Harrow Ghyll, two point one million pounds">
+          <figure class="plate" data-cursor="hot">
+            <span class="plate-tag">New</span>
+            <svg class="art" viewBox="0 0 700 950" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a tall gabled timber-and-slate town house">
+              <defs>
+                <linearGradient id="c2a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2c20"/><stop offset="1" stop-color="#7f5a3c"/></linearGradient>
+                <linearGradient id="c2g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ecdd"/><stop offset="1" stop-color="#c9694a"/></linearGradient>
+              </defs>
+              <rect width="700" height="950" fill="url(#c2a)"/>
+              <circle cx="180" cy="220" r="110" fill="#c9694a" opacity=".4"/>
+              <!-- gabled mass -->
+              <path d="M180 470 L350 300 L520 470 Z" fill="#1c1611"/>
+              <rect x="200" y="470" width="300" height="380" fill="#241d17"/>
+              <rect x="235" y="520" width="100" height="150" fill="url(#c2g)"/>
+              <rect x="365" y="520" width="100" height="150" fill="url(#c2g)"/>
+              <line x1="285" y1="520" x2="285" y2="670" stroke="#241d17" stroke-width="4"/>
+              <line x1="415" y1="520" x2="415" y2="670" stroke="#241d17" stroke-width="4"/>
+              <rect x="315" y="720" width="70" height="130" fill="#0f0b08"/>
+              <rect x="315" y="720" width="70" height="130" fill="url(#c2g)" opacity=".3"/>
+              <rect class="duo duo-warm" width="700" height="950" fill="#a8482b" opacity="0" style="mix-blend-mode:color"/>
+            </svg>
+            <span class="reveal-line" aria-hidden="true"></span>
+            <div class="plate-grain" aria-hidden="true"></div>
+          </figure>
+        </a>
+        <div class="card-body">
+          <div>
+            <h3>Slate &amp; Cedar</h3>
+            <p class="cloc">Harrow Ghyll</p>
+          </div>
+          <p class="cprice">£2.10m</p>
+        </div>
+        <ul class="specs">
+          <li><b>3</b> bed</li><li><b>2</b> bath</li><li>Timber&nbsp;frame</li><li>EPC&nbsp;<b>A</b></li>
+        </ul>
+      </article>
+
+      <!-- CARD 3 — half -->
+      <article class="card card--half rise">
+        <a class="card-link" href="#contact" aria-label="View The Reservoir Loft, Old Tannery Quarter, one point three five million pounds">
+          <figure class="plate" data-cursor="hot">
+            <svg class="art" viewBox="0 0 900 700" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a converted brick warehouse loft with arched windows">
+              <defs>
+                <linearGradient id="c3a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241d17"/><stop offset="1" stop-color="#6a4a34"/></linearGradient>
+                <linearGradient id="c3g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ecdd"/><stop offset="1" stop-color="#a8482b"/></linearGradient>
+              </defs>
+              <rect width="900" height="700" fill="url(#c3a)"/>
+              <rect x="120" y="150" width="660" height="500" fill="#1c1611"/>
+              <g fill="url(#c3g)">
+                <path d="M170 300 a55 55 0 0 1 110 0 v180 h-110Z"/>
+                <path d="M330 300 a55 55 0 0 1 110 0 v180 h-110Z"/>
+                <path d="M490 300 a55 55 0 0 1 110 0 v180 h-110Z"/>
+                <path d="M650 300 a55 55 0 0 1 110 0 v180 h-110Z"/>
+              </g>
+              <g stroke="#241d17" stroke-width="5">
+                <line x1="225" y1="248" x2="225" y2="480"/><line x1="385" y1="248" x2="385" y2="480"/>
+                <line x1="545" y1="248" x2="545" y2="480"/><line x1="705" y1="248" x2="705" y2="480"/>
+                <line x1="170" y1="390" x2="760" y2="390"/>
+              </g>
+              <rect x="100" y="130" width="700" height="26" fill="#0f0b08"/>
+              <rect class="duo duo-warm" width="900" height="700" fill="#a8482b" opacity="0" style="mix-blend-mode:color"/>
+            </svg>
+            <span class="reveal-line" aria-hidden="true"></span>
+            <div class="plate-grain" aria-hidden="true"></div>
+          </figure>
+        </a>
+        <div class="card-body">
+          <div>
+            <h3>The Reservoir Loft</h3>
+            <p class="cloc">Old Tannery Quarter</p>
+          </div>
+          <p class="cprice">£1.35m</p>
+        </div>
+        <ul class="specs">
+          <li><b>2</b> bed</li><li><b>2</b> bath</li><li><b>186</b> m²</li><li>Warehouse&nbsp;conv.</li>
+        </ul>
+      </article>
+
+      <!-- CARD 4 — half -->
+      <article class="card card--half rise d1">
+        <a class="card-link" href="#contact" aria-label="View Ferngate Cottage, Wren Valley, eight hundred ninety thousand pounds">
+          <figure class="plate" data-cursor="hot">
+            <span class="plate-tag">Under offer</span>
+            <svg class="art" viewBox="0 0 900 700" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a low stone cottage among trees">
+              <defs>
+                <linearGradient id="c4a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6ddcb"/><stop offset="1" stop-color="#a98b62"/></linearGradient>
+                <linearGradient id="c4g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ecdd"/><stop offset="1" stop-color="#c9694a"/></linearGradient>
+              </defs>
+              <rect width="900" height="700" fill="url(#c4a)"/>
+              <circle cx="700" cy="180" r="130" fill="#94794f" opacity=".5"/>
+              <circle cx="620" cy="230" r="90" fill="#7f5a3c" opacity=".55"/>
+              <path d="M0 480 Q450 430 900 480 V700 H0Z" fill="#94794f"/>
+              <path d="M250 470 L450 340 L650 470 Z" fill="#3a2c20"/>
+              <rect x="290" y="470" width="320" height="180" fill="#241d17"/>
+              <rect x="330" y="510" width="90" height="90" fill="url(#c4g)"/>
+              <rect x="480" y="510" width="90" height="90" fill="url(#c4g)"/>
+              <rect x="415" y="560" width="70" height="90" fill="#0f0b08"/>
+              <rect class="duo duo-warm" width="900" height="700" fill="#a8482b" opacity="0" style="mix-blend-mode:color"/>
+            </svg>
+            <span class="reveal-line" aria-hidden="true"></span>
+            <div class="plate-grain" aria-hidden="true"></div>
+          </figure>
+        </a>
+        <div class="card-body">
+          <div>
+            <h3>Ferngate Cottage</h3>
+            <p class="cloc">Wren Valley</p>
+          </div>
+          <p class="cprice">£0.89m</p>
+        </div>
+        <ul class="specs">
+          <li><b>3</b> bed</li><li><b>1</b> bath</li><li>Stone&nbsp;built</li><li>c.<b>1840</b></li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ NEIGHBORHOODS ============ -->
+  <section class="sec wrap" id="neighborhoods" aria-labelledby="hoods-title">
+    <div class="sec-head">
+      <div>
+        <p class="kicker rise"><span class="idx">02 —</span><span class="mono">Where we work</span></p>
+        <h2 class="sec-title rise d1" id="hoods-title">Nine <span class="em">neighborhoods</span>,<br>known by hand.</h2>
+      </div>
+      <p class="sec-note rise d2 lead">We only list where we have lived, walked, and lost afternoons. Local knowledge is the whole service.</p>
+    </div>
+
+    <div class="hoods rise">
+      <article class="hood" tabindex="0"><span class="hnum">— 01</span><span class="hglow" aria-hidden="true"></span>
+        <h3>Wren Valley</h3><p>River terraces and long-view farmhouses. Slow lanes, fast broadband, a station that still runs on time.</p>
+        <p class="hstat">Avg. £1.9m · 12 listings</p>
+      </article>
+      <article class="hood" tabindex="0"><span class="hnum">— 02</span><span class="hglow" aria-hidden="true"></span>
+        <h3>Old Tannery</h3><p>The quarter that industry left and the makers reclaimed. Loft conversions with the marks still showing.</p>
+        <p class="hstat">Avg. £1.2m · 7 listings</p>
+      </article>
+      <article class="hood" tabindex="0"><span class="hnum">— 03</span><span class="hglow" aria-hidden="true"></span>
+        <h3>Ashcombe Down</h3><p>Open chalk downland and the architect-designed houses that answer it. Wide skies, wider rooms.</p>
+        <p class="hstat">Avg. £3.4m · 9 listings</p>
+      </article>
+      <article class="hood" tabindex="0"><span class="hnum">— 04</span><span class="hglow" aria-hidden="true"></span>
+        <h3>Harrow Ghyll</h3><p>Wooded folds and modern timber builds tucked into the treeline. Quiet enough to hear the ghyll.</p>
+        <p class="hstat">Avg. £2.1m · 6 listings</p>
+      </article>
+      <article class="hood" tabindex="0"><span class="hnum">— 05</span><span class="hglow" aria-hidden="true"></span>
+        <h3>The Saltmarsh</h3><p>Estuary light and low, weather-tuned homes. For people who plan their day around the tide table.</p>
+        <p class="hstat">Avg. £1.5m · 4 listings</p>
+      </article>
+      <article class="hood" tabindex="0"><span class="hnum">— 06</span><span class="hglow" aria-hidden="true"></span>
+        <h3>Marrow Hill</h3><p>Our namesake ridge — Georgian townhouses stepping up the slope, each with a garden and a view worth the climb.</p>
+        <p class="hstat">Avg. £2.8m · 9 listings</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ STATS BAND ============ -->
+  <section class="stats" aria-labelledby="stats-title">
+    <div class="wrap">
+      <div class="g12">
+        <div class="sk">
+          <p class="kicker"><span class="idx">03 —</span><span class="mono">The record</span></p>
+          <h2 class="stat-head" id="stats-title">Small book. <span class="em">Long memory.</span></h2>
+        </div>
+        <hr class="rule sk" role="presentation">
+
+        <div class="stat rise">
+          <p class="num" data-count="14" data-suffix="">0</p>
+          <p class="lab">years placing homes across the valley</p>
+        </div>
+        <div class="stat rise d1">
+          <p class="num" data-count="98" data-suffix="%">0</p>
+          <p class="lab">of listings sold within their guide range</p>
+        </div>
+        <div class="stat rise d2">
+          <p class="num" data-count="47" data-suffix="">0</p>
+          <p class="lab">architecturally significant residences on the books</p>
+        </div>
+        <div class="stat rise d3">
+          <p class="num"><span data-count="1" data-suffix="">0</span><span class="u">.2b</span></p>
+          <p class="lab">in property carefully placed, in pounds</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AGENT / CTA ============ -->
+  <section class="sec agent wrap" id="practice" aria-labelledby="agent-title">
+    <div class="g12">
+      <figure class="agent-plate rise" aria-label="Portrait plate of the founding partner">
+        <div class="plate" data-cursor="hot">
+          <svg class="art" viewBox="0 0 700 875" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Editorial duotone portrait study of a person seated by tall studio windows">
+            <defs>
+              <linearGradient id="agBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a4a34"/><stop offset="1" stop-color="#241d17"/></linearGradient>
+              <radialGradient id="agLite" cx=".62" cy=".32" r=".7"><stop offset="0" stop-color="#c9694a" stop-opacity=".6"/><stop offset="1" stop-color="#c9694a" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect width="700" height="875" fill="url(#agBg)"/>
+            <rect width="700" height="875" fill="url(#agLite)"/>
+            <!-- window frame -->
+            <g stroke="#f4ecdd" stroke-opacity=".18" stroke-width="3" fill="none">
+              <rect x="380" y="70" width="260" height="640"/>
+              <line x1="510" y1="70" x2="510" y2="710"/><line x1="380" y1="300" x2="640" y2="300"/><line x1="380" y1="500" x2="640" y2="500"/>
+            </g>
+            <!-- figure -->
+            <g fill="#1c1611">
+              <ellipse cx="300" cy="300" rx="88" ry="98"/>
+              <path d="M170 875 C170 640 200 470 300 470 C400 470 430 640 430 875 Z"/>
+            </g>
+            <path d="M212 300 a88 98 0 0 1 176 0 a88 98 0 0 1 -176 0" fill="#3a2c20"/>
+            <ellipse cx="300" cy="310" rx="66" ry="80" fill="#5a4331"/>
+            <rect class="duo duo-warm" width="700" height="875" fill="#a8482b" opacity="0" style="mix-blend-mode:color"/>
+          </svg>
+          <div class="plate-grain" aria-hidden="true"></div>
+        </div>
+      </figure>
+
+      <div class="agent-copy">
+        <p class="kicker rise"><span class="idx">04 —</span><span class="mono">The practice</span></p>
+        <blockquote class="q rise d1" id="agent-title">“We would rather sell four houses a year <span class="em">exceptionally</span> than forty by the yard.”</blockquote>
+        <div class="sig rise d2">
+          <div class="who">
+            <b>Ines Marrow</b>
+            <span>Founding partner</span>
+          </div>
+          <span class="line" aria-hidden="true"></span>
+        </div>
+        <div class="agent-actions rise d3">
+          <a class="btn btn--fill" href="#contact" data-cursor="hot">Talk to a partner
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M6 3h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#listings" data-cursor="hot">See the collection</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT CTA ============ -->
+  <section class="cta wrap" id="contact" aria-labelledby="cta-title">
+    <p class="kicker rise" style="justify-content:center"><span class="idx">05 —</span><span class="mono">Register interest</span></p>
+    <h2 class="big rise d1" id="cta-title">Find the house<br>that <span class="em">keeps</span> you.</h2>
+    <form class="form rise d2" id="cta-form" novalidate>
+      <label class="vh" for="cta-email">Email address</label>
+      <input id="cta-email" name="email" type="email" inputmode="email" placeholder="you@address.com" required />
+      <button class="btn btn--fill" type="submit" data-cursor="hot">Join the list
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M6 3h7v7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+    </form>
+    <p class="fine rise d3">Private viewings, first-look listings, no noise. Unsubscribe any time.</p>
+    <p class="mono" id="cta-msg" role="status" aria-live="polite" style="margin-top:1rem;min-height:1.2em;text-align:center;color:var(--clay-deep)"></p>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer aria-labelledby="foot-title">
+  <div class="wrap">
+    <h2 class="foot-word" id="foot-title" aria-label="Marrowfield">Marrowfield</h2>
+    <div class="foot-cols">
+      <div class="fc wide">
+        <h4>Marrowfield</h4>
+        <p style="color:color-mix(in oklab,var(--paper) 78%, transparent);max-width:30ch">Property, considered. A boutique atelier for architecturally significant homes.</p>
+      </div>
+      <nav class="fc" aria-label="Explore">
+        <h4>Explore</h4>
+        <a href="#listings">Listings</a>
+        <a href="#neighborhoods">Neighborhoods</a>
+        <a href="#practice">The practice</a>
+        <a href="#contact">Register interest</a>
+      </nav>
+      <nav class="fc" aria-label="Studio">
+        <h4>Studio</h4>
+        <a href="#practice">Partners</a>
+        <a href="#practice">Valuations</a>
+        <a href="#contact">Sell with us</a>
+        <a href="#contact">Careers</a>
+      </nav>
+      <nav class="fc" aria-label="Elsewhere">
+        <h4>Elsewhere</h4>
+        <a href="#top">Journal</a>
+        <a href="#top">Instagram</a>
+        <a href="#top">LinkedIn</a>
+        <a href="#contact">+44 (0)20 7000 4611</a>
+      </nav>
+    </div>
+    <div class="foot-base">
+      <span>© 2011–2026 Marrowfield Atelier Ltd.</span>
+      <span>Regulated by the Property Ombudsman · A demo brand</span>
+      <span>Marrow Hill, GB</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var doc=document, root=doc.documentElement;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- PRELOADER ---------- */
+  (function(){
+    var pre=doc.getElementById('pre');
+    if(!pre||reduce){ if(pre){pre.style.display='none';} root.classList.add('ready'); start(); return; }
+    var bar=pre.querySelector('.pl-bar i'), count=pre.querySelector('.pl-count');
+    var letters=pre.querySelectorAll('.pl-word span');
+    letters.forEach(function(s,i){ s.style.transition='transform .7s cubic-bezier(.2,.7,.2,1) '+(i*0.035)+'s'; requestAnimationFrame(function(){ s.style.transform='translateY(0)'; }); });
+    var p=0, done=false;
+    var iv=setInterval(function(){
+      p += Math.max(1, Math.round((100-p)*0.14));
+      if(p>=100){ p=100; finish(); }
+      bar.style.right=(100-p)+'%';
+      count.textContent=('00'+p).slice(-3);
+    }, 55);
+    /* Wall-clock failsafe: never let a throttled timer trap the page behind the
+       overlay — dismiss within a bounded time no matter what. */
+    var guard=setTimeout(function(){ p=100; bar.style.right='0%'; count.textContent='100'; finish(); }, 2600);
+    function finish(){
+      if(done) return; done=true;
+      clearInterval(iv); clearTimeout(guard);
+      setTimeout(function(){ root.classList.add('ready'); start(); setTimeout(function(){ pre.style.display='none'; },700); }, 320);
+    }
+  })();
+
+  function start(){ initReveals(); }
+
+  /* ---------- HEADER STUCK ---------- */
+  var head=doc.getElementById('head');
+  var onScroll=function(){ if(head){ head.classList.toggle('stuck', window.scrollY>24); } };
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* ---------- MOBILE MENU ---------- */
+  var burger=doc.getElementById('burger'), mmenu=doc.getElementById('mmenu');
+  if(burger&&mmenu){
+    var toggle=function(open){
+      var willOpen = open!==undefined ? open : !mmenu.classList.contains('open');
+      mmenu.classList.toggle('open', willOpen);
+      burger.setAttribute('aria-expanded', willOpen?'true':'false');
+      mmenu.setAttribute('aria-hidden', willOpen?'false':'true');
+      burger.setAttribute('aria-label', willOpen?'Close menu':'Open menu');
+      doc.body.style.overflow = willOpen?'hidden':'';
+    };
+    burger.addEventListener('click', function(){ toggle(); });
+    mmenu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ toggle(false); }); });
+    addEventListener('keydown', function(e){ if(e.key==='Escape'&&mmenu.classList.contains('open')){ toggle(false); burger.focus(); } });
+  }
+
+  /* ---------- REVEALS + COUNTERS ---------- */
+  function initReveals(){
+    var rises=doc.querySelectorAll('.rise');
+    if(reduce || !('IntersectionObserver' in window)){
+      rises.forEach(function(el){ el.classList.add('in'); });
+      doc.querySelectorAll('[data-count]').forEach(function(el){ el.textContent=el.getAttribute('data-count')+(el.getAttribute('data-suffix')||''); });
+      return;
+    }
+    var ioFired=false;
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ ioFired=true; en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, {rootMargin:'0px 0px -12% 0px', threshold:0.12});
+    rises.forEach(function(el){ io.observe(el); });
+
+    var cio=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ ioFired=true; countUp(en.target); cio.unobserve(en.target); } });
+    }, {threshold:0.6});
+    doc.querySelectorAll('[data-count]').forEach(function(el){ cio.observe(el); });
+
+    /* Safety net: some embedded/headless renderers never emit intersections. If the
+       observer hasn't fired shortly after load, switch to a scroll/resize-driven
+       fallback so content is never trapped at opacity:0. */
+    function sweep(){
+      doc.querySelectorAll('.rise:not(.in)').forEach(function(el){
+        var r=el.getBoundingClientRect();
+        if(r.top < innerHeight*0.92 && r.bottom > 0){ el.classList.add('in'); io.unobserve(el); }
+      });
+      doc.querySelectorAll('[data-count]').forEach(function(el){
+        if(el.dataset.done) return;
+        var r=el.getBoundingClientRect();
+        if(r.top < innerHeight && r.bottom > 0){ countUp(el); cio.unobserve(el); }
+      });
+    }
+    setTimeout(function(){
+      if(ioFired) return;                 // observer works — no fallback needed
+      sweep();
+      addEventListener('scroll', sweep, {passive:true});
+      addEventListener('resize', sweep, {passive:true});
+    }, 1200);
+  }
+
+  function countUp(el){
+    if(el.dataset.done) return; el.dataset.done='1';
+    var end=parseFloat(el.getAttribute('data-count'))||0, suf=el.getAttribute('data-suffix')||'';
+    var t0=null, dur=1400;
+    function step(ts){
+      if(!t0) t0=ts;
+      var k=Math.min((ts-t0)/dur,1);
+      var e=1-Math.pow(1-k,3);
+      el.textContent=Math.round(end*e)+suf;
+      if(k<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ---------- CTA FORM ---------- */
+  var form=doc.getElementById('cta-form'), msg=doc.getElementById('cta-msg');
+  if(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var email=doc.getElementById('cta-email');
+      if(!email.value || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)){
+        msg.textContent='Please enter a valid email.'; email.focus(); return;
+      }
+      msg.textContent='Thank you — you are on the list. We’ll be in touch.';
+      form.reset();
+    });
+  }
+
+  /* ---------- CUSTOM CURSOR (desktop, fine pointer, motion ok) ---------- */
+  if(!reduce && matchMedia('(hover:hover) and (pointer:fine)').matches){
+    var dot=doc.querySelector('.cursor'), ring=doc.querySelector('.cursor-ring');
+    if(dot&&ring){
+      root.classList.add('cursor-on');
+      var mx=innerWidth/2, my=innerHeight/2, rx=mx, ry=my;
+      addEventListener('pointermove', function(e){ mx=e.clientX; my=e.clientY; dot.style.transform='translate('+mx+'px,'+my+'px) translate(-50%,-50%)'; }, {passive:true});
+      (function raf(){ rx+=(mx-rx)*0.16; ry+=(my-ry)*0.16; ring.style.transform='translate('+rx+'px,'+ry+'px) translate(-50%,-50%)'; requestAnimationFrame(raf); })();
+      var hot=doc.querySelectorAll('a,button,[data-cursor="hot"],input');
+      hot.forEach(function(el){
+        el.addEventListener('pointerenter', function(){ ring.classList.add('hot'); });
+        el.addEventListener('pointerleave', function(){ ring.classList.remove('hot'); });
+      });
+      addEventListener('pointerdown', function(){ ring.style.opacity='.25'; });
+      addEventListener('pointerup', function(){ ring.style.opacity=''; });
+    }
+  }
+})();
+</script>
+<noscript><style>#pre{display:none!important}.rise{opacity:1!important;transform:none!important}</style></noscript>
+</body>
+</html>

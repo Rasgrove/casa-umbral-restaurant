@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing — Payroll &amp; Pensions Bureau</title>
+<meta name="description" content="Demo template: a payroll pricing inner page — headcount slider that recomputes three plans at once, yearly saving shown as arithmetic, full feature comparison, fee schedule. Fictional demo brand, invented figures throughout.">
+<meta name="robots" content="noindex">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FAF7F2'/%3E%3Cpath d='M6 9h20M6 15h20M6 21h13' stroke='%231E1A15' stroke-width='1.6'/%3E%3Cpath d='M6 26h20' stroke='%232E7D52' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+/* ==================================================================
+   PAYROLL & PENSIONS BUREAU  —  "Numeric ledger restraint"
+   Warm paper · warm near-black ink · hairline rules only.
+   NO cards, NO shadows, NO elevation anywhere.
+   Colour does semantic work, never decoration:
+     ONE ledger green  = the recommended plan + money you keep
+     ONE muted oxblood = fees and deductions, nothing else
+   Motion budget: the recompute tick and nothing else.
+   All contrast ratios below were computed from the COMPOSITED colours.
+   ================================================================== */
+
+:root{
+  /* --- paper & ink (warm off-white, deliberately NOT the #F4F1EA cream) --- */
+  --paper:#FAF7F2;        /* ground */
+  --paper-2:#F1ECE3;      /* sunken band: rate card, fees, table head */
+  --ink:#1E1A15;          /* body ink       — 16.19:1 on paper · 14.70:1 on paper-2 */
+  --ink-2:#554E45;        /* secondary      —  7.67:1 on paper ·  6.97:1 on paper-2 */
+  --ink-3:#6A6257;        /* mono labels    —  5.62:1 on paper ·  5.10:1 on paper-2 */
+  --rule:#DCD4C8;         /* hairline, decorative separator */
+  --rule-2:#B4AB9C;       /* structural hairline */
+
+  /* --- ledger green: the recommended plan, and positive figures --- */
+  --pos:#2E7D52;          /* fill; white on it 5.03:1 · vs paper 4.71:1 (>3:1 UI) */
+  --pos-ink:#1A6440;      /* green as TEXT   — 6.68:1 paper · 6.07:1 paper-2 · 5.59:1 on --pos-tint */
+  --pos-tint:#DDE6DC;     /* SOLID composite of the green at 14% over --paper   */
+  --pos-tint-2:#D6DCCF;   /* SOLID composite of the green at 14% over --paper-2 */
+  --pos-soft:rgba(46,125,82,.16);   /* focus halo + recompute tick — decorative only */
+
+  /* --- oxblood: fees and deductions ONLY --- */
+  --fee-ink:#8A2E2E;      /* 7.83:1 on paper · 7.11:1 on paper-2 · 6.54:1 on --pos-tint */
+
+  --font-sans:'Instrument Sans','Helvetica Neue',Arial,system-ui,sans-serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,'SF Mono',Consolas,'Liberation Mono',monospace;
+
+  --step--2:clamp(.70rem,.68rem + .08vw,.76rem);
+  --step--1:clamp(.80rem,.78rem + .10vw,.88rem);
+  --step-0:clamp(.94rem,.90rem + .16vw,1.02rem);
+  --step-1:clamp(1.06rem,1.00rem + .26vw,1.24rem);
+  --step-2:clamp(1.28rem,1.15rem + .60vw,1.75rem);
+  --step-3:clamp(1.6rem,1.35rem + 1.15vw,2.5rem);
+  --step-hero:clamp(2rem,1.5rem + 2.4vw,3.5rem);
+  --step-fig:clamp(1.7rem,1.35rem + 1.5vw,2.6rem);
+
+  --pad:clamp(1rem,3.5vw,3rem);
+  --maxw:1180px;
+  --ease:cubic-bezier(.2,.6,.2,1);
+}
+
+*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+
+/* Universal reduced-motion net. Per-effect fallbacks sit further down,
+   AFTER this block, so they win on the properties that matter. */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+    scroll-behavior:auto !important;
+  }
+}
+@media (prefers-reduced-motion: no-preference){
+  html{ scroll-behavior:smooth; }
+}
+@media (prefers-contrast: more){
+  :root{ --rule:#B4AB9C; --rule-2:#6A6257; --ink-3:#554E45; }
+}
+
+html{ -webkit-text-size-adjust:100%; }
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--font-sans);
+  font-size:var(--step-0);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+svg{ display:block; max-width:100%; }
+a{ color:inherit; text-underline-offset:.18em; text-decoration-thickness:1px; }
+a:hover{ text-decoration-color:var(--pos); }
+
+/* every figure in this building is tabular — nothing shifts as numbers change */
+table,th,td,output,input,.mono,.fig{ font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1; }
+.mono{ font-family:var(--font-mono); }
+
+h1,h2,h3{ font-weight:600; line-height:1.14; letter-spacing:-.018em; text-wrap:balance; }
+h1{ font-size:var(--step-hero); letter-spacing:-.03em; }
+h2{ font-size:var(--step-3); }
+h3{ font-size:var(--step-1); }
+p{ text-wrap:pretty; }
+
+::selection{ background:var(--pos-soft); }
+
+/* ONE focus ring. Grounds it can land on, all recomputed:
+   --paper 16.19:1 · --paper-2 14.70:1 · --pos-tint 13.53:1 · --pos-tint-2 12.36:1
+   and, at offset 0 over the green button fill, --ink on --pos = 3.44:1 (>3:1). */
+:focus-visible{
+  outline:2px solid var(--ink);
+  outline-offset:2px;
+  box-shadow:0 0 0 4px var(--pos-soft);
+}
+
+.sr-only{
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; border:0;
+}
+.skip{
+  position:absolute; left:-9999px; top:0; z-index:200;
+  background:var(--ink); color:var(--paper); padding:.7rem 1rem; font-weight:600;
+}
+.skip:focus{ left:.5rem; top:.5rem; }
+
+.wrap{ width:100%; max-width:var(--maxw); margin-inline:auto; padding-inline:var(--pad); }
+.sec{ padding-block:clamp(2.25rem,5vw,4rem); border-top:1px solid var(--rule-2); }
+.sec--tint{ background:var(--paper-2); }
+
+/* section folio: the ledger's own running head */
+.folio{
+  display:flex; flex-wrap:wrap; gap:.35rem 1.1rem; align-items:baseline;
+  font-family:var(--font-mono); font-size:var(--step--2);
+  letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3);
+  margin-bottom:1.1rem;
+}
+.folio .n{ color:var(--ink); font-weight:600; }
+.lede{ max-width:62ch; color:var(--ink-2); font-size:var(--step-1); margin-top:.7rem; }
+.note{ font-size:var(--step--1); color:var(--ink-2); max-width:70ch; }
+.pos{ color:var(--pos-ink); font-weight:600; }
+.fee{ color:var(--fee-ink); font-weight:600; }
+.sample{
+  font-family:var(--font-mono); font-size:var(--step--2); letter-spacing:.1em;
+  text-transform:uppercase; color:var(--ink-3); border:1px solid var(--rule-2);
+  padding:.05em .4em; white-space:nowrap;
+}
+
+/* ------------------------------------------------ header ------------ */
+.hdr{
+  position:sticky; top:0; z-index:60;
+  background:var(--paper); border-bottom:1px solid var(--rule-2);
+}
+.hdr__in{
+  display:flex; flex-wrap:wrap; gap:.5rem 1.4rem; align-items:center;
+  justify-content:space-between; padding-block:.7rem;
+}
+.mark{ display:flex; align-items:center; gap:.6rem; font-weight:600; letter-spacing:-.02em; text-decoration:none; }
+.mark svg{ width:26px; height:26px; flex:none; }
+.nav{ display:flex; flex-wrap:wrap; gap:.35rem 1.25rem; font-size:var(--step--1); }
+.nav a{ text-decoration:none; color:var(--ink-2); padding-block:.35rem; }
+.nav a:hover{ color:var(--ink); text-decoration:underline; }
+.nav a[aria-current="page"]{ color:var(--ink); font-weight:600; box-shadow:inset 0 -2px 0 var(--pos); }
+
+/* ------------------------------------------------ hero -------------- */
+.hero{ min-height:52svh; display:flex; align-items:center; padding-block:clamp(2rem,6vw,4.5rem); }
+.hero__grid{ display:grid; gap:clamp(1.5rem,4vw,3rem); grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); align-items:start; }
+@media (max-width:860px){ .hero__grid{ grid-template-columns:1fr; } }
+
+/* the answer-first band — first thing under the H1, before any preamble */
+.answer{
+  border-top:3px solid var(--pos); border-bottom:1px solid var(--rule-2);
+  padding-block:1rem; margin-top:1.4rem; max-width:64ch;
+}
+.answer p{ font-size:var(--step-1); line-height:1.5; }
+.answer .k{ font-weight:600; }
+
+.facts{ font-size:var(--step--1); }
+.facts div{ display:flex; justify-content:space-between; gap:1rem; padding-block:.5rem; border-bottom:1px solid var(--rule); }
+.facts dt{ color:var(--ink-3); }
+.facts dd{ text-align:right; font-family:var(--font-mono); }
+
+/* ------------------------------------------------ controls ---------- */
+.ctrl{ display:grid; gap:1.5rem 2.5rem; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); align-items:end; padding-block:1.4rem; border-bottom:1px solid var(--rule-2); }
+@media (max-width:760px){ .ctrl{ grid-template-columns:1fr; align-items:stretch; } }
+.ctrl label.big{ display:block; font-weight:600; margin-bottom:.35rem; }
+.ctrl .hint{ font-size:var(--step--1); color:var(--ink-2); }
+.heads-row{ display:flex; align-items:baseline; gap:.6rem; }
+.heads-row output{ font-family:var(--font-mono); font-size:var(--step-2); font-weight:600; }
+input[type="range"]{
+  width:100%; min-height:44px; accent-color:var(--pos); background:transparent; margin-top:.2rem;
+}
+.scale{ display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:var(--step--2); color:var(--ink-3); }
+
+.seg{ border:0; }
+.seg legend{ font-weight:600; margin-bottom:.35rem; }
+.seg__row{ display:flex; }
+.seg input{ position:absolute; opacity:0; pointer-events:none; width:1px; height:1px; }
+/* the control's own boundary is a UI boundary, so it is drawn in --ink-3
+   (5.62:1 on paper · 5.10:1 on paper-2), not in the decorative hairline
+   --rule-2, which is only 2.13:1 against paper and would fail 1.4.11. */
+.seg label{
+  display:block; padding:.6rem 1rem; min-height:44px; cursor:pointer;
+  border:1px solid var(--ink-3); font-size:var(--step--1); text-align:center; flex:1 1 auto;
+}
+.seg label + input + label{ border-left:0; }
+.seg input:checked + label{ background:var(--pos-tint); border-color:var(--pos); font-weight:600; }
+.seg input:focus-visible + label{ outline:2px solid var(--ink); outline-offset:2px; box-shadow:0 0 0 4px var(--pos-soft); }
+
+/* ------------------------------------------------ tiers ------------- */
+.tiers{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:0; }
+.tier{
+  padding:1.4rem 1.25rem 1.6rem;
+  border-right:1px solid var(--rule); border-top:3px solid transparent;
+  display:flex; flex-direction:column; gap:.55rem;
+}
+.tier:last-child{ border-right:0; }
+.tier--rec{ background:var(--pos-tint); border-top-color:var(--pos); }
+.tier__flag{ font-family:var(--font-mono); font-size:var(--step--2); letter-spacing:.11em; text-transform:uppercase; color:var(--ink-3); }
+.tier--rec .tier__flag{ color:var(--pos-ink); font-weight:600; }
+.tier__what{ color:var(--ink-2); font-size:var(--step--1); min-height:3.2em; }
+.amt{ display:flex; align-items:baseline; flex-wrap:wrap; gap:.4rem; margin-top:.3rem; }
+.fig{ font-size:var(--step-fig); font-weight:600; letter-spacing:-.03em; padding-inline:.1em; }
+.amt__per{ font-size:var(--step--1); color:var(--ink-2); }
+.calc,.save{ font-size:var(--step--2); line-height:1.5; color:var(--ink-2); }
+.tier--rec .calc,.tier--rec .save{ color:var(--ink-2); }
+.save b{ font-weight:600; }
+.btn{
+  display:inline-block; margin-top:auto; align-self:start;
+  background:var(--pos); color:#FFFFFF; text-decoration:none;
+  padding:.7rem 1.15rem; min-height:44px; font-weight:600; font-size:var(--step--1);
+  border:1px solid var(--pos);
+}
+.btn:hover{ background:var(--pos-ink); border-color:var(--pos-ink); }
+/* same reasoning as .seg label: a button outline is a UI boundary (>=3:1) */
+.btn--quiet{ background:transparent; color:var(--ink); border-color:var(--ink-3); }
+.btn--quiet:hover{ background:var(--paper-2); color:var(--ink); border-color:var(--ink); }
+
+/* the recompute tick — the page's ONLY animation */
+@keyframes ledger-tick{ from{ background:var(--pos-soft); } to{ background:transparent; } }
+.fig.tick{ animation:ledger-tick .42s var(--ease) 1; }
+/* per-effect reduced-motion fallback: an INSTANT tint, cleared by the same
+   timer that clears the class — no animation, same feedback. */
+@media (prefers-reduced-motion: reduce){
+  .fig.tick{ animation:none; background:var(--pos-soft); }
+}
+
+@media (max-width:860px){
+  .tiers{ grid-template-columns:1fr; }
+  .tier{ border-right:0; border-bottom:1px solid var(--rule-2); }
+  .tier:last-child{ border-bottom:0; }
+  .tier__what{ min-height:0; }
+}
+
+/* ------------------------------------------------ plain tables ------ */
+.tbl-scroll{ overflow-x:auto; }
+table.rate,table.fees{ width:100%; border-collapse:collapse; font-size:var(--step--1); min-width:520px; }
+table.rate caption,table.fees caption,table.cmp caption{
+  text-align:left; font-family:var(--font-mono); font-size:var(--step--2);
+  letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3); padding-bottom:.6rem;
+}
+.rate th,.rate td,.fees th,.fees td{ text-align:left; padding:.55rem .75rem; border-bottom:1px solid var(--rule); vertical-align:top; }
+.rate thead th,.fees thead th{ border-bottom:1px solid var(--rule-2); font-size:var(--step--2); letter-spacing:.06em; text-transform:uppercase; color:var(--ink-3); }
+.rate td.n,.fees td.n,.rate th.n,.fees th.n{ text-align:right; font-family:var(--font-mono); white-space:nowrap; }
+.rate tbody th{ font-weight:600; }
+.fees tbody th{ font-weight:400; color:var(--ink); }
+
+/* ------------------------------------------------ comparison -------- */
+/* Two sticky axes. The wrapper is the scroll container in BOTH axes, so the
+   sticky header has something to stick to — a wrapper with only overflow-x
+   and no height limit gives the thead nothing to scroll against, and the
+   vertical stickiness silently does nothing. */
+.cmp-scroll{
+  overflow:auto; overscroll-behavior:contain;
+  max-height:min(74svh,640px);
+  border:1px solid var(--rule-2);
+  background:var(--paper);
+}
+table.cmp{ width:100%; min-width:760px; border-collapse:separate; border-spacing:0; font-size:var(--step--1); }
+.cmp caption{ padding:.6rem .75rem; background:var(--paper); border-bottom:1px solid var(--rule-2); }
+.cmp th,.cmp td{ text-align:left; padding:.6rem .9rem; border-bottom:1px solid var(--rule); vertical-align:top; }
+.cmp thead th{
+  position:sticky; top:0; z-index:3;
+  background:var(--paper-2); border-bottom:1px solid var(--rule-2);
+  font-size:var(--step-0); vertical-align:bottom;
+}
+.cmp thead th.p2{ background:var(--pos-tint-2); }
+.cmp tbody th[scope="row"]{
+  position:sticky; left:0; z-index:2;
+  background:var(--paper); border-right:1px solid var(--rule-2);
+  min-width:13rem; font-weight:400; color:var(--ink);
+}
+.cmp thead th:first-child{ left:0; z-index:4; border-right:1px solid var(--rule-2); font-size:var(--step--2); letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3); }
+.cmp td{ min-width:11rem; }
+.cmp td.p2{ background:var(--pos-tint); }
+.cmp .rec-flag{ display:block; font-family:var(--font-mono); font-size:var(--step--2); letter-spacing:.1em; text-transform:uppercase; color:var(--pos-ink); font-weight:600; }
+.cmp th.grp{
+  background:var(--paper-2); border-bottom:1px solid var(--rule-2); border-top:1px solid var(--rule-2);
+  font-family:var(--font-mono); font-size:var(--step--2); letter-spacing:.12em; text-transform:uppercase; color:var(--ink-2);
+}
+.cmp th.grp span{ position:sticky; left:.9rem; display:inline-block; }
+.cmp .no{ color:var(--ink-3); }
+/* a "Not included" inside the recommended column sits on --pos-tint, where
+   --ink-3 measures 4.70:1 — AA, but only just; --ink-2 is 6.41:1 there. */
+.cmp .p2 .no{ color:var(--ink-2); }
+.cmp td::before{ content:none; }
+
+/* under 720px the SAME DOM restacks into one card per PLAN — no duplicated
+   markup, no second table. Row headers and group rows go display:none and
+   are restored, three times over, by td::before printing data-label
+   ("Group · Criterion"). Nothing here depends on JS. */
+@media (max-width:719.98px){
+  .cmp-scroll{ overflow:visible; max-height:none; border:0; }
+  table.cmp{ display:grid; grid-template-columns:1fr; min-width:0; }
+  .cmp caption{ order:-1; border:1px solid var(--rule-2); border-bottom:0; }
+  .cmp thead,.cmp tbody,.cmp tr{ display:contents; }
+  .cmp tbody th[scope="row"],.cmp th.grp{ display:none; }
+  .cmp thead th{ position:static; }
+  .cmp thead th:first-child{ order:0; background:var(--paper); border:1px solid var(--rule-2); border-block:0; }
+  .cmp thead th.p1,.cmp thead th.p2,.cmp thead th.p3{
+    margin-top:1.25rem; border:1px solid var(--rule-2); border-bottom:1px solid var(--rule-2);
+  }
+  .cmp td{
+    display:flex; justify-content:space-between; gap:1rem; min-width:0;
+    border-left:1px solid var(--rule-2); border-right:1px solid var(--rule-2);
+  }
+  .cmp td::before{
+    content:attr(data-label); color:var(--ink-3); flex:1 1 55%;
+  }
+  .cmp td.p2::before{ color:var(--ink-2); }
+  .cmp td > *,.cmp td{ text-align:right; }
+  .cmp td::before{ text-align:left; }
+  .cmp .p1{ order:1; } .cmp .p2{ order:2; } .cmp .p3{ order:3; }
+}
+
+/* ------------------------------------------------ steps / faq ------- */
+.steps{ counter-reset:step; display:grid; gap:0; margin-top:1.2rem; }
+.steps li{ list-style:none; display:grid; grid-template-columns:3.5rem minmax(0,1fr) 9rem; gap:1rem; padding-block:1rem; border-bottom:1px solid var(--rule); }
+.steps li::before{
+  counter-increment:step; content:counter(step,decimal-leading-zero);
+  font-family:var(--font-mono); color:var(--pos-ink); font-weight:600;
+}
+.steps h3{ font-size:var(--step-0); }
+.steps p{ font-size:var(--step--1); color:var(--ink-2); grid-column:2; }
+.steps .when{ font-family:var(--font-mono); font-size:var(--step--2); color:var(--ink-3); text-align:right; }
+@media (max-width:640px){
+  .steps li{ grid-template-columns:2.5rem minmax(0,1fr); }
+  .steps .when{ grid-column:2; text-align:left; }
+}
+
+.faq{ max-width:74ch; margin-top:1.2rem; }
+.faq details{ border-bottom:1px solid var(--rule); }
+.faq summary{ cursor:pointer; padding-block:.9rem; font-weight:600; list-style-position:outside; }
+.faq summary::marker{ color:var(--pos-ink); }
+.faq details p{ padding-bottom:1rem; color:var(--ink-2); font-size:var(--step--1); max-width:66ch; }
+
+.two{ display:grid; gap:clamp(1.5rem,4vw,3rem); grid-template-columns:repeat(2,minmax(0,1fr)); }
+@media (max-width:800px){ .two{ grid-template-columns:1fr; } }
+
+.ftr{ border-top:1px solid var(--rule-2); padding-block:2rem 3rem; font-size:var(--step--1); color:var(--ink-2); }
+.ftr .demo{ border:1px solid var(--rule-2); padding:.9rem 1rem; max-width:78ch; margin-top:1rem; }
+
+@media (forced-colors: active){
+  .tier--rec{ outline:3px solid CanvasText; outline-offset:-3px; }
+  .cmp th.p2,.cmp td.p2{ outline:1px solid CanvasText; outline-offset:-1px; }
+  .seg input:checked + label{ background:Highlight; color:HighlightText; forced-color-adjust:none; }
+  .btn{ border:2px solid ButtonText; }
+  .answer{ border-top-width:3px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a class="mark" href="index.html">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path d="M4 8h24M4 14h24M4 20h16" fill="none" stroke="#1E1A15" stroke-width="1.6"/>
+        <path d="M4 26h24" fill="none" stroke="#2E7D52" stroke-width="3"/>
+      </svg>
+      <span>Payroll &amp; Pensions Bureau</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html">Overview</a>
+      <a href="pricing.html" aria-current="page">Pricing</a>
+      <a href="#fees">Fee schedule</a>
+      <a href="#move">Switching</a>
+      <a href="#contact">Talk to us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============================ 01 · hero + answer-first band ====== -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div>
+        <p class="folio"><span class="n">01</span> <span>Pricing · rate card 2026/27</span> <span class="sample">demo figures</span></p>
+        <h1>What payroll costs here, worked out in front of you</h1>
+
+        <div class="answer">
+          <p>Under ten people and you already run your own payroll? Take <span class="k">Self-run</span>. Between ten and 250, with pensions and new starters most months, take <span class="k">Assisted</span> — that is what nearly every client on our books picks. Choose <span class="k">Fully managed</span> only if nobody in-house wants to press submit. Over 250, talk to us.</p>
+        </div>
+
+        <p class="note" style="margin-top:1.1rem">Every figure on this page is in pounds sterling and excludes VAT. Move the headcount and all three plans recompute together, so you are comparing the same month across the row rather than three headline prices set at three different sizes.</p>
+      </div>
+
+      <dl class="facts">
+        <div><dt>Billing</dt><dd>Monthly or yearly</dd></div>
+        <div><dt>Currency</dt><dd>GBP, ex VAT</dd></div>
+        <div><dt>Minimum term</dt><dd>None</dd></div>
+        <div><dt>Notice</dt><dd>30 days</dd></div>
+        <div><dt>Billed on</dt><dd>People actually paid</dd></div>
+        <div><dt>Rate card valid</dt><dd>6 Apr 2026 &ndash; 5 Apr 2027</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============================ 02 · the calculator =============== -->
+  <section class="sec" id="plans" aria-labelledby="plans-h">
+    <div class="wrap">
+      <p class="folio"><span class="n">02</span> <span>Three plans, one headcount</span></p>
+      <h2 id="plans-h">Set your headcount</h2>
+
+      <noscript>
+        <p class="note" style="margin-top:1rem;border:1px solid var(--rule-2);padding:.9rem 1rem">
+          JavaScript is off, so the slider and the yearly switch do nothing here. The figures below are the real ones for
+          <strong>25 people, billed monthly</strong>. Every rate used to build them is printed in the rate card in section 03,
+          so any headcount can be worked out by hand from four numbers.
+        </p>
+      </noscript>
+
+      <div class="ctrl">
+        <div>
+          <label class="big" for="heads">People on the payroll</label>
+          <div class="heads-row">
+            <output id="heads-out" for="heads">25</output>
+            <span class="hint">paid in a typical month</span>
+          </div>
+          <input type="range" id="heads" name="heads" min="1" max="300" step="1" value="25" aria-describedby="heads-hint">
+          <div class="scale" aria-hidden="true"><span>1</span><span>50</span><span>150</span><span>300</span></div>
+          <p class="hint" id="heads-hint">Charged on the number actually paid in each run, not on your contracted headcount. Person 51 onward is charged at 80% of the per-person rate.</p>
+        </div>
+
+        <fieldset class="seg">
+          <legend>Billing cycle</legend>
+          <div class="seg__row">
+            <input type="radio" name="cycle" id="c-m" value="monthly" checked>
+            <label for="c-m">Monthly</label>
+            <input type="radio" name="cycle" id="c-y" value="annual">
+            <label for="c-y">Yearly</label>
+          </div>
+          <p class="hint" style="margin-top:.5rem">Yearly billing charges 10.5 months for 12. The saving is printed as arithmetic on each plan, not as a percentage.</p>
+        </fieldset>
+      </div>
+
+      <p class="sr-only" id="calc-live" aria-live="polite"></p>
+
+      <div class="tiers">
+        <article class="tier" data-tier="self" data-name="Self-run" data-base="1900" data-rate="240" aria-labelledby="t1-name">
+          <p class="tier__flag">Under 10 people</p>
+          <h3 id="t1-name">Self-run</h3>
+          <p class="tier__what">The software, the filings and the pension file. You run it, you check it, you submit it.</p>
+          <p class="amt"><span class="fig" data-fig>&pound;79.00</span> <span class="amt__per" data-per>a month</span></p>
+          <p class="calc mono" data-calc>&pound;19.00 base + 25 &times; &pound;2.40 each, a month</p>
+          <p class="save mono"><span data-save-lead>Yearly instead:</span> <span data-save-expr>12 &times; this = &pound;948.00 &minus; &pound;829.50</span> = <b class="pos" data-save-keep>&pound;118.50</b> you keep</p>
+          <a class="btn btn--quiet" href="#contact">Start on Self-run</a>
+        </article>
+
+        <article class="tier tier--rec" data-tier="rec" data-name="Assisted" data-base="3900" data-rate="420" aria-labelledby="t2-name">
+          <p class="tier__flag">Recommended &middot; 10&ndash;250 people</p>
+          <h3 id="t2-name">Assisted</h3>
+          <p class="tier__what">We reconcile and check every run before it leaves. You still press submit, and you keep the audit trail.</p>
+          <p class="amt"><span class="fig" data-fig>&pound;144.00</span> <span class="amt__per" data-per>a month</span></p>
+          <p class="calc mono" data-calc>&pound;39.00 base + 25 &times; &pound;4.20 each, a month</p>
+          <p class="save mono"><span data-save-lead>Yearly instead:</span> <span data-save-expr>12 &times; this = &pound;1,728.00 &minus; &pound;1,512.00</span> = <b class="pos" data-save-keep>&pound;216.00</b> you keep</p>
+          <a class="btn" href="#contact">Start on Assisted</a>
+        </article>
+
+        <article class="tier" data-tier="managed" data-name="Fully managed" data-base="8900" data-rate="750" aria-labelledby="t3-name">
+          <p class="tier__flag">No in-house payroller</p>
+          <h3 id="t3-name">Fully managed</h3>
+          <p class="tier__what">A named payroller runs the schedule, files it, and calls you when something needs a decision.</p>
+          <p class="amt"><span class="fig" data-fig>&pound;276.50</span> <span class="amt__per" data-per>a month</span></p>
+          <p class="calc mono" data-calc>&pound;89.00 base + 25 &times; &pound;7.50 each, a month</p>
+          <p class="save mono"><span data-save-lead>Yearly instead:</span> <span data-save-expr>12 &times; this = &pound;3,318.00 &minus; &pound;2,903.25</span> = <b class="pos" data-save-keep>&pound;414.75</b> you keep</p>
+          <a class="btn btn--quiet" href="#contact">Start on Fully managed</a>
+        </article>
+      </div>
+
+      <p class="note" id="over-note" style="margin-top:1.1rem">
+        <strong>Over 250 people, or more than one PAYE scheme?</strong> The rate card stops being the right answer at that
+        point &mdash; group structures, multiple schemes and heavy CIS work get quoted. <a href="#contact">Send us the shape of it</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================ 03 · rate card ==================== -->
+  <section class="sec sec--tint" id="build" aria-labelledby="build-h">
+    <div class="wrap">
+      <p class="folio"><span class="n">03</span> <span>How the figure is built</span></p>
+      <h2 id="build-h">The four numbers behind every price above</h2>
+      <p class="lede">No hidden multiplier and no sales-led discount. A monthly figure is a base fee plus a per-person rate, tapered above 50 people. A yearly figure is that monthly figure &times; 10.5.</p>
+
+      <div class="tbl-scroll" style="margin-top:1.4rem">
+        <table class="rate">
+          <caption>Rate card &mdash; valid 6 April 2026 to 5 April 2027 &middot; GBP, ex VAT</caption>
+          <thead>
+            <tr>
+              <th scope="col">Plan</th>
+              <th scope="col" class="n">Base, a month</th>
+              <th scope="col" class="n">Person 1&ndash;50</th>
+              <th scope="col" class="n">Person 51+</th>
+              <th scope="col">Billed yearly</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Self-run</th><td class="n">&pound;19.00</td><td class="n">&pound;2.40</td><td class="n">&pound;1.92</td><td>10.5 &times; the monthly figure</td></tr>
+            <tr><th scope="row">Assisted</th><td class="n">&pound;39.00</td><td class="n">&pound;4.20</td><td class="n">&pound;3.36</td><td>10.5 &times; the monthly figure</td></tr>
+            <tr><th scope="row">Fully managed</th><td class="n">&pound;89.00</td><td class="n">&pound;7.50</td><td class="n">&pound;6.00</td><td>10.5 &times; the monthly figure</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top:1rem">Worked example, Assisted at 80 people: &pound;39.00 + (50 &times; &pound;4.20) + (30 &times; &pound;3.36) = <span class="mono">&pound;349.80</span> a month, or <span class="mono">&pound;3,672.90</span> billed yearly. <span class="sample">demo figures</span></p>
+    </div>
+  </section>
+
+  <!-- ============================ 04 · comparison =================== -->
+  <section class="sec" id="compare" aria-labelledby="compare-h">
+    <div class="wrap">
+      <p class="folio"><span class="n">04</span> <span>Line by line</span></p>
+      <h2 id="compare-h">What each plan actually does</h2>
+      <p class="lede">Twenty lines, no ticks. Where something costs money it says what it costs; where it is not included it says so in words.</p>
+
+      <div class="cmp-scroll" style="margin-top:1.4rem" tabindex="0" role="region" aria-labelledby="compare-h">
+        <table class="cmp">
+          <caption>Feature comparison &mdash; scroll the table sideways to reach Fully managed</caption>
+          <thead>
+            <tr>
+              <th scope="col">What&nbsp;you&nbsp;get</th>
+              <th scope="col" class="p1">Self-run</th>
+              <th scope="col" class="p2">Assisted <span class="rec-flag">Recommended</span></th>
+              <th scope="col" class="p3">Fully managed</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr><th class="grp" colspan="4" scope="rowgroup"><span>Running payroll</span></th></tr>
+            <tr>
+              <th scope="row">Pay runs a month</th>
+              <td class="p1" data-label="Running payroll · Pay runs a month">Unlimited</td>
+              <td class="p2" data-label="Running payroll · Pay runs a month">Unlimited</td>
+              <td class="p3" data-label="Running payroll · Pay runs a month">Unlimited</td>
+            </tr>
+            <tr>
+              <th scope="row">Who presses submit</th>
+              <td class="p1" data-label="Running payroll · Who presses submit">You</td>
+              <td class="p2" data-label="Running payroll · Who presses submit">You, after our check</td>
+              <td class="p3" data-label="Running payroll · Who presses submit">Us</td>
+            </tr>
+            <tr>
+              <th scope="row">Payslips</th>
+              <td class="p1" data-label="Running payroll · Payslips">Portal and PDF</td>
+              <td class="p2" data-label="Running payroll · Payslips">Portal and PDF</td>
+              <td class="p3" data-label="Running payroll · Payslips">Portal, PDF, or posted at <span class="fee">&pound;1.10</span> each</td>
+            </tr>
+            <tr>
+              <th scope="row">Off-cycle run</th>
+              <td class="p1" data-label="Running payroll · Off-cycle run"><span class="fee">&pound;15.00</span> each</td>
+              <td class="p2" data-label="Running payroll · Off-cycle run"><span class="fee">&pound;15.00</span> each</td>
+              <td class="p3" data-label="Running payroll · Off-cycle run">Two a year, then <span class="fee">&pound;15.00</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Deadline reminders</th>
+              <td class="p1" data-label="Running payroll · Deadline reminders">Email</td>
+              <td class="p2" data-label="Running payroll · Deadline reminders">Email and SMS</td>
+              <td class="p3" data-label="Running payroll · Deadline reminders">Your payroller calls</td>
+            </tr>
+          </tbody>
+
+          <tbody>
+            <tr><th class="grp" colspan="4" scope="rowgroup"><span>Pensions and deductions</span></th></tr>
+            <tr>
+              <th scope="row">Auto-enrolment assessment</th>
+              <td class="p1" data-label="Pensions · Auto-enrolment assessment"><span class="pos">Included</span></td>
+              <td class="p2" data-label="Pensions · Auto-enrolment assessment"><span class="pos">Included</span></td>
+              <td class="p3" data-label="Pensions · Auto-enrolment assessment"><span class="pos">Included</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Pension file to your provider</th>
+              <td class="p1" data-label="Pensions · Pension file to your provider">You upload it</td>
+              <td class="p2" data-label="Pensions · Pension file to your provider">We upload it</td>
+              <td class="p3" data-label="Pensions · Pension file to your provider">We upload it</td>
+            </tr>
+            <tr>
+              <th scope="row">Three-yearly re-enrolment</th>
+              <td class="p1" data-label="Pensions · Three-yearly re-enrolment">Guided, you file</td>
+              <td class="p2" data-label="Pensions · Three-yearly re-enrolment">We file it</td>
+              <td class="p3" data-label="Pensions · Three-yearly re-enrolment">We file it</td>
+            </tr>
+            <tr>
+              <th scope="row">Attachment of earnings orders</th>
+              <td class="p1" data-label="Pensions · Attachment of earnings orders"><span class="no">Not included</span></td>
+              <td class="p2" data-label="Pensions · Attachment of earnings orders"><span class="pos">Included</span></td>
+              <td class="p3" data-label="Pensions · Attachment of earnings orders"><span class="pos">Included</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Salary sacrifice schemes</th>
+              <td class="p1" data-label="Pensions · Salary sacrifice schemes"><span class="no">Not included</span></td>
+              <td class="p2" data-label="Pensions · Salary sacrifice schemes">Up to two schemes</td>
+              <td class="p3" data-label="Pensions · Salary sacrifice schemes"><span class="pos">Included</span></td>
+            </tr>
+          </tbody>
+
+          <tbody>
+            <tr><th class="grp" colspan="4" scope="rowgroup"><span>Year end and compliance</span></th></tr>
+            <tr>
+              <th scope="row">RTI submissions (FPS, EPS)</th>
+              <td class="p1" data-label="Year end · RTI submissions"><span class="pos">Included</span></td>
+              <td class="p2" data-label="Year end · RTI submissions"><span class="pos">Included</span></td>
+              <td class="p3" data-label="Year end · RTI submissions"><span class="pos">Included</span></td>
+            </tr>
+            <tr>
+              <th scope="row">P60s at year end</th>
+              <td class="p1" data-label="Year end · P60s at year end"><span class="pos">Included</span></td>
+              <td class="p2" data-label="Year end · P60s at year end"><span class="pos">Included</span></td>
+              <td class="p3" data-label="Year end · P60s at year end"><span class="pos">Included</span></td>
+            </tr>
+            <tr>
+              <th scope="row">P11D benefits return</th>
+              <td class="p1" data-label="Year end · P11D benefits return"><span class="fee">&pound;6.00</span> a person</td>
+              <td class="p2" data-label="Year end · P11D benefits return"><span class="fee">&pound;6.00</span> a person</td>
+              <td class="p3" data-label="Year end · P11D benefits return">Ten free, then <span class="fee">&pound;6.00</span></td>
+            </tr>
+            <tr>
+              <th scope="row">CIS subcontractor return</th>
+              <td class="p1" data-label="Year end · CIS subcontractor return"><span class="no">Not included</span></td>
+              <td class="p2" data-label="Year end · CIS subcontractor return"><span class="fee">&pound;12.00</span> a month</td>
+              <td class="p3" data-label="Year end · CIS subcontractor return"><span class="pos">Included</span></td>
+            </tr>
+            <tr>
+              <th scope="row">HMRC enquiry support</th>
+              <td class="p1" data-label="Year end · HMRC enquiry support"><span class="no">Not included</span></td>
+              <td class="p2" data-label="Year end · HMRC enquiry support">Two hours a year</td>
+              <td class="p3" data-label="Year end · HMRC enquiry support">Unlimited</td>
+            </tr>
+          </tbody>
+
+          <tbody>
+            <tr><th class="grp" colspan="4" scope="rowgroup"><span>People and support</span></th></tr>
+            <tr>
+              <th scope="row">Support response</th>
+              <td class="p1" data-label="Support · Support response">Email, two working days</td>
+              <td class="p2" data-label="Support · Support response">Email and phone, next day</td>
+              <td class="p3" data-label="Support · Support response">Named payroller, same day</td>
+            </tr>
+            <tr>
+              <th scope="row">Onboarding and parallel run</th>
+              <td class="p1" data-label="Support · Onboarding and parallel run">Self-serve</td>
+              <td class="p2" data-label="Support · Onboarding and parallel run">Guided, one parallel run</td>
+              <td class="p3" data-label="Support · Onboarding and parallel run">Managed, two parallel runs</td>
+            </tr>
+            <tr>
+              <th scope="row">Employee self-service</th>
+              <td class="p1" data-label="Support · Employee self-service"><span class="pos">Included</span></td>
+              <td class="p2" data-label="Support · Employee self-service"><span class="pos">Included</span></td>
+              <td class="p3" data-label="Support · Employee self-service"><span class="pos">Included</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Data export</th>
+              <td class="p1" data-label="Support · Data export">CSV</td>
+              <td class="p2" data-label="Support · Data export">CSV and API</td>
+              <td class="p3" data-label="Support · Data export">CSV and API</td>
+            </tr>
+            <tr>
+              <th scope="row">Users on the account</th>
+              <td class="p1" data-label="Support · Users on the account">1</td>
+              <td class="p2" data-label="Support · Users on the account">5</td>
+              <td class="p3" data-label="Support · Users on the account">Unlimited</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 05 · fees & tax honesty =========== -->
+  <section class="sec sec--tint" id="fees" aria-labelledby="fees-h">
+    <div class="wrap">
+      <p class="folio"><span class="n">05</span> <span>Fee schedule</span> <span class="sample">demo figures</span></p>
+      <h2 id="fees-h">What is not in the monthly figure</h2>
+      <p class="lede">Three lists, because &ldquo;from &pound;39&rdquo; hides two of them. Nothing on this page is charged that is not written here.</p>
+
+      <div class="two" style="margin-top:1.6rem">
+        <div>
+          <div class="tbl-scroll">
+            <table class="fees">
+              <caption>Charged on top, when you use it</caption>
+              <thead><tr><th scope="col">Item</th><th scope="col" class="n">Fee</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Off-cycle pay run</th><td class="n fee">&pound;15.00</td></tr>
+                <tr><th scope="row">BACS payment, per person per run</th><td class="n fee">&pound;0.35</td></tr>
+                <tr><th scope="row">P11D, per person per year</th><td class="n fee">&pound;6.00</td></tr>
+                <tr><th scope="row">CIS subcontractor return, a month</th><td class="n fee">&pound;12.00</td></tr>
+                <tr><th scope="row">Posted payslip</th><td class="n fee">&pound;1.10</td></tr>
+                <tr><th scope="row">Correcting a closed tax year</th><td class="n fee">&pound;95.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note" style="margin-top:.9rem">Every one of these is optional. A client on Assisted who pays monthly, files no P11Ds and runs no CIS pays the monthly figure and nothing else.</p>
+        </div>
+
+        <div>
+          <div class="tbl-scroll">
+            <table class="fees">
+              <caption>Included, and never invoiced separately</caption>
+              <thead><tr><th scope="col">Item</th><th scope="col" class="n">Fee</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">FPS and EPS submissions to HMRC</th><td class="n pos">&pound;0.00</td></tr>
+                <tr><th scope="row">P60s at year end</th><td class="n pos">&pound;0.00</td></tr>
+                <tr><th scope="row">Starters, leavers and P45s</th><td class="n pos">&pound;0.00</td></tr>
+                <tr><th scope="row">Auto-enrolment assessment each run</th><td class="n pos">&pound;0.00</td></tr>
+                <tr><th scope="row">Employee self-service accounts</th><td class="n pos">&pound;0.00</td></tr>
+                <tr><th scope="row">Leaving: full CSV export of your data</th><td class="n pos">&pound;0.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 style="margin-top:1.6rem">Not ours to charge, and not included</h3>
+          <ul class="note" style="margin-top:.6rem;padding-left:1.1rem">
+            <li>Employer National Insurance and the Apprenticeship Levy &mdash; those are your liabilities to HMRC.</li>
+            <li>Your pension contributions, and whatever your pension provider charges you.</li>
+            <li>HMRC penalties or interest arising from periods before we took the scheme over.</li>
+            <li>Bank charges on the BACS submission itself.</li>
+            <li>VAT at the prevailing rate, on everything above.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 06 · switching ==================== -->
+  <section class="sec" id="move" aria-labelledby="move-h">
+    <div class="wrap">
+      <p class="folio"><span class="n">06</span> <span>Migration</span></p>
+      <h2 id="move-h">Moving a live payroll takes about three weeks</h2>
+      <p class="lede">Mid-year moves are normal; the year-to-date reconciliation is the only part that gets harder. A 6 April start avoids it entirely.</p>
+
+      <ol class="steps">
+        <li>
+          <h3>Send us the last three FPS files and the current employee list</h3>
+          <p>Any format your present provider exports. We do not need portal access to your HMRC account at this stage.</p>
+          <p class="when">Week 0 &middot; about 2 hours of your time</p>
+        </li>
+        <li>
+          <h3>We rebuild the schedule and reconcile year-to-date figures</h3>
+          <p>Every employee&rsquo;s YTD gross, tax, NI and pension is matched against what HMRC holds. Mismatches come back to you as a list, not as a surprise in March.</p>
+          <p class="when">Week 1 &middot; nothing for you to do</p>
+        </li>
+        <li>
+          <h3>Parallel run</h3>
+          <p>We run the payroll alongside your current one and compare it line by line. Nothing is submitted from our side. You sign off the comparison, or we fix it and run it again.</p>
+          <p class="when">Week 2 &middot; about 1 hour to sign off</p>
+        </li>
+        <li>
+          <h3>First live run, then you give notice</h3>
+          <p>The old provider is told after the first clean submission, not before it. If the first live run fails on our side you are still on their schedule, and you have lost nothing.</p>
+          <p class="when">Week 3</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================ 07 · FAQ ========================== -->
+  <section class="sec sec--tint" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <p class="folio"><span class="n">07</span> <span>Questions the price raises</span></p>
+      <h2 id="faq-h">Before you commit to a number</h2>
+
+      <div class="faq">
+        <details>
+          <summary>Do I pay for people who leave mid-month?</summary>
+          <p>You pay for anyone who appears in a pay run in that month, including a leaver paid their final salary. If someone leaves in March and is paid nothing in April, they are not in April&rsquo;s figure. The slider is an estimate; the invoice follows the run.</p>
+        </details>
+        <details>
+          <summary>What happens when my headcount crosses 50?</summary>
+          <p>Person 51 onward is charged at 80% of the per-person rate, and the change applies in the month it happens. Nothing is retrospective, and there is no step where the total jumps. Section 03 prints the tapered rate for all three plans.</p>
+        </details>
+        <details>
+          <summary>Can I change plan later?</summary>
+          <p>Up at any time, from the next run. Down at the end of the current billing period &mdash; monthly means next month, yearly means at renewal. Moving down does not trigger a fee, and no data is deleted when you move.</p>
+        </details>
+        <details>
+          <summary>What if a filing is late because of you?</summary>
+          <p>We pay the HMRC penalty and the interest, and it is written into the engagement letter rather than promised on a web page. Penalties arising from information that reached us after the agreed cut-off are not covered &mdash; the cut-off is in the same letter.</p>
+        </details>
+        <details>
+          <summary>Are these figures with or without VAT?</summary>
+          <p>Without. Every number on this page excludes VAT, which is added at the prevailing rate on the invoice. Employer National Insurance and pension contributions are your liabilities and never pass through our invoice at all.</p>
+        </details>
+        <details>
+          <summary>Is there a contract to sign?</summary>
+          <p>An engagement letter, not a term. Thirty days&rsquo; notice on either side, and a full CSV export of employees, payslips and YTD figures on the way out at no charge. That last point is in the fee schedule above as a &pound;0.00 line, deliberately.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ 08 · contact sales ================ -->
+  <section class="sec" id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <p class="folio"><span class="n">08</span> <span>When the rate card stops working</span></p>
+      <div class="two">
+        <div>
+          <h2 id="contact-h">Talk to a payroller, not a sales desk</h2>
+          <p class="lede">Over 250 people, more than one PAYE scheme, a group structure, heavy CIS, or a payroll someone else has already tried to migrate this year &mdash; those get quoted rather than priced.</p>
+          <p style="margin-top:1.2rem"><a class="btn" href="mailto:pricing@example.com">pricing@example.com</a></p>
+        </div>
+        <div>
+          <h3>What to put in the first message</h3>
+          <ul class="note" style="margin-top:.7rem;padding-left:1.1rem">
+            <li>How many people are paid, and on how many PAYE schemes.</li>
+            <li>Pay frequency &mdash; monthly, four-weekly, weekly, or a mixture.</li>
+            <li>Whether pensions are already on auto-enrolment, and with which provider.</li>
+            <li>Whether any of it is CIS, umbrella, or paid outside the UK.</li>
+            <li>When you would want the first live run.</li>
+          </ul>
+          <p class="note" style="margin-top:1rem">That is enough to price it without a discovery call. If it turns out the rate card above already covers you, we will say so and point you back at section 02.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <p><strong>Payroll &amp; Pensions Bureau</strong> &middot; Pricing &middot; Rate card 2026/27</p>
+    <p class="demo">
+      <strong>Fictional demo page.</strong> &ldquo;Payroll &amp; Pensions Bureau&rdquo; is an invented brand used to make this
+      template concrete. Every price, rate, fee, timescale, plan feature, policy and statement about which plan clients
+      pick is invented for the demo. No company registration, professional body membership, accreditation, award,
+      certification, client count or press mention is claimed anywhere on this page, and none should be added until it can
+      be evidenced. The e-mail address is on the reserved <span class="mono">example.com</span> domain and does not receive mail.
+    </p>
+    <p style="margin-top:1rem"><a href="index.html">Overview</a> &middot; <a href="#plans">Back to the plans</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var heads = document.getElementById('heads');
+  if(!heads) return;
+  var out   = document.getElementById('heads-out');
+  var live  = document.getElementById('calc-live');
+  var over  = document.getElementById('over-note');
+  var tiers = Array.prototype.slice.call(document.querySelectorAll('[data-tier]'));
+  var cycles= document.querySelectorAll('input[name="cycle"]');
+  var GBP   = new Intl.NumberFormat('en-GB',{ style:'currency', currency:'GBP' });
+  var liveTimer = null;
+
+  /* all money is integer pence — never floats */
+  function money(p){ return GBP.format(p/100); }
+  function taper(rate){ return Math.round(rate*0.8); }
+  function monthly(base,rate,h){
+    var first = Math.min(h,50), extra = Math.max(0,h-50);
+    return base + rate*first + taper(rate)*extra;
+  }
+  function yearly(m){ return Math.round(m*21/2); }   /* 10.5 months */
+
+  function isYearly(){
+    var c = document.querySelector('input[name="cycle"]:checked');
+    return !!c && c.value === 'annual';
+  }
+
+  function render(){
+    var h = parseInt(heads.value,10); if(!h || h < 1) h = 1;
+    var yr = isYearly();
+    out.textContent = String(h);
+
+    var recName = '', recFig = '';
+
+    tiers.forEach(function(t){
+      var base = parseInt(t.dataset.base,10), rate = parseInt(t.dataset.rate,10);
+      var m = monthly(base,rate,h), y = yearly(m), m12 = m*12, keep = m12 - y;
+
+      var fig  = t.querySelector('[data-fig]');
+      var was  = fig.textContent;
+      fig.textContent = money(yr ? y : m);
+      t.querySelector('[data-per]').textContent = yr ? 'a year' : 'a month';
+
+      var first = Math.min(h,50), extra = Math.max(0,h-50);
+      var calc = money(base) + ' base + ' + first + ' × ' + money(rate) + ' each';
+      if(extra) calc += ' + ' + extra + ' × ' + money(taper(rate)) + ' each';
+      t.querySelector('[data-calc]').textContent = calc + ', a month';
+
+      /* the saving is ARITHMETIC, never a percentage — and "this" points at the
+         headline figure, so no price is written into the DOM twice */
+      t.querySelector('[data-save-lead]').textContent = yr ? 'Monthly instead:' : 'Yearly instead:';
+      t.querySelector('[data-save-expr]').textContent = yr
+        ? '12 × ' + money(m) + ' = ' + money(m12) + ' − this'
+        : '12 × this = ' + money(m12) + ' − ' + money(y);
+      t.querySelector('[data-save-keep]').textContent = money(keep);
+
+      if(was !== fig.textContent){
+        fig.classList.remove('tick');
+        void fig.offsetWidth;                 /* restart the tick */
+        fig.classList.add('tick');
+        clearTimeout(fig._tick);
+        /* the same timer clears it under reduced motion, where the tick is an
+           instant tint rather than an animation */
+        fig._tick = setTimeout(function(){ fig.classList.remove('tick'); }, 460);
+      }
+      if(t.dataset.tier === 'rec'){ recName = t.dataset.name; recFig = fig.textContent; }
+    });
+
+    if(over) over.hidden = (h <= 250);
+
+    clearTimeout(liveTimer);
+    liveTimer = setTimeout(function(){
+      live.textContent = h + ' people · ' + recName + ' ' + recFig + ' ' + (yr ? 'a year' : 'a month');
+    }, 400);
+  }
+
+  heads.addEventListener('input', render);
+  Array.prototype.forEach.call(cycles, function(c){ c.addEventListener('change', render); });
+  render();
+})();
+</script>
+</body>
+</html>

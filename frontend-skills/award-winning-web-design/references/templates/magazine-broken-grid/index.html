@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HEARSAY QUARTERLY — Culture, Style & Ideas from the Loud Century</title>
+<meta name="description" content="HEARSAY QUARTERLY is a digital culture magazine: an index of essays, profiles, and dispatches on the people rewiring taste. Issue 14 — The Attention Issue.">
+
+<!-- Google Fonts: high-contrast display serif + text serif + mono captions. Full system fallbacks live in the --font tokens so the page stands alone offline. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   HEARSAY QUARTERLY · Culture Magazine · Broken Grid
+   Editorial maximalism held by a strict 12-col spine.
+   Warm paper + ink + ONE electric accent (tangerine).
+   High-contrast display serif (Fraunces) does the hierarchy.
+   Aesthetic direction: Refined Maximalism (#5) channelled
+   through Duotone Editorial plate treatment (#6).
+   ============================================================ */
+
+:root{
+  /* palette — warm paper / ink / single electric accent + a cool ink for duotone plates */
+  --paper:      #f4eee1;   /* warm newsprint paper */
+  --paper-deep: #ece3d0;   /* recessed cells */
+  --paper-edge: #d8ccb2;   /* hairlines, rules */
+  --ink:        #16130e;   /* near-black warm ink */
+  --ink-soft:   #46403a;   /* secondary text */
+  --ink-faint:  #8b8069;   /* captions, meta, indices */
+  --accent:     #f24b1e;   /* electric tangerine — the one editorial accent */
+  --accent-ink: #c23610;   /* accent darkened for text-on-paper contrast (AA) */
+  --cool:       #21324f;   /* cool ink for duotone plate shadows (not a brand hue) */
+
+  /* type */
+  --font-display: "Fraunces", "Playfair Display", "Times New Roman", Georgia, serif;
+  --font-text:    "Newsreader", Georgia, "Times New Roman", serif;
+  --font-mono:    "Space Mono", ui-monospace, "SFMono-Regular", "Consolas", monospace;
+
+  /* rhythm */
+  --spine: 1280px;                       /* max content spine */
+  --gutter: clamp(16px, 3.5vw, 56px);
+  --rule: 1px solid var(--paper-edge);
+  --cell-radius: 3px;
+
+  --ease: cubic-bezier(.2,.7,.2,1);
+  --ease-out: cubic-bezier(.16,1,.3,1);
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+
+html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+@media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
+
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--font-text);
+  font-size:clamp(1.02rem,.6rem + .85vw,1.18rem);
+  line-height:1.6;
+  font-optical-sizing:auto;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+
+/* subtle paper tooth over everything — kills flatness, reads "printed" */
+body::before{
+  content:"";
+  position:fixed; inset:0; z-index:1; pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:.04; mix-blend-mode:multiply;
+}
+
+/* ---------- shared type helpers ---------- */
+.mono{ font-family:var(--font-mono); }
+.kicker{
+  font-family:var(--font-mono);
+  font-size:.72rem; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--accent-ink); font-weight:700;
+}
+.byline{
+  font-family:var(--font-mono);
+  font-size:.72rem; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-faint);
+}
+a{ color:inherit; text-decoration:none; }
+
+/* ---------- focus + skip ---------- */
+:focus-visible{
+  outline:2.5px solid var(--accent-ink);
+  outline-offset:3px;
+  border-radius:2px;
+}
+:focus:not(:focus-visible){ outline:none; }
+.skip-link{
+  position:absolute; left:-9999px; top:0;
+  background:var(--ink); color:var(--paper);
+  padding:.7em 1em; z-index:200; font-family:var(--font-mono); font-size:.85rem;
+}
+.skip-link:focus{ left:1rem; top:1rem; }
+
+/* ---------- layout primitives ---------- */
+.wrap{ max-width:var(--spine); margin-inline:auto; padding-inline:var(--gutter); position:relative; z-index:2; }
+.grid12{ display:grid; grid-template-columns:repeat(12,1fr); gap:clamp(14px,1.6vw,26px); }
+
+/* ============================================================
+   MASTHEAD
+   ============================================================ */
+.masthead{
+  position:sticky; top:0; z-index:60;
+  background:color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter:saturate(140%) blur(9px);
+  border-bottom:1px solid var(--ink);
+  transition:padding .35s var(--ease), background .35s var(--ease);
+}
+.masthead .bar{
+  max-width:var(--spine); margin-inline:auto; padding:14px var(--gutter);
+  display:flex; align-items:center; justify-content:space-between; gap:18px;
+}
+.masthead.shrunk .bar{ padding-top:8px; padding-bottom:8px; }
+.wordmark{
+  font-family:var(--font-display);
+  font-weight:900; font-size:clamp(1.15rem,.6rem + 1.4vw,1.7rem);
+  letter-spacing:-.02em; line-height:1; display:flex; align-items:baseline; gap:.5ch;
+}
+.wordmark .q{ color:var(--accent-ink); font-style:italic; }
+.masthead nav.mainnav{ display:flex; align-items:center; gap:clamp(14px,1.8vw,30px); }
+.mainnav a{
+  font-family:var(--font-mono); font-size:.8rem; letter-spacing:.08em; text-transform:uppercase;
+  padding:.35em 0; position:relative;
+}
+.mainnav a::after{
+  content:""; position:absolute; left:0; bottom:-2px; height:2px; width:0;
+  background:var(--accent); transition:width .3s var(--ease);
+}
+.mainnav a:hover::after, .mainnav a:focus-visible::after{ width:100%; }
+.masthead .sub{
+  display:inline-flex; align-items:center; gap:.5ch;
+  font-family:var(--font-mono); font-size:.76rem; letter-spacing:.06em; text-transform:uppercase;
+  border:1.5px solid var(--ink); border-radius:100px; padding:.5em 1.1em;
+  background:var(--accent); color:var(--paper); font-weight:700;
+  transition:transform .18s var(--ease), box-shadow .18s var(--ease);
+}
+.masthead .sub:hover{ transform:translateY(-2px); box-shadow:3px 4px 0 var(--ink); }
+.menu-toggle{ display:none; }
+
+/* running issue ticker under the bar */
+.ticker{
+  border-bottom:1px solid var(--ink);
+  background:var(--ink); color:var(--paper);
+  overflow:hidden; white-space:nowrap;
+}
+.ticker .track{
+  display:inline-flex; gap:3.5rem; padding:.5em 0;
+  font-family:var(--font-mono); font-size:.74rem; letter-spacing:.14em; text-transform:uppercase;
+  animation:marquee 34s linear infinite; will-change:transform;
+}
+.ticker .track span{ display:inline-flex; align-items:center; gap:3.5rem; }
+.ticker .track b{ color:var(--accent); font-weight:700; }
+@keyframes marquee{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+
+/* ============================================================
+   HERO — the broken-grid cover collage
+   One dominant story + off-track cells on a 12-col spine.
+   ============================================================ */
+.cover{ padding-block:clamp(26px,4vw,52px) clamp(30px,5vw,64px); }
+.cover-head{
+  display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between;
+  gap:14px; margin-bottom:clamp(18px,2.4vw,30px);
+}
+.cover-head .issue{
+  font-family:var(--font-mono); font-size:.78rem; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--ink-faint);
+}
+.cover-head .issue b{ color:var(--accent-ink); }
+.cover-head .strap{
+  font-family:var(--font-display); font-style:italic; font-weight:400;
+  font-size:clamp(1rem,.7rem + .9vw,1.4rem); color:var(--ink-soft);
+  max-width:34ch; text-align:right; margin-left:auto;
+}
+
+/* the cover grid: minmax rows so cells can span and break track */
+.cover-grid{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  grid-auto-rows:minmax(96px,auto);
+  gap:clamp(12px,1.4vw,22px);
+}
+
+/* a story cell = a duotone/gradient SVG plate with copy layered over it */
+.cell{
+  position:relative; overflow:hidden;
+  border:1.5px solid var(--ink); border-radius:var(--cell-radius);
+  display:flex; flex-direction:column; justify-content:flex-end;
+  min-height:0; isolation:isolate;
+  transition:transform .4s var(--ease-out), box-shadow .4s var(--ease-out);
+}
+.cell:hover, .cell:focus-within{
+  transform:translateY(-4px);
+  box-shadow:6px 8px 0 var(--ink);
+}
+.cell .plate{ position:absolute; inset:0; z-index:-2; }
+.cell .plate svg{ width:100%; height:100%; display:block; }
+/* legibility scrim so headline text always passes contrast over the plate */
+.cell::after{
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:linear-gradient(180deg, rgba(10,8,5,0) 34%, rgba(10,8,5,.28) 62%, rgba(10,8,5,.72) 100%);
+}
+.cell .copy{ position:relative; padding:clamp(16px,1.6vw,24px); color:#fff; }
+.cell .copy .kicker{ color:#ffd9c8; }
+.cell .headline{
+  font-family:var(--font-display); font-weight:800;
+  line-height:.98; letter-spacing:-.015em; margin:.35em 0 .3em;
+  text-wrap:balance;
+}
+.cell .headline .em{ font-style:italic; color:var(--accent); font-weight:700; }
+.cell .copy .byline{ color:rgba(255,255,255,.72); }
+.cell .no{
+  position:absolute; top:12px; left:14px; z-index:1;
+  font-family:var(--font-mono); font-size:.72rem; letter-spacing:.12em;
+  color:rgba(255,255,255,.8); background:rgba(0,0,0,.28); border:1px solid rgba(255,255,255,.35);
+  padding:.15em .55em; border-radius:100px; backdrop-filter:blur(2px);
+}
+.cell .tag{
+  position:absolute; top:12px; right:12px; z-index:1;
+  font-family:var(--font-mono); font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; font-weight:700;
+  color:var(--ink); background:var(--accent); border:1.5px solid var(--ink);
+  padding:.2em .6em; border-radius:100px;
+}
+
+/* dominant cell */
+.cell--lead{ grid-column:1 / 8; grid-row:span 6; }
+.cell--lead .headline{ font-size:clamp(2.6rem,1.2rem + 5.4vw,5.4rem); }
+.cell--lead .deck{
+  font-family:var(--font-text); font-size:clamp(1rem,.7rem + .7vw,1.28rem);
+  color:rgba(255,255,255,.9); max-width:38ch; margin:.2em 0 .1em; line-height:1.45;
+}
+/* off-track cells */
+.cell--a{ grid-column:8 / 13; grid-row:span 3; }        /* top-right, sits slightly high */
+.cell--a{ margin-top:clamp(-14px,-1.6vw,-34px); }        /* pushed off the top track */
+.cell--a .headline{ font-size:clamp(1.4rem,.9rem + 1.8vw,2.3rem); }
+.cell--b{ grid-column:8 / 11; grid-row:span 3; }
+.cell--b .headline{ font-size:clamp(1.25rem,.9rem + 1.2vw,1.7rem); }
+.cell--c{ grid-column:11 / 13; grid-row:span 3; }
+.cell--c .headline{ font-size:clamp(1.1rem,.9rem + .8vw,1.45rem); }
+.cell--d{ grid-column:1 / 5; grid-row:span 3; }
+.cell--d{ margin-left:clamp(-10px,-1.4vw,-30px); }       /* nudged into the left gutter */
+.cell--d .headline{ font-size:clamp(1.25rem,.9rem + 1.1vw,1.7rem); }
+.cell--e{ grid-column:5 / 8; grid-row:span 3; }
+.cell--e .headline{ font-size:clamp(1.2rem,.9rem + 1vw,1.6rem); }
+
+/* reveal-on-load choreography for cover cells */
+.cell{ opacity:0; transform:translateY(26px); }
+.js .cell{ transition:opacity .7s var(--ease-out), transform .7s var(--ease-out), box-shadow .4s var(--ease-out); }
+.cell.in{ opacity:1; transform:none; }
+/* keep hover transform working after reveal by re-declaring above via .in state */
+.cell.in:hover, .cell.in:focus-within{ transform:translateY(-4px); }
+
+/* ============================================================
+   SECTION NAV — Culture / Style / Ideas
+   ============================================================ */
+.deptnav{ border-block:1px solid var(--ink); background:var(--paper-deep); }
+.deptnav .wrap{ display:flex; flex-wrap:wrap; align-items:stretch; }
+.deptnav a{
+  flex:1 1 200px; padding:clamp(20px,2.6vw,38px) clamp(14px,1.6vw,26px);
+  border-right:1px solid var(--paper-edge);
+  display:flex; flex-direction:column; gap:.4em;
+  transition:background .25s var(--ease), color .25s var(--ease);
+}
+.deptnav a:last-child{ border-right:0; }
+.deptnav a:hover, .deptnav a:focus-visible{ background:var(--ink); color:var(--paper); }
+.deptnav a:hover .dept-no, .deptnav a:focus-visible .dept-no{ color:var(--accent); }
+.dept-no{ font-family:var(--font-mono); font-size:.76rem; letter-spacing:.14em; color:var(--ink-faint); }
+.dept-name{ font-family:var(--font-display); font-weight:800; font-size:clamp(1.6rem,1rem + 2.4vw,2.8rem); line-height:1; letter-spacing:-.02em; }
+.dept-desc{ font-family:var(--font-mono); font-size:.74rem; letter-spacing:.02em; color:inherit; opacity:.72; }
+
+/* ============================================================
+   LATEST — a list index of recent stories
+   ============================================================ */
+.latest{ padding-block:clamp(40px,6vw,80px); }
+.sec-head{
+  display:flex; align-items:baseline; justify-content:space-between; gap:16px;
+  border-bottom:2px solid var(--ink); padding-bottom:12px; margin-bottom:8px;
+}
+.sec-head h2{
+  font-family:var(--font-display); font-weight:900; letter-spacing:-.02em;
+  font-size:clamp(1.9rem,1rem + 3vw,3.4rem); margin:0; line-height:1;
+}
+.sec-head .h2-mark{ font-style:italic; color:var(--accent-ink); }
+.sec-head .more{
+  font-family:var(--font-mono); font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent-ink);
+  white-space:nowrap;
+}
+.sec-head .more:hover{ text-decoration:underline; }
+
+.latest-list{ list-style:none; margin:0; padding:0; }
+.latest-list li{ border-bottom:var(--rule); }
+.entry{
+  display:grid; grid-template-columns:auto 1fr auto; align-items:center;
+  gap:clamp(14px,2vw,32px); padding:clamp(16px,1.8vw,26px) 0;
+  transition:background .25s var(--ease), padding-inline .25s var(--ease);
+}
+.entry:hover, .entry:focus-within{ background:var(--paper-deep); padding-inline:clamp(8px,1.2vw,20px); }
+.entry .idx{ font-family:var(--font-mono); font-size:.8rem; color:var(--ink-faint); font-variant-numeric:tabular-nums; }
+.entry .lead{ min-width:0; }
+.entry .lead .kicker{ display:block; margin-bottom:.35em; }
+.entry .lead h3{
+  font-family:var(--font-display); font-weight:600; letter-spacing:-.01em; line-height:1.06;
+  font-size:clamp(1.3rem,.9rem + 1.5vw,2.1rem); margin:0; text-wrap:balance;
+}
+.entry .lead h3 .em{ font-style:italic; color:var(--accent-ink); }
+.entry:hover .lead h3, .entry:focus-within .lead h3{ text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px; }
+.entry .meta{ text-align:right; display:flex; flex-direction:column; gap:.25em; }
+.entry .meta .byline{ white-space:nowrap; }
+.entry .meta .rt{ font-family:var(--font-mono); font-size:.72rem; color:var(--ink-faint); }
+.entry .arrow{ font-family:var(--font-mono); color:var(--accent-ink); transition:transform .25s var(--ease); }
+.entry:hover .arrow, .entry:focus-within .arrow{ transform:translateX(4px); }
+
+/* reveal for latest rows */
+.entry{ opacity:0; transform:translateY(18px); }
+.js .entry{ transition:opacity .6s var(--ease-out), transform .6s var(--ease-out), background .25s var(--ease), padding-inline .25s var(--ease); }
+.entry.in{ opacity:1; transform:none; }
+
+/* ============================================================
+   NEWSLETTER BLOCK
+   ============================================================ */
+.news{
+  background:var(--ink); color:var(--paper);
+  border-block:1px solid var(--ink);
+  position:relative; overflow:hidden;
+}
+.news .wrap{ padding-block:clamp(48px,7vw,96px); }
+.news-grid{ display:grid; grid-template-columns:1.3fr 1fr; gap:clamp(28px,4vw,64px); align-items:center; }
+.news h2{
+  font-family:var(--font-display); font-weight:900; letter-spacing:-.02em; line-height:.98;
+  font-size:clamp(2.2rem,1.2rem + 4vw,4.6rem); margin:0 0 .3em;
+}
+.news h2 .em{ font-style:italic; color:var(--accent); }
+.news p{ color:rgba(244,238,225,.78); max-width:44ch; font-size:1.08rem; }
+.news .big-quote{
+  position:absolute; right:-2%; top:-14%; z-index:0; pointer-events:none;
+  font-family:var(--font-display); font-weight:900; font-style:italic;
+  font-size:38vw; line-height:1; color:rgba(242,75,30,.09);
+}
+.news form{ position:relative; z-index:1; }
+.field{
+  display:flex; gap:10px; flex-wrap:wrap;
+  border-bottom:2px solid rgba(244,238,225,.4); padding-bottom:10px; margin-bottom:14px;
+}
+.field input{
+  flex:1 1 200px; background:transparent; border:0; color:var(--paper);
+  font-family:var(--font-text); font-size:1.1rem; padding:.5em 0;
+}
+.field input::placeholder{ color:rgba(244,238,225,.5); }
+.field input:focus{ outline:none; }
+.field:focus-within{ border-bottom-color:var(--accent); }
+.btn{
+  font-family:var(--font-mono); font-weight:700; font-size:.82rem; letter-spacing:.1em; text-transform:uppercase;
+  background:var(--accent); color:var(--paper); border:2px solid var(--accent);
+  padding:.7em 1.4em; border-radius:100px; cursor:pointer;
+  transition:transform .18s var(--ease), box-shadow .18s var(--ease), background .18s var(--ease);
+}
+.btn:hover{ transform:translateY(-2px); box-shadow:4px 5px 0 rgba(244,238,225,.9); }
+.news small{ display:block; color:rgba(244,238,225,.55); font-family:var(--font-mono); font-size:.72rem; letter-spacing:.04em; }
+.toast{
+  position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(140%);
+  background:var(--accent); color:var(--paper); font-family:var(--font-mono); font-weight:700;
+  font-size:.82rem; letter-spacing:.06em; padding:.85em 1.4em; border:2px solid var(--ink);
+  border-radius:100px; z-index:120; box-shadow:4px 5px 0 var(--ink);
+  transition:transform .4s var(--ease-out);
+}
+.toast.show{ transform:translateX(-50%) translateY(0); }
+
+/* ============================================================
+   FOOTER — oversized wordmark index
+   ============================================================ */
+footer.site{ background:var(--paper-deep); border-top:1px solid var(--ink); }
+footer.site .wrap{ padding-block:clamp(40px,5vw,68px) clamp(24px,3vw,40px); }
+.foot-cols{ display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(20px,3vw,44px); margin-bottom:clamp(30px,5vw,60px); }
+.foot-cols h4{ font-family:var(--font-mono); font-size:.74rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-faint); margin:0 0 1em; }
+.foot-cols ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.6em; }
+.foot-cols a{ font-family:var(--font-text); font-size:1rem; }
+.foot-cols a:hover{ color:var(--accent-ink); text-decoration:underline; text-underline-offset:3px; }
+.foot-wordmark{
+  font-family:var(--font-display); font-weight:900; letter-spacing:-.03em; line-height:.85;
+  font-size:clamp(3rem,2rem + 11vw,13rem); color:var(--ink);
+  border-top:1px solid var(--ink); padding-top:.2em; margin:0;
+  display:flex; align-items:baseline; flex-wrap:wrap; gap:.1ch;
+}
+.foot-wordmark .q{ color:var(--accent-ink); font-style:italic; }
+.foot-meta{
+  display:flex; flex-wrap:wrap; justify-content:space-between; gap:14px;
+  margin-top:clamp(16px,2vw,28px);
+  font-family:var(--font-mono); font-size:.74rem; letter-spacing:.06em; color:var(--ink-faint);
+}
+.foot-meta a:hover{ color:var(--accent-ink); }
+
+/* ============================================================
+   RESPONSIVE — nav collapses, cover grid reflows
+   ============================================================ */
+@media (max-width:900px){
+  .masthead nav.mainnav{
+    position:fixed; inset:0 0 0 auto; width:min(78vw,340px);
+    background:var(--paper); border-left:1px solid var(--ink);
+    flex-direction:column; align-items:flex-start; justify-content:center; gap:22px;
+    padding:0 clamp(22px,6vw,42px);
+    transform:translateX(100%); transition:transform .4s var(--ease-out); z-index:80;
+    box-shadow:-14px 0 40px rgba(0,0,0,.18);
+  }
+  .masthead nav.mainnav.open{ transform:none; }
+  .mainnav a{ font-size:1.05rem; }
+  .masthead .sub{ margin-top:8px; }
+  .menu-toggle{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    font-family:var(--font-mono); font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; font-weight:700;
+    background:var(--ink); color:var(--paper); border:0; border-radius:100px;
+    padding:.55em 1em; cursor:pointer; z-index:90;
+  }
+  .menu-scrim{
+    position:fixed; inset:0; background:rgba(10,8,5,.5); z-index:70; opacity:0; visibility:hidden;
+    transition:opacity .35s var(--ease); backdrop-filter:blur(1px);
+  }
+  .menu-scrim.open{ opacity:1; visibility:visible; }
+
+  /* cover grid → 6 columns, cells re-stack but keep asymmetry */
+  .cover-grid{ grid-template-columns:repeat(6,1fr); }
+  .cell--lead{ grid-column:1 / 7; grid-row:span 5; }
+  .cell--a{ grid-column:1 / 4; grid-row:span 3; margin-top:0; }
+  .cell--b{ grid-column:4 / 7; grid-row:span 3; }
+  .cell--c{ grid-column:1 / 3; grid-row:span 3; }
+  .cell--d{ grid-column:3 / 7; grid-row:span 3; margin-left:0; }
+  .cell--e{ grid-column:1 / 7; grid-row:span 3; }
+  .cover-head .strap{ text-align:left; margin-left:0; }
+  .news-grid{ grid-template-columns:1fr; }
+  .foot-cols{ grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:560px){
+  .cover-grid{ grid-template-columns:repeat(2,1fr); grid-auto-rows:minmax(80px,auto); }
+  .cell--lead{ grid-column:1 / 3; grid-row:span 5; }
+  .cell--a,.cell--b,.cell--c,.cell--d,.cell--e{ grid-column:1 / 3; grid-row:span 3; margin:0; }
+  .entry{ grid-template-columns:auto 1fr; }
+  .entry .meta{ display:none; }
+  .deptnav a{ flex-basis:100%; border-right:0; border-bottom:1px solid var(--paper-edge); }
+  .deptnav a:last-child{ border-bottom:0; }
+  .foot-cols{ grid-template-columns:1fr 1fr; }
+}
+
+/* ============================================================
+   CUSTOM CURSOR — desktop, fine pointer only; off under reduced-motion
+   ============================================================ */
+.cursor-dot, .cursor-ring{ display:none; }
+@media (hover:hover) and (pointer:fine){
+  @media (prefers-reduced-motion: no-preference){
+    .cursor-dot{
+      display:block; position:fixed; top:0; left:0; z-index:150; pointer-events:none;
+      width:7px; height:7px; border-radius:50%; background:var(--accent);
+      transform:translate(-50%,-50%); mix-blend-mode:multiply;
+    }
+    .cursor-ring{
+      display:block; position:fixed; top:0; left:0; z-index:149; pointer-events:none;
+      width:34px; height:34px; border-radius:50%; border:1.5px solid var(--accent-ink);
+      transform:translate(-50%,-50%); transition:width .2s var(--ease), height .2s var(--ease), background .2s var(--ease);
+      mix-blend-mode:multiply;
+    }
+    .cursor-ring.hot{ width:52px; height:52px; background:rgba(242,75,30,.1); }
+    html.has-cursor, html.has-cursor *{ cursor:none; }
+  }
+}
+
+/* ============================================================
+   REDUCED MOTION — universal reset + real resting states
+   ============================================================ */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+    scroll-behavior:auto !important;
+  }
+  .ticker .track{ animation:none; transform:none; }
+  /* every reveal must resolve to its final visible state */
+  .cell, .entry{ opacity:1 !important; transform:none !important; }
+  .cursor-dot, .cursor-ring{ display:none !important; }
+}
+/* Progressive enhancement safety: if JS never runs, content is NOT stuck hidden.
+   The .js class (added by the script) is what arms the opacity:0 start states. */
+html:not(.js) .cell,
+html:not(.js) .entry{ opacity:1; transform:none; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============================ MASTHEAD ============================ -->
+<header class="masthead" id="top">
+  <div class="bar">
+    <a class="wordmark" href="#top" aria-label="HEARSAY QUARTERLY — home">
+      HEARSAY<span class="q">Q.</span>
+    </a>
+
+    <button class="menu-toggle" aria-expanded="false" aria-controls="mainnav">Menu</button>
+
+    <nav class="mainnav" id="mainnav" aria-label="Primary">
+      <a href="#culture">Culture</a>
+      <a href="#style">Style</a>
+      <a href="#ideas">Ideas</a>
+      <a href="#latest">Latest</a>
+      <a class="sub" href="#newsletter">Subscribe</a>
+    </nav>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="track">
+      <span>
+        Issue 14 · The Attention Issue &nbsp;•&nbsp; <b>New</b> · The Slow Web Is Winning &nbsp;•&nbsp; Field Notes from the Loud Century &nbsp;•&nbsp; <b>Reading</b> · 6,400 subscribers this week &nbsp;•&nbsp; Issue 14 · The Attention Issue &nbsp;•&nbsp; <b>New</b> · The Slow Web Is Winning &nbsp;•&nbsp; Field Notes from the Loud Century &nbsp;•&nbsp; <b>Reading</b> · 6,400 subscribers this week &nbsp;•&nbsp;
+      </span>
+    </div>
+  </div>
+</header>
+
+<div class="menu-scrim" hidden></div>
+
+<main id="main">
+
+  <!-- ============================ HERO · COVER COLLAGE ============================ -->
+  <section class="cover" aria-labelledby="cover-h1">
+    <div class="wrap">
+      <div class="cover-head">
+        <p class="issue">Issue <b>№14</b> · Summer · The Attention Issue</p>
+        <p class="strap">A digital culture magazine for people who still finish the article.</p>
+      </div>
+
+      <!-- One visually-hidden H1 carries the page identity; visible headlines are h2/h3 -->
+      <h1 id="cover-h1" class="skip-link" style="position:absolute;left:-9999px;">
+        HEARSAY Quarterly — culture, style and ideas, Issue 14: The Attention Issue
+      </h1>
+
+      <div class="cover-grid">
+
+        <!-- DOMINANT STORY -->
+        <a class="cell cell--lead" href="#" aria-label="Read the cover story: The Slow Web Is Winning">
+          <span class="no">01</span>
+          <span class="tag">Cover</span>
+          <div class="plate" aria-hidden="true">
+            <svg viewBox="0 0 800 900" preserveAspectRatio="xMidYMid slice" role="presentation">
+              <defs>
+                <linearGradient id="g-lead" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#f24b1e"/>
+                  <stop offset=".55" stop-color="#c23610"/>
+                  <stop offset="1" stop-color="#21324f"/>
+                </linearGradient>
+                <radialGradient id="s-lead" cx="30%" cy="22%" r="80%">
+                  <stop offset="0" stop-color="#ffd9c8" stop-opacity=".9"/>
+                  <stop offset="1" stop-color="#ffd9c8" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="800" height="900" fill="url(#g-lead)"/>
+              <rect width="800" height="900" fill="url(#s-lead)"/>
+              <!-- oversized ghost glyph — an editorial "clock/attention" motif -->
+              <g fill="none" stroke="#160f08" stroke-opacity=".18" stroke-width="2">
+                <circle cx="400" cy="470" r="300"/>
+                <circle cx="400" cy="470" r="230"/>
+                <circle cx="400" cy="470" r="150"/>
+                <line x1="400" y1="470" x2="400" y2="230"/>
+                <line x1="400" y1="470" x2="590" y2="560"/>
+              </g>
+              <g fill="#160f08" fill-opacity=".14">
+                <circle cx="400" cy="470" r="12"/>
+              </g>
+            </svg>
+          </div>
+          <div class="copy">
+            <span class="kicker">Essay · The Web</span>
+            <h2 class="headline">The Slow Web Is <span class="em">Winning</span></h2>
+            <p class="deck">A generation raised on infinite feeds is quietly rebuilding the small, hand-made internet — one newsletter, one webring, one unhurried page at a time.</p>
+            <span class="byline">By Ottilie Vance · 14 min</span>
+          </div>
+        </a>
+
+        <!-- OFF-TRACK CELL A (pushed high) -->
+        <a class="cell cell--a" href="#" aria-label="Read: The Return of the Difficult Album">
+          <span class="no">02</span>
+          <div class="plate" aria-hidden="true">
+            <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" role="presentation">
+              <defs>
+                <linearGradient id="g-a" x1="0" y1="1" x2="1" y2="0">
+                  <stop offset="0" stop-color="#21324f"/><stop offset="1" stop-color="#4a6fa5"/>
+                </linearGradient>
+              </defs>
+              <rect width="600" height="400" fill="url(#g-a)"/>
+              <g stroke="#f4eee1" stroke-opacity=".5" stroke-width="14" stroke-linecap="round">
+                <path d="M60 300 Q160 120 260 300 T460 300 T660 300" fill="none"/>
+              </g>
+              <circle cx="480" cy="120" r="70" fill="#f24b1e" fill-opacity=".85"/>
+            </svg>
+          </div>
+          <div class="copy">
+            <span class="kicker">Music</span>
+            <h2 class="headline">The Return of the <span class="em">Difficult</span> Album</h2>
+            <span class="byline">By Marlowe Reyes · 9 min</span>
+          </div>
+        </a>
+
+        <!-- OFF-TRACK CELL B -->
+        <a class="cell cell--b" href="#" aria-label="Read: How Taste Went Algorithmic">
+          <span class="no">03</span>
+          <div class="plate" aria-hidden="true">
+            <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" role="presentation">
+              <defs>
+                <linearGradient id="g-b" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#c23610"/><stop offset="1" stop-color="#160f08"/>
+                </linearGradient>
+              </defs>
+              <rect width="400" height="400" fill="url(#g-b)"/>
+              <g fill="none" stroke="#f4eee1" stroke-opacity=".55" stroke-width="8">
+                <rect x="90" y="90" width="220" height="220" rx="8" transform="rotate(12 200 200)"/>
+                <rect x="130" y="130" width="140" height="140" rx="6" transform="rotate(-8 200 200)"/>
+              </g>
+            </svg>
+          </div>
+          <div class="copy">
+            <span class="kicker">Ideas</span>
+            <h2 class="headline">How Taste Went Algorithmic</h2>
+            <span class="byline">By Dietrich Osei · 7 min</span>
+          </div>
+        </a>
+
+        <!-- OFF-TRACK CELL C (narrow) -->
+        <a class="cell cell--c" href="#" aria-label="Read: The Last Video Store">
+          <span class="no">04</span>
+          <div class="plate" aria-hidden="true">
+            <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" role="presentation">
+              <defs>
+                <linearGradient id="g-c" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#4a6fa5"/><stop offset="1" stop-color="#21324f"/>
+                </linearGradient>
+              </defs>
+              <rect width="300" height="400" fill="url(#g-c)"/>
+              <g fill="#f4eee1" fill-opacity=".8">
+                <rect x="70" y="90" width="160" height="30" rx="4"/>
+                <rect x="70" y="140" width="160" height="30" rx="4"/>
+                <rect x="70" y="190" width="120" height="30" rx="4"/>
+              </g>
+              <circle cx="150" cy="300" r="34" fill="none" stroke="#f24b1e" stroke-width="10"/>
+            </svg>
+          </div>
+          <div class="copy">
+            <span class="kicker">Film</span>
+            <h2 class="headline">The Last Video Store</h2>
+            <span class="byline">By Priya Anand</span>
+          </div>
+        </a>
+
+        <!-- OFF-TRACK CELL D (nudged into left gutter) -->
+        <a class="cell cell--d" href="#" aria-label="Read: Dressing for the Group Chat">
+          <span class="no">05</span>
+          <div class="plate" aria-hidden="true">
+            <svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" role="presentation">
+              <defs>
+                <linearGradient id="g-d" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#f24b1e"/><stop offset="1" stop-color="#c23610"/>
+                </linearGradient>
+              </defs>
+              <rect width="500" height="400" fill="url(#g-d)"/>
+              <g fill="none" stroke="#160f08" stroke-opacity=".2" stroke-width="10">
+                <path d="M120 340 L200 90 L280 340 Z"/>
+                <path d="M260 340 L340 90 L420 340 Z"/>
+              </g>
+              <circle cx="200" cy="90" r="22" fill="#f4eee1" fill-opacity=".85"/>
+              <circle cx="340" cy="90" r="22" fill="#f4eee1" fill-opacity=".85"/>
+            </svg>
+          </div>
+          <div class="copy">
+            <span class="kicker">Style</span>
+            <h2 class="headline">Dressing for the <span class="em">Group Chat</span></h2>
+            <span class="byline">By Camille Fournier · 6 min</span>
+          </div>
+        </a>
+
+        <!-- OFF-TRACK CELL E -->
+        <a class="cell cell--e" href="#" aria-label="Read: A Field Guide to Doing Nothing">
+          <span class="no">06</span>
+          <div class="plate" aria-hidden="true">
+            <svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" role="presentation">
+              <defs>
+                <linearGradient id="g-e" x1="0" y1="1" x2="1" y2="0">
+                  <stop offset="0" stop-color="#160f08"/><stop offset="1" stop-color="#46403a"/>
+                </linearGradient>
+              </defs>
+              <rect width="500" height="400" fill="url(#g-e)"/>
+              <circle cx="250" cy="200" r="120" fill="#f24b1e" fill-opacity=".9"/>
+              <circle cx="250" cy="200" r="120" fill="none" stroke="#f4eee1" stroke-opacity=".5" stroke-width="6" stroke-dasharray="10 18"/>
+            </svg>
+          </div>
+          <div class="copy">
+            <span class="kicker">Ideas</span>
+            <h2 class="headline">A Field Guide to <span class="em">Doing Nothing</span></h2>
+            <span class="byline">By Ines Kovač · 11 min</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ SECTION NAV ============================ -->
+  <nav class="deptnav" aria-label="Sections">
+    <div class="wrap">
+      <a href="#latest" id="culture">
+        <span class="dept-no">01 — Section</span>
+        <span class="dept-name">Culture</span>
+        <span class="dept-desc">Music, film, the internet & the things we make of them.</span>
+      </a>
+      <a href="#latest" id="style">
+        <span class="dept-no">02 — Section</span>
+        <span class="dept-name">Style</span>
+        <span class="dept-desc">Dress, design, taste & the surfaces of a life.</span>
+      </a>
+      <a href="#latest" id="ideas">
+        <span class="dept-no">03 — Section</span>
+        <span class="dept-name">Ideas</span>
+        <span class="dept-desc">Essays & arguments on attention, work & time.</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ============================ LATEST ============================ -->
+  <section class="latest" id="latest" aria-labelledby="latest-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="latest-h">The <span class="h2-mark">Latest</span></h2>
+        <a class="more" href="#">All stories →</a>
+      </div>
+
+      <ol class="latest-list">
+        <li>
+          <a class="entry" href="#" aria-label="Read: The Case Against the Perfect Feed by Rowan Setiawan">
+            <span class="idx">01</span>
+            <span class="lead">
+              <span class="kicker">Ideas · Essay</span>
+              <h3>The Case Against the <span class="em">Perfect</span> Feed</h3>
+            </span>
+            <span class="meta">
+              <span class="byline">Rowan Setiawan</span>
+              <span class="rt">Jul 01 · 8 min</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="entry" href="#" aria-label="Read: Notes on the New Sincerity by Delphine Marchetti">
+            <span class="idx">02</span>
+            <span class="lead">
+              <span class="kicker">Culture · Report</span>
+              <h3>Notes on the New Sincerity</h3>
+            </span>
+            <span class="meta">
+              <span class="byline">Delphine Marchetti</span>
+              <span class="rt">Jun 28 · 12 min</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="entry" href="#" aria-label="Read: Who Owns the Color of the Year by Tobias Grün">
+            <span class="idx">03</span>
+            <span class="lead">
+              <span class="kicker">Style · Profile</span>
+              <h3>Who Owns the <span class="em">Color</span> of the Year</h3>
+            </span>
+            <span class="meta">
+              <span class="byline">Tobias Grün</span>
+              <span class="rt">Jun 24 · 6 min</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="entry" href="#" aria-label="Read: The Long Afterlife of the Mixtape by Selma Okonkwo">
+            <span class="idx">04</span>
+            <span class="lead">
+              <span class="kicker">Culture · Music</span>
+              <h3>The Long Afterlife of the Mixtape</h3>
+            </span>
+            <span class="meta">
+              <span class="byline">Selma Okonkwo</span>
+              <span class="rt">Jun 20 · 10 min</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a class="entry" href="#" aria-label="Read: A Room of One's Own Tab by Hana Belova">
+            <span class="idx">05</span>
+            <span class="lead">
+              <span class="kicker">Ideas · Column</span>
+              <h3>A Room of One's Own <span class="em">Tab</span></h3>
+            </span>
+            <span class="meta">
+              <span class="byline">Hana Belova</span>
+              <span class="rt">Jun 17 · 5 min</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </span>
+          </a>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================ NEWSLETTER ============================ -->
+  <section class="news" id="newsletter" aria-labelledby="news-h">
+    <span class="big-quote" aria-hidden="true">“</span>
+    <div class="wrap">
+      <div class="news-grid">
+        <div>
+          <h2 id="news-h">One long read, <span class="em">every Sunday.</span></h2>
+          <p>The Dispatch is our weekly letter — one unhurried essay, a short list of what we're reading, and nothing that pings. Join 6,400 people who let us edit the noise for them.</p>
+        </div>
+        <form novalidate>
+          <div class="field">
+            <label for="nl-email" class="skip-link" style="position:absolute;left:-9999px;">Email address</label>
+            <input id="nl-email" type="email" name="email" placeholder="you@somewhere.good" autocomplete="email" required>
+            <button class="btn" type="submit">Subscribe</button>
+          </div>
+          <small>Free · a letter a week · unsubscribe with one click.</small>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="site" aria-labelledby="foot-h">
+  <div class="wrap">
+    <h2 id="foot-h" class="skip-link" style="position:absolute;left:-9999px;">Site directory</h2>
+    <div class="foot-cols">
+      <div>
+        <h4>Sections</h4>
+        <ul>
+          <li><a href="#culture">Culture</a></li>
+          <li><a href="#style">Style</a></li>
+          <li><a href="#ideas">Ideas</a></li>
+          <li><a href="#latest">Latest</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>The Magazine</h4>
+        <ul>
+          <li><a href="#">About HEARSAY</a></li>
+          <li><a href="#">Masthead</a></li>
+          <li><a href="#">Issue Archive</a></li>
+          <li><a href="#">Pitch us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="#">The Dispatch</a></li>
+          <li><a href="#">RSS Feed</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Bluesky</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+          <li><a href="#">Ethics Policy</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="foot-wordmark" aria-hidden="true">HEARSAY<span class="q">Q.</span></p>
+
+    <div class="foot-meta">
+      <span>© 2026 Hearsay Quarterly — an independent title. Made on the slow web.</span>
+      <span><a href="#top">Back to top ↑</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- custom cursor nodes (shown only on fine-pointer, no-reduced-motion) -->
+<div class="cursor-ring" aria-hidden="true"></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+
+<!-- aria-live subscribe toast -->
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var root = document.documentElement;
+  root.classList.add('js'); // arms opacity:0 start-states only when JS is present
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- mobile menu ---------- */
+  var toggle = document.querySelector('.menu-toggle');
+  var nav = document.getElementById('mainnav');
+  var scrim = document.querySelector('.menu-scrim');
+  function setMenu(open){
+    nav.classList.toggle('open', open);
+    scrim.classList.toggle('open', open);
+    scrim.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? 'Close' : 'Menu';
+  }
+  if(toggle){
+    toggle.addEventListener('click', function(){ setMenu(!nav.classList.contains('open')); });
+    scrim.addEventListener('click', function(){ setMenu(false); });
+    nav.addEventListener('click', function(e){ if(e.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') setMenu(false); });
+  }
+
+  /* ---------- masthead shrink on scroll ---------- */
+  var masthead = document.querySelector('.masthead');
+  var lastY = 0;
+  addEventListener('scroll', function(){
+    var y = window.pageYOffset || 0;
+    masthead.classList.toggle('shrunk', y > 40);
+    lastY = y;
+  }, { passive:true });
+
+  /* ---------- reveal-on-scroll (IO); resolves to final state if unsupported ---------- */
+  var revealTargets = document.querySelectorAll('.cell, .entry');
+  if(reduce || !('IntersectionObserver' in window)){
+    revealTargets.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          // stagger by DOM order within the batch for a gentle cascade
+          var idx = Number(en.target.getAttribute('data-stagger') || 0);
+          en.target.style.transitionDelay = (Math.min(idx,6) * 55) + 'ms';
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold:0.12, rootMargin:'0px 0px -8% 0px' });
+    // number cells/entries so the stagger reads as intentional cascade
+    document.querySelectorAll('.cover-grid .cell').forEach(function(el,i){ el.setAttribute('data-stagger', i); });
+    document.querySelectorAll('.latest-list .entry').forEach(function(el,i){ el.setAttribute('data-stagger', i); });
+    revealTargets.forEach(function(el){ io.observe(el); });
+  }
+
+  /* ---------- newsletter submit → aria-live toast ---------- */
+  var form = document.querySelector('.news form');
+  var toast = document.querySelector('.toast');
+  var toastTimer;
+  if(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var input = form.querySelector('input[type=email]');
+      var val = (input.value || '').trim();
+      var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+      toast.textContent = ok ? 'You’re on the list — welcome to the slow web.' : 'Please enter a valid email address.';
+      toast.style.background = ok ? '' : 'var(--cool)';
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 3600);
+      if(ok){ form.reset(); }
+    });
+  }
+
+  /* ---------- custom cursor (fine pointer + motion allowed only) ---------- */
+  var fine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if(fine && !reduce){
+    root.classList.add('has-cursor');
+    var dot = document.querySelector('.cursor-dot');
+    var ring = document.querySelector('.cursor-ring');
+    var rx=0, ry=0, tx=0, ty=0;
+    addEventListener('pointermove', function(e){
+      tx = e.clientX; ty = e.clientY;
+      dot.style.transform = 'translate(' + tx + 'px,' + ty + 'px) translate(-50%,-50%)';
+    }, { passive:true });
+    (function loop(){
+      rx += (tx - rx) * 0.16; ry += (ty - ry) * 0.16;
+      ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px) translate(-50%,-50%)';
+      requestAnimationFrame(loop);
+    })();
+    // grow the ring over interactive targets
+    document.querySelectorAll('a, button, input').forEach(function(el){
+      el.addEventListener('pointerenter', function(){ ring.classList.add('hot'); });
+      el.addEventListener('pointerleave', function(){ ring.classList.remove('hot'); });
+    });
+  }
+})();
+</script>
+</body>
+</html>

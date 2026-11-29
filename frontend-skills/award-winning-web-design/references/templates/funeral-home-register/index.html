@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Millbrook Funeral Home &amp; Crematory — obituary register, prices, arrangements</title>
+<meta name="description" content="Fictional demo template for a family-owned funeral home: 24-hour contact, a searchable obituary register, an itemized general price list, pre-planning and grief resources.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23E2E4E3'/%3E%3Crect x='10' y='16' width='44' height='1.6' fill='%2337465B'/%3E%3Crect x='10' y='46' width='44' height='1.6' fill='%2337465B'/%3E%3Ctext x='32' y='40' font-family='Georgia,serif' font-size='24' fill='%23171614' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300..600;1,7..72,300..500&amp;display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   MILLBROOK FUNERAL HOME AND CREMATORY — "Quiet register"
+   Fictional demo brand. Restraint is the signature.
+   ONE typeface. FOUR colour values. No cards. No shadows.
+   No elevation anywhere on the page. Motion budget near zero.
+   ============================================================ */
+
+:root{
+  /* --- the whole palette. four values. nothing else. --- */
+  --paper:#E2E4E3;   /* cold oyster grey stock — a grey with a cold cast, NOT cream */
+  --ink:#171614;     /* warm-neutral near-black                                     */
+  --slate:#37465B;   /* one muted slate-blue: links + the 24-hour bar only          */
+  --rule:#B2B6B4;    /* one lighter grey: hairlines                                 */
+
+  /* derivations of those four (alpha only — no new hues).
+     Contrast on --paper: ink 14.4:1 (AAA) · ink-soft ~7.9:1 (AAA) ·
+     ink-faint ~6.3:1 · control-line ~3.2:1 (WCAG 1.4.11 non-text minimum) ·
+     slate ~7.5:1 (AAA). The reader here is stressed and often older, so
+     nothing on the page sits below AA and body copy sits at AAA. */
+  --ink-soft:rgba(23,22,20,.80);
+  --ink-faint:rgba(23,22,20,.72);
+  --control-line:rgba(23,22,20,.5);
+  --slate-wash:rgba(55,70,91,.07);
+  --paper-tint:rgba(23,22,20,.035);
+
+  /* one serif, set unusually large */
+  --serif:"Literata",Georgia,"Times New Roman","Nimbus Roman",serif;
+
+  --step--2:clamp(.70rem,.68rem + .08vw,.76rem);
+  --step--1:clamp(.86rem,.83rem + .14vw,.95rem);
+  --step-0:clamp(1.06rem,1.00rem + .28vw,1.24rem);
+  --step-1:clamp(1.22rem,1.12rem + .42vw,1.5rem);
+  --step-2:clamp(1.5rem,1.32rem + .8vw,2.05rem);
+  --step-3:clamp(1.9rem,1.55rem + 1.5vw,2.9rem);
+  --step-4:clamp(2.3rem,1.6rem + 3.1vw,4.3rem);
+  --step-5:clamp(2.6rem,1.5rem + 4.6vw,5.6rem);
+
+  --gutter:clamp(1.1rem,4.5vw,3.25rem);
+  --band:clamp(4rem,3rem + 6vw,8.5rem);
+  --measure:33em;
+  --bar-h:auto;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:7.5rem}
+
+body{
+  font-family:var(--serif);
+  font-size:var(--step-0);
+  line-height:1.78;                 /* generous leading is the type posture */
+  font-weight:380;
+  color:var(--ink);
+  background:var(--paper);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  font-variant-numeric:oldstyle-nums;
+  overflow-x:hidden;
+}
+
+/* the material layer: a faint paper tooth so the page is stock, not screen.
+   This — plus the cold cast and the oversized serif — is what keeps the
+   hairline-rules-and-zero-radius look from collapsing into the AI default. */
+body::after{
+  content:"";position:fixed;inset:0;z-index:60;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:.05;mix-blend-mode:multiply;
+}
+@media (prefers-contrast:more){ body::after{display:none} }
+
+img,svg{max-width:100%;display:block;height:auto}
+h1,h2,h3,h4{font-weight:400;line-height:1.12;letter-spacing:-.012em;text-wrap:balance;font-optical-sizing:auto}
+p{text-wrap:pretty}
+a{color:var(--slate);text-underline-offset:.22em;text-decoration-thickness:from-font}
+a:hover{text-decoration-thickness:2px}
+strong{font-weight:600}
+::selection{background:var(--slate);color:var(--paper)}
+
+:focus-visible{outline:2px solid var(--slate);outline-offset:3px}
+
+/* ---- motion: there is almost none. every transition is named here,
+        and every one of them has a real reduced-motion fallback:
+        the state still changes, it just changes instantly. ---- */
+a,button,summary,input,select,textarea{transition:color .18s linear,background-color .18s linear,border-color .18s linear,text-decoration-color .18s linear}
+.marker-tri{transition:transform .18s linear}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;scroll-behavior:auto !important;
+  }
+}
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+}
+
+.skip-link{
+  position:absolute;left:1rem;top:-5rem;z-index:200;
+  background:var(--ink);color:var(--paper);padding:.7rem 1.1rem;
+  font-size:var(--step--1);letter-spacing:.06em;text-decoration:none;
+}
+.skip-link:focus-visible{top:.6rem}
+
+.wrap{width:min(1180px,100% - 2*var(--gutter));margin-inline:auto}
+.narrow{max-width:var(--measure)}
+
+/* small caps label — the only "UI" voice on the page, and it is
+   still the same serif, letterspaced and set small. */
+.label{
+  font-size:var(--step--2);letter-spacing:.20em;text-transform:uppercase;
+  color:var(--ink-faint);font-variant-numeric:tabular-nums;font-weight:500;
+}
+.sample{
+  display:inline-block;border:1px solid var(--rule);padding:.1rem .5rem;
+  font-size:var(--step--2);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink-soft);font-weight:500;line-height:1.9;
+}
+
+hr,.rule{border:0;height:1px;background:var(--rule);width:100%}
+
+/* ============================================================
+   1 · IMMEDIATE-NEED BAR — pinned above everything
+   ============================================================ */
+.urgent{
+  position:sticky;top:0;z-index:50;
+  background:var(--slate);color:var(--paper);
+  border-bottom:1px solid var(--slate);
+}
+.urgent .wrap{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:.55rem 1.5rem;
+  padding-block:.7rem;
+}
+.urgent p{font-size:var(--step--1);line-height:1.5;margin-right:auto}
+.urgent .u-head{font-weight:600;letter-spacing:.01em}
+.urgent a{color:var(--paper);text-decoration:none;border-bottom:1px solid rgba(226,228,227,.55)}
+.urgent a:hover{border-bottom-color:var(--paper)}
+.urgent .tel{font-size:var(--step-1);font-variant-numeric:lining-nums tabular-nums;letter-spacing:.02em}
+.urgent .u-note{font-size:var(--step--2);letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+.urgent :focus-visible{outline-color:var(--paper)}
+
+/* ============================================================
+   2 · HEADER
+   ============================================================ */
+.site-header{border-bottom:1px solid var(--rule);background:var(--paper)}
+.site-header .wrap{
+  display:flex;flex-wrap:wrap;gap:.5rem 2rem;align-items:baseline;
+  padding-block:1.15rem;
+}
+.wordmark{font-size:var(--step-1);letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
+.wordmark span{display:block;font-size:var(--step--2);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-faint);margin-top:.35rem}
+.site-nav{margin-left:auto}
+.site-nav ul{display:flex;flex-wrap:wrap;gap:.15rem 1.4rem;list-style:none}
+.site-nav a{font-size:var(--step--1);text-decoration:none;color:var(--ink-soft);border-bottom:1px solid transparent;padding-bottom:2px}
+.site-nav a:hover{color:var(--ink);border-bottom-color:var(--slate)}
+
+/* ============================================================
+   3 · HERO + THREE-PATH SPLIT
+   ============================================================ */
+.hero{
+  min-height:88vh;min-height:88svh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding-block:clamp(3rem,2rem + 5vw,6rem);
+}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:clamp(2rem,4vw,4rem);align-items:end}
+@media (min-width:60rem){ .hero-grid{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)} }
+h1{font-size:var(--step-5);line-height:1.02;margin-top:1.1rem;font-weight:400}
+h1 .h1-sub{display:block;font-size:var(--step-2);line-height:1.15;color:var(--ink-soft);margin-top:.5rem;letter-spacing:-.005em}
+.hero-lede{margin-top:1.9rem;max-width:31em;font-size:var(--step-1);line-height:1.62;color:var(--ink)}
+.hero-plate{border:1px solid var(--rule);padding:1px;background:var(--paper)}
+
+.paths{border-top:1px solid var(--rule);margin-top:clamp(2.5rem,5vw,4.5rem)}
+.paths ul{list-style:none;display:grid;grid-template-columns:1fr}
+@media (min-width:52rem){
+  .paths ul{grid-template-columns:1.15fr 1fr 1fr}
+  .paths li + li{border-left:1px solid var(--rule)}
+}
+.paths li{border-bottom:1px solid var(--rule);padding:1.6rem 0}
+@media (min-width:52rem){ .paths li{padding:1.9rem clamp(1.1rem,2vw,2rem);border-bottom:0} }
+@media (min-width:52rem){ .paths li:first-child{padding-left:0} }
+.paths h2{font-size:var(--step-2);margin:.55rem 0 .5rem}
+.paths h2 a{text-decoration:none;color:var(--ink);border-bottom:1px solid var(--rule)}
+.paths h2 a:hover{color:var(--slate);border-bottom-color:var(--slate)}
+.paths p{font-size:var(--step--1);color:var(--ink-soft);line-height:1.65;max-width:26em}
+
+/* ============================================================
+   4 · SECTION SHELL — a left spine, content off to the right.
+        density varies deliberately from section to section.
+   ============================================================ */
+.band{padding-block:var(--band);border-top:1px solid var(--rule)}
+.band.tight{padding-block:clamp(2.75rem,2rem + 3.5vw,4.5rem)}
+.split{display:grid;grid-template-columns:1fr;gap:clamp(1.75rem,3.5vw,3.5rem)}
+@media (min-width:62rem){
+  .split{grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:clamp(2rem,4vw,5rem)}
+  .spine{position:sticky;top:8.5rem;align-self:start}
+}
+.spine h2{font-size:var(--step-3);margin-top:.85rem}
+.spine .deck{margin-top:1rem;font-size:var(--step--1);color:var(--ink-soft);line-height:1.65;max-width:24em}
+
+/* ============================================================
+   5 · FIRST 24 HOURS — a checklist, numbered, no boxes
+   ============================================================ */
+.steps{list-style:none;counter-reset:s;border-top:1px solid var(--rule)}
+.steps li{
+  counter-increment:s;border-bottom:1px solid var(--rule);
+  padding:1.35rem 0 1.4rem;
+  display:grid;grid-template-columns:2.6rem 1fr;gap:0 1.1rem;align-items:baseline;
+}
+.steps li::before{
+  content:counter(s,decimal-leading-zero);
+  font-variant-numeric:lining-nums tabular-nums;
+  font-size:var(--step--1);color:var(--slate);letter-spacing:.06em;
+}
+.steps h3{font-size:var(--step-1);font-weight:400}
+.steps p{grid-column:2;font-size:var(--step--1);color:var(--ink-soft);margin-top:.4rem;max-width:44em;line-height:1.7}
+
+/* ============================================================
+   6 · THE REGISTER — the signature. A printed index.
+   ============================================================ */
+.reg-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.6rem 1.5rem;margin-bottom:1.5rem}
+
+/* the filter bar is a CONTROL, not content: it only appears when JS runs.
+   The register list below is fully rendered HTML and never depends on it. */
+.filters{display:none}
+.js .filters{
+  display:grid;gap:.9rem 1.25rem;grid-template-columns:1fr;
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  padding-block:1.1rem;margin-bottom:.4rem;
+}
+@media (min-width:46rem){ .js .filters{grid-template-columns:2fr 1fr 1.4fr auto;align-items:end} }
+.field{display:flex;flex-direction:column;gap:.4rem}
+.field label{font-size:var(--step--2);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);font-weight:500}
+input,select,textarea{
+  font:inherit;font-size:var(--step--1);color:var(--ink);
+  background:transparent;border:0;border-bottom:1px solid var(--control-line);
+  padding:.45rem .1rem;width:100%;border-radius:0;
+}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink-soft) 50%),linear-gradient(135deg,var(--ink-soft) 50%,transparent 50%);background-position:right .55rem center,right .3rem center;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:1.6rem}
+input:hover,select:hover,textarea:hover{border-bottom-color:var(--ink-soft)}
+input:focus-visible,select:focus-visible,textarea:focus-visible{border-bottom-color:var(--slate);outline-offset:4px}
+.btn{
+  font:inherit;font-size:var(--step--1);color:var(--slate);background:transparent;
+  border:1px solid var(--slate);padding:.5rem 1.1rem;cursor:pointer;border-radius:0;
+  letter-spacing:.02em;white-space:nowrap;
+}
+.btn:hover{background:var(--slate);color:var(--paper)}
+.btn.quiet{border-color:var(--control-line);color:var(--ink-soft)}
+.btn.quiet:hover{border-color:var(--ink);background:transparent;color:var(--ink)}
+
+.reg-status{font-size:var(--step--2);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);padding-block:.9rem;font-variant-numeric:tabular-nums}
+
+.register{list-style:none;border-top:1px solid var(--ink)}
+.register li{border-bottom:1px solid var(--rule)}
+.register .row{
+  display:grid;grid-template-columns:1fr;gap:.15rem .75rem;
+  padding:1.15rem 0 1.25rem;text-decoration:none;color:var(--ink);
+}
+@media (min-width:46rem){
+  .register .row{grid-template-columns:7.5rem minmax(0,1fr) 13rem;align-items:baseline;padding:1.35rem 0 1.45rem}
+}
+.register .r-date{
+  font-size:var(--step--1);font-variant-numeric:lining-nums tabular-nums;
+  letter-spacing:.04em;color:var(--ink-soft);white-space:nowrap;
+}
+.register .r-name{font-size:var(--step-2);line-height:1.15;letter-spacing:-.01em;border-bottom:1px solid transparent}
+.register .row:hover .r-name{color:var(--slate);border-bottom-color:var(--slate)}
+.register .r-type{font-size:var(--step--1);color:var(--ink-soft);line-height:1.5}
+@media (min-width:46rem){ .register .r-type{text-align:right} }
+.register .r-years{font-size:var(--step--1);color:var(--ink-faint);font-variant-numeric:lining-nums tabular-nums;letter-spacing:.04em}
+.reg-empty{padding:2.5rem 0;color:var(--ink-soft);font-size:var(--step--1)}
+
+/* ---- the memorial broadside: name, dates, one plate,
+        and a full viewport of quiet before anything else. ---- */
+.memorial{border-top:1px solid var(--rule);scroll-margin-top:7.5rem}
+.memorial:first-of-type{border-top:1px solid var(--ink)}
+.broadside{
+  min-height:78vh;min-height:78svh;
+  display:grid;grid-template-columns:1fr;align-content:center;gap:clamp(1.75rem,3.5vw,3.5rem);
+  padding-block:clamp(3rem,2rem + 4vw,6rem);
+}
+@media (min-width:62rem){
+  .broadside{grid-template-columns:minmax(0,1fr) minmax(0,.62fr);align-items:center}
+}
+.broadside h3{font-size:var(--step-4);line-height:1.04;letter-spacing:-.018em;margin-top:.9rem}
+.broadside .dates{
+  margin-top:1.2rem;font-size:var(--step-1);letter-spacing:.06em;
+  font-variant-numeric:lining-nums tabular-nums;color:var(--ink-soft);
+}
+.broadside .place{margin-top:.65rem;font-size:var(--step--1);color:var(--ink-faint)}
+.broadside .m-plate{border:1px solid var(--rule);padding:1px}
+.m-actions{margin-top:1.8rem;display:flex;flex-wrap:wrap;gap:.7rem 1rem;align-items:center}
+
+.memorial details{border-top:1px solid var(--rule)}
+.memorial summary{
+  list-style:none;cursor:pointer;padding:1.15rem 0;
+  display:flex;align-items:baseline;gap:.85rem;
+  font-size:var(--step--1);letter-spacing:.14em;text-transform:uppercase;color:var(--slate);
+}
+.memorial summary::-webkit-details-marker{display:none}
+.marker-tri{flex:none;width:.55rem;height:.55rem;border-left:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(-45deg) translateY(-.1rem)}
+details[open] > summary .marker-tri{transform:rotate(135deg) translateY(-.1rem)}
+.memorial summary:hover{color:var(--ink)}
+.m-body{padding-bottom:clamp(2.5rem,4vw,4.5rem)}
+.m-body .m-cols{display:grid;grid-template-columns:1fr;gap:clamp(1.75rem,3vw,3rem)}
+@media (min-width:62rem){ .m-body .m-cols{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)} }
+.m-body h4{font-size:var(--step--1);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:.9rem;font-weight:500}
+.m-body p + p{margin-top:1.05rem}
+.m-body .life{font-size:var(--step-0);line-height:1.8;max-width:36em}
+
+.dl-service{border-top:1px solid var(--rule)}
+.dl-service div{display:grid;grid-template-columns:1fr;gap:.1rem .9rem;padding:.85rem 0;border-bottom:1px solid var(--rule)}
+@media (min-width:34rem){ .dl-service div{grid-template-columns:8.5rem 1fr} }
+.dl-service dt{font-size:var(--step--2);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);font-weight:500}
+.dl-service dd{font-size:var(--step--1);line-height:1.6}
+
+.condolences{list-style:none;margin-top:1.4rem;border-top:1px solid var(--rule)}
+.condolences li{padding:1.1rem 0;border-bottom:1px solid var(--rule)}
+.condolences blockquote{font-size:var(--step--1);line-height:1.7;font-style:italic;max-width:38em}
+.condolences .sig{margin-top:.55rem;font-size:var(--step--2);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint)}
+
+/* ============================================================
+   7 · PRICE LIST — content, not a PDF. Printable.
+   ============================================================ */
+/* wide content scrolls inside its own container — the page body never does */
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.table-scroll:focus-visible{outline:2px solid var(--slate);outline-offset:4px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:lining-nums tabular-nums}
+.compare table{min-width:32rem}
+caption{text-align:left;font-size:var(--step--1);color:var(--ink-soft);padding-bottom:1rem;line-height:1.6}
+th,td{text-align:left;padding:.85rem .9rem .85rem 0;border-bottom:1px solid var(--rule);vertical-align:baseline}
+thead th{
+  font-size:var(--step--2);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint);
+  font-weight:500;border-bottom:1px solid var(--ink);padding-bottom:.7rem;
+}
+tbody th{font-weight:400;font-size:var(--step-0);line-height:1.5}
+td.num{text-align:right;white-space:nowrap;padding-right:0;font-size:var(--step-0)}
+td.note{font-size:var(--step--1);color:var(--ink-soft);line-height:1.6;max-width:30em}
+tbody tr.group th{
+  font-size:var(--step--2);letter-spacing:.16em;text-transform:uppercase;color:var(--slate);
+  padding-top:2rem;border-bottom-color:var(--ink);font-weight:500;
+}
+tfoot td{font-size:var(--step--1);color:var(--ink-soft);border-bottom:0;padding-top:1.1rem;line-height:1.65}
+
+.constraint{
+  border-left:2px solid var(--slate);padding:.15rem 0 .15rem 1.15rem;
+  margin-bottom:2.25rem;font-size:var(--step--1);color:var(--ink-soft);line-height:1.7;max-width:44em;
+}
+.constraint strong{color:var(--ink)}
+
+/* ============================================================
+   8 · COMPARISON / NOTES / RESOURCES
+   ============================================================ */
+.compare thead th + th{width:38%}
+.compare td{font-size:var(--step--1);line-height:1.65;color:var(--ink)}
+.compare tbody th{font-size:var(--step--1);color:var(--ink-faint);letter-spacing:.14em;text-transform:uppercase;font-weight:500;width:24%}
+
+.resources{list-style:none;border-top:1px solid var(--rule)}
+.resources li{padding:1.25rem 0;border-bottom:1px solid var(--rule)}
+.resources h3{font-size:var(--step-1);font-weight:400}
+.resources p{font-size:var(--step--1);color:var(--ink-soft);margin-top:.45rem;max-width:46em;line-height:1.7}
+
+/* ============================================================
+   9 · PLATES / STAFF / VISIT
+   ============================================================ */
+.plates{display:grid;grid-template-columns:1fr;gap:clamp(1.5rem,3vw,2.5rem)}
+@media (min-width:52rem){ .plates{grid-template-columns:repeat(3,1fr)} }
+.plate figcaption{margin-top:.85rem;font-size:var(--step--1);color:var(--ink-soft);line-height:1.6}
+.plate figcaption b{display:block;font-weight:500;color:var(--ink);font-size:var(--step-0);margin-bottom:.2rem}
+.plate .frame{border:1px solid var(--rule);padding:1px}
+
+.people{list-style:none;display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--rule)}
+@media (min-width:46rem){ .people{grid-template-columns:1fr 1fr} }
+.people li{padding:1.35rem 0;border-bottom:1px solid var(--rule)}
+@media (min-width:46rem){ .people li:nth-child(odd){padding-right:2rem} .people li:nth-child(even){padding-left:2rem;border-left:1px solid var(--rule)} }
+.people h3{font-size:var(--step-1);font-weight:400}
+.people .role{font-size:var(--step--2);letter-spacing:.14em;text-transform:uppercase;color:var(--slate);margin-top:.4rem}
+.people p{font-size:var(--step--1);color:var(--ink-soft);margin-top:.6rem;line-height:1.7}
+
+.visit-grid{display:grid;grid-template-columns:1fr;gap:clamp(1.75rem,3vw,3rem)}
+@media (min-width:52rem){ .visit-grid{grid-template-columns:1.1fr 1fr} }
+.info{border-top:1px solid var(--rule)}
+.info div{display:grid;grid-template-columns:1fr;gap:.15rem .9rem;padding:.95rem 0;border-bottom:1px solid var(--rule)}
+@media (min-width:34rem){ .info div{grid-template-columns:9rem 1fr} }
+.info dt{font-size:var(--step--2);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);font-weight:500}
+.info dd{font-size:var(--step--1);line-height:1.65}
+
+/* ============================================================
+   10 · FORM
+   ============================================================ */
+.form-grid{display:grid;grid-template-columns:1fr;gap:1.5rem 1.5rem}
+@media (min-width:40rem){ .form-grid{grid-template-columns:1fr 1fr} .form-grid .full{grid-column:1 / -1} }
+textarea{min-height:7.5rem;resize:vertical;line-height:1.6}
+.check{display:grid;grid-template-columns:auto 1fr;gap:.75rem;align-items:start;font-size:var(--step--1);color:var(--ink-soft);line-height:1.6}
+.check input{width:1.05rem;height:1.05rem;accent-color:var(--slate);margin-top:.35rem;border-bottom:0}
+.form-note{font-size:var(--step--2);color:var(--ink-faint);letter-spacing:.04em;line-height:1.7;margin-top:1rem}
+.form-status{font-size:var(--step--1);color:var(--slate);line-height:1.6;min-height:1.6em;margin-top:1rem}
+.form-status:empty{margin-top:0}
+
+/* ============================================================
+   11 · FOOTER
+   ============================================================ */
+.site-footer{border-top:1px solid var(--ink);padding-block:clamp(2.5rem,4vw,4.5rem) 3rem;font-size:var(--step--1)}
+.foot-grid{display:grid;grid-template-columns:1fr;gap:2rem}
+@media (min-width:52rem){ .foot-grid{grid-template-columns:1.3fr 1fr 1fr} }
+.site-footer ul{list-style:none}
+.site-footer li{margin-bottom:.45rem}
+.site-footer a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid transparent}
+.site-footer a:hover{color:var(--slate);border-bottom-color:var(--slate)}
+.demo-marker{
+  margin-top:2.75rem;padding-top:1.5rem;border-top:1px solid var(--rule);
+  font-size:var(--step--2);color:var(--ink-soft);line-height:1.85;max-width:62em;
+}
+.demo-marker b{color:var(--ink);letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+
+/* ============================================================
+   12 · PRINT — the price list and the service details are
+        designed to survive being printed and handed over.
+   ============================================================ */
+@media print{
+  @page{margin:16mm}
+  html{scroll-padding-top:0}
+  body{background:#fff;color:#000;font-size:10.5pt;line-height:1.5}
+  body::after{display:none}
+  .urgent,.site-nav,.filters,.no-print,.hero-plate,.m-plate,.plate .frame,.paths,.reg-status,form .btn{display:none !important}
+  .urgent{position:static}
+  .site-header{border-bottom:1px solid #000}
+  .band{padding-block:0;border-top:0;break-inside:auto}
+  .hero{min-height:0;padding-block:0}
+  .broadside{min-height:0;padding-block:1rem;display:block}
+  .split{display:block}
+  .spine{position:static}
+  .spine h2{font-size:15pt;margin-bottom:.6rem}
+  h1{font-size:20pt}
+  .table-scroll{overflow:visible}
+  .compare table{min-width:0}
+  .memorial,.dl-service div,tr,.steps li{break-inside:avoid}
+  #prices{break-before:page}
+  a{color:#000;text-decoration:none}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:8pt;color:#444}
+  th,td{border-bottom:1px solid #999}
+  .constraint{border-left:2px solid #000}
+  .print-only{display:block}
+}
+.print-only{display:none}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ========== IMMEDIATE-NEED BAR — above everything ========== -->
+<div class="urgent" role="region" aria-label="Immediate assistance, day or night">
+  <div class="wrap">
+    <p><span class="u-head">A death has occurred.</span> Call us. A member of our family answers in person, at any hour — there is nothing you need to prepare first.</p>
+    <p><a class="tel" href="tel:+15550142">(555)&nbsp;0142</a> <span class="u-note">sample number · 24 hours</span></p>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="#main">Millbrook Funeral Home &amp; Crematory<span>Fictional demo · Millbrook</span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="#register">Obituaries</a></li>
+        <li><a href="#prices">Prices</a></li>
+        <li><a href="#preplan">Planning ahead</a></li>
+        <li><a href="#grief">Grief support</a></li>
+        <li><a href="#visit">Visit us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ========== HERO + THREE-PATH SPLIT ========== -->
+  <section class="hero wrap" aria-labelledby="h1">
+    <div class="hero-grid">
+      <div>
+        <p class="label">Family-owned · Millbrook · established 1946 <span class="sample">fictional</span></p>
+        <h1 id="h1">Millbrook Funeral Home <span class="h1-sub">&amp; Crematory</span></h1>
+        <p class="hero-lede">We are one house on one street, and we have done this work for four generations. Whatever has happened, whatever hour it is, the first step is a telephone call — everything after that we will explain slowly, in order, and in writing.</p>
+      </div>
+      <figure class="hero-plate">
+        <svg viewBox="0 0 520 380" role="img" aria-labelledby="heroPlateTitle heroPlateDesc">
+          <title id="heroPlateTitle">Front elevation of the Millbrook chapel</title>
+          <desc id="heroPlateDesc">A line drawing of a low brick chapel with a gabled roof, three tall windows, a stone porch and two trees.</desc>
+          <rect width="520" height="380" fill="#E2E4E3"/>
+          <!-- light wash from the upper left -->
+          <defs>
+            <linearGradient id="lightWash" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#37465B" stop-opacity=".10"/>
+              <stop offset=".55" stop-color="#37465B" stop-opacity=".02"/>
+              <stop offset="1" stop-color="#37465B" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <rect width="520" height="380" fill="url(#lightWash)"/>
+          <g fill="none" stroke="#171614" stroke-width="1.1" stroke-opacity=".62">
+            <!-- ground line -->
+            <path d="M20 322 H500"/>
+            <!-- body of the chapel -->
+            <path d="M132 322 V176 H388 V322"/>
+            <!-- gable -->
+            <path d="M118 176 L260 96 L402 176"/>
+            <path d="M118 176 H402"/>
+            <!-- ridge -->
+            <path d="M260 96 V116"/>
+            <!-- porch -->
+            <path d="M226 322 V232 h68 v90"/>
+            <path d="M226 232 q34 -26 68 0"/>
+            <!-- tall windows -->
+            <path d="M160 300 V214 q16 -18 32 0 V300 Z"/>
+            <path d="M328 300 V214 q16 -18 32 0 V300 Z"/>
+            <path d="M176 300 V206 M344 300 V206"/>
+            <!-- brick courses, very faint -->
+            <g stroke-opacity=".18">
+              <path d="M132 206 H226 M294 206 H388"/>
+              <path d="M132 240 H226 M294 240 H388"/>
+              <path d="M132 274 H226 M294 274 H388"/>
+            </g>
+          </g>
+          <!-- window light -->
+          <g fill="#37465B" fill-opacity=".08">
+            <path d="M160 300 V214 q16 -18 32 0 V300 Z"/>
+            <path d="M328 300 V214 q16 -18 32 0 V300 Z"/>
+            <path d="M226 232 q34 -26 68 0 v90 h-68 Z"/>
+          </g>
+          <!-- trees, as vertical strokes only -->
+          <g fill="none" stroke="#171614" stroke-opacity=".38" stroke-width="1.1">
+            <path d="M74 322 V214"/><path d="M74 244 q-22 -18 -26 -46 M74 262 q22 -16 26 -44"/>
+            <path d="M452 322 V226"/><path d="M452 254 q20 -16 24 -40 M452 270 q-20 -14 -24 -36"/>
+          </g>
+        </svg>
+      </figure>
+    </div>
+
+    <nav class="paths" aria-label="Three ways to begin">
+      <ul>
+        <li>
+          <p class="label">If it has just happened</p>
+          <h2><a href="#first-24">Immediate need</a></h2>
+          <p>Call first — <a href="tel:+15550142">(555) 0142</a>, any hour. Then read the first-24-hours list, which tells you the four things that actually have to happen today and the dozen that do not.</p>
+        </li>
+        <li>
+          <p class="label">If there is time</p>
+          <h2><a href="#preplan">Planning ahead</a></h2>
+          <p>Write your wishes down and, if you choose, pay for them at today's prices. We will send a copy home with you and keep one on file at this address.</p>
+        </li>
+        <li>
+          <p class="label">If you are not the family</p>
+          <h2><a href="#register">Send condolences</a></h2>
+          <p>Find a notice in the register, read the service times, and leave a message for the family. Every entry stays online permanently.</p>
+        </li>
+      </ul>
+    </nav>
+  </section>
+
+  <!-- ========== FIRST 24 HOURS ========== -->
+  <section class="band" id="first-24" aria-labelledby="h-24">
+    <div class="wrap split">
+      <div class="spine">
+        <p class="label">01 · Immediate need</p>
+        <h2 id="h-24">What to do in the first twenty-four hours</h2>
+        <p class="deck">Most of what people believe is urgent is not. This is the whole list, in order. If you get stuck on any line of it, stop and call us — that is the service.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Let the death be pronounced and recorded</h3>
+          <p>At home, that means calling emergency services or the hospice nurse. In a hospital or care home the staff will do it. Nothing else can begin until it is done, and it costs nothing to wait for it.</p>
+        </li>
+        <li>
+          <h3>Call us — before the transfer, not after</h3>
+          <p>We bring the person into our care ourselves, at any hour. You do not have to decide burial or cremation, or anything else, on that call. If someone else has already transferred your family member, that is not a problem; tell us where they are.</p>
+        </li>
+        <li>
+          <h3>Find any written wishes, and the veteran's discharge papers</h3>
+          <p>A pre-arrangement file, an insurance assignment, a cemetery deed, form DD-214 for a veteran. If you cannot find them today, we can proceed without them and add them later.</p>
+        </li>
+        <li>
+          <h3>Tell only the people who must be told today</h3>
+          <p>Immediate family, the employer, whoever is caring for children or animals. The obituary and the wider announcement can wait until the arrangement conference — usually the following day.</p>
+        </li>
+        <li>
+          <h3>Sleep, eat, and leave the paperwork alone</h3>
+          <p>Banks, pensions, utilities and probate are not twenty-four-hour tasks and there is no advantage to starting them tonight. Bring the questions to us instead; we keep a written checklist for the weeks afterwards.</p>
+        </li>
+        <li>
+          <h3>Come and sit with us when you are ready</h3>
+          <p>The arrangement conference takes about ninety minutes. Bring one other person if you can. You will leave with a signed, itemized statement of everything you have chosen and what each item costs.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ========== THE REGISTER ========== -->
+  <section class="band" id="register" aria-labelledby="h-reg">
+    <div class="wrap">
+      <div class="reg-head">
+        <div>
+          <p class="label">02 · The register</p>
+          <h2 id="h-reg" style="font-size:var(--step-3);margin-top:.8rem">Obituaries in our care</h2>
+        </div>
+        <p class="sample">Sample data — every person, date and message below is invented</p>
+      </div>
+      <p class="narrow" style="color:var(--ink-soft);font-size:var(--step--1);margin-bottom:2rem">The register is a dated list, oldest at the bottom, and it stays here permanently. Each name opens into the full notice, the service times and the condolence book. It reads start to finish without search, without scripts, and on paper.</p>
+
+      <!-- CONTROL LAYER: only rendered when JS is present. The list below
+           is complete HTML and never depends on any of this. -->
+      <form class="filters no-print" id="reg-filters" role="search" aria-label="Search the register" onsubmit="return false">
+        <div class="field">
+          <label for="q">Search by name</label>
+          <input type="search" id="q" name="q" autocomplete="off" placeholder="e.g. Wray">
+        </div>
+        <div class="field">
+          <label for="year">Year</label>
+          <select id="year" name="year">
+            <option value="">All years</option>
+            <option value="2026">2026</option>
+            <option value="2025">2025</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="type">Type of service</label>
+          <select id="type" name="type">
+            <option value="">All services</option>
+            <option value="funeral">Funeral service</option>
+            <option value="memorial">Memorial service</option>
+            <option value="graveside">Graveside service</option>
+            <option value="cremation">Cremation</option>
+          </select>
+        </div>
+        <div class="field">
+          <button type="button" class="btn quiet" id="reg-reset">Reset</button>
+        </div>
+      </form>
+      <p class="reg-status no-print" id="reg-status" role="status" aria-live="polite">Showing all 6 notices</p>
+
+      <ul class="register" id="register-list">
+        <li class="entry" data-year="2026" data-type="funeral" data-name="margaret ellen wray">
+          <a class="row" href="#m-wray">
+            <span class="r-date">14 Mar 2026</span>
+            <span><span class="r-name">Margaret Ellen Wray</span> <span class="r-years">1938–2026</span></span>
+            <span class="r-type">Funeral service · Millbrook Chapel</span>
+          </a>
+        </li>
+        <li class="entry" data-year="2026" data-type="cremation" data-name="arthur dale kestrel">
+          <a class="row" href="#m-kestrel">
+            <span class="r-date">06 Mar 2026</span>
+            <span><span class="r-name">Arthur Dale Kestrel</span> <span class="r-years">1945–2026</span></span>
+            <span class="r-type">Cremation with gathering</span>
+          </a>
+        </li>
+        <li class="entry" data-year="2026" data-type="graveside" data-name="junko merrow">
+          <a class="row" href="#m-merrow">
+            <span class="r-date">27 Feb 2026</span>
+            <span><span class="r-name">Junko Merrow</span> <span class="r-years">1951–2026</span></span>
+            <span class="r-type">Graveside service · Ridgeway</span>
+          </a>
+        </li>
+        <li class="entry" data-year="2026" data-type="cremation" data-name="desmond ray villiers">
+          <a class="row" href="#m-villiers">
+            <span class="r-date">19 Feb 2026</span>
+            <span><span class="r-name">Desmond Ray Villiers</span> <span class="r-years">1943–2026</span></span>
+            <span class="r-type">Direct cremation · no service</span>
+          </a>
+        </li>
+        <li class="entry" data-year="2025" data-type="funeral" data-name="rosalind fennimore">
+          <a class="row" href="#m-fennimore">
+            <span class="r-date">30 Dec 2025</span>
+            <span><span class="r-name">Rosalind Fennimore</span> <span class="r-years">1934–2025</span></span>
+            <span class="r-type">Funeral service · Millbrook Chapel</span>
+          </a>
+        </li>
+        <li class="entry" data-year="2025" data-type="memorial" data-name="elias peter sowerby">
+          <a class="row" href="#m-sowerby">
+            <span class="r-date">08 Nov 2025</span>
+            <span><span class="r-name">Elias Peter Sowerby</span> <span class="r-years">1959–2025</span></span>
+            <span class="r-type">Memorial service · reception room</span>
+          </a>
+        </li>
+      </ul>
+      <p class="reg-empty" id="reg-empty" hidden>No notices match that search. <button type="button" class="btn quiet" id="reg-clear">Show all notices</button></p>
+
+      <p class="no-print" style="margin-top:2rem;display:flex;gap:.8rem;flex-wrap:wrap">
+        <button type="button" class="btn quiet" id="toggle-all" aria-expanded="false" hidden>Open every notice</button>
+      </p>
+    </div>
+
+    <!-- ---------- MEMORIAL BROADSIDES ---------- -->
+    <div class="wrap" style="margin-top:clamp(3rem,5vw,6rem)">
+
+      <article class="memorial" id="m-wray" aria-labelledby="n-wray">
+        <div class="broadside">
+          <div>
+            <p class="label">Sample notice · funeral service</p>
+            <h3 id="n-wray">Margaret Ellen Wray</h3>
+            <p class="dates">14 April 1938 &nbsp;—&nbsp; 9 March 2026</p>
+            <p class="place">Of Barrow Street, Millbrook. Died at home, with her sister beside her.</p>
+            <div class="m-actions">
+              <a class="btn" href="#preplan-form">Send a message to the family</a>
+              <span class="label">Service Sat 14 Mar, 11 am</span>
+            </div>
+          </div>
+          <figure class="m-plate"><svg viewBox="0 0 300 300" role="img" aria-label="A tall window with morning light falling across a sill."><rect width="300" height="300" fill="#E2E4E3"/><rect x="86" y="52" width="128" height="196" fill="#37465B" fill-opacity=".07"/><g fill="none" stroke="#171614" stroke-opacity=".55" stroke-width="1.1"><rect x="86" y="52" width="128" height="196"/><path d="M150 52 V248 M86 150 H214"/><path d="M74 248 H226"/><path d="M96 262 H204"/></g><g fill="#37465B" fill-opacity=".10"><path d="M214 248 L262 296 H120 L162 248 Z"/></g></svg></figure>
+        </div>
+        <details>
+          <summary><span class="marker-tri" aria-hidden="true"></span>Full notice, service details and condolences</summary>
+          <div class="m-body">
+            <div class="m-cols">
+              <div>
+                <h4>Her life</h4>
+                <div class="life">
+                  <p>Margaret was born above the bakery on Barrow Street and lived within four streets of it for eighty-seven years. She taught the second grade at Kelvin Ridge school for thirty-one of them, and a surprising number of Millbrook's plumbers, nurses and one state senator learned their handwriting from her.</p>
+                  <p>She kept a strict allotment and a very unstrict cat. She was the person who noticed when a neighbour had stopped coming to the door, and who then did something about it. She asked for no eulogy and one hymn, and we have promised her both.</p>
+                  <p>She is survived by her sister Cora, three nieces, and a great many former second-graders.</p>
+                </div>
+              </div>
+              <div>
+                <h4>Service details</h4>
+                <dl class="dl-service">
+                  <div><dt>Visitation</dt><dd>Friday 13 March, 5–7 pm, Millbrook Chapel</dd></div>
+                  <div><dt>Service</dt><dd>Saturday 14 March, 11 am, Millbrook Chapel</dd></div>
+                  <div><dt>Committal</dt><dd>Ridgeway Cemetery, immediately after</dd></div>
+                  <div><dt>Reception</dt><dd>Reception room, from 12.30 pm — all welcome</dd></div>
+                  <div><dt>In lieu of flowers</dt><dd>The family suggests a donation to a local literacy program</dd></div>
+                </dl>
+                <h4 style="margin-top:2rem">Condolence book <span class="sample">sample entries</span></h4>
+                <ul class="condolences">
+                  <li><blockquote>She taught me to write my name and then made me do it again, properly. Fifty years later I still cross my sevens.</blockquote><p class="sig">— sample entry, posted 11 March</p></li>
+                  <li><blockquote>Thinking of Cora and the family. Margaret watered our garden for two summers and never once mentioned it.</blockquote><p class="sig">— sample entry, posted 10 March</p></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <article class="memorial" id="m-kestrel" aria-labelledby="n-kestrel">
+        <div class="broadside">
+          <div>
+            <p class="label">Sample notice · cremation with gathering</p>
+            <h3 id="n-kestrel">Arthur Dale Kestrel</h3>
+            <p class="dates">2 January 1945 &nbsp;—&nbsp; 1 March 2026</p>
+            <p class="place">Of the Ferrier Works cottages. Died at Millbrook County Hospital after a short illness.</p>
+            <div class="m-actions">
+              <a class="btn" href="#preplan-form">Send a message to the family</a>
+              <span class="label">Gathering Fri 6 Mar, 2 pm</span>
+            </div>
+          </div>
+          <figure class="m-plate"><svg viewBox="0 0 300 300" role="img" aria-label="A single stem in a plain glass jar on a table."><rect width="300" height="300" fill="#E2E4E3"/><g fill="none" stroke="#171614" stroke-opacity=".55" stroke-width="1.1"><path d="M126 246 v-70 q0 -10 10 -10 h28 q10 0 10 10 v70 Z"/><path d="M126 196 h48"/><path d="M150 166 V96"/><path d="M150 132 q-26 -8 -32 -34 M150 116 q26 -8 32 -32"/><path d="M60 246 H240"/></g><g fill="#37465B" fill-opacity=".10"><path d="M126 196 h48 v50 h-48 Z"/><circle cx="150" cy="92" r="12"/></g><g fill="none" stroke="#37465B" stroke-opacity=".30" stroke-width="1.1"><circle cx="150" cy="92" r="18"/></g></svg></figure>
+        </div>
+        <details>
+          <summary><span class="marker-tri" aria-hidden="true"></span>Full notice, service details and condolences</summary>
+          <div class="m-body">
+            <div class="m-cols">
+              <div>
+                <h4>His life</h4>
+                <div class="life">
+                  <p>Arthur spent thirty-eight years as a millwright at the Ferrier Works and could tell, from the next room, which of the line shafts was running out of true. When the works closed he did not retire so much as change premises: the shed behind his cottage repaired half the lawnmowers in the county, usually for nothing.</p>
+                  <p>He fished the Millbrook reach badly and happily. He and Ruth were married for fifty-one years. He asked that there be no service in a church and that everybody be fed, and that is exactly what will happen.</p>
+                </div>
+              </div>
+              <div>
+                <h4>Service details</h4>
+                <dl class="dl-service">
+                  <div><dt>Cremation</dt><dd>Private, at our own crematory, Thursday 5 March</dd></div>
+                  <div><dt>Gathering</dt><dd>Friday 6 March, 2 pm, reception room</dd></div>
+                  <div><dt>Dress</dt><dd>Work clothes were requested. He was serious about this.</dd></div>
+                  <div><dt>Ashes</dt><dd>To be scattered by the family in the spring</dd></div>
+                </dl>
+                <h4 style="margin-top:2rem">Condolence book <span class="sample">sample entries</span></h4>
+                <ul class="condolences">
+                  <li><blockquote>He fixed our mower in 1998 and refused payment, so we brought him tomatoes every August for twenty years. A fair trade, he said.</blockquote><p class="sig">— sample entry, posted 3 March</p></li>
+                  <li><blockquote>Ruth, we are thinking of you. The whole shift remembers him.</blockquote><p class="sig">— sample entry, posted 2 March</p></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <article class="memorial" id="m-merrow" aria-labelledby="n-merrow">
+        <div class="broadside">
+          <div>
+            <p class="label">Sample notice · graveside service</p>
+            <h3 id="n-merrow">Junko Merrow</h3>
+            <p class="dates">18 August 1951 &nbsp;—&nbsp; 22 February 2026</p>
+            <p class="place">Of Ridgeway Lane. Died peacefully at the county hospice.</p>
+            <div class="m-actions">
+              <a class="btn" href="#preplan-form">Send a message to the family</a>
+              <span class="label">Graveside Fri 27 Feb, 10 am</span>
+            </div>
+          </div>
+          <figure class="m-plate"><svg viewBox="0 0 300 300" role="img" aria-label="A wooden chair beside a window, with light on the floor."><rect width="300" height="300" fill="#E2E4E3"/><g fill="#37465B" fill-opacity=".09"><path d="M196 60 h56 v150 h-56 Z"/><path d="M196 210 L246 262 H150 Z"/></g><g fill="none" stroke="#171614" stroke-opacity=".55" stroke-width="1.1"><rect x="196" y="60" width="56" height="150"/><path d="M224 60 V210"/><path d="M60 262 H262"/><path d="M96 262 V178 M148 262 V178"/><path d="M88 178 H156"/><path d="M96 178 V104 h12 v74"/><path d="M96 118 H108"/><path d="M104 262 l-8 0 M140 262 l8 0"/></g></svg></figure>
+        </div>
+        <details>
+          <summary><span class="marker-tri" aria-hidden="true"></span>Full notice, service details and condolences</summary>
+          <div class="m-body">
+            <div class="m-cols">
+              <div>
+                <h4>Her life</h4>
+                <div class="life">
+                  <p>Junko came to Millbrook at twenty-four with one suitcase and a sewing machine, and by thirty she had altered the wedding clothes of most of the town. She worked from the front room on Ridgeway Lane, kept the radio on the classical station, and charged people what she thought they could pay, which was not always what the ticket said.</p>
+                  <p>She grew impossible tomatoes. She was fiercely private and gently funny. Her family have asked for a short graveside service and nothing more, which is what she would have arranged herself, more efficiently.</p>
+                </div>
+              </div>
+              <div>
+                <h4>Service details</h4>
+                <dl class="dl-service">
+                  <div><dt>Service</dt><dd>Friday 27 February, 10 am, Ridgeway Cemetery</dd></div>
+                  <div><dt>Meeting point</dt><dd>Cemetery gate, Ridgeway Lane — parking inside</dd></div>
+                  <div><dt>Accessibility</dt><dd>Firm gravel path, level; chairs provided at the graveside</dd></div>
+                  <div><dt>Afterwards</dt><dd>No formal reception, by the family's wish</dd></div>
+                </dl>
+                <h4 style="margin-top:2rem">Condolence book <span class="sample">sample entries</span></h4>
+                <ul class="condolences">
+                  <li><blockquote>She let out my mother's wedding dress for me and would not take a penny for it. I have it still.</blockquote><p class="sig">— sample entry, posted 24 February</p></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <article class="memorial" id="m-villiers" aria-labelledby="n-villiers">
+        <div class="broadside">
+          <div>
+            <p class="label">Sample notice · direct cremation, no service</p>
+            <h3 id="n-villiers">Desmond Ray Villiers</h3>
+            <p class="dates">7 May 1943 &nbsp;—&nbsp; 15 February 2026</p>
+            <p class="place">Of North Quay. Died at home.</p>
+            <div class="m-actions">
+              <a class="btn" href="#preplan-form">Send a message to the family</a>
+              <span class="label">No service, by his instruction</span>
+            </div>
+          </div>
+          <figure class="m-plate"><svg viewBox="0 0 300 300" role="img" aria-label="Rain on a pane of glass, seen from inside."><rect width="300" height="300" fill="#E2E4E3"/><rect x="60" y="46" width="180" height="208" fill="#37465B" fill-opacity=".08"/><g fill="none" stroke="#171614" stroke-opacity=".5" stroke-width="1.1"><rect x="60" y="46" width="180" height="208"/><path d="M150 46 V254"/><path d="M46 268 H254"/></g><g fill="none" stroke="#37465B" stroke-opacity=".38" stroke-width="1.1"><path d="M88 74 v54 M112 96 v38 M132 68 v30"/><path d="M172 82 v44 M196 66 v34 M218 104 v36"/><path d="M96 156 v42 M136 168 v28 M182 152 v40 M212 178 v26"/></g></svg></figure>
+        </div>
+        <details>
+          <summary><span class="marker-tri" aria-hidden="true"></span>Full notice and condolences</summary>
+          <div class="m-body">
+            <div class="m-cols">
+              <div>
+                <h4>His life</h4>
+                <div class="life">
+                  <p>Desmond went to sea at seventeen and came ashore at fifty-two, and in between he saw a great deal that he declined to describe. In Millbrook he kept the North Quay allotments, ran the bowls club fixtures with a fountain pen and a hardback ledger, and read four newspapers a day.</p>
+                  <p>He left written instructions with us in 2019: cremation, no service, no notice in the paper, and — his words — "no fuss whatsoever." His family have asked us to publish this much and no more, and have agreed that a condolence page would have annoyed him, which is why there is one.</p>
+                </div>
+              </div>
+              <div>
+                <h4>Service details</h4>
+                <dl class="dl-service">
+                  <div><dt>Cremation</dt><dd>Held privately at our own crematory, 19 February</dd></div>
+                  <div><dt>Service</dt><dd>None, at his written request</dd></div>
+                  <div><dt>Ashes</dt><dd>Collected by the family</dd></div>
+                </dl>
+                <h4 style="margin-top:2rem">Condolence book <span class="sample">sample entries</span></h4>
+                <ul class="condolences">
+                  <li><blockquote>Forty years of fixtures in that ledger and never one dispute. The club will not be the same.</blockquote><p class="sig">— sample entry, posted 20 February</p></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <article class="memorial" id="m-fennimore" aria-labelledby="n-fennimore">
+        <div class="broadside">
+          <div>
+            <p class="label">Sample notice · funeral service</p>
+            <h3 id="n-fennimore">Rosalind Fennimore</h3>
+            <p class="dates">3 June 1934 &nbsp;—&nbsp; 24 December 2025</p>
+            <p class="place">Of Cannery Street. Died at Millbrook County Hospital.</p>
+            <div class="m-actions">
+              <a class="btn" href="#preplan-form">Send a message to the family</a>
+              <span class="label">Service held 30 Dec 2025</span>
+            </div>
+          </div>
+          <figure class="m-plate"><svg viewBox="0 0 300 300" role="img" aria-label="An open register book on a lectern."><rect width="300" height="300" fill="#E2E4E3"/><g fill="#37465B" fill-opacity=".09"><path d="M52 150 q48 -22 96 -6 v88 q-48 -16 -96 6 Z"/><path d="M148 144 q48 -16 96 6 v88 q-48 -22 -96 -6 Z"/></g><g fill="none" stroke="#171614" stroke-opacity=".55" stroke-width="1.1"><path d="M52 150 q48 -22 96 -6 v88 q-48 -16 -96 6 Z"/><path d="M148 144 q48 -16 96 6 v88 q-48 -22 -96 -6 Z"/><path d="M148 144 V232"/><path d="M150 240 V286 M120 286 H180"/></g><g fill="none" stroke="#171614" stroke-opacity=".22" stroke-width="1.1"><path d="M70 168 h60 M70 184 h60 M70 200 h44"/><path d="M166 164 h60 M166 180 h60 M166 196 h44"/></g></svg></figure>
+        </div>
+        <details>
+          <summary><span class="marker-tri" aria-hidden="true"></span>Full notice, service details and condolences</summary>
+          <div class="m-body">
+            <div class="m-cols">
+              <div>
+                <h4>Her life</h4>
+                <div class="life">
+                  <p>Rosalind ran the Cannery Street pharmacy counter for forty-four years and knew, without looking anything up, which of her customers would forget to take the second box. She sang alto in the chapel choir from 1961 until the autumn before she died, and she is the reason the choir owns a piano.</p>
+                  <p>She was widowed young and did not remarry. She raised two sons, fostered eleven children, and disliked being thanked for either. Her family have asked that this notice stay in the register permanently, so that the people she fostered can find it whenever they need to.</p>
+                </div>
+              </div>
+              <div>
+                <h4>Service details</h4>
+                <dl class="dl-service">
+                  <div><dt>Service</dt><dd>Held Tuesday 30 December 2025, Millbrook Chapel</dd></div>
+                  <div><dt>Committal</dt><dd>Ridgeway Cemetery, family plot</dd></div>
+                  <div><dt>Music</dt><dd>Sung by the chapel choir, at her request</dd></div>
+                  <div><dt>Condolences</dt><dd>This page remains open indefinitely</dd></div>
+                </dl>
+                <h4 style="margin-top:2rem">Condolence book <span class="sample">sample entries</span></h4>
+                <ul class="condolences">
+                  <li><blockquote>I was one of the eleven. I am forty-one now and I have never had a better year than the one on Cannery Street.</blockquote><p class="sig">— sample entry, posted 2 January</p></li>
+                  <li><blockquote>She caught a prescription error that would have killed my father. She said it was just arithmetic.</blockquote><p class="sig">— sample entry, posted 28 December</p></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
+      </article>
+
+      <article class="memorial" id="m-sowerby" aria-labelledby="n-sowerby">
+        <div class="broadside">
+          <div>
+            <p class="label">Sample notice · memorial service</p>
+            <h3 id="n-sowerby">Elias Peter Sowerby</h3>
+            <p class="dates">29 October 1959 &nbsp;—&nbsp; 30 October 2025</p>
+            <p class="place">Of Barrow Street. Died suddenly, the day after his sixty-sixth birthday.</p>
+            <div class="m-actions">
+              <a class="btn" href="#preplan-form">Send a message to the family</a>
+              <span class="label">Memorial held 8 Nov 2025</span>
+            </div>
+          </div>
+          <figure class="m-plate"><svg viewBox="0 0 300 300" role="img" aria-label="A table lamp lit beside a stack of books."><rect width="300" height="300" fill="#E2E4E3"/><g fill="#37465B" fill-opacity=".10"><path d="M116 108 L204 108 L236 236 H84 Z" opacity=".55"/><path d="M132 62 h72 l20 46 h-112 Z"/></g><g fill="none" stroke="#171614" stroke-opacity=".55" stroke-width="1.1"><path d="M132 62 h72 l20 46 h-112 Z"/><path d="M168 108 v106"/><path d="M138 214 h60 v10 h-60 Z"/><path d="M60 252 H252"/><path d="M62 252 v-16 h58 v16 M68 236 v-14 h46 v14"/></g></svg></figure>
+        </div>
+        <details>
+          <summary><span class="marker-tri" aria-hidden="true"></span>Full notice, service details and condolences</summary>
+          <div class="m-body">
+            <div class="m-cols">
+              <div>
+                <h4>His life</h4>
+                <div class="life">
+                  <p>Elias drove the number four bus for twenty-nine years and could name every passenger who used the Ridgeway stop before seven in the morning. He was the town's unofficial archivist: three filing cabinets of photographs, timetables, flood marks and shop fronts, most of which the library now holds because he gave them away before he needed to.</p>
+                  <p>He was a slow, deliberate talker and a fast, generous friend. He is survived by his husband Nathaniel and by a great many people who did not know how much he had quietly written down about them.</p>
+                </div>
+              </div>
+              <div>
+                <h4>Service details</h4>
+                <dl class="dl-service">
+                  <div><dt>Memorial</dt><dd>Held Saturday 8 November 2025, reception room</dd></div>
+                  <div><dt>Cremation</dt><dd>Private, beforehand, at our own crematory</dd></div>
+                  <div><dt>Archive</dt><dd>His photographs are now with the Millbrook library</dd></div>
+                  <div><dt>Condolences</dt><dd>This page remains open indefinitely</dd></div>
+                </dl>
+                <h4 style="margin-top:2rem">Condolence book <span class="sample">sample entries</span></h4>
+                <ul class="condolences">
+                  <li><blockquote>He kept the bus waiting for me every single winter morning of 1997 and pretended he had not.</blockquote><p class="sig">— sample entry, posted 4 November</p></li>
+                  <li><blockquote>Nathaniel — the photographs he took of our shop are the only ones that exist. Thank you both.</blockquote><p class="sig">— sample entry, posted 2 November</p></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ========== PRICE LIST ========== -->
+  <section class="band" id="prices" aria-labelledby="h-prices">
+    <div class="wrap split">
+      <div class="spine">
+        <p class="label">03 · Prices</p>
+        <h2 id="h-prices">General price list</h2>
+        <p class="deck">Itemized, in full, on the page — not behind a form and not as a download. You may choose only the items you want.</p>
+        <p class="no-print" style="margin-top:1.5rem"><button type="button" class="btn" id="print-prices" hidden>Print this price list</button></p>
+      </div>
+      <div>
+        <p class="constraint">
+          <strong>Design constraint, stated openly.</strong> In the United States, funeral providers are required by federal rule to give consumers an itemized price list, so this page is built around that document rather than hiding it. This template does not attempt to reproduce the regulator's exact wording, required headings, or mandatory disclosures — <strong>verify the current requirement and its precise language (FTC Funeral Rule, 16 CFR Part 453) with counsel or the regulator at write time</strong>, and paste the required disclosure text verbatim before publishing. Prices below are invented sample figures.
+        </p>
+        <div class="table-scroll">
+        <table>
+          <caption>Sample general price list — effective 1 January 2026. All figures are fictional demonstration data. <span class="sample">sample</span></caption>
+          <thead>
+            <tr><th scope="col">Item</th><th scope="col" class="num" style="text-align:right">Price</th></tr>
+          </thead>
+          <tbody>
+            <tr class="group"><th scope="rowgroup" colspan="2">Professional services</th></tr>
+            <tr><th scope="row">Basic services of funeral director and staff <span style="display:block;font-size:var(--step--2);color:var(--ink-soft);letter-spacing:.02em;text-transform:none">Non-declinable. Included in every arrangement below.</span></th><td class="num">$2,395</td></tr>
+            <tr><th scope="row">Transfer of the person into our care, within 25 miles</th><td class="num">$395</td></tr>
+            <tr><th scope="row">Each additional mile beyond 25</th><td class="num">$4.50</td></tr>
+            <tr><th scope="row">Embalming <span style="display:block;font-size:var(--step--2);color:var(--ink-soft);letter-spacing:.02em;text-transform:none">Not required by law in most circumstances. Ask us before agreeing to it.</span></th><td class="num">$895</td></tr>
+            <tr><th scope="row">Other preparation, dressing and casketing</th><td class="num">$345</td></tr>
+            <tr><th scope="row">Refrigerated care, per day after the first three</th><td class="num">$85</td></tr>
+
+            <tr class="group"><th scope="rowgroup" colspan="2">Use of our building and staff</th></tr>
+            <tr><th scope="row">Visitation, per two-hour period</th><td class="num">$495</td></tr>
+            <tr><th scope="row">Funeral ceremony in our chapel</th><td class="num">$695</td></tr>
+            <tr><th scope="row">Memorial service in our reception room</th><td class="num">$545</td></tr>
+            <tr><th scope="row">Graveside service, staff and equipment</th><td class="num">$495</td></tr>
+            <tr><th scope="row">Reception room, catering not included</th><td class="num">$295</td></tr>
+
+            <tr class="group"><th scope="rowgroup" colspan="2">Vehicles</th></tr>
+            <tr><th scope="row">Hearse</th><td class="num">$425</td></tr>
+            <tr><th scope="row">Service or lead vehicle</th><td class="num">$225</td></tr>
+
+            <tr class="group"><th scope="rowgroup" colspan="2">Cremation and burial</th></tr>
+            <tr><th scope="row">Crematory fee, our own crematory on this site</th><td class="num">$425</td></tr>
+            <tr><th scope="row">Direct cremation, with alternative container <span style="display:block;font-size:var(--step--2);color:var(--ink-soft);letter-spacing:.02em;text-transform:none">Includes basic services, transfer, container and crematory fee.</span></th><td class="num">$1,995</td></tr>
+            <tr><th scope="row">Direct cremation, with a casket you supply</th><td class="num">$1,745</td></tr>
+            <tr><th scope="row">Immediate burial, with a casket you supply</th><td class="num">$2,145</td></tr>
+            <tr><th scope="row">Forwarding remains to another funeral home</th><td class="num">$2,495</td></tr>
+            <tr><th scope="row">Receiving remains from another funeral home</th><td class="num">$2,195</td></tr>
+
+            <tr class="group"><th scope="rowgroup" colspan="2">Merchandise ranges</th></tr>
+            <tr><th scope="row">Caskets — full range, list available on request and on display</th><td class="num">$1,150 – $8,400</td></tr>
+            <tr><th scope="row">Alternative cremation containers</th><td class="num">$120 – $395</td></tr>
+            <tr><th scope="row">Urns</th><td class="num">$95 – $1,250</td></tr>
+            <tr><th scope="row">Outer burial containers</th><td class="num">$1,095 – $4,600</td></tr>
+            <tr><th scope="row">Printed order of service, per 50</th><td class="num">$140</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td colspan="2">
+              Cash advances — cemetery fees, clergy honoraria, death certificates, obituary placement and flowers — are billed to you at what we pay, with the receipts attached. We do not add a handling charge to them. You may supply a casket, urn or container purchased elsewhere and we will use it without a fee for doing so. Every arrangement ends with a signed, itemized statement before anything is charged.
+            </td></tr>
+          </tfoot>
+        </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CREMATION VS BURIAL ========== -->
+  <section class="band tight" id="compare" aria-labelledby="h-compare">
+    <div class="wrap split">
+      <div class="spine">
+        <p class="label">04 · Choosing</p>
+        <h2 id="h-compare">Cremation or burial</h2>
+        <p class="deck">Neither is the respectful one. This is the practical difference, set side by side, so you can decide once and stop turning it over.</p>
+      </div>
+      <div class="table-scroll compare" tabindex="0" role="region" aria-label="Cremation and burial compared, scrollable table">
+      <table>
+        <caption>Sample comparison. Figures refer to the price list above and are fictional demonstration data.</caption>
+        <thead>
+          <tr><th scope="col">&nbsp;</th><th scope="col">Cremation</th><th scope="col">Burial</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">What happens</th><td>The body is cremated at our own crematory on this site; it never leaves our care. You receive the ashes in the container you choose.</td><td>The body is prepared, placed in a casket, and buried in a plot you or your family own or purchase.</td></tr>
+          <tr><th scope="row">Timing</th><td>Usually within three to five days, once the paperwork and any required authorisations are complete.</td><td>Usually within a week, subject to the cemetery's opening times and ground conditions.</td></tr>
+          <tr><th scope="row">Does it limit the service</th><td>No. A full service with the casket present can be held first, and often is. A gathering can also be held weeks later.</td><td>No. A short graveside service or a full chapel service beforehand are both usual.</td></tr>
+          <tr><th scope="row">What it typically costs here</th><td>From $1,995 direct, or roughly $3,500–$5,500 with a service, depending on the container and the rooms used.</td><td>Roughly $5,500–$9,000 including casket and outer container, before the cemetery's own charges.</td></tr>
+          <tr><th scope="row">The other party</th><td>None. The crematory is ours.</td><td>The cemetery is a separate business with its own fees — plot, opening and closing, memorial permit. Ask them for their price list too.</td></tr>
+          <tr><th scope="row">Afterwards</th><td>Ashes can be buried, interred in a niche, kept, divided among family, or scattered where permitted.</td><td>A fixed place to visit, and a headstone or marker set once the ground has settled.</td></tr>
+          <tr><th scope="row">Can you change your mind</th><td>Only up to the moment of cremation. After it, the decision is final.</td><td>Yes, though disinterment later is expensive and requires permission.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PRE-PLANNING + FORM ========== -->
+  <section class="band" id="preplan" aria-labelledby="h-preplan">
+    <div class="wrap split">
+      <div class="spine">
+        <p class="label">05 · Planning ahead</p>
+        <h2 id="h-preplan">Writing it down before it is needed</h2>
+        <p class="deck">Pre-planning is mostly clerical, and it is the single kindest piece of paperwork you can leave behind.</p>
+      </div>
+      <div>
+        <div class="narrow" style="max-width:44em">
+          <p>There are two separate things people mean by pre-planning, and it helps to keep them apart.</p>
+          <p style="margin-top:1.1rem"><strong>Recording your wishes</strong> costs nothing. You tell us what you want and what you do not, we write it down, and we keep a copy here and give you one for home. It commits nobody to anything and it can be changed whenever you like. Most of its value is that it removes about forty decisions from the worst week of someone else's life.</p>
+          <p style="margin-top:1.1rem"><strong>Pre-paying</strong> is a financial arrangement on top of that, funded through a trust or an insurance policy, which fixes our own charges at today's prices. Third-party costs — the cemetery, the death certificates, the clergy — are not ours to fix. Before you pre-pay anywhere, ask three questions in writing: what happens to the money, what is guaranteed and what is only estimated, and what you get back if you move away or change your mind. We will answer all three in writing before you sign anything, and so should anyone else.</p>
+          <p style="margin-top:1.1rem">There is no appointment fee and no obligation. Many people come once, take the form home, and never do anything else with it. That is still a good outcome.</p>
+        </div>
+
+        <h3 style="font-size:var(--step-2);margin-top:clamp(2.5rem,4vw,4rem)">Arrangement enquiry</h3>
+        <p style="color:var(--ink-soft);font-size:var(--step--1);margin-top:.6rem;max-width:40em">For pre-planning, for a question about a service in the register, or to leave a message for a family. <strong>If a death has occurred, please telephone instead</strong> — the form is not monitored overnight.</p>
+
+        <form class="form-grid" id="preplan-form" style="margin-top:2rem" novalidate>
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input type="text" id="f-name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input type="email" id="f-email" name="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="f-phone">Telephone (optional)</label>
+            <input type="tel" id="f-phone" name="phone" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="f-about">This is about</label>
+            <select id="f-about" name="about">
+              <option value="preplanning">Planning ahead for myself</option>
+              <option value="family">Planning ahead for a family member</option>
+              <option value="condolence">A message for a family in the register</option>
+              <option value="prices">A question about prices</option>
+              <option value="veterans">Veterans' benefits</option>
+              <option value="other">Something else</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="f-msg">What would you like to ask</label>
+            <textarea id="f-msg" name="message" rows="5"></textarea>
+          </div>
+          <div class="full">
+            <label class="check"><input type="checkbox" id="f-ok" name="consent"> <span>You may reply to me by email or telephone about this enquiry. We keep nothing else and send no mailings.</span></label>
+          </div>
+          <div class="full">
+            <button type="submit" class="btn">Send enquiry</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            <p class="form-note">Demonstration form. Nothing is transmitted, stored or emailed anywhere — connect it to your own handler before use. Never place details of a death in a web form as the first contact; telephone.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== VETERANS ========== -->
+  <section class="band tight" id="veterans" aria-labelledby="h-vets">
+    <div class="wrap split">
+      <div class="spine">
+        <p class="label">06 · Veterans</p>
+        <h2 id="h-vets">If the person served</h2>
+      </div>
+      <div class="narrow" style="max-width:44em">
+        <p>An honourably discharged veteran may be entitled to burial in a national cemetery, a government-furnished headstone or marker, a burial flag, a Presidential Memorial Certificate, and in some circumstances a burial allowance. Some entitlements extend to a spouse. These are applied for, not automatic, and we make the applications for you at no charge — it is our own contribution and it does not appear on your statement.</p>
+        <p style="margin-top:1.1rem">Bring the discharge papers (form DD-214) if you can find them. If you cannot, we can request a copy, though it takes longer.</p>
+        <p style="margin-top:1.1rem"><strong>Do not rely on any figure printed on a funeral home's website, including this one.</strong> Eligibility rules and allowance amounts change. Confirm the current position directly with the U.S. Department of Veterans Affairs at <a href="https://www.va.gov/burials-memorials/">va.gov/burials-memorials</a> before you make a decision that depends on it — and if you are outside the United States, with your own national authority.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== GRIEF RESOURCES ========== -->
+  <section class="band" id="grief" aria-labelledby="h-grief">
+    <div class="wrap split">
+      <div class="spine">
+        <p class="label">07 · Afterwards</p>
+        <h2 id="h-grief">Where people find help</h2>
+        <p class="deck">We are not counsellors and we do not pretend to be. These are the kinds of help that exist; the specific ones near you belong in this list.</p>
+      </div>
+      <ul class="resources">
+        <li>
+          <h3>Hospice bereavement programs</h3>
+          <p>Most hospices run bereavement support for thirteen months after a death, and in many places it is open to anyone in the community — not only to families whose person was in their care. It is usually free. <span class="sample">Replace with your county's hospice and its number.</span></p>
+        </li>
+        <li>
+          <h3>Grief support groups</h3>
+          <p>Peer groups meeting weekly or monthly, sometimes general and sometimes specific: loss of a spouse, loss of a child, loss by suicide, loss by overdose. Specific groups tend to help more than general ones. <span class="sample">Replace with the groups that actually meet locally, and their meeting times.</span></p>
+        </li>
+        <li>
+          <h3>Children and teenagers</h3>
+          <p>Children grieve in short bursts and out of order, and it is easy to mistake that for coping. Schools often have counsellors, and many regions have a dedicated children's bereavement service. <span class="sample">Replace with your local service.</span></p>
+        </li>
+        <li>
+          <h3>Consumer information about funerals</h3>
+          <p>Independent, non-commercial information about your rights as a funeral consumer, what you must buy and what you may decline. We would rather you read it than take our word for anything. <span class="sample">Link the regulator and a consumer alliance in your country.</span></p>
+        </li>
+        <li>
+          <h3>If you are in crisis</h3>
+          <p>Bereavement sometimes turns into something more dangerous, and it can do so months later. Crisis lines are free, staffed around the clock, and you do not need to be at the worst point to call one. <span class="sample">Put your country's crisis number here, verified at publication.</span></p>
+        </li>
+        <li>
+          <h3>The practical afterwards</h3>
+          <p>Certified copies of the death certificate, banks, pensions, benefits, insurers, utilities, subscriptions, the vehicle title, the deed. We keep a printed checklist at reception and will post one to you. Nothing on it is urgent in the first week.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== FACILITY PLATES ========== -->
+  <section class="band tight" id="facility" aria-labelledby="h-facility">
+    <div class="wrap">
+      <div style="max-width:44em;margin-bottom:clamp(2rem,3.5vw,3.25rem)">
+        <p class="label">08 · The building</p>
+        <h2 id="h-facility" style="font-size:var(--step-3);margin-top:.85rem">One house, one street, since 1946</h2>
+        <p style="margin-top:1rem;color:var(--ink-soft);font-size:var(--step--1);line-height:1.7">Drawings rather than photographs, because a photograph of an empty chapel tells you nothing you need and rather a lot you do not. <span class="sample">Fictional building</span></p>
+      </div>
+      <div class="plates">
+        <figure class="plate">
+          <div class="frame">
+            <svg viewBox="0 0 400 300" role="img" aria-label="Section drawing of the chapel interior: rows of seating facing a tall window.">
+              <rect width="400" height="300" fill="#E2E4E3"/>
+              <rect x="286" y="52" width="72" height="176" fill="#37465B" fill-opacity=".09"/>
+              <g fill="none" stroke="#171614" stroke-opacity=".55" stroke-width="1.1">
+                <path d="M20 252 H380"/>
+                <path d="M40 252 V78 H360 V252"/>
+                <path d="M40 78 L200 34 L360 78"/>
+                <rect x="286" y="52" width="72" height="176"/>
+                <path d="M322 52 V228 M286 140 H358"/>
+                <path d="M70 252 v-40 h130 v40 M70 212 v-26 h130"/>
+                <path d="M70 176 v-32 h130 v32 M70 144 v-24 h130"/>
+              </g>
+              <g fill="none" stroke="#37465B" stroke-opacity=".25" stroke-width="1.1">
+                <path d="M286 228 L214 252 M358 228 L262 252"/>
+              </g>
+            </svg>
+          </div>
+          <figcaption><b>The chapel</b>Seats 120, with room at the back for standing. Step-free from the porch. A hearing loop is fitted; ask at the door for a receiver.</figcaption>
+        </figure>
+        <figure class="plate">
+          <div class="frame">
+            <svg viewBox="0 0 400 300" role="img" aria-label="The reception room: a long table under three windows.">
+              <rect width="400" height="300" fill="#E2E4E3"/>
+              <g fill="#37465B" fill-opacity=".08"><rect x="60" y="60" width="60" height="90"/><rect x="170" y="60" width="60" height="90"/><rect x="280" y="60" width="60" height="90"/></g>
+              <g fill="none" stroke="#171614" stroke-opacity=".55" stroke-width="1.1">
+                <path d="M20 254 H380"/>
+                <rect x="60" y="60" width="60" height="90"/><rect x="170" y="60" width="60" height="90"/><rect x="280" y="60" width="60" height="90"/>
+                <path d="M90 60 V150 M200 60 V150 M310 60 V150"/>
+                <path d="M70 196 H330 v10 H70 Z"/>
+                <path d="M92 206 v46 M308 206 v46 M200 206 v46"/>
+                <path d="M50 252 h30 M320 252 h30"/>
+              </g>
+              <g fill="none" stroke="#171614" stroke-opacity=".3" stroke-width="1.1">
+                <path d="M110 196 v-16 M150 196 v-14 M250 196 v-16 M290 196 v-14"/>
+              </g>
+            </svg>
+          </div>
+          <figcaption><b>The reception room</b>Seats 60, or 90 standing. Tea, coffee and a caterer's kitchen. This is where most gatherings actually happen.</figcaption>
+        </figure>
+        <figure class="plate">
+          <div class="frame">
+            <svg viewBox="0 0 400 300" role="img" aria-label="The walled garden: a low brick wall, a bench and three shrubs.">
+              <rect width="400" height="300" fill="#E2E4E3"/>
+              <g fill="#37465B" fill-opacity=".07"><rect x="30" y="150" width="340" height="60"/></g>
+              <g fill="none" stroke="#171614" stroke-opacity=".55" stroke-width="1.1">
+                <path d="M20 256 H380"/>
+                <path d="M30 210 H370 V150 H30 Z"/>
+                <path d="M30 178 H370"/>
+                <path d="M140 256 v-40 h120 v40 M140 216 h120 M156 256 v-30 M244 256 v-30"/>
+              </g>
+              <g fill="none" stroke="#171614" stroke-opacity=".34" stroke-width="1.1">
+                <path d="M70 150 v-38 M70 130 q-18 -12 -22 -32 M70 118 q18 -10 22 -28"/>
+                <path d="M200 150 v-30 M200 134 q-16 -10 -20 -26 M200 124 q16 -8 20 -24"/>
+                <path d="M330 150 v-42 M330 132 q-18 -12 -22 -30 M330 120 q18 -10 22 -26"/>
+              </g>
+            </svg>
+          </div>
+          <figcaption><b>The garden court</b>Enclosed, level, and quiet enough to take a telephone call in. Families use it more than any room in the building.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FAMILY / STAFF ========== -->
+  <section class="band tight" id="about" aria-labelledby="h-about">
+    <div class="wrap split">
+      <div class="spine">
+        <p class="label">09 · The family</p>
+        <h2 id="h-about">Four generations at one address</h2>
+        <p class="deck">Everything in this section is invented for the template. <span class="sample">Fictional people</span></p>
+      </div>
+      <div>
+        <div class="narrow" style="max-width:44em;margin-bottom:2.25rem">
+          <p>The house on Barrow Street was bought in 1946 by a returning soldier who had spent two years doing this work in uniform and could not think of anything else worth doing. His daughter took over in 1978 and put in the crematory; her son took over in 2009 and put in a lift, a hearing loop and a proper accounts system.</p>
+          <p style="margin-top:1.1rem">We have never had a branch, we have never sold to a group, and we are not part of one now. There are seven of us. The person who answers the telephone at three in the morning is the person you will meet the following afternoon.</p>
+        </div>
+        <ul class="people">
+          <li>
+            <h3>Iris Halloway Brandt</h3>
+            <p class="role">Owner · funeral director · third generation</p>
+            <p>Took over from her mother in 2009. Handles most arrangement conferences, and all of the veterans' paperwork. <span class="sample">Licence details are placeholders — insert your real licence number and issuing state.</span></p>
+          </li>
+          <li>
+            <h3>Peter Brandt</h3>
+            <p class="role">Funeral director · crematory operator</p>
+            <p>Runs the crematory and the transfers. Certified operator; the crematory is on this site and is never subcontracted. <span class="sample">Insert real certification body and number.</span></p>
+          </li>
+          <li>
+            <h3>Ada Nkemelu Brandt</h3>
+            <p class="role">Arrangements &amp; aftercare</p>
+            <p>Writes the obituaries with families, keeps the register, and handles the death certificates, the pensions and the fourteen other letters nobody warns you about.</p>
+          </li>
+          <li>
+            <h3>Wendell Pruitt</h3>
+            <p class="role">Preparation room · night calls</p>
+            <p>Thirty-one years in the trade, twenty-two of them here. If you telephone between midnight and six, you will most likely speak to him.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== VISIT ========== -->
+  <section class="band" id="visit" aria-labelledby="h-visit">
+    <div class="wrap">
+      <div style="max-width:44em;margin-bottom:clamp(2rem,3.5vw,3.25rem)">
+        <p class="label">10 · Visiting</p>
+        <h2 id="h-visit" style="font-size:var(--step-3);margin-top:.85rem">Finding us, parking, and what the rooms are like</h2>
+      </div>
+      <div class="visit-grid">
+        <dl class="info">
+          <div><dt>Address</dt><dd>184 Barrow Street, Millbrook <span class="sample">fictional address</span></dd></div>
+          <div><dt>Telephone</dt><dd><a href="tel:+15550142">(555) 0142</a> — answered in person, 24 hours <span class="sample">sample number</span></dd></div>
+          <div><dt>Email</dt><dd>arrangements@example.com <span class="sample">example domain</span></dd></div>
+          <div><dt>Office hours</dt><dd>Monday to Friday, 9 am – 5 pm. Saturday by appointment. Arrangements can be made at any hour, including at your home.</dd></div>
+          <div><dt>Parking</dt><dd>Twenty-two spaces behind the building, entered from Cannery Street. Two accessible bays beside the porch. Street parking on Barrow Street is unrestricted after 6 pm.</dd></div>
+          <div><dt>Access</dt><dd>Step-free from the car park and the porch. Lift to the first floor. Accessible washroom off the reception room. Hearing loop in the chapel. Assistance dogs welcome everywhere.</dd></div>
+          <div><dt>Reception</dt><dd>Tea, coffee and a caterer's kitchen; you may bring your own caterer without a fee. The garden court is open whenever the building is.</dd></div>
+          <div><dt>Children</dt><dd>Welcome, and there is a quiet room off the chapel with a door that closes, for whoever needs it — child or adult.</dd></div>
+        </dl>
+        <figure class="plate">
+          <div class="frame">
+            <svg viewBox="0 0 400 340" role="img" aria-labelledby="mapT mapD">
+              <title id="mapT">Sketch map of the block</title>
+              <desc id="mapD">Barrow Street runs across the top, Cannery Street down the right side; the funeral home sits on the corner with the car park behind it and the cemetery to the south-west.</desc>
+              <rect width="400" height="340" fill="#E2E4E3"/>
+              <g fill="none" stroke="#171614" stroke-opacity=".28" stroke-width="1.1">
+                <path d="M0 84 H400 M0 108 H400"/>
+                <path d="M300 0 V340 M324 0 V340"/>
+                <path d="M0 268 H300"/>
+              </g>
+              <g fill="#37465B" fill-opacity=".12"><rect x="196" y="140" width="88" height="72"/></g>
+              <g fill="none" stroke="#171614" stroke-opacity=".6" stroke-width="1.2">
+                <rect x="196" y="140" width="88" height="72"/>
+                <rect x="196" y="222" width="88" height="36"/>
+              </g>
+              <g fill="none" stroke="#171614" stroke-opacity=".3" stroke-width="1.1">
+                <path d="M206 230 h68 M206 240 h68 M206 250 h68"/>
+                <path d="M60 150 h96 v92 h-96 Z"/>
+                <path d="M76 150 v92 M108 150 v92 M140 150 v92"/>
+              </g>
+              <g font-family="Georgia,serif" font-size="12" fill="#171614" fill-opacity=".72" letter-spacing="1.5">
+                <text x="12" y="78">BARROW STREET</text>
+                <text x="336" y="330" transform="rotate(-90 336 330)">CANNERY STREET</text>
+                <text x="200" y="132">184 — us</text>
+                <text x="200" y="278">car park</text>
+                <text x="60" y="142">Ridgeway Cemetery</text>
+              </g>
+            </svg>
+          </div>
+          <figcaption>Sketch map, fictional streets. Replace with a real static map image or an embedded map, and keep the written directions above it — people print this page.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p style="font-size:var(--step-1)">Millbrook Funeral Home &amp; Crematory</p>
+        <p style="color:var(--ink-soft);margin-top:.6rem">184 Barrow Street, Millbrook<br>
+        <a href="tel:+15550142">(555) 0142</a> — 24 hours, answered in person</p>
+      </div>
+      <div>
+        <p class="label" style="margin-bottom:.9rem">This site</p>
+        <ul>
+          <li><a href="#register">Obituary register</a></li>
+          <li><a href="#prices">General price list</a></li>
+          <li><a href="#compare">Cremation or burial</a></li>
+          <li><a href="#preplan">Planning ahead</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="label" style="margin-bottom:.9rem">Help</p>
+        <ul>
+          <li><a href="#first-24">First twenty-four hours</a></li>
+          <li><a href="#veterans">Veterans' benefits</a></li>
+          <li><a href="#grief">Grief resources</a></li>
+          <li><a href="#visit">Directions &amp; parking</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="demo-marker">
+      <b>Fictional demonstration page.</b><br>
+      Millbrook Funeral Home &amp; Crematory does not exist. It is an invented brand created solely as a design template. Every name, date, obituary, life story, condolence message, price, member of staff, licence, address and street on this page is fabricated sample data. No company registration, licence, certification, award, membership or press mention is claimed or implied, and none would be genuine. Telephone numbers use the 555-01xx range reserved for fiction, and email uses the reserved example.com domain. Nothing here is advice — legal, financial, medical or regulatory — and the regulatory note on the price list must be re-verified against the current rule before publication. Do not publish this page, or any part of its sample data, as a real business.
+    </p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------------------------------------------------
+     Progressive upgrade only. Everything below is optional:
+     with this script removed the register is still a complete,
+     readable, printable list and every notice can still be
+     opened by hand. Nothing is hidden by JS.
+     --------------------------------------------------------- */
+
+  var list    = document.getElementById('register-list');
+  var entries = list ? Array.prototype.slice.call(list.querySelectorAll('.entry')) : [];
+  var q       = document.getElementById('q');
+  var fYear   = document.getElementById('year');
+  var fType   = document.getElementById('type');
+  var reset   = document.getElementById('reg-reset');
+  var status  = document.getElementById('reg-status');
+  var empty   = document.getElementById('reg-empty');
+  var clear   = document.getElementById('reg-clear');
+
+  function norm(s){ return (s || '').toLowerCase().replace(/\s+/g,' ').trim(); }
+
+  function applyFilters(){
+    if(!entries.length) return;
+    var term = norm(q && q.value);
+    var yr   = fYear ? fYear.value : '';
+    var ty   = fType ? fType.value : '';
+    var shown = 0;
+
+    entries.forEach(function(li){
+      var okName = !term || norm(li.getAttribute('data-name')).indexOf(term) !== -1;
+      var okYear = !yr   || li.getAttribute('data-year') === yr;
+      var okType = !ty   || li.getAttribute('data-type') === ty;
+      var ok = okName && okYear && okType;
+      li.hidden = !ok;
+      if(ok) shown++;
+    });
+
+    if(empty) empty.hidden = shown !== 0;
+    if(status){
+      status.textContent = (shown === entries.length)
+        ? 'Showing all ' + entries.length + ' notices'
+        : 'Showing ' + shown + ' of ' + entries.length + ' notices';
+    }
+  }
+
+  function clearFilters(){
+    if(q) q.value = '';
+    if(fYear) fYear.value = '';
+    if(fType) fType.value = '';
+    applyFilters();
+    if(q) q.focus();
+  }
+
+  if(q)     q.addEventListener('input', applyFilters);
+  if(fYear) fYear.addEventListener('change', applyFilters);
+  if(fType) fType.addEventListener('change', applyFilters);
+  if(reset) reset.addEventListener('click', clearFilters);
+  if(clear) clear.addEventListener('click', clearFilters);
+
+  /* --- archive -> detail: a register anchor opens its memorial --- */
+  function openMemorial(hash){
+    if(!hash || hash.charAt(0) !== '#') return null;
+    var el;
+    try { el = document.querySelector(hash); } catch(e){ return null; }
+    if(!el) return null;
+    var d = el.querySelector('details');
+    if(d && !d.open) d.open = true;
+    return el;
+  }
+
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#m-"]') : null;
+    if(!a) return;
+    openMemorial(a.getAttribute('href'));   /* the browser then jumps normally */
+  });
+
+  window.addEventListener('hashchange', function(){ openMemorial(location.hash); });
+  if(location.hash) openMemorial(location.hash);
+
+  /* --- "Send a message to the family" carries the name into the form.
+         Without JS the same link is still a working anchor to the form. --- */
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('.m-actions a[href="#preplan-form"]') : null;
+    if(!a) return;
+    var art  = a.closest('.memorial');
+    var name = art ? (art.querySelector('h3') || {}).textContent : '';
+    var about = document.getElementById('f-about');
+    var msg   = document.getElementById('f-msg');
+    if(about) about.value = 'condolence';
+    if(msg && name && !msg.value.trim()){
+      msg.value = 'Regarding ' + name.trim() + ': ';
+    }
+    if(msg){
+      window.setTimeout(function(){
+        msg.focus();
+        try { msg.setSelectionRange(msg.value.length, msg.value.length); } catch(err){}
+      }, 0);
+    }
+  });
+
+  /* --- open / close every notice (control appears only with JS) --- */
+  var toggle = document.getElementById('toggle-all');
+  var allDetails = Array.prototype.slice.call(document.querySelectorAll('.memorial details'));
+  if(toggle && allDetails.length){
+    toggle.hidden = false;
+    toggle.addEventListener('click', function(){
+      var expand = toggle.getAttribute('aria-expanded') !== 'true';
+      allDetails.forEach(function(d){ d.open = expand; });
+      toggle.setAttribute('aria-expanded', expand ? 'true' : 'false');
+      toggle.textContent = expand ? 'Close every notice' : 'Open every notice';
+    });
+  }
+
+  /* --- print: the price list and every service detail --- */
+  var printBtn = document.getElementById('print-prices');
+  if(printBtn && window.print){
+    printBtn.hidden = false;
+    printBtn.addEventListener('click', function(){ window.print(); });
+  }
+  var wasOpen = [];
+  window.addEventListener('beforeprint', function(){
+    wasOpen = allDetails.map(function(d){ return d.open; });
+    allDetails.forEach(function(d){ d.open = true; });
+    entries.forEach(function(li){ li.hidden = false; });
+  });
+  window.addEventListener('afterprint', function(){
+    allDetails.forEach(function(d, i){ d.open = wasOpen[i] === true; });
+    applyFilters();
+  });
+
+  /* --- enquiry form: demonstration only, nothing is sent --- */
+  var form = document.getElementById('preplan-form');
+  var fstat = document.getElementById('form-status');
+  if(form && fstat){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var name  = document.getElementById('f-name');
+      var email = document.getElementById('f-email');
+      if(!name.value.trim()){
+        fstat.textContent = 'Please add your name so we know who to reply to.';
+        name.focus(); return;
+      }
+      if(!email.value.trim() || email.value.indexOf('@') === -1){
+        fstat.textContent = 'Please add an email address we can reply to.';
+        email.focus(); return;
+      }
+      fstat.textContent = 'Thank you, ' + name.value.trim().split(' ')[0] +
+        '. In a live site this would reach the office; in this demonstration nothing was sent. If a death has occurred, please telephone (555) 0142 instead.';
+      form.reset();
+    });
+  }
+
+  applyFilters();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sable Voss — Photography</title>
+<meta name="description" content="Sable Voss — photographer and cinematographer. Available light, long exposures, and quiet places.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Sable Voss — Photographer / Gallery-Minimal
+   Direction: Analog Film Grain (aesthetic-directions.md #3)
+   Signature: near-silent chrome, full-bleed procedural image-
+   plates, one hover reveal (title/year), a real lightbox.
+   All imagery is inline SVG + CSS gradients. Zero dependencies.
+   ============================================================ */
+
+*,*::before,*::after{ box-sizing:border-box; }
+
+:root{
+  /* Palette — warm neutral gallery, near-black room, one quiet acid accent */
+  --room:#111110;        /* the near-black wall the work hangs on */
+  --room-2:#171614;      /* raised surface */
+  --paper:#e9e4d8;       /* warm paper / primary text */
+  --paper-2:#c8c2b3;     /* secondary text */
+  --dust:#8a8477;        /* tertiary / index labels */
+  --line:rgba(233,228,216,.14);
+  --line-2:rgba(233,228,216,.28);
+  --acid:#c9ff3d;        /* the single accent — used at hairline scale only */
+
+  /* Plate tints — every image-plate is built from these families */
+  --p-sand-a:#cdbfa4; --p-sand-b:#7a6c52; --p-sand-c:#2b241a;
+  --p-slate-a:#a7b2b8; --p-slate-b:#4d5760; --p-slate-c:#1a1f26;
+  --p-rose-a:#d8b6a6; --p-rose-b:#8f5d52; --p-rose-c:#2a1712;
+  --p-pine-a:#9fb09a; --p-pine-b:#4f6152; --p-pine-c:#141d18;
+  --p-ash-a:#c4c0b7; --p-ash-b:#6f6a60; --p-ash-c:#201d18;
+  --p-ink-a:#9aa6c2; --p-ink-b:#454f6b; --p-ink-c:#12141f;
+
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --slow:cubic-bezier(.16,1,.3,1);
+
+  --step--1:clamp(.72rem,.69rem + .14vw,.8rem);
+  --step-0:clamp(.9rem,.86rem + .2vw,1rem);
+  --step-1:clamp(1.05rem,.98rem + .35vw,1.3rem);
+  --step-2:clamp(1.4rem,1.2rem + 1vw,2.1rem);
+  --step-3:clamp(2rem,1.4rem + 3vw,3.6rem);
+  --step-hero:clamp(2.6rem,1.1rem + 7vw,7.2rem);
+
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+
+  --gutter:clamp(1.15rem,4vw,4rem);
+  --maxw:1500px;
+}
+
+html{ -webkit-text-size-adjust:100%; }
+body{
+  margin:0; background:var(--room); color:var(--paper);
+  font-family:var(--serif); font-weight:300; font-size:var(--step-0);
+  line-height:1.5; letter-spacing:.005em;
+  font-optical-sizing:auto; -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body.no-scroll{ overflow:hidden; }
+
+/* Film-grain tooth over the whole room — the direction's signature texture */
+body::after{
+  content:""; position:fixed; inset:0; z-index:200; pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:.05; mix-blend-mode:overlay;
+}
+
+img,svg{ max-width:100%; display:block; }
+a{ color:inherit; text-decoration:none; }
+h1,h2,h3,p,figure,dl,dd{ margin:0; }
+ul{ margin:0; padding:0; list-style:none; }
+button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+
+.mono{ font-family:var(--mono); font-weight:400; letter-spacing:.08em;
+  text-transform:uppercase; font-size:var(--step--1); }
+
+.wrap{ width:100%; max-width:var(--maxw); margin-inline:auto; padding-inline:var(--gutter); }
+
+:where(a,button,summary,[tabindex]):focus-visible{
+  outline:2px solid var(--acid); outline-offset:3px; border-radius:1px;
+}
+
+.skip{ position:absolute; left:-9999px; top:0; z-index:400;
+  background:var(--paper); color:var(--room); padding:.6rem 1rem;
+  font-family:var(--mono); font-size:var(--step--1); }
+.skip:focus{ left:var(--gutter); top:.7rem; }
+
+/* ---------- CHROME: near-silent header ---------- */
+.head{
+  position:fixed; inset:0 0 auto 0; z-index:120;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:clamp(1rem,2.4vw,1.6rem) var(--gutter);
+  mix-blend-mode:difference;             /* stays legible over any plate */
+  transition:transform .5s var(--ease);
+}
+.head.hide{ transform:translateY(-110%); }
+.brand{ font-family:var(--mono); font-weight:500; letter-spacing:.14em;
+  text-transform:uppercase; font-size:var(--step--1); color:#fff; }
+.brand b{ font-weight:500; }
+.brand .dot{ color:var(--acid); mix-blend-mode:normal; }
+.head nav ul{ display:flex; gap:clamp(1rem,2.5vw,2.4rem); }
+.head nav a{ font-family:var(--mono); font-size:var(--step--1);
+  letter-spacing:.1em; text-transform:uppercase; color:#fff;
+  position:relative; }
+.head nav a::after{ content:""; position:absolute; left:0; bottom:-4px;
+  width:100%; height:1px; background:#fff; transform:scaleX(0);
+  transform-origin:right; transition:transform .4s var(--ease); }
+.head nav a:hover::after,.head nav a:focus-visible::after{ transform:scaleX(1); transform-origin:left; }
+.head .menu-btn{ display:none; }
+
+/* ---------- HERO ---------- */
+.hero{ min-height:100svh; display:flex; flex-direction:column; justify-content:flex-end;
+  padding-bottom:clamp(2rem,6vh,5rem); position:relative; }
+.hero .wrap{ position:relative; z-index:2; }
+.hero-meta{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem;
+  color:var(--dust); border-bottom:1px solid var(--line);
+  padding-bottom:1rem; margin-bottom:clamp(1.6rem,4vh,3rem); }
+.hero h1{
+  font-family:var(--serif); font-weight:300; font-size:var(--step-hero);
+  line-height:.92; letter-spacing:-.02em; text-wrap:balance;
+}
+.hero h1 .ln{ display:block; overflow:hidden; }
+.hero h1 .ln > span{ display:block; }
+.hero-sub{ display:flex; justify-content:space-between; align-items:flex-end;
+  flex-wrap:wrap; gap:1.4rem; margin-top:clamp(1.4rem,3.5vh,2.6rem); }
+.hero-sub p{ max-width:34ch; color:var(--paper-2); font-size:var(--step-1); }
+.disc{ font-family:var(--mono); font-size:var(--step--1); letter-spacing:.1em;
+  text-transform:uppercase; color:var(--paper); }
+.disc span{ color:var(--dust); }
+
+/* Faint atmospheric backdrop behind the hero name (procedural, no image) */
+.hero-atmos{ position:absolute; inset:0; z-index:0; overflow:hidden; }
+.hero-atmos .glow{ position:absolute; border-radius:50%; filter:blur(90px); opacity:.5; }
+.hero-atmos .g1{ width:52vmax; height:52vmax; top:-18%; right:-10%;
+  background:radial-gradient(circle at 50% 50%, var(--p-sand-b), transparent 62%); }
+.hero-atmos .g2{ width:44vmax; height:44vmax; bottom:-22%; left:-12%;
+  background:radial-gradient(circle at 50% 50%, var(--p-ink-b), transparent 64%); opacity:.4; }
+@media (prefers-reduced-motion:no-preference){
+  .hero-atmos .g1{ animation:drift 26s var(--ease) infinite alternate; }
+  .hero-atmos .g2{ animation:drift2 30s var(--ease) infinite alternate; }
+}
+@keyframes drift{ to{ transform:translate(-6%,4%) scale(1.12); } }
+@keyframes drift2{ to{ transform:translate(7%,-5%) scale(1.14); } }
+
+.scrollcue{ position:absolute; left:var(--gutter); bottom:clamp(1.2rem,3vh,2rem);
+  z-index:2; font-family:var(--mono); font-size:var(--step--1); letter-spacing:.14em;
+  text-transform:uppercase; color:var(--dust); display:flex; align-items:center; gap:.7rem; }
+.scrollcue .bar{ width:1px; height:34px; background:var(--line-2); position:relative; overflow:hidden; }
+.scrollcue .bar::after{ content:""; position:absolute; inset:0; background:var(--acid); transform:translateY(-100%); }
+@media (prefers-reduced-motion:no-preference){
+  .scrollcue .bar::after{ animation:cue 2.4s var(--ease) infinite; }
+}
+@keyframes cue{ 0%{ transform:translateY(-100%);} 45%{ transform:translateY(0);} 100%{ transform:translateY(100%);} }
+
+/* ---------- SECTION HEADS ---------- */
+.sec{ padding-block:clamp(3.5rem,9vh,8rem); }
+.sec-head{ display:flex; justify-content:space-between; align-items:baseline;
+  flex-wrap:wrap; gap:1rem; border-top:1px solid var(--line);
+  padding-top:1.1rem; margin-bottom:clamp(1.8rem,4vh,3.2rem); }
+.sec-head h2{ font-family:var(--mono); font-weight:500; font-size:var(--step--1);
+  letter-spacing:.16em; text-transform:uppercase; color:var(--paper); }
+.sec-head .cnt{ color:var(--dust); }
+
+/* ---------- WORK GRID (the gallery / lightbox trigger) ---------- */
+.grid{ display:grid; grid-template-columns:repeat(12,1fr); gap:clamp(.9rem,2vw,1.8rem); }
+.plate{ position:relative; }
+.plate button{
+  display:block; width:100%; text-align:left; padding:0; position:relative;
+  overflow:hidden; background:var(--room-2); cursor:zoom-in;
+  border:1px solid var(--line);
+}
+.plate .frame{ position:relative; display:block; overflow:hidden; }
+.plate .frame svg{ width:100%; height:100%; display:block;
+  transition:transform 1.1s var(--slow), filter .8s var(--ease);
+  transform-origin:center; filter:saturate(.9) brightness(.98); }
+/* the ONE hover reveal: plate lifts saturation + scale, caption rises in */
+@media (hover:hover) and (pointer:fine){
+  .plate button:hover .frame svg,.plate button:focus-visible .frame svg{
+    transform:scale(1.045); filter:saturate(1.06) brightness(1.03); }
+  .plate button:hover .cap,.plate button:focus-visible .cap{
+    transform:translateY(0); opacity:1; }
+  .plate button:hover .veil,.plate button:focus-visible .veil{ opacity:1; }
+}
+.plate .veil{ position:absolute; inset:0; pointer-events:none; opacity:0;
+  transition:opacity .6s var(--ease);
+  background:linear-gradient(to top, rgba(10,9,8,.66), rgba(10,9,8,0) 55%); }
+.plate .cap{ position:absolute; left:0; right:0; bottom:0; z-index:2;
+  display:flex; align-items:flex-end; justify-content:space-between; gap:1rem;
+  padding:clamp(.9rem,2vw,1.4rem);
+  transform:translateY(12px); opacity:0; transition:transform .6s var(--slow),opacity .5s var(--ease); }
+.plate .cap .t{ font-family:var(--serif); font-weight:400; font-size:var(--step-2);
+  line-height:1; letter-spacing:-.01em; }
+.plate .cap .m{ font-family:var(--mono); font-size:var(--step--1); letter-spacing:.1em;
+  color:var(--paper-2); white-space:nowrap; }
+.plate .idx{ position:absolute; top:0; left:0; z-index:2; margin:clamp(.7rem,1.6vw,1.1rem);
+  font-family:var(--mono); font-size:var(--step--1); letter-spacing:.12em; color:var(--paper);
+  mix-blend-mode:difference; }
+
+/* grid spans — asymmetric, gallery-hung rhythm */
+.plate.a{ grid-column:span 7; } .plate.a .frame{ aspect-ratio:16/11; }
+.plate.b{ grid-column:span 5; } .plate.b .frame{ aspect-ratio:4/5; }
+.plate.c{ grid-column:span 5; } .plate.c .frame{ aspect-ratio:4/5; }
+.plate.d{ grid-column:span 7; } .plate.d .frame{ aspect-ratio:16/11; }
+.plate.e{ grid-column:span 4; } .plate.e .frame{ aspect-ratio:3/4; }
+.plate.f{ grid-column:span 8; } .plate.f .frame{ aspect-ratio:16/9; }
+
+/* ---------- SELECTED SERIES (alternating plates) ---------- */
+.series{ border-top:1px solid var(--line); }
+.series .row{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(1.4rem,4vw,4rem);
+  align-items:center; padding-block:clamp(2rem,5vh,4rem); border-bottom:1px solid var(--line); }
+.series .row.flip .art{ order:2; }
+.series .row .art{ overflow:hidden; border:1px solid var(--line); }
+.series .row .art .frame{ aspect-ratio:5/4; }
+.series .row .art svg{ width:100%; height:100%; filter:saturate(.94); }
+.series .txt .n{ font-family:var(--mono); font-size:var(--step--1); letter-spacing:.14em;
+  text-transform:uppercase; color:var(--dust); }
+.series .txt h3{ font-family:var(--serif); font-weight:300; font-size:var(--step-3);
+  line-height:1.02; letter-spacing:-.02em; margin:.7rem 0 1rem; text-wrap:balance; }
+.series .txt p{ color:var(--paper-2); max-width:42ch; }
+.series .txt .facts{ display:flex; gap:2rem; flex-wrap:wrap; margin-top:1.6rem;
+  border-top:1px solid var(--line); padding-top:1rem; }
+.series .txt .facts div .k{ font-family:var(--mono); font-size:var(--step--1);
+  letter-spacing:.1em; text-transform:uppercase; color:var(--dust); }
+.series .txt .facts div .v{ font-family:var(--serif); font-size:var(--step-1); }
+
+/* ---------- ABOUT / CLIENTS ---------- */
+.about{ display:grid; grid-template-columns:1.1fr .9fr; gap:clamp(1.6rem,5vw,5rem);
+  border-top:1px solid var(--line); }
+.about .lead{ font-family:var(--serif); font-weight:300; font-size:var(--step-2);
+  line-height:1.28; letter-spacing:-.01em; text-wrap:pretty; max-width:26ch; }
+.about .lead em{ font-style:italic; color:var(--paper); }
+.about .side dl{ display:grid; grid-template-columns:auto 1fr; gap:.5rem 1.4rem;
+  border-top:1px solid var(--line); padding-top:1rem; }
+.about .side dt{ font-family:var(--mono); font-size:var(--step--1); letter-spacing:.1em;
+  text-transform:uppercase; color:var(--dust); }
+.about .side dd{ color:var(--paper-2); }
+.about .side dd + dt{ margin-top:.4rem; }
+.clients{ margin-top:clamp(1.6rem,4vh,2.6rem); border-top:1px solid var(--line); padding-top:1.2rem; }
+.clients .lbl{ font-family:var(--mono); font-size:var(--step--1); letter-spacing:.12em;
+  text-transform:uppercase; color:var(--dust); margin-bottom:.9rem; }
+.clients ul{ display:flex; flex-wrap:wrap; gap:.5rem .5rem; }
+.clients li{ font-family:var(--mono); font-size:var(--step--1); letter-spacing:.06em;
+  color:var(--paper-2); border:1px solid var(--line); padding:.4rem .7rem; border-radius:1px; }
+
+/* ---------- CONTACT FOOTER ---------- */
+.foot{ border-top:1px solid var(--line-2); padding-block:clamp(3rem,8vh,6rem); }
+.foot .cta{ font-family:var(--mono); font-size:var(--step--1); letter-spacing:.14em;
+  text-transform:uppercase; color:var(--dust); margin-bottom:1rem; }
+.foot .mail{ display:inline-block; font-family:var(--serif); font-weight:300;
+  font-size:clamp(1.8rem,1rem + 5vw,5rem); line-height:1; letter-spacing:-.02em;
+  position:relative; }
+.foot .mail::after{ content:""; position:absolute; left:0; bottom:.06em; width:100%; height:2px;
+  background:var(--paper); transform:scaleX(0); transform-origin:right; transition:transform .55s var(--slow); }
+.foot .mail:hover::after,.foot .mail:focus-visible::after{ transform:scaleX(1); transform-origin:left; }
+.foot .cols{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:1.4rem 2rem;
+  margin-top:clamp(2.4rem,6vh,4.5rem); border-top:1px solid var(--line); padding-top:1.4rem; }
+.foot .cols .grp .k{ font-family:var(--mono); font-size:var(--step--1); letter-spacing:.1em;
+  text-transform:uppercase; color:var(--dust); margin-bottom:.6rem; }
+.foot .cols .grp a,.foot .cols .grp span{ display:block; color:var(--paper-2); font-size:var(--step-0); line-height:1.9; }
+.foot .cols .grp a:hover{ color:var(--paper); }
+.foot .base{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:.6rem;
+  margin-top:clamp(2rem,5vh,3.5rem); color:var(--dust); }
+.foot .base .mono{ color:var(--dust); }
+
+/* ---------- LIGHTBOX ---------- */
+.lb{ position:fixed; inset:0; z-index:300; display:grid; place-items:center;
+  padding:clamp(1rem,4vw,3rem); background:rgba(9,8,7,.9);
+  opacity:0; visibility:hidden; transition:opacity .45s var(--ease),visibility .45s; }
+.lb.open{ opacity:1; visibility:visible; }
+.lb-inner{ position:relative; width:min(1100px,100%); max-height:88svh; display:flex; flex-direction:column; }
+.lb-stage{ position:relative; overflow:hidden; background:var(--room-2);
+  border:1px solid var(--line-2); transform:scale(.97); transition:transform .5s var(--slow); }
+.lb.open .lb-stage{ transform:scale(1); }
+.lb-stage .frame{ aspect-ratio:3/2; }
+.lb-stage svg{ width:100%; height:100%; }
+.lb-bar{ display:flex; justify-content:space-between; align-items:baseline; gap:1rem;
+  margin-top:1rem; color:var(--paper-2); }
+.lb-bar .t{ font-family:var(--serif); font-size:var(--step-2); color:var(--paper); line-height:1; }
+.lb-bar .m{ font-family:var(--mono); font-size:var(--step--1); letter-spacing:.1em; }
+.lb-close{ position:absolute; top:calc(-1 * clamp(1rem,4vw,3rem) + .3rem); right:0;
+  font-family:var(--mono); font-size:var(--step--1); letter-spacing:.12em;
+  text-transform:uppercase; color:var(--paper); padding:.4rem; }
+.lb-nav{ position:absolute; top:50%; transform:translateY(-50%); z-index:2;
+  width:44px; height:44px; display:grid; place-items:center; color:#fff;
+  background:rgba(10,9,8,.4); border:1px solid var(--line-2); }
+.lb-nav:hover{ background:rgba(10,9,8,.7); }
+.lb-nav.prev{ left:.7rem; } .lb-nav.next{ right:.7rem; }
+.lb-nav svg{ width:16px; height:16px; }
+
+/* ---------- MOBILE MENU ---------- */
+.mnav{ position:fixed; inset:0; z-index:130; background:var(--room);
+  display:flex; flex-direction:column; justify-content:center; padding:var(--gutter);
+  transform:translateY(-100%); transition:transform .5s var(--slow); }
+.mnav.open{ transform:translateY(0); }
+.mnav a{ font-family:var(--serif); font-weight:300; font-size:clamp(2rem,10vw,3.4rem);
+  line-height:1.2; letter-spacing:-.01em; color:var(--paper); border-bottom:1px solid var(--line); padding:.4rem 0; }
+.mnav a .mono{ color:var(--dust); margin-right:.8rem; }
+
+/* ---------- reveal (progressive, fallback-safe) ---------- */
+[data-reveal]{ opacity:1; }
+.js [data-reveal]{ opacity:0; transform:translateY(24px); }
+@media (prefers-reduced-motion:no-preference){
+  .js [data-reveal]{ transition:opacity .9s var(--slow),transform .9s var(--slow); transition-delay:var(--d,0s); }
+}
+.js [data-reveal].in{ opacity:1; transform:none; }
+@media (prefers-reduced-motion:reduce){
+  .js [data-reveal]{ opacity:1 !important; transform:none !important; }
+}
+
+.js .hero h1 .ln > span{ transform:translateY(105%); }
+@media (prefers-reduced-motion:no-preference){
+  .js .hero h1 .ln > span{ transition:transform 1s var(--slow); transition-delay:var(--d,0s); }
+}
+.js .hero.lit h1 .ln > span{ transform:translateY(0); }
+@media (prefers-reduced-motion:reduce){
+  .js .hero h1 .ln > span{ transform:none !important; }
+}
+
+/* ---------- accessibility / user prefs ---------- */
+@media (prefers-reduced-transparency:reduce){
+  .lb{ background:var(--room); }
+  .head{ mix-blend-mode:normal; }
+}
+@media (prefers-contrast:more){
+  :root{ --paper-2:#ddd8cc; --dust:#b3ad9f; --line:rgba(233,228,216,.3); }
+  body::after{ opacity:0; }
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .head nav{ display:none; }
+  .head .menu-btn{ display:inline-flex; align-items:center; gap:.5rem;
+    font-family:var(--mono); font-size:var(--step--1); letter-spacing:.12em;
+    text-transform:uppercase; color:#fff; }
+  .plate.a,.plate.b,.plate.c,.plate.d,.plate.e,.plate.f{ grid-column:span 12; }
+  .plate.a .frame,.plate.d .frame,.plate.f .frame{ aspect-ratio:16/11; }
+  .series .row{ grid-template-columns:1fr; gap:1.3rem; }
+  .series .row.flip .art{ order:0; }
+  .about{ grid-template-columns:1fr; }
+}
+@media (min-width:901px) and (max-width:1150px){
+  .plate.b,.plate.c{ grid-column:span 6; }
+  .plate.a,.plate.d{ grid-column:span 6; }
+  .plate.e{ grid-column:span 5; } .plate.f{ grid-column:span 7; }
+}
+@media (max-width:560px){
+  .hero-sub{ flex-direction:column; align-items:flex-start; }
+  .plate .cap{ transform:translateY(0); opacity:1; }  /* touch: reveal at rest */
+  .plate .veil{ opacity:1; }
+  .foot .cols{ gap:1.4rem; }
+}
+
+/* universal reduced-motion safety net */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important; animation-iteration-count:1 !important;
+    transition-duration:.001ms !important; scroll-behavior:auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+
+<!-- ============ inline plate library (procedural photographs) ============ -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute" focusable="false">
+  <defs>
+    <filter id="grain-soft"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.08"/></feComponentTransfer><feComposite operator="over" in2="SourceGraphic"/></filter>
+  </defs>
+</svg>
+
+<header class="head" id="top">
+  <a class="brand" href="#top" aria-label="Sable Voss, home"><b>SABLE VOSS</b><span class="dot">.</span></a>
+  <nav aria-label="Primary">
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#series">Series</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <button class="menu-btn" aria-expanded="false" aria-controls="mnav" id="menuBtn">Menu</button>
+</header>
+
+<nav class="mnav" id="mnav" aria-label="Mobile" aria-hidden="true">
+  <a href="#work"><span class="mono">01</span>Work</a>
+  <a href="#series"><span class="mono">02</span>Series</a>
+  <a href="#about"><span class="mono">03</span>About</a>
+  <a href="#contact"><span class="mono">04</span>Contact</a>
+</nav>
+
+<main id="main">
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero" id="hero" aria-labelledby="h1">
+    <div class="hero-atmos" aria-hidden="true">
+      <span class="glow g1"></span><span class="glow g2"></span>
+    </div>
+    <div class="wrap">
+      <div class="hero-meta mono">
+        <span>Photographer &amp; Cinematographer</span>
+        <span>Available light · long exposure</span>
+        <span>Reykjavík — worldwide</span>
+      </div>
+      <h1 id="h1">
+        <span class="ln"><span>Sable</span></span>
+        <span class="ln"><span>Voss</span></span>
+      </h1>
+      <div class="hero-sub">
+        <p>I photograph the quiet places between things — dusk on wet basalt, a room after everyone has left, weather that hasn&rsquo;t decided yet.</p>
+        <div class="disc mono">Est. 2014 <span>/ 40+ series</span></div>
+      </div>
+    </div>
+    <p class="scrollcue" aria-hidden="true"><span class="bar"></span>Scroll — selected work</p>
+  </section>
+
+  <!-- ==================== WORK GRID ==================== -->
+  <section class="sec" id="work" aria-labelledby="workh">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2 id="workh">Selected work</h2>
+        <span class="cnt mono">Index / 01—06 · click to enlarge</span>
+      </div>
+      <div class="grid" id="grid">
+        <!-- Each button opens the lightbox; the plate svg is the "photograph" -->
+        <figure class="plate a" data-reveal>
+          <button type="button" data-i="0" aria-label="Enlarge: Basalt Coast, 2023">
+            <span class="idx mono">01</span>
+            <span class="frame">
+              <svg viewBox="0 0 1600 1100" role="img" aria-label="Long-exposure seascape over black basalt at dusk" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <linearGradient id="pA" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#3d4a55"/><stop offset=".42" stop-color="#6f7d84"/>
+                    <stop offset=".58" stop-color="#a7b2b8"/><stop offset=".62" stop-color="#c3cbcd"/>
+                    <stop offset=".66" stop-color="#7f8a8c"/><stop offset="1" stop-color="#141a1f"/>
+                  </linearGradient>
+                  <radialGradient id="pAsun" cx="72%" cy="40%" r="40%">
+                    <stop offset="0" stop-color="#e9d7b8" stop-opacity=".9"/><stop offset="1" stop-color="#e9d7b8" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <rect width="1600" height="1100" fill="url(#pA)"/>
+                <ellipse cx="1150" cy="440" rx="620" ry="360" fill="url(#pAsun)"/>
+                <path d="M0 700 L1600 620 1600 1100 0 1100Z" fill="#1b2228" opacity=".55"/>
+                <path d="M0 760 Q400 736 820 756 T1600 736 L1600 1100 0 1100Z" fill="#0f1418"/>
+                <g fill="#c3cbcd" opacity=".5"><rect x="0" y="682" width="1600" height="2"/><rect x="0" y="694" width="1600" height="1"/></g>
+                <rect width="1600" height="1100" filter="url(#grain-soft)" opacity=".5"/>
+              </svg>
+            </span>
+            <span class="veil" aria-hidden="true"></span>
+            <span class="cap"><span class="t">Basalt Coast</span><span class="m">Reykjanes · 2023</span></span>
+          </button>
+        </figure>
+
+        <figure class="plate b" data-reveal style="--d:.05s">
+          <button type="button" data-i="1" aria-label="Enlarge: Emberlight, 2022">
+            <span class="idx mono">02</span>
+            <span class="frame">
+              <svg viewBox="0 0 900 1125" role="img" aria-label="Portrait in warm low window light" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <linearGradient id="pB" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#2a1712"/><stop offset=".5" stop-color="#8f5d52"/><stop offset="1" stop-color="#d8b6a6"/>
+                  </linearGradient>
+                  <radialGradient id="pBl" cx="30%" cy="34%" r="52%">
+                    <stop offset="0" stop-color="#f4dcc4" stop-opacity=".95"/><stop offset=".55" stop-color="#c58f76" stop-opacity=".2"/><stop offset="1" stop-color="#2a1712" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <rect width="900" height="1125" fill="url(#pB)"/>
+                <rect width="900" height="1125" fill="url(#pBl)"/>
+                <ellipse cx="360" cy="520" rx="205" ry="270" fill="#2a1712" opacity=".34"/>
+                <ellipse cx="330" cy="410" rx="132" ry="150" fill="#b98570" opacity=".5"/>
+                <path d="M250 760 Q360 700 470 770 L470 1125 250 1125Z" fill="#1c0f0b" opacity=".55"/>
+                <rect x="620" y="0" width="70" height="1125" fill="#f4dcc4" opacity=".14"/>
+                <rect width="900" height="1125" filter="url(#grain-soft)" opacity=".5"/>
+              </svg>
+            </span>
+            <span class="veil" aria-hidden="true"></span>
+            <span class="cap"><span class="t">Emberlight</span><span class="m">Studio · 2022</span></span>
+          </button>
+        </figure>
+
+        <figure class="plate c" data-reveal>
+          <button type="button" data-i="2" aria-label="Enlarge: Understory, 2023">
+            <span class="idx mono">03</span>
+            <span class="frame">
+              <svg viewBox="0 0 900 1125" role="img" aria-label="Fog through pine understory" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <linearGradient id="pC" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#c7d0c4"/><stop offset=".4" stop-color="#9fb09a"/><stop offset="1" stop-color="#141d18"/>
+                  </linearGradient>
+                </defs>
+                <rect width="900" height="1125" fill="url(#pC)"/>
+                <g fill="#26332a" opacity=".7">
+                  <rect x="90" y="0" width="34" height="1125"/><rect x="250" y="0" width="22" height="1125"/>
+                  <rect x="430" y="0" width="40" height="1125"/><rect x="620" y="0" width="26" height="1125"/>
+                  <rect x="770" y="0" width="30" height="1125"/>
+                </g>
+                <g fill="#4f6152" opacity=".5">
+                  <rect x="180" y="0" width="16" height="1125"/><rect x="540" y="0" width="18" height="1125"/><rect x="700" y="0" width="14" height="1125"/>
+                </g>
+                <rect width="900" height="1125" fill="#cbd6cc" opacity=".28"/>
+                <rect y="560" width="900" height="565" fill="#0f1712" opacity=".38"/>
+                <rect width="900" height="1125" filter="url(#grain-soft)" opacity=".55"/>
+              </svg>
+            </span>
+            <span class="veil" aria-hidden="true"></span>
+            <span class="cap"><span class="t">Understory</span><span class="m">Þingvellir · 2023</span></span>
+          </button>
+        </figure>
+
+        <figure class="plate d" data-reveal style="--d:.05s">
+          <button type="button" data-i="3" aria-label="Enlarge: Salt Flat, 2021">
+            <span class="idx mono">04</span>
+            <span class="frame">
+              <svg viewBox="0 0 1600 1100" role="img" aria-label="Minimal horizon over a pale salt flat" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <linearGradient id="pD" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#cdbfa4"/><stop offset=".46" stop-color="#e4dccb"/>
+                    <stop offset=".5" stop-color="#efe9dc"/><stop offset=".54" stop-color="#cfc6b2"/><stop offset="1" stop-color="#7a6c52"/>
+                  </linearGradient>
+                </defs>
+                <rect width="1600" height="1100" fill="url(#pD)"/>
+                <rect y="548" width="1600" height="4" fill="#5c5240" opacity=".5"/>
+                <ellipse cx="800" cy="552" rx="900" ry="16" fill="#fff" opacity=".28"/>
+                <path d="M0 700 Q800 686 1600 704 L1600 1100 0 1100Z" fill="#8a7c60" opacity=".3"/>
+                <g stroke="#9d8f70" stroke-width="1" opacity=".4">
+                  <line x1="0" y1="820" x2="1600" y2="800"/><line x1="0" y1="920" x2="1600" y2="940"/>
+                </g>
+                <rect width="1600" height="1100" filter="url(#grain-soft)" opacity=".5"/>
+              </svg>
+            </span>
+            <span class="veil" aria-hidden="true"></span>
+            <span class="cap"><span class="t">Salt Flat</span><span class="m">Uyuni · 2021</span></span>
+          </button>
+        </figure>
+
+        <figure class="plate e" data-reveal>
+          <button type="button" data-i="4" aria-label="Enlarge: Nightcall, 2024">
+            <span class="idx mono">05</span>
+            <span class="frame">
+              <svg viewBox="0 0 900 1200" role="img" aria-label="City window lights at night, blue hour" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <linearGradient id="pE" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#1a2030"/><stop offset=".55" stop-color="#2b3450"/><stop offset="1" stop-color="#12141f"/>
+                  </linearGradient>
+                </defs>
+                <rect width="900" height="1200" fill="url(#pE)"/>
+                <g fill="#0d1018" opacity=".85">
+                  <rect x="60" y="300" width="180" height="900"/><rect x="300" y="200" width="150" height="1000"/>
+                  <rect x="500" y="360" width="200" height="840"/><rect x="740" y="260" width="130" height="940"/>
+                </g>
+                <g fill="#e7c98a" opacity=".9">
+                  <rect x="86" y="360" width="20" height="26"/><rect x="130" y="420" width="20" height="26"/><rect x="176" y="360" width="20" height="26"/>
+                  <rect x="330" y="280" width="18" height="30"/><rect x="380" y="360" width="18" height="30"/><rect x="330" y="460" width="18" height="30"/>
+                  <rect x="540" y="420" width="22" height="26"/><rect x="600" y="500" width="22" height="26"/><rect x="640" y="420" width="22" height="26"/>
+                  <rect x="770" y="320" width="16" height="28"/><rect x="820" y="400" width="16" height="28"/>
+                </g>
+                <g fill="#9ab4ff" opacity=".55"><rect x="130" y="500" width="20" height="26"/><rect x="380" y="520" width="18" height="30"/><rect x="600" y="420" width="22" height="26"/></g>
+                <rect width="900" height="1200" filter="url(#grain-soft)" opacity=".5"/>
+              </svg>
+            </span>
+            <span class="veil" aria-hidden="true"></span>
+            <span class="cap"><span class="t">Nightcall</span><span class="m">Berlin · 2024</span></span>
+          </button>
+        </figure>
+
+        <figure class="plate f" data-reveal style="--d:.05s">
+          <button type="button" data-i="5" aria-label="Enlarge: Dune Study, 2022">
+            <span class="idx mono">06</span>
+            <span class="frame">
+              <svg viewBox="0 0 1600 900" role="img" aria-label="Rolling dunes in raking side light" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <linearGradient id="pF" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#e7d8bd"/><stop offset=".5" stop-color="#c19f73"/><stop offset="1" stop-color="#3a2c1a"/>
+                  </linearGradient>
+                </defs>
+                <rect width="1600" height="900" fill="url(#pF)"/>
+                <path d="M0 520 Q420 400 900 520 T1600 470 L1600 900 0 900Z" fill="#8a6c44" opacity=".55"/>
+                <path d="M0 640 Q500 540 1050 660 T1600 620 L1600 900 0 900Z" fill="#5a4128" opacity=".7"/>
+                <path d="M0 760 Q600 700 1200 780 T1600 760 L1600 900 0 900Z" fill="#2f2213"/>
+                <path d="M0 520 Q420 400 900 520 L900 528 Q420 410 0 528Z" fill="#f6ead0" opacity=".5"/>
+                <rect width="1600" height="900" filter="url(#grain-soft)" opacity=".5"/>
+              </svg>
+            </span>
+            <span class="veil" aria-hidden="true"></span>
+            <span class="cap"><span class="t">Dune Study</span><span class="m">Erg Chebbi · 2022</span></span>
+          </button>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SELECTED SERIES (alternating) ==================== -->
+  <section class="sec series" id="series" aria-labelledby="serh">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2 id="serh">A selected series — <em style="font-style:italic;font-family:var(--serif);text-transform:none;letter-spacing:0">Weather That Hasn&rsquo;t Decided</em></h2>
+        <span class="cnt mono">Reykjavík · 18 frames · 2023</span>
+      </div>
+
+      <div class="row" data-reveal>
+        <div class="art">
+          <span class="frame">
+            <svg viewBox="0 0 1250 1000" role="img" aria-label="Grey sea meeting a low pale sky" preserveAspectRatio="xMidYMid slice">
+              <defs><linearGradient id="sA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c4c8cb"/><stop offset=".5" stop-color="#8b969c"/><stop offset=".52" stop-color="#5b676d"/><stop offset="1" stop-color="#1c242a"/></linearGradient></defs>
+              <rect width="1250" height="1000" fill="url(#sA)"/>
+              <rect y="500" width="1250" height="3" fill="#eef0f1" opacity=".4"/>
+              <path d="M0 640 Q625 610 1250 646 L1250 1000 0 1000Z" fill="#141b20" opacity=".5"/>
+              <rect width="1250" height="1000" filter="url(#grain-soft)" opacity=".5"/>
+            </svg>
+          </span>
+        </div>
+        <div class="txt">
+          <span class="n">Frame 01 — 04</span>
+          <h3>The sea keeps a lower voice in November.</h3>
+          <p>Four exposures made between rain, each two to eight minutes long. The water stops being water and becomes a surface the light can rest on.</p>
+          <div class="facts">
+            <div><div class="k">Format</div><div class="v">6×7 · Portra 400</div></div>
+            <div><div class="k">Light</div><div class="v">Overcast, 4pm</div></div>
+            <div><div class="k">Prints</div><div class="v">Edition of 7</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row flip" data-reveal>
+        <div class="art">
+          <span class="frame">
+            <svg viewBox="0 0 1250 1000" role="img" aria-label="A pale room with a single lit window" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="sB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2620"/><stop offset="1" stop-color="#6d6558"/></linearGradient>
+                <radialGradient id="sBw" cx="70%" cy="34%" r="42%"><stop offset="0" stop-color="#f3e6cc" stop-opacity=".95"/><stop offset="1" stop-color="#f3e6cc" stop-opacity="0"/></radialGradient>
+              </defs>
+              <rect width="1250" height="1000" fill="url(#sB)"/>
+              <rect x="740" y="150" width="330" height="470" fill="#f3e6cc" opacity=".9"/>
+              <rect x="740" y="150" width="330" height="470" fill="none" stroke="#241f18" stroke-width="18"/>
+              <line x1="905" y1="150" x2="905" y2="620" stroke="#241f18" stroke-width="12"/>
+              <line x1="740" y1="385" x2="1070" y2="385" stroke="#241f18" stroke-width="12"/>
+              <rect width="1250" height="1000" fill="url(#sBw)"/>
+              <path d="M470 620 L1070 620 980 1000 470 1000Z" fill="#efe0c4" opacity=".22"/>
+              <rect width="1250" height="1000" filter="url(#grain-soft)" opacity=".5"/>
+            </svg>
+          </span>
+        </div>
+        <div class="txt">
+          <span class="n">Frame 09 — 12</span>
+          <h3>A room remembers the weather better than we do.</h3>
+          <p>Interiors shot at the same hour across a week — the only change is the sky leaking through one window. Nothing moves; everything is different.</p>
+          <div class="facts">
+            <div><div class="k">Format</div><div class="v">4×5 · large format</div></div>
+            <div><div class="k">Exposure</div><div class="v">30s — 2min</div></div>
+            <div><div class="k">Prints</div><div class="v">Edition of 5</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT / CLIENTS ==================== -->
+  <section class="sec" id="about" aria-labelledby="abh">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2 id="abh">About</h2>
+        <span class="cnt mono">Bio / selected clients</span>
+      </div>
+      <div class="about">
+        <p class="lead" data-reveal>Sable Voss is a photographer and cinematographer working in available light. Her work sits <em>between documentary and stillness</em> — landscapes emptied of event, portraits held a beat too long. Based in Reykjavík, shooting anywhere the weather is honest.</p>
+        <div class="side" data-reveal style="--d:.06s">
+          <dl>
+            <dt>Based</dt><dd>Reykjavík, IS</dd>
+            <dt>Working since</dt><dd>2014</dd>
+            <dt>Disciplines</dt><dd>Stills · motion · long exposure</dd>
+            <dt>Representation</dt><dd>Aperture North Agency</dd>
+            <dt>Exhibits</dt><dd>Harpa (2023) · Foam Amsterdam (2022)</dd>
+          </dl>
+          <div class="clients">
+            <p class="lbl">Selected clients &amp; press</p>
+            <ul>
+              <li>Kinfolk</li><li>Aesop</li><li>The New Yorker</li><li>Nowness</li>
+              <li>Icelandair</li><li>Hasselblad</li><li>MUBI</li><li>Monocle</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT FOOTER ==================== -->
+  <footer class="foot" id="contact">
+    <div class="wrap">
+      <p class="cta" data-reveal>Available for commissions &amp; prints — 2025 onward</p>
+      <a class="mail" href="mailto:studio@sablevoss.com" data-reveal>studio@sablevoss.com</a>
+      <div class="cols">
+        <div class="grp" data-reveal>
+          <p class="k">Studio</p>
+          <span>Grandagarður 8</span><span>101 Reykjavík, Iceland</span>
+          <a href="tel:+3545550148">+354 555 0148</a>
+        </div>
+        <div class="grp" data-reveal style="--d:.04s">
+          <p class="k">Elsewhere</p>
+          <a href="#work">Instagram</a><a href="#work">Behance</a><a href="#series">Print shop</a>
+        </div>
+        <div class="grp" data-reveal style="--d:.08s">
+          <p class="k">Index</p>
+          <a href="#work">Work</a><a href="#series">Series</a><a href="#about">About</a>
+        </div>
+        <div class="grp" data-reveal style="--d:.12s">
+          <p class="k">Represented by</p>
+          <a href="mailto:hello@aperturenorth.co">Aperture North</a><span>Booking &amp; usage</span>
+        </div>
+      </div>
+      <div class="base">
+        <span class="mono">© <span id="yr">2025</span> Sable Voss — all frames the photographer&rsquo;s.</span>
+        <span class="mono">Shot on film · scanned, not composited</span>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<!-- ==================== LIGHTBOX ==================== -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged photograph" aria-hidden="true">
+  <div class="lb-inner">
+    <button class="lb-close mono" id="lbClose" aria-label="Close (Esc)">Close ✕</button>
+    <div class="lb-stage">
+      <button class="lb-nav prev" id="lbPrev" aria-label="Previous photograph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <button class="lb-nav next" id="lbNext" aria-label="Next photograph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+      <span class="frame" id="lbFrame"></span>
+    </div>
+    <div class="lb-bar">
+      <span class="t" id="lbTitle">—</span>
+      <span class="m" id="lbMeta">—</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var root=document.documentElement;
+  root.classList.add("js");
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // year
+  document.getElementById("yr").textContent=new Date().getFullYear();
+
+  // hero line reveal
+  var hero=document.getElementById("hero");
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ hero.classList.add("lit"); }); });
+
+  // header hide-on-scroll-down (near-silent chrome)
+  var head=document.querySelector(".head"), lastY=0;
+  addEventListener("scroll",function(){
+    var y=scrollY;
+    if(y>lastY && y>140) head.classList.add("hide"); else head.classList.remove("hide");
+    lastY=y;
+  },{passive:true});
+
+  // scroll reveals
+  var items=[].slice.call(document.querySelectorAll("[data-reveal]"));
+  if("IntersectionObserver" in window && !reduce){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+    },{rootMargin:"0px 0px -12% 0px",threshold:.12});
+    items.forEach(function(el){ io.observe(el); });
+  }else{
+    items.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  // ---- mobile menu ----
+  var mBtn=document.getElementById("menuBtn"), mNav=document.getElementById("mnav");
+  function setMenu(open){
+    mNav.classList.toggle("open",open);
+    mBtn.setAttribute("aria-expanded",String(open));
+    mNav.setAttribute("aria-hidden",String(!open));
+    document.body.classList.toggle("no-scroll",open);
+    mBtn.textContent=open?"Close":"Menu";
+  }
+  mBtn.addEventListener("click",function(){ setMenu(!mNav.classList.contains("open")); });
+  mNav.querySelectorAll("a").forEach(function(a){ a.addEventListener("click",function(){ setMenu(false); }); });
+
+  // ---- lightbox ----
+  var lb=document.getElementById("lb"),
+      lbFrame=document.getElementById("lbFrame"),
+      lbTitle=document.getElementById("lbTitle"),
+      lbMeta=document.getElementById("lbMeta"),
+      lbClose=document.getElementById("lbClose"),
+      lbPrev=document.getElementById("lbPrev"),
+      lbNext=document.getElementById("lbNext");
+  var triggers=[].slice.call(document.querySelectorAll(".plate button")),
+      current=0, lastFocus=null;
+
+  function dataFor(btn){
+    var svg=btn.querySelector("svg").cloneNode(true);
+    svg.setAttribute("preserveAspectRatio","xMidYMid slice");
+    return {
+      svg:svg,
+      title:btn.querySelector(".cap .t").textContent,
+      meta:btn.querySelector(".cap .m").textContent
+    };
+  }
+  function render(i){
+    current=(i+triggers.length)%triggers.length;
+    var d=dataFor(triggers[current]);
+    lbFrame.innerHTML="";
+    lbFrame.appendChild(d.svg);
+    lbTitle.textContent=d.title;
+    lbMeta.textContent=d.meta;
+  }
+  function openLb(i){
+    lastFocus=document.activeElement;
+    render(i);
+    lb.classList.add("open");
+    lb.setAttribute("aria-hidden","false");
+    document.body.classList.add("no-scroll");
+    lbClose.focus();
+  }
+  function closeLb(){
+    lb.classList.remove("open");
+    lb.setAttribute("aria-hidden","true");
+    document.body.classList.remove("no-scroll");
+    if(lastFocus) lastFocus.focus();
+  }
+  triggers.forEach(function(btn,i){ btn.addEventListener("click",function(){ openLb(i); }); });
+  lbClose.addEventListener("click",closeLb);
+  lbPrev.addEventListener("click",function(){ render(current-1); });
+  lbNext.addEventListener("click",function(){ render(current+1); });
+  lb.addEventListener("click",function(e){ if(e.target===lb) closeLb(); });
+
+  document.addEventListener("keydown",function(e){
+    if(mNav.classList.contains("open") && e.key==="Escape"){ setMenu(false); mBtn.focus(); return; }
+    if(!lb.classList.contains("open")) return;
+    if(e.key==="Escape") closeLb();
+    else if(e.key==="ArrowLeft") render(current-1);
+    else if(e.key==="ArrowRight") render(current+1);
+    else if(e.key==="Tab"){
+      // trap focus inside the lightbox
+      var f=[lbClose,lbPrev,lbNext],
+          idx=f.indexOf(document.activeElement);
+      if(e.shiftKey){ if(idx<=0){ e.preventDefault(); f[f.length-1].focus(); } }
+      else{ if(idx===f.length-1 || idx===-1){ e.preventDefault(); f[0].focus(); } }
+    }
+  });
+})();
+</script>
+</body>
+</html>
