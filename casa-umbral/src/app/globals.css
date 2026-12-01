@@ -7,7 +7,7 @@
 
 @theme inline {
   /* ── Paleta principal ── */
-  --color-paper: #EFE7D8;
+  --color-paper: #F6F0E6;
   --color-ink: #211C18;
   --color-ember: #A8512F;
   --color-moss: #3F4A3A;
@@ -21,7 +21,7 @@
   --color-danger: #A6322B;
 
   /* ── Superficies derivadas ── */
-  --color-paper-warm: #E5DAC7;
+  --color-paper-warm: #EDE5D8;
   --color-night-soft: #1E1A15;
 
   /* ── Tipografía ── */
@@ -104,29 +104,127 @@ body {
   font-weight: 600;
 }
 
-.title-1 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 500; }
-.title-2 { font-size: 1.125rem; line-height: 1.75rem; font-weight: 500; }
-.title-3 { font-size: 1rem; line-height: 1.5rem; font-weight: 500; }
-.title-4 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
-.title-5 { font-size: 0.75rem; line-height: 1rem; font-weight: 500; }
+.title-1 {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 500;
+}
 
-.body-1 { font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
-.body-2 { font-size: 1rem; line-height: 1.5rem; font-weight: 500; }
-.body-3 { font-size: 1rem; line-height: 1.5rem; font-weight: 400; text-wrap: pretty; }
-.body-4 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; }
-.body-5 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
-.body-6 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; text-wrap: pretty; }
+.title-2 {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 500;
+}
 
-.button-lg { font-size: 1.125rem; line-height: 1.75rem; font-weight: 600; }
-.button-md { font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
-.button-sm { font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; }
-.button-xsm { font-size: 0.75rem; line-height: 1rem; font-weight: 600; }
+.title-3 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 500;
+}
 
-.caption-1 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
-.caption-2 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; }
-.caption-3 { font-size: 0.75rem; line-height: 1rem; font-weight: 600; }
-.caption-4 { font-size: 0.75rem; line-height: 1rem; font-weight: 500; }
-.caption-5 { font-size: 0.75rem; line-height: 1rem; font-weight: 400; }
+.title-4 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+}
+
+.title-5 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+}
+
+.body-1 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+}
+
+.body-2 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 500;
+}
+
+.body-3 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+.body-4 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+}
+
+.body-5 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+}
+
+.body-6 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+.button-lg {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+}
+
+.button-md {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+}
+
+.button-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+}
+
+.button-xsm {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+}
+
+.caption-1 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+}
+
+.caption-2 {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+}
+
+.caption-3 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+}
+
+.caption-4 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+}
+
+.caption-5 {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 400;
+}
 
 /* ── Tabular nums for prices and times ── */
 .tabular-nums {
@@ -159,6 +257,7 @@ body {
 
 /* ── Reduced motion ── */
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {

@@ -57,7 +57,7 @@ export function MenuSection({ categories }: MenuSectionProps) {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="space-y-3 pb-6 border-b border-ink/15">
           <div className="flex items-center gap-3">
-            <span className="caption-3 tabular-nums tracking-[0.2em] text-stone">
+            <span className="caption-3 tabular-nums tracking-[0.2em] text-ember">
               04
             </span>
             <span className="h-px w-10 bg-brass/60" aria-hidden="true" />
@@ -100,7 +100,7 @@ export function MenuSection({ categories }: MenuSectionProps) {
                         aria-current={isActive ? 'true' : undefined}
                         className={`inline-flex min-h-[44px] items-center rounded-full border px-4 py-2 button-sm whitespace-nowrap transition-colors duration-300 ease-[var(--ease-umbral)] ${
                           isActive
-                            ? 'border-ink bg-ink text-paper'
+                            ? 'border-ember bg-ember text-white'
                             : 'border-ink/15 bg-paper-warm text-ink hover:border-ember/50 hover:text-ember'
                         }`}
                       >

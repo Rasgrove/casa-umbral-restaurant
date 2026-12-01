@@ -93,11 +93,11 @@ export function TaglineReveal({ text = DEFAULT_TAGLINE }: TaglineRevealProps) {
     <section
       ref={sectionRef}
       aria-label="Manifiesto culinario"
-      className="bg-paper-warm text-ink py-20 sm:py-24 lg:py-28 border-y border-ink/10"
+      className="bg-paper text-ink py-20 sm:py-24 lg:py-28 border-y border-ink/10"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8 flex items-center gap-3">
-          <span className="caption-3 tabular-nums tracking-[0.2em] text-stone">
+          <span className="caption-3 tabular-nums tracking-[0.2em] text-ember">
             02
           </span>
           <span className="h-px w-10 bg-brass/60" aria-hidden="true" />

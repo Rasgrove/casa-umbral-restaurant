@@ -21,9 +21,9 @@ export const siteConfig = {
   },
 
   contact: {
-    phone: '[PENDIENTE: +591 X XXX XXXX]',
-    phoneDisplay: '[PENDIENTE: celular]',
-    whatsappNumber: '[PENDIENTE: 591XXXXXXXX]',
+    phone: '+591 65655661',
+    phoneDisplay: '6565 5661',
+    whatsappNumber: '59165655661',
     email: '[PENDIENTE: correo]',
     instagram: '[PENDIENTE: @casaumbral]',
     facebook: '[PENDIENTE: URL]',

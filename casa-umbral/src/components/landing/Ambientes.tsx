@@ -35,14 +35,14 @@ export function Ambientes() {
     <section
       id="ambientes"
       aria-labelledby="ambientes-heading"
-      className="bg-paper-warm text-ink py-20 sm:py-24 scroll-mt-20"
+      className="bg-paper text-ink py-20 sm:py-24 scroll-mt-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
           <div className="flex flex-col gap-4 border-b border-ink/15 pb-6 sm:flex-row sm:items-end sm:justify-between">
             <div className="space-y-3">
               <div className="flex items-center gap-3">
-                <span className="caption-3 tabular-nums tracking-[0.2em] text-stone">
+                <span className="caption-3 tabular-nums tracking-[0.2em] text-ember">
                   06
                 </span>
                 <span className="h-px w-10 bg-brass/60" aria-hidden="true" />
