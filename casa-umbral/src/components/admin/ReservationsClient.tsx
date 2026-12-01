@@ -118,7 +118,7 @@ export function ReservationsClient({
   const [newPartySize, setNewPartySize] = useState(2);
   const [newAreaPref, setNewAreaPref] = useState<'salon' | 'terraza' | ''>('');
   const [newService, setNewService] = useState<'almuerzo' | 'cena'>('cena');
-  const [newDate, setNewDate] = useState(initialDate);
+  const [newDate, setNewDate] = useState(initialDate || getTodayLaPazISO());
   const [newTime, setNewTime] = useState('20:00');
   const [newChannel, setNewChannel] = useState<'whatsapp' | 'telefono' | 'instagram' | 'presencial'>('whatsapp');
   const [newTableId, setNewTableId] = useState<string>('');
@@ -448,6 +448,11 @@ export function ReservationsClient({
               setTab(item.id);
               if (item.id === 'calendario') loadMonth(currentMonth);
               if (item.id === 'espera') loadWaitlistForDate();
+              if (item.id === 'dia' && !selectedDate) {
+                const today = getTodayLaPazISO();
+                setSelectedDate(today);
+                loadReservations({ date: today });
+              }
             }}
             className={`min-h-[44px] rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
               tab === item.id
@@ -482,17 +487,38 @@ export function ReservationsClient({
                 }}
                 className="min-h-[44px] w-full rounded-lg border border-ink/20 bg-white px-3 text-sm text-ink"
               />
-              {tab === 'lista' && selectedDate && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelectedDate('');
-                    loadReservations({ date: '' });
-                  }}
-                  className="min-h-[44px] shrink-0 rounded-lg border border-ink/20 px-2.5 text-xs font-semibold text-stone hover:bg-paper"
-                >
-                  Todas
-                </button>
+              {tab === 'lista' && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedDate('');
+                      loadReservations({ date: '' });
+                    }}
+                    className={`min-h-[44px] shrink-0 rounded-lg border px-2.5 text-xs font-semibold transition-colors ${
+                      !selectedDate
+                        ? 'border-ember bg-ember text-white'
+                        : 'border-ink/20 text-stone hover:bg-paper'
+                    }`}
+                  >
+                    Todas
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const today = getTodayLaPazISO();
+                      setSelectedDate(today);
+                      loadReservations({ date: today });
+                    }}
+                    className={`min-h-[44px] shrink-0 rounded-lg border px-2.5 text-xs font-semibold transition-colors ${
+                      selectedDate === getTodayLaPazISO()
+                        ? 'border-ember bg-ember text-white'
+                        : 'border-ink/20 text-stone hover:bg-paper'
+                    }`}
+                  >
+                    Hoy
+                  </button>
+                </>
               )}
             </div>
           </div>

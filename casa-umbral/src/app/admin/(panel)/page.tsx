@@ -6,6 +6,8 @@ import { getTables } from '@/actions/admin-tables';
 import {
   AREA_LABELS,
   formatDateLongBo,
+  formatDateShortBo,
+  getLaPazDateKey,
   getLaPazTimeHHMM,
   getTodayLaPazISO,
   isTimestampActiveOrFuture,
@@ -40,13 +42,20 @@ export default async function AdminDashboardPage() {
   const today = getTodayLaPazISO();
 
   const [resResult, tablesResult] = await Promise.all([
-    getReservations({ date: today }),
+    getReservations({}),
     getTables(),
   ]);
 
-  const reservations = resResult.success ? (resResult.data ?? []) : [];
+  const allReservations = resResult.success ? (resResult.data ?? []) : [];
+  const reservations = allReservations.filter(
+    (r) => getLaPazDateKey(r.startsAt) === today
+  );
   const tables = tablesResult.success ? (tablesResult.data ?? []) : [];
   const activeTables = tables.filter((t) => t.isActive);
+
+  const totalPendingGlobal = allReservations.filter(
+    (r) => r.status === 'pendiente' && isTimestampActiveOrFuture(r.endsAt)
+  ).length;
 
   const counts = {
     confirmada: reservations.filter((r) => r.status === 'confirmada').length,
@@ -60,11 +69,10 @@ export default async function AdminDashboardPage() {
     .filter((r) => r.status !== 'cancelada' && r.status !== 'no_presentado')
     .reduce((acc, r) => acc + r.partySize, 0);
 
-  const upcomingReservations = reservations
-    .filter((r) => r.status === 'pendiente' || r.status === 'confirmada')
+  const upcomingReservations = allReservations
+    .filter((r) => (r.status === 'pendiente' || r.status === 'confirmada') && isTimestampActiveOrFuture(r.endsAt))
     .sort((a, b) => a.startsAt.localeCompare(b.startsAt))
-    .filter((r) => isTimestampActiveOrFuture(r.endsAt))
-    .slice(0, 5);
+    .slice(0, 8);
 
   const tableCounts = {
     libre: activeTables.filter((t) => t.effectiveStatus === 'libre').length,
@@ -113,6 +121,24 @@ export default async function AdminDashboardPage() {
         >
           <IconAlertTriangle className="h-4 w-4 shrink-0" />
           <span>{resResult.error ?? tablesResult.error}</span>
+        </div>
+      )}
+
+      {totalPendingGlobal > 0 && (
+        <div className="flex flex-col gap-2 rounded-xl border border-warn/35 bg-warn/10 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-2 text-sm font-medium text-warn">
+            <IconClock className="h-4 w-4 shrink-0" />
+            <span>
+              Tienes {totalPendingGlobal}{' '}
+              {totalPendingGlobal === 1 ? 'reserva pendiente' : 'reservas pendientes'} de confirmación o asignación de mesa.
+            </span>
+          </div>
+          <Link
+            href="/admin/reservas"
+            className="inline-flex min-h-[36px] items-center rounded-lg bg-warn px-3 py-1.5 text-xs font-semibold text-white hover:bg-warn/90"
+          >
+            Revisar pendientes
+          </Link>
         </div>
       )}
 
@@ -182,10 +208,10 @@ export default async function AdminDashboardPage() {
         >
           <div className="mb-3 flex items-center justify-between">
             <h2 id="proximas-reservas-heading" className="text-base font-semibold text-ink">
-              Próximas reservas de hoy
+              Próximas reservas
             </h2>
             <Link
-              href={`/admin/reservas?fecha=${today}`}
+              href="/admin/reservas"
               className="inline-flex min-h-[44px] items-center px-2 text-sm font-semibold text-ember hover:underline"
             >
               Ver todas
@@ -194,17 +220,17 @@ export default async function AdminDashboardPage() {
 
           {upcomingReservations.length === 0 ? (
             <p className="rounded-lg bg-paper px-4 py-6 text-center text-sm text-stone">
-              No hay reservas pendientes o confirmadas próximas para hoy.
+              No hay reservas pendientes o confirmadas próximas.
             </p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left text-sm">
                 <caption className="sr-only">
-                  Próximas 5 reservas de hoy ordenadas por hora
+                  Próximas reservas ordenadas por fecha y hora
                 </caption>
                 <thead>
                   <tr className="border-b border-ink/10 text-xs uppercase text-stone">
-                    <th scope="col" className="py-2 pr-3 font-semibold">Hora</th>
+                    <th scope="col" className="py-2 pr-3 font-semibold">Fecha / Hora</th>
                     <th scope="col" className="py-2 pr-3 font-semibold">Huésped</th>
                     <th scope="col" className="py-2 pr-3 font-semibold">Pers.</th>
                     <th scope="col" className="py-2 pr-3 font-semibold">Mesa</th>
@@ -215,8 +241,13 @@ export default async function AdminDashboardPage() {
                 <tbody className="divide-y divide-ink/10">
                   {upcomingReservations.map((r) => (
                     <tr key={r.id}>
-                      <td className="py-2.5 pr-3 font-semibold tabular-nums text-ink">
-                        {getLaPazTimeHHMM(r.startsAt)}
+                      <td className="py-2.5 pr-3 whitespace-nowrap">
+                        <div className="font-semibold tabular-nums text-ink">
+                          {getLaPazTimeHHMM(r.startsAt)}
+                        </div>
+                        <div className="text-xs capitalize text-stone">
+                          {formatDateShortBo(r.startsAt)}
+                        </div>
                       </td>
                       <td className="py-2.5 pr-3">
                         <div className="font-semibold text-ink">{r.guestName}</div>

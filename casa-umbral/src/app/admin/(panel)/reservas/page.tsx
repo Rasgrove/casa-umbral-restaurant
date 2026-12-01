@@ -26,11 +26,12 @@ export default async function AdminReservasPage({
   const initialDate =
     params.fecha && /^\d{4}-\d{2}-\d{2}$/.test(params.fecha)
       ? params.fecha
-      : getTodayLaPazISO();
-  const initialMonth = initialDate.slice(0, 7) || getCurrentMonthLaPaz();
+      : '';
+  const initialMonth =
+    (initialDate || getTodayLaPazISO()).slice(0, 7) || getCurrentMonthLaPaz();
 
   const [resResult, waitlistResult, monthResult, tablesResult] = await Promise.all([
-    getReservations({ date: initialDate }),
+    getReservations(initialDate ? { date: initialDate } : {}),
     getWaitlist(),
     getMonthlyReservationCounts(initialMonth),
     getTables(),
