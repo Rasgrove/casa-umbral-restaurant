@@ -50,6 +50,18 @@ export default async function AdminLoginPage() {
         </div>
 
         <LoginForm />
+
+        <div className="mt-5 border-t border-ink/10 pt-4 text-center">
+          <a
+            href="/"
+            className="inline-flex items-center gap-1.5 text-sm text-stone hover:text-ember transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          >
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.6} className="h-3.5 w-3.5" aria-hidden="true">
+              <path d="M10 3L5 8l5 5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            Volver al sitio
+          </a>
+        </div>
       </div>
     </main>
   );

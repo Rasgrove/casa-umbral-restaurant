@@ -21,7 +21,7 @@ export function Hero() {
               </span>
             </div>
 
-            <h1 id="hero-heading" className="heading-1 text-ink max-w-[680px]">
+            <h1 id="hero-heading" className="heading-1 max-w-[680px] bg-gradient-to-r from-[#211C18] from-30% to-[#6B6157] bg-clip-text text-transparent">
               {siteConfig.name}
             </h1>
 

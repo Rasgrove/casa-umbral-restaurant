@@ -26,7 +26,7 @@ export function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-4 z-40 px-4">
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 rounded-full border border-ink/15 bg-paper px-4 py-2 shadow-sm sm:px-6">
+      <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 rounded-full border border-ink/15 bg-paper/90 px-4 py-2 shadow-sm backdrop-blur-md sm:px-6">
         <Link
           href="/"
           className="inline-flex min-h-[44px] items-center gap-2.5 font-display text-lg font-semibold tracking-tight text-ink hover:text-ember transition-colors duration-300 ease-[var(--ease-umbral)]"
