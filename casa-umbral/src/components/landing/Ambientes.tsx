@@ -35,7 +35,7 @@ export function Ambientes() {
     <section
       id="ambientes"
       aria-labelledby="ambientes-heading"
-      className="bg-paper text-ink py-20 sm:py-24 scroll-mt-20"
+      className="bg-paper-warm text-ink py-20 sm:py-24 scroll-mt-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <ScrollReveal>

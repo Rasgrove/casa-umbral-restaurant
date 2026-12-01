@@ -44,12 +44,12 @@ export function DishCard({ dish, tone = 'paper', headingAs = 'h3' }: DishCardPro
       className={`group flex flex-col justify-between rounded-2xl border p-4 transition-[border-color,transform] duration-300 ease-[var(--ease-umbral)] ${
         isNight
           ? 'border-paper/15 bg-night-soft text-paper hover:border-brass/50'
-          : 'border-ink/12 bg-white text-ink hover:border-ember/40'
+          : 'border-ink/12 bg-[#FAF6EE] text-ink hover:border-ember/40'
       }`}
     >
       <div>
         <div
-          className={`relative mb-4 aspect-[4/3] w-full overflow-hidden rounded-t-full rounded-b-lg border ${
+          className={`relative mb-4 aspect-square w-full overflow-hidden rounded-xl border ${
             isNight ? 'border-paper/10 bg-night' : 'border-ink/10 bg-paper-warm'
           }`}
         >

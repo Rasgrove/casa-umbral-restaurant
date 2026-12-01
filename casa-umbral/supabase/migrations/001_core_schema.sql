@@ -270,16 +270,16 @@ set search_path = ''
 as $$
 declare
   chars text := 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  code text;
+  v_code text;
   i int;
 begin
   loop
-    code := 'CU-';
+    v_code := 'CU-';
     for i in 1..6 loop
-      code := code || substr(chars, floor(random() * length(chars) + 1)::int, 1);
+      v_code := v_code || substr(chars, floor(random() * length(chars) + 1)::int, 1);
     end loop;
-    if not exists (select 1 from public.reservations r where r.code = code) then
-      return code;
+    if not exists (select 1 from public.reservations r where r.code = v_code) then
+      return v_code;
     end if;
   end loop;
 end;

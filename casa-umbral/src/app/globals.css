@@ -7,7 +7,7 @@
 
 @theme inline {
   /* ── Paleta principal ── */
-  --color-paper: #F6F0E6;
+  --color-paper: #EFE7D8;
   --color-ink: #211C18;
   --color-ember: #A8512F;
   --color-moss: #3F4A3A;
@@ -21,7 +21,7 @@
   --color-danger: #A6322B;
 
   /* ── Superficies derivadas ── */
-  --color-paper-warm: #EDE5D8;
+  --color-paper-warm: #E5DAC7;
   --color-night-soft: #1E1A15;
 
   /* ── Tipografía ── */
