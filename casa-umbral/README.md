@@ -41,7 +41,7 @@ Los platos y precios incluidos en `supabase/seed.sql` son referenciales (**marca
 
 Datos marcados como `[PENDIENTE: …]` en `src/site.config.ts`:
 - Dirección exacta en Sopocachi y URL de Google Maps (`streetAddress`, `mapEmbedUrl`, `mapsDirectionsUrl`).
-- Teléfono, WhatsApp (`591XXXXXXXX`), correo y redes sociales reales.
+- Teléfono, WhatsApp (`59165655661`), correo y redes sociales reales.
 - Precios, platos y fotografías definitivos cargados desde el panel.
 
 ## Instalación local
